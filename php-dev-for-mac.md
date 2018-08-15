@@ -5,6 +5,7 @@ macOS Sierra 已经帮我们预装了 Ruby、PHP(5.6)、Perl、Python 等常用�
 ### 一、安装命令行终端
 
 这里我们选择 iTerm2，iTerm2 功能强大，可以替代系统默认的命令行终端。下载解压后，将iTerm2 直接拖入"应用程序"目录。
+防止ssh断连：在客户端的 ~/.ssh/ 文件夹中添加 config 文件，并添加配置： ServerAliveInterval 60
 
 ### 二、安装 IDE
 
