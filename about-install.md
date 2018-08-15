@@ -1,1 +1,2 @@
 * [mac搭建php开发环境](php-dev-for-mac)
+* [安装php扩展](php-extension-install)
