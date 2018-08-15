@@ -76,3 +76,51 @@ sudo pecl install solr
 sudo pecl install memcache
 sudo pecl install mongodb
 ```
+
+#### 通过源码包安装
+
+除了通过 pecl 安装，我们还可以通过下载源码包来进行安装扩展：
+
+```
+wget http://pecl.php.net/get/redis-2.2.8.tgz
+tar -zxvf redis-2.2.8.tgz
+cd redis-2.2.8
+phpize
+./configure
+make
+sudo make install
+```
+
+扩展安装完成后，我们还需最后一步，修改php.ini文件，并重启 PHP-FPM：
+
+```
+cd /private/etc/
+cp php.ini.default php.ini
+vi php.ini
+```
+
+追加扩展信息：
+
+```
+extension=memcache.so
+extension=mongo.so
+extension=redis.so
+extension=solr.so
+```
+
+重启 PHP-FPM:
+
+```
+ps aux|grep php-fpm
+sudo kill php-fpm min pid # 杀死 php-fpm 最小的进程id
+sudo php-fpm
+```
+
+打开浏览器，访问localhost:8099。查看扩展是否安装成功。
+
+### 参考
+
+* http://blog.csdn.net/suxianbaozi/article/details/40617885
+* http://blog.csdn.net/pang040328/article/details/41259385
+* http://blog.csdn.net/qq285744011/article/details/52810066
+* http://www.xitongzhijia.net/xtjc/20150526/49276.html
