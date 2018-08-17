@@ -8,7 +8,7 @@ Element.scrollTop属性可以获取或设置一个元素的内容垂直滚动的
 一个元素的scrollTop值是：这个元素的顶部（到）它的可见内容的顶部之间的距离。
 当一个元素没有产生垂直方向的滚动条，那么它的scrollTop值为0。
 ```
-![](https://raw.githubusercontent.com/yaokun123/images/master/github/html/one.png)
+![](https://github.com/yaokun123/images/blob/master/github/html/scroll_top.png)
 
 ### 2.scrollHeight
 ```
@@ -20,3 +20,5 @@ scrollHeight的值等于该元素在不使用滚动条的情况下为了适应�
 border和margin。
 ```
 注意：该属性将会对值四舍五入取整。如果需要小数值，使用：Element.getBoundingClientRect()
+
+![](https://github.com/yaokun123/images/blob/master/github/html/scroll_height.png)
