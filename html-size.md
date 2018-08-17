@@ -22,3 +22,14 @@ border和margin。
 注意：该属性将会对值四舍五入取整。如果需要小数值，使用：Element.getBoundingClientRect()
 
 ![](https://github.com/yaokun123/images/blob/master/github/html/scroll_height.png)
+
+
+***
+
+_问题与解决方案：判定元素是否滚动到底_
+
+如果元素滚动到底，下面等式返回true，没有则返回false
+
+```
+element.scrollHeight - element.scrolllTop === element.clientHeighht
+```
