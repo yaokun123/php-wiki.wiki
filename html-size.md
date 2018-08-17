@@ -12,5 +12,11 @@ Element.scrollTop属性可以获取或设置一个元素的内容垂直滚动的
 
 ### 2.scrollHeight
 ```
+Element.scrolllHeight这个只读属性是一个元素内容的度量，包括由于益处导致的视图中不可见内容。
 
+scrollHeight的值等于该元素在不使用滚动条的情况下为了适应视口中所有内容所需要的最小高度。
+
+没有垂直滚动条的情况下，scrollHeight值与元素视图填充所有内容所需要的最小值clientHeight相同。包括元素的padding，但不包括元素的
+border和margin。
 ```
+注意：该属性将会对值四舍五入取整。如果需要小数值，使用：Element.getBoundingClientRect()
