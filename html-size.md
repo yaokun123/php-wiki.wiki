@@ -33,3 +33,24 @@ _问题与解决方案：判定元素是否滚动到底_
 ```
 element.scrollHeight - element.scrolllTop === element.clientHeighht
 ```
+
+### 3. scrollLeft
+```
+Element.scrollLeft属性可以获取或设置一个元素的滚动条到元素左边的距离。
+
+一个元素的scrollLeft值是：这个元素的顶部（到）它的可见内容的顶部之间的距离。
+当一个元素没有产生水平方向的滚动条，那么它的scrollLeft值为0。
+
+设置或获取位于对象左边界和窗口中目前可见内容的最左端之间的距离
+```
+对比scrollTop即可
+
+### 4.scrollWidth
+```
+元素的scrollWidth只读属性以px为单位返回元素的内容区域宽度或元素的本身的宽度中更大的那个值。若元素的宽度大于其内容的区域（例如，元素
+存在滚动条时）, scrollWidth的值要大于clientWidth。
+```
+对比scrollHeight即可
+
+
+## 二、client
