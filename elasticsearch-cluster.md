@@ -104,5 +104,5 @@ node.name: master    #节点名称
 http.cors.enabled: true
 http.cors.allow-origin: "*"
   
-node.master: true    #
+node.master: true
 ```
