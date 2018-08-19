@@ -106,6 +106,7 @@ http.cors.allow-origin: "*"
   
 node.master: true
 ```
+以上是主节点的配置，从节点的配置只需将cluster.name与主节点一致，node.name不一致以示区分即可！
 
 ## 五、JVM配置
 ```
