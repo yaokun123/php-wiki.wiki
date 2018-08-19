@@ -27,6 +27,7 @@ es可以设置多个索引的副本，副本的作用一是提高系统的容错
 #
 # Use a descriptive name for your cluster:
 #
+# 配置es的集群名称，默认是elasticsearch，es会自动发现在同一网段下的es，如果在同一网段下有多个集群，就可以用这个属性来区分不同的集群。
 cluster.name: yaok    #集群名称
 #
 # ------------------------------------ Node ------------------------------------
@@ -53,6 +54,9 @@ node.name: master    #节点名称
 #
 # Lock the memory on startup:
 #
+# 设置为true来锁住内存。因为当jvm开始swapping时es的效率会降低，所以要保证它不swap，可以把ES_MIN_MEM和ES_MAX_MEM两个环境变量设置
+# 成同一个值，并且保证机器有足够的内存分配给es。同时也要允许elasticsearch的进程可以锁住内存，Linux下可以通过`ulimit-l unlimited`
+# 命令。
 #bootstrap.memory_lock: true
 #
 # Make sure that the heap size is set to about half the memory available
@@ -104,9 +108,25 @@ node.name: master    #节点名称
 http.cors.enabled: true
 http.cors.allow-origin: "*"
   
+# 指定该节点是否有资格被选举成为node，默认是true，es是默认集群中的第一台机器为master，如果这台机挂了就会重新选举master。
 node.master: true
+
+
+#指定该节点是否存储索引数据，默认为true。
+node.data:true
+
+# 设置默认索引分片个数，默认为5片。
+index.number_of_shards:5
+
+
+# 设置默认索引副本个数，默认为1个副本。
+index.number_of_replicas:1 
+
 ```
 以上是主节点的配置，从节点的配置只需将cluster.name与主节点一致，node.name不一致以示区分即可！
+
+elasticsearch采用广播的方式自动发现节点，需要等待一段时间才能发现新的节点：
+
 
 ## 五、JVM配置
 ```
