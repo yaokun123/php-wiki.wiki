@@ -9,7 +9,8 @@ Java开发的，并作为Apache许可条款下的开放源码发布，是当前�
 
 
 ## 一、获取es的安装包
-注意：es的运行是需要java环境的支持，所以还没有安装java环境的小伙伴，可以自行百度安装！！！
+注意：es的运行是需要java环境的支持，所以还没有安装java环境的小伙伴，可以自行百度安装！！！\
+下面提供es的官网下载地址
 ```
 https://www.elastic.co/cn/downloads/elasticsearch
 ```
