@@ -127,7 +127,7 @@ index.number_of_replicas:1
 
 elasticsearch采用广播的方式自动发现节点，需要等待一段时间才能发现新的节点：
 
-
+[详细配置参考](https://www.cnblogs.com/liuchuanfeng/articles/7059268.html)
 ## 五、JVM配置
 ```
 ## JVM configuration
