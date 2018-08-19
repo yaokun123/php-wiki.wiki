@@ -26,9 +26,11 @@ tar -zxvf elasticsearch-6.1.1.tar.gz
 cd elasticsearch-6.1.1/bin
 ./elasticsearch
 ```
-打开浏览器，在地址栏中输入localhost:9200看看说明信息吧。\
-不过按下 Ctrl + C，es就会停止运行，如果需要后台运行，只需加上-d参数就可以了。\
-默认情况下。es只允许本级访问，如果需要远程访问，可以修改 Elastic 安装目录的_config/elasticsearch.yml_文件，去掉network.host的
+打开浏览器，在地址栏中输入localhost:9200看看说明信息吧。
+
+不过按下 Ctrl + C，es就会停止运行，如果需要后台运行，只需加上-d参数就可以了。
+
+默认情况下。es只允许本级访问，如果需要远程访问，可以修改 Elastic 安装目录的config/elasticsearch.yml文件，去掉network.host的
 注释，将它的值改成0.0.0.0，然后重新启动es（不过线上服务不要这样设置，要设为具体的IP）。
 
-怎么样，es的安装是不是很简单
+怎么样，es的安装启动是不是很简单
