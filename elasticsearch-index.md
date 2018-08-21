@@ -96,6 +96,23 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 返回内容包括hits，took，shards，timeout。 \
 分页参数包括from以及size，要特别关注深度分页。\
 
+很多应用喜欢从每个搜索结果中高亮(highlight)匹配到的关键字，这样用户可以知道为什么这些文档和查询相匹配。在Elasticsearch中高亮片段是非常容易的。让我们增加highlight参数：
+```
+GET /megacorp/employee/_search
+{
+    "query" : {
+        "match_phrase" : {
+            "about" : "rock climbing"
+        }
+    },
+    "highlight": {
+        "fields" : {
+            "about" : {}
+        }
+    }
+}
+```
+
 ## 五、查询
 ```
 match_all：查询所有文档，是没有查询条件下的默认语句。
