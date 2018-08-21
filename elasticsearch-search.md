@@ -31,15 +31,22 @@ hits._score并且max_score：文档相关性打分
 
 ## 二、介绍查询语言
 
-### 查询所有文档
 ```
 GET /索引名称/_search
 {
-  "query": { "match_all": {} },     #query部分告诉我们我们的查询定义是什么
+  "query": { "match_all": {} },     #query部分告诉我们我们的查询定义是什么,match_all查询用来匹配所有文档的
   "from": 10,                       #分页
   "size": 10,                       #如果size未指定，则默认为10
   "sort": { "balance": { "order": "desc" } },        #排序
+  "highlight": { "fields" : { "about" : {} } },      #高亮
+  "_source": ["company_name", "company_name_digest"],#返回需要的几个字段
 }
+```
+
+### query介绍
+
+```
+
 ```
 
 
