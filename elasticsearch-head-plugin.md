@@ -15,3 +15,26 @@ node -v
 ```
 
 ## 二、下载elastichsearch-head插件
+```
+去github上搜索elasticsearch-head然后下载即可
+
+下载之后解压
+
+进入解压之后饿目录，执行npm install命令
+```
+
+## 三、启动elasticsearch-head插件
+```
+npm run start
+```
+elasticsearch-head插件的默认端口是9100，现在可以去浏览器地址栏输入http://localhost:9100试试咯
+
+## 四、连接elasticsearch的问题
+```
+elasticsearch服务与elasticsearch-head之间可能存在跨越，修改elasticsearch配置即可，在elastichsearch.yml中添加如下命名即可：
+
+#allow origin
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+```
+重启elasticsearch看看能不能连接上吧。
