@@ -45,8 +45,43 @@ GET /索引名称/_search
 
 ### query介绍
 
+#### match_all：
+查询所有文档，是没有查询条件下的默认语句。
+
+#### match：
+标准查询，不论需要全文本查询还是精确查询基本上都要用到它。
+如果使用match查询一个全文本字段，它会在真正查询之前用分析器先分析一下match的查询字符。 
+如果使用match查询确切值（譬如数字、日期、布尔值、not_analyzed字符串），ES将会搜索给定值。
+```
+GET /索引名称/_search
+{
+  "query": { "match": { "account_number": 20 } }
+}
 ```
 
+#### multi_match：
+multi_match查询允许做match查询的基础上同时搜索多个字段。
+
+#### bool：
+bool查询与bool过滤相似，用于合并多个查询子句。
+不同之处在于：bool过滤可以直接给出是否匹配成功，而bool查询要计算每一个查询子句的_score。
+* must：查询指定文档一定要包含；
+* must_not：查询指定文档一定不要被包含；
+* should：查询指定文档，有则可以为文档相关性加分；
+```
+GET /索引名称/_search
+{
+  "query": {
+    "bool": {
+      "must": [            #must此示例组成两个match查询，并返回company_name中包含“上海”和“公司”的所有文档
+                           #should此示例组成两个match查询，并返回company_name中包含“上海”或“公司”的所有文档
+                           #must_not此示例组成两个match查询，并返回company_name中即不包含“上海”也不包含“公司”的所有文档
+        { "match": { "company_name": "上海" } },
+        { "match": { "company_name": "公司" } }
+      ]
+    }
+  }
+}
 ```
 
 
