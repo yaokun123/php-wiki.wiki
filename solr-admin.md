@@ -78,6 +78,10 @@ hl.highlightMultiTerm   如果使用通配符和模糊搜索，那么会确保�
 hl.fragsize   返回的最大字符数。默认是100.如果为0，那么该字段不会被fragmented且整个字段的值会被返回。
 ```
 
-* 12.
+* 12.facet
+
+* 13.spatial
+
+* 14.spellcheck
 
 
