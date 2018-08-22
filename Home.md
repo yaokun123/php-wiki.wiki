@@ -3,3 +3,4 @@
 * [一些思考](think-of)
 * [Solr](solr)
 * [Es](elasticsearch)
+* [Mysql](mysql)
