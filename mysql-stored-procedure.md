@@ -278,3 +278,46 @@ END label1
 标签有两个作用：
 * 1.增强代码的可读性
 * 2.在某些语句(例如:leave和iterate语句)，需要用到标签
+
+
+## 八、入门示例
+```
+CREATE DEFINER=`root`@`%` PROCEDURE `get_next_indexed_biz_company`(out next_biz_company int)
+BEGIN
+  #定义一个变量名current_biz_company_id类型为bigint
+	declare current_biz_company_id bigint;
+	#定义一个变量名new_biz_company_id类型为bigint
+	declare new_biz_company_id bigint;
+	
+	#开始事务
+	start transaction;
+		#这是一条sql语句,作用就是取出tb_company_param表中的param_name='tb_biz_company.index.id'的param_value值
+		#并赋值给current_biz_company_id变量
+		select param_value into current_biz_company_id from tb_company_param where param_name = 'tb_biz_company.index.id' for update;
+		
+		#这就是个判断啦
+		if(current_biz_company_id is null) then 
+			set current_biz_company_id = 0;
+		end if;
+		
+		#这又来一条sql语句，作用是取出tb_biz_company表中的company_id>current_biz_company_id的第一条company_id值
+		#并赋值给new_biz_company_id变量
+		select company_id into new_biz_company_id from tb_biz_company where company_id > current_biz_company_id order by company_id limit 0,1;
+		
+		#这还是一条sql语句,作用是更新tb_company_param表的param_name = 'tb_biz_company.index.id'的param_value字段
+		#将param_value设置为new_biz_company_id变量的值
+		update tb_company_param set param_value = new_biz_company_id where param_name = 'tb_biz_company.index.id';
+		
+		#将new_biz_company_id赋值给传入函数的参数next_biz_company，并返回（因为设置的参数类型为OUT）
+		set next_biz_company = new_biz_company_id;
+		
+		#展示变量new_biz_company_id的值
+		select new_biz_company_id;
+	
+	#提交事务
+	commit;
+	
+	#这就是mysql的存储过程简单示例，简单吧
+
+END
+```
