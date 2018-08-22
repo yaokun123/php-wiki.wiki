@@ -33,12 +33,118 @@ DELIMITER ;
 MySQL默认以";"为分隔符，如果没有声明分割符，则编译器会把存储过程当成SQL语句进行处理，因此编译过程会报错，所以要事先用“DELIMITER //”声明当前段分隔符，让编译器把两个"//"之间的内容当做存储过程的代码，不会执行这些代码；“DELIMITER ;”的意为把分隔符还原。
 
 ### 参数
-存储过程根据需要可能会有输入、输出、输入输出参数，如果有多个参数用","分割开。MySQL存储过程的参数用在存储过程的定义，共有三种参数类型,IN,OUT,INOUT:
-* IN参数的值必须在调用存储过程时指定，在存储过程中修改该参数的值不能被返回，为默认值
+存储过程可以有0个或多个参数，用于存储过程的定义。\
+MySQL存储过程的参数用在存储过程的定义，共有三种参数类型,IN,OUT,INOUT:
 
-* OUT:该值可在存储过程内部被改变，并可返回
+* IN:参数的值必须在调用存储过程时指定，在存储过程中修改该参数的值不能被返回，为默认值
+```
+mysql> delimiter $$
+mysql> create procedure in_param(in p_in int)
+    -> begin
+    -> 　　select p_in;
+    -> 　　set p_in=2;
+    ->    select P_in;
+    -> end$$
+mysql> delimiter ;
 
-* INOUT:调用时指定，并且可被改变和返回
+mysql> set @p_in=1;
+
+mysql> call in_param(@p_in);
++------+
+| p_in |
++------+
+|    1 |
++------+
+
++------+
+| P_in |
++------+
+|    2 |
++------+
+
+mysql> select @p_in;
++-------+
+| @p_in |
++-------+
+|     1 |
++-------+
+以上可以看出，p_in在存储过程中被修改，但并不影响@p_id的值，因为前者为局部变量、后者为全局变量。
+```
+
+* OUT:该值可在存储过程内部被改变，并可返回。表示过程向调用者传出值(可以返回多个值)（传出值只能是变量）
+```
+mysql> delimiter //
+mysql> create procedure out_param(out p_out int)
+    ->   begin
+    ->     select p_out;
+    ->     set p_out=2;
+    ->     select p_out;
+    ->   end
+    -> //
+mysql> delimiter ;
+
+mysql> set @p_out=1;
+
+mysql> call out_param(@p_out);
++-------+
+| p_out |
++-------+
+|  NULL |
++-------+
+#因为out是向调用者输出参数，不接收输入的参数，所以存储过程里的p_out为null
++-------+
+| p_out |
++-------+
+|     2 |
++-------+
+
+mysql> select @p_out;
++--------+
+| @p_out |
++--------+
+|      2 |
++--------+
+#调用了out_param存储过程，输出参数，改变了p_out变量的值
+```
+
+* INOUT:调用时指定，并且可被改变和返回。既表示调用者向过程传入值，又表示过程向调用者传出值（值只能是变量）
+```
+mysql> delimiter $$
+mysql> create procedure inout_param(inout p_inout int)
+    ->   begin
+    ->     select p_inout;
+    ->     set p_inout=2;
+    ->     select p_inout;
+    ->   end
+    -> $$
+mysql> delimiter ;
+
+mysql> set @p_inout=1;
+
+mysql> call inout_param(@p_inout);
++---------+
+| p_inout |
++---------+
+|       1 |
++---------+
+
++---------+
+| p_inout |
++---------+
+|       2 |
++---------+
+
+mysql> select @p_inout;
++----------+
+| @p_inout |
++----------+
+|        2 |
++----------+
+#调用了inout_param存储过程，接受了输入的参数，也输出参数，改变了变量
+```
+>注意：
+如果过程没有参数，也必须在过程名后面写上小括号
+确保参数的名字不等于列的名字，否则在过程体中，参数名被当做列名来处理
 
 ### 过程体
 过程体的开始与结束使用BEGIN与END进行标识。
