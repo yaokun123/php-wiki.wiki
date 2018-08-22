@@ -321,4 +321,9 @@ BEGIN
 
 END
 ```
-注意：这个是跟数据表相关联的，请设置好相关数据表（tb_company_param(param_name(tb_biz_company.index.id)/param_value)/tb_biz_company(comapny_id)）
+
+注意：这个是跟数据表相关联的，请设置好相关数据表
+```
+tb_company_param(param_name(tb_biz_company.index.id)/param_value)
+tb_biz_company(comapny_id)
+```
