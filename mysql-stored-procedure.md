@@ -97,3 +97,73 @@ mysql> delimiter ;　　#将语句的结束符号恢复为分号
 默认情况下，存储过程和默认数据库相关联，如果想指定存储过程创建在某个特定的数据库下，那么在过程名前面加数据库名做前缀；
 
 在定义过程时，使用DELIMITER $$ 命令将语句的结束符号从分号 ; 临时改为两个$$，使得过程体中使用的分号被直接传递到服务器，而不会被客户端（如mysql）解释。
+
+## 五、调用存储过程
+call sp_name[(传参)];
+
+```
+mysql> select * from MATCHES;
++---------+--------+----------+-----+------+
+| MATCHNO | TEAMNO | PLAYERNO | WON | LOST |
++---------+--------+----------+-----+------+
+|       1 |      1 |        6 |   3 |    1 |
+|       7 |      1 |       57 |   3 |    0 |
+|       8 |      1 |        8 |   0 |    3 |
+|       9 |      2 |       27 |   3 |    2 |
+|      11 |      2 |      112 |   2 |    3 |
++---------+--------+----------+-----+------+
+rows in set (0.00 sec)
+
+mysql> call delete_matches(57);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from MATCHES;
++---------+--------+----------+-----+------+
+| MATCHNO | TEAMNO | PLAYERNO | WON | LOST |
++---------+--------+----------+-----+------+
+|       1 |      1 |        6 |   3 |    1 |
+|       8 |      1 |        8 |   0 |    3 |
+|       9 |      2 |       27 |   3 |    2 |
+|      11 |      2 |      112 |   2 |    3 |
++---------+--------+----------+-----+------+
+rows in set (0.00 sec)
+```
+解析:
+在存储过程中设置了需要传参的变量p_playerno，调用存储过程的时候，通过传参将57赋值给p_playerno，然后进行存储过程里的SQL操作。
+
+## 六、存储过程体
+存储过程体包含了在过程调用时必须执行的语句，例如：dml、ddl语句，if-then-else和while-do语句、声明变量的declare语句等
+
+过程体格式：以begin开始，以end结束(可嵌套)
+
+```
+BEGIN
+　　BEGIN
+　　　　BEGIN
+　　　　　　statements; 
+　　　　END
+　　END
+END
+```
+注意：每个嵌套块及其中的每条语句，必须以分号结束，表示过程体结束的begin-end块(又叫做复合语句compound statement)，则不需要分号。
+
+## 七、为语句块贴标签
+```
+[begin_label:] BEGIN
+　　[statement_list]
+END [end_label]
+```
+
+例如：
+```
+label1: BEGIN
+　　label2: BEGIN
+　　　　label3: BEGIN
+　　　　　　statements; 
+　　　　END label3 ;
+　　END label2;
+END label1
+```
+标签有两个作用：
+* 1.增强代码的可读性
+* 2.在某些语句(例如:leave和iterate语句)，需要用到标签
