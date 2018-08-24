@@ -56,6 +56,7 @@ ik_smart效果不是怎么好吧，推荐使用ik_max_word，不过也是根据�
 >若你是单节点的es集群的话，则只需在一台部署es-ik。若比如像我这里的话，是3台，则需在三台都部署es-ik。
 
 ## 四、IK分词的配置
+IK分词器作为一个开源软件，分词功能非常强大，一般场合的分词需求，他都可以完胜。但是对于专业术语和行业用词，ik有点不太智能，不过IK已经很棒了！下面我就介绍下如何手动添加热词文件的形式来拓展ik认知能力（分词索引）。
 
 IKAnalyzer.cfg.xml可以位于\
 {conf}/analysis-ik/config/IKAnalyzer.cfg.xml(我的就在这里) 或\
@@ -63,7 +64,13 @@ IKAnalyzer.cfg.xml可以位于\
 
 ![](https://github.com/yaokun123/images/blob/master/github/es/ik-config-path.png)
 
-打开这个文件
+### 配置自己的词库
+
+* 1.我们需要搜集我们需要的行业术语，dic文件
+我们可以先去ik插件的config文件下，已经有很多的dic文件。这就是ik自己的热词。
+
+
+
 ```
 vim IKAnalyzer.cfg.xml
 
