@@ -38,3 +38,7 @@
 ### 测试一下ik_max_word（最细粒度的拆分）
 
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-max-word.png)
+
+### 测试一下ik_smart（最粗粒度的拆分）
+
+![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-smart.png)
