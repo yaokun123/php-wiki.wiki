@@ -24,4 +24,13 @@
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
 
 2、查看README.md即可安装使用
+
+我采用的是第二种安装方法：
+./bin/elasticsearch-plugin install https://github.com/medcl/elasticsearch-analysis-ik/releases/download/v6.3.2/elasticsearch-analysis-ik-6.3.2.zip
+
+要注意安装ik的版本一定要和es的版本对应起来，不然会报版本不一致的错误
+
+比如我的es版本是6.3.2，就采用上面的安装即可，如果是其他版本，修改版本号即可
+
+注意：修改版本号的时候有两个地方。一个是v6.3.2一个是elasticsearch-analysis-ik-6.3.2.zip
 ```
