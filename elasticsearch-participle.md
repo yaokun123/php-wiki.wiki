@@ -10,4 +10,8 @@ elasticsearch官方默认的分词插件，对中文分词效果不理想。
 ## 二、如何集成IK分词工具
 ```
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
+
+2、查看README.md即可安装使用
+
+
 ```
