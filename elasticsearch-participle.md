@@ -12,9 +12,10 @@
 添加了IK插件意味着你可以使用ik_smart（最粗粒度的拆分）和ik_max_word（最细粒度的拆分）两种analyzer。
 
 ### 在安装ik分词器之前，先测试一下看看你有没有安装过，避免重复安装
-或者直接进入es目录的plugins目录查看有没有ik相关的插件
+
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-test.png)
 
+### 或者直接进入es目录的plugins目录查看有没有ik相关的插件
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-test2.png)
 
 如果出现"failed to find global analyzer [ik_max_word]这样的错误说明ik还没有安装，可以进行如下步骤安装ik分词
