@@ -1,13 +1,14 @@
 # es分词
 
 ## 一、es官方默认的分词插件
-elasticsearch官方默认的分词插件，对中文分词效果不理想。
+当安装完Elasticsearch之后，默认已经含有一个分词法，就是standard，这个分词法对英文的支持还可以，但是对中文的支持非常差劲
 
-如果直接使用Elasticsearch的官方默认的分词插件在处理中文内容的搜索时，肯定会遇到很尴尬的问题——中文词语被分成了一个一个的汉字，当用Kibana作图的时候，按照term来分组，结果一个汉字被分成了一组。
+这是因为standard标准分词器，在处理中文的时候会把中文单词切分成一个一个的汉字，因此引入es之中文的分词器插件es-ik就能解决这个问题。
 
-这是因为使用了Elasticsearch中默认的标准分词器，这个分词器在处理中文的时候会把中文单词切分成一个一个的汉字，因此引入es之中文的分词器插件es-ik就能解决这个问题。
+![测试默认分词](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-standard.png)
 
 ## 二、如何集成IK分词工具
+添加了IK插件意味着你可以使用ik_smart（最粗粒度的拆分）和ik_max_word（最细粒度的拆分）两种analyzer。
 ```
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
 
