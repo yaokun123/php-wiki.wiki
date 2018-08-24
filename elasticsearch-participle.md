@@ -14,8 +14,7 @@
 ### 在安装ik分词器之前，先测试一下看看你有没有安装过，避免重复安装
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-test.png)
 
-
-
+如果出现"failed to find global analyzer [ik_max_word]这样的错误说明ik还没有安装，可以进行如下步骤安装ik分词
 
 ```
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
