@@ -65,12 +65,11 @@ IKAnalyzer.cfg.xml可以位于\
 ![](https://github.com/yaokun123/images/blob/master/github/es/ik-config-path.png)
 
 ### 配置自己的词库
-
-* 1.我们需要搜集我们需要的行业术语，dic文件
 我们可以先去ik插件的config文件下，已经有很多的dic文件。这就是ik自己的热词。
-
-
-
+* 1.我们需要搜集我们需要的行业术语，dic文件。
+* 2.我自己加了一个叫my.dic文件
+* 3.我加了两个词，注意每个热词是需要换行的。
+* 4.我现在把my.dic配置到<entry key="ext_dict"></ectry>内部。
 ```
 vim IKAnalyzer.cfg.xml
 
@@ -81,7 +80,7 @@ vim IKAnalyzer.cfg.xml
 <properties>
         <comment>IK Analyzer 扩展配置</comment>
         <!--用户可以在这里配置自己的扩展字典 -->
-        <entry key="ext_dict"></entry>
+        <entry key="ext_dict">my.dic</entry>
          <!--用户可以在这里配置自己的扩展停止词字典-->
         <entry key="ext_stopwords"></entry>
         <!--用户可以在这里配置远程扩展字典 -->
@@ -90,3 +89,6 @@ vim IKAnalyzer.cfg.xml
         <!-- <entry key="remote_ext_stopwords">words_location</entry> -->
 </properties>
 ```
+* 5.然后重启es。
+
+下面就去测一下分词吧
