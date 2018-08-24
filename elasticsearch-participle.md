@@ -58,5 +58,5 @@ ik_smart效果不是怎么好吧，推荐使用ik_max_word，不过也是根据�
 ## IK分词的配置
 
 IKAnalyzer.cfg.xml可以位于\
-{conf}/analysis-ik/config/IKAnalyzer.cfg.xml 或\
+{conf}/analysis-ik/config/IKAnalyzer.cfg.xml(我的就在这里) 或\
 {plugins}/elasticsearch-analysis-ik-*/config/IKAnalyzer.cfg.xml\
