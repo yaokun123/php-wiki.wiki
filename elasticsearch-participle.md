@@ -15,10 +15,10 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-test.png)
 
+如果出现"failed to find global analyzer [ik_max_word]这样的错误说明ik还没有安装，可以进行下面步骤安装ik分词
+
 ### 或者直接进入es目录的plugins目录查看有没有ik相关的插件
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-test2.png)
-
-如果出现"failed to find global analyzer [ik_max_word]这样的错误说明ik还没有安装，可以进行如下步骤安装ik分词
 
 ```
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
