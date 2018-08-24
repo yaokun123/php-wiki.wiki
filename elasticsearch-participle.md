@@ -42,3 +42,5 @@
 ### 测试一下ik_smart（最粗粒度的拆分）
 
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-smart.png)
+
+ik_smart效果不是怎么好吧，推荐使用ik_max_word，不过也是根据自己的业务选择
