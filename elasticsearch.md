@@ -3,3 +3,4 @@
 * [elasticsearch-head插件](elasticsearch-head-plugin)
 * [es的索引](elasticsearch-index)
 * [es的搜索](elasticsearch-search)
+* [es的分词](elasticsearch-participle)
