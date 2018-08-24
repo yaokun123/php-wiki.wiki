@@ -44,24 +44,84 @@ analyzer：指定分析器（譬如whitespace，simple，english）。
 ## 二、索引管理
 ### 创建索引
 ```
+PUT http://localhost:9200/shuidi/
 {
-    "settings": {
-        "number_of_shards": 5,
-        "number_of_replicas": 1
-    },
-    "mappings": {
-        "my_type": {
-            "properties": {
-                "company_name_digest": {
-                    "type": "text"
-                },
-                "company_name": {
-                    "type": "text",
-                    "analyzer": "ik_max_word"
-                }
-            }
+  "settings": {
+    "number_of_shards": 5,
+    "number_of_replicas": 1
+  },
+  "mappings": {
+    "company": {
+      "properties": {
+        "companyName": {
+          "type": "text",
+          "analyzer": "ik_max_word"
+        },
+        "companyNameStr": {
+          "type": "keyword"
+        },
+        "companyNameDigest": {
+          "type": "keyword"
+        },
+        "province": {
+          "type": "keyword"
+        },
+        "establishDate": {
+          "type": "keyword"
+        },
+        "companyType": {
+          "type": "keyword"
+        },
+        "legalPerson": {
+          "type": "keyword"
+        },
+        "capital": {
+          "type": "keyword"
+        },
+        "companyCode": {
+          "type": "keyword"
+        },
+        "creditNo": {
+          "type": "keyword"
+        },
+        "authority": {
+          "type": "keyword"
+        },
+        "companyStatus": {
+          "type": "keyword"
+        },
+        "capitalNumber": {
+          "type": "long"
+        },
+        "establishDuration": {
+          "type": "integer"
+        },
+        "subdivideIndustry": {
+          "type": "keyword"
+        },
+        "companyDesc": {
+          "type": "text",
+          "analyzer": "ik_max_word"
+        },
+        "queryTimes": {
+          "type": "long"
+        },
+        "prefectureCity": {
+          "type": "keyword"
+        },
+        "scoreSort": {
+          "type": "long"
+        },
+        "isClaimed": {
+          "type": "keyword"
+        },
+        "vipLevel": {
+          "type": "integer"
         }
+      }
     }
+  }
+}
 ```
 
 ## 三、数据相关操作
