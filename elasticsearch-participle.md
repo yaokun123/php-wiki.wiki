@@ -5,6 +5,7 @@
 
 这是因为standard标准分词器，在处理中文的时候会把中文单词切分成一个一个的汉字，因此引入es之中文的分词器插件es-ik就能解决这个问题。
 
+### 测试默认分词
 ![测试默认分词](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-standard.png)
 
 ## 二、如何集成IK分词工具
