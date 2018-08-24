@@ -50,3 +50,7 @@
 ![](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-ik-smart.png)
 
 ik_smart效果不是怎么好吧，推荐使用ik_max_word，不过也是根据自己的业务选择
+
+>到此ik分词器的安装已经告一段落，需要注意的是：
+
+>若你是单节点的es集群的话，则只需在一台部署es-ik。若比如像我这里的话，是3台，则需在三台都部署es-ik。
