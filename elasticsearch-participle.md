@@ -55,8 +55,10 @@ ik_smart效果不是怎么好吧，推荐使用ik_max_word，不过也是根据�
 
 >若你是单节点的es集群的话，则只需在一台部署es-ik。若比如像我这里的话，是3台，则需在三台都部署es-ik。
 
-## IK分词的配置
+## 四、IK分词的配置
 
 IKAnalyzer.cfg.xml可以位于\
 {conf}/analysis-ik/config/IKAnalyzer.cfg.xml(我的就在这里) 或\
 {plugins}/elasticsearch-analysis-ik-*/config/IKAnalyzer.cfg.xml\
+
+![](https://github.com/yaokun123/images/blob/master/github/es/ik-config-path.png)
