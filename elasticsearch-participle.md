@@ -20,6 +20,4 @@
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
 
 2、查看README.md即可安装使用
-
-
 ```
