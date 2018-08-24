@@ -10,6 +10,12 @@
 
 ## 二、如何集成IK分词工具
 添加了IK插件意味着你可以使用ik_smart（最粗粒度的拆分）和ik_max_word（最细粒度的拆分）两种analyzer。
+
+### 在安装ik分词器之前，先测试一下看看你有没有安装过，避免重复安装
+
+
+
+
 ```
 1、进入github的网站搜索elasticsearch-analysis-ik或直接进入：https://github.com/medcl/elasticsearch-analysis-ik
 
