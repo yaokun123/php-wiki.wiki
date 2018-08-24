@@ -9,6 +9,10 @@
 ![测试默认分词](https://github.com/yaokun123/images/blob/master/github/es/es-analyze-standard.png)
 
 ## 二、如何集成IK分词工具
+由于elasticsearch基于lucene，所以天然地就多了许多lucene上的中文分词的支持，比如 IK, Paoding, MMSEG4J等lucene中文分词原理上都能在elasticsearch上使用。
+
+这个IK分词插件挺好用的，支持自定义分词，更重要的是支持热更新。
+
 添加了IK插件意味着你可以使用ik_smart（最粗粒度的拆分）和ik_max_word（最细粒度的拆分）两种analyzer。
 
 ### 在安装ik分词器之前，先测试一下看看你有没有安装过，避免重复安装
@@ -34,6 +38,8 @@
 
 注意：修改版本号的时候有两个地方。一个是v6.3.2一个是elasticsearch-analysis-ik-6.3.2.zip
 ```
+
+## 三、测试一下分词效果
 
 ### 测试一下ik_max_word（最细粒度的拆分）
 
