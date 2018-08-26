@@ -26,3 +26,6 @@
 * 3.随着数据量的增加，solr的搜索效率会变得更低，而es没有明显的变化。
 
 >solr的架构不适合实时搜索
+
+
+https://blog.csdn.net/vv8086/article/details/74452178
