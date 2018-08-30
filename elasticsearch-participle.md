@@ -94,7 +94,7 @@ vim IKAnalyzer.cfg.xml
 
 >配置项：
 ```
-<entry key="ext_dict">my_dic/</entry>
+<entry key="ext_dict">my_dic/</entry>#这个斜线可写可不写
 ```
 >目录所在位置：/yaokun/elasticsearch-6.3.1/config/analysis-ik/my_dic
 
