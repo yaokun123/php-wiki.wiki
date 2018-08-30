@@ -92,8 +92,10 @@ vim IKAnalyzer.cfg.xml
 
 >也可以配置为一个目录(该目录下的所有文件都有效)，如果使用相对路径的话该目录就要与IKAnalyzer.cfg.xml同级
 
->配置项：<entry key="ext_dict">my_dic/</entry>
-
+>配置项：
+```
+<entry key="ext_dict">my_dic/</entry>
+```
 >目录所在位置：/yaokun/elasticsearch-6.3.1/config/analysis-ik/my_dic
 
 
