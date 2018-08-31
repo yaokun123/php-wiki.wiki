@@ -109,4 +109,97 @@ GET /索引名称/_search
 query。主query是query_string的query，对用户的query进行分词，找到匹配项，用Lucene的默认打分算法进行打分。下面我们用一些boost来
 决定是否符合特定的标准。
 
+在早先的原型中，我通过对主query进行custom_score的包裹完成了boost。顾名思义， custom_scorequery允许你使用定制的逻辑来计算每个文
+档的得分，可以通过script传入参数。默认的，脚本集成的是MVEL，但是也支持其他语言。你可以通过指定的_score变量来操作得分，所以开始的时候
+我是这样做的：
+```
+{
+  "query": {
+    "custom_score": {
+      "query": { ...the main query... },
+      "script": "_score * (doc['class'].value == 'review' ? 1.2 : 1)"
+    }
+  }
+}
+```
+
+确实生效了，但是量大了就不那么好使。随着我增加越来越多的boost，得用好几行才能结束这个表达式。每个文档的field都需要在索引阶段存储，这样脚本才能检索到并操作这个值，这样索引变得很大操作也变慢了。幸运的是，我们可以使用更好的工具完成这个操作，custom_filters_scorequery。\
+文档中提到：\
+custom_filters_scorequery允许执行一个query，并且如果命中的结果匹配到了提供的filter（按顺序），就使用boost或是脚本来计算该值。\
+可以明显简化，并提高基于参数化打分的效率，因为这些filter可以进行缓存提供较高的性能，从而boost/脚本也更简单了。\
+转成custom_filters_scorequery，上面的例子就变成了这样：
+```
+{
+  "query": {
+    "custom_filters_score": {
+      "query": { ...the main query... },
+      "filters": [
+        {
+          "filter": {
+            "term": {
+              "class": "review"
+            }
+          },
+          "boost": 1.2
+        }
+      ]
+    }
+  }
+}
+```
+
+如果你想增加boost，就再添一个filter指定其标准，并赋boost。可以使用任何的filter，一个包裹另一个的filter甚至andfilter。如果你有多
+个filter，那么需要指定这多个匹配filter如何使用score_mode进行融合。默认的，是使用第一个匹配filter的boost，但是如果你有好多个
+filter都匹配上了你可以设置score_mode，比如设置multiply 应用到所有的boost上。
+
+如下的query boost评论提升了20%，boost文章提升20%（所以评论的文章会boost 44%）（译者注： （1 + 20%）*（1 + 20%）），然后对
+wiki页面进行惩罚，小于600词长的会降权到80%。
+```
+{
+  "query": {
+    "custom_filters_score": {
+      "query": { ...the main query... },
+      "filters": [
+        {
+          "filter": {
+            "term": {
+              "class": "review"
+            }
+          },
+          "boost": 1.2
+        },
+        {
+          "filter": {
+            "term": {
+              "type": "article"
+            }
+          },
+          "boost": 1.2
+        },
+        {
+          "filter": {
+            "and": [
+              {
+                "term": {
+                  "type": "page"
+                }
+              },
+              {
+                "range": {
+                  "descriptionLength": {
+                    "to": 600
+                  }
+                }
+              }
+            ]
+          },
+          "boost": 0.2
+        }
+      ],
+      "score_mode": "multiply"
+    }
+  }
+}
+```
+
 
