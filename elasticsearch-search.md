@@ -241,3 +241,28 @@ boost了。
 
 
 
+### 直接查询时候使用boost
+```
+/POST {{host}}:{{port}}/demo/article/_search?search_type=dfs_query_then_fetch
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "match": {
+            "content": {
+              "query": "1",
+              "boost": 2 
+            }
+          }
+        },
+        {
+          "match": { 
+            "content": "2"
+          }
+        }
+      ]
+    }
+  }
+}
+```
