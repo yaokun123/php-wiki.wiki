@@ -202,4 +202,42 @@ wiki页面进行惩罚，小于600词长的会降权到80%。
 }
 ```
 
+### 变量Boost
+有时你会想根据一个document里面的field的boost来调节boost。比如，如果你想boost最近的文档，今天发布的文档就会比昨天发布的文档增加
+boost，而昨天发布的文档比上周发布的文档更大。即使filter会进行缓存，而且跑起来相对比较快。给今天发的文章给个boost，给昨天发布的再给个
+boost，上周的文章在给个boost一点都不实用。幸运的是，custom_filters_score 的query可以接受一个script ，这些情况下就不用再使用
+boost了。
+
+在下面的例子中，我用了值m, a 还有b按照slide中第七页的设置：m = 3.16E-11, a = 0.08，b = 0.05。因为我们索引中有些未来时间的日
+期，所以我加了个绝对值函数abs()来计算query时间和文档的时间戳的绝对值。我是对boost值设置为1，即设置一个新鲜度的值，而不是一个衰减值。
+```
+{
+  "query": {
+    "custom_filters_score": {
+      "query": { ...the main query... },
+      "params": {
+        "now": ...current time when query is run, expressed as milliseconds since the epoch...
+      },
+      "filters": [
+        {
+          "filter": {
+            "exists": {
+              "field": "date"
+            }
+          },
+          "script": "(0.08 / ((3.16*pow(10,-11)) * abs(now - doc['date'].date.getMillis()) + 0.05)) + 1.0"
+        }
+      ]
+    }
+  }
+}
+```
+
+有了这个值，当前的文档会被加权到160%（boost值2.6）。这个值在10天后会掉到100%，一个月后掉到60%，半年后掉到15%，一年后掉到8%，2年后
+掉到4%。
+
+最后要说明的是，elasticsearch的script进行缓存会执行效率更高，把那些随着query改变的参数通过params值传入，不要把他作为string直接
+插入到脚本中。这样，脚本就变成静态值了，无法缓存，但是用参数就不会出现这样的情况。
+
+
 
