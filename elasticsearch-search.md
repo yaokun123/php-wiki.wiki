@@ -102,3 +102,11 @@ GET /索引名称/_search
 息。比如，如果你要基于文档的新鲜度（该文档的时间戳时候离当前时间较近），当前时间（索引的当前时刻）就无法从索引阶段获知。这个例子中，如
 果你经常重建索引，你可以把index时间作为当前时间，这样就可以避免query阶段的boost了。
 ```
+
+### 应用Boost
+
+基本上每一个elsaticsearch的query类型都有boost参数让你可以针对这个query进行调优，但是我们没有使用这个query因为就只有一个主
+query。主query是query_string的query，对用户的query进行分词，找到匹配项，用Lucene的默认打分算法进行打分。下面我们用一些boost来
+决定是否符合特定的标准。
+
+
