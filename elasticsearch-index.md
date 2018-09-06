@@ -184,8 +184,34 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 match_all：查询所有文档，是没有查询条件下的默认语句。
 
 match：标准查询，不论需要全文本查询还是精确查询基本上都要用到它。
-如果使用match查询一个全文本字段，它会在真正查询之前用分析器先分析一下match的查询字符。 
+
+> 如果使用match查询一个全文本字段，它会在真正查询之前用分析器先分析一下match的查询字符。 (注意：分词的时候默认使用操作符是or可以改为and)
+{
+  "query": {
+    "match": {
+      "companyName": "上海凭安征信服务有限公司"
+    }
+  }
+}
 如果使用match查询确切值（譬如数字、日期、布尔值、not_analyzed字符串），ES将会搜索给定值。
+{
+  "query": {
+    "match": {
+      "companyName": {
+        "query": "上海凭安征信服务有限公司",
+        "operator": "and"
+      }
+    }
+  }
+}
+
+{
+  "query": {
+    "match": {
+      "companyNameStr": "上海凭安征信服务有限公司"
+    }
+  }
+}
 
 multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
 
