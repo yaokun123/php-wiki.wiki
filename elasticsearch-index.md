@@ -235,7 +235,7 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 }
 ```
 
-### 3. match_phrase: 短语查询使用,但是并不是matchphrase可以直接对分词字段进行不分词检索
+### 3. match_phrase: 它匹配相对顺序一致的所有指定词语,但是并不是matchphrase可以直接对分词字段进行不分词检索
 ```
 {
   "query": {
