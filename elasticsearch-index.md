@@ -236,6 +236,19 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 ```
 
 ### 3.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
+```
+{
+  "query": {
+    "multi_match": {
+      "query": "上海凭安征信服务有限公司",
+      "fields": [
+        "companyName",
+        "legalPerson"
+      ]
+    }
+  }
+}
+```
 
 ### 4.bool：bool查询与bool过滤相似，用于合并多个查询子句。
 ```
