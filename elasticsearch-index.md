@@ -288,11 +288,20 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
       "query": "上海凭安征信服务有限公司",    #查询字符串
       "fields": [                         #要查询的字段
         "companyName",
-        "legalPerson"
-      ]
+        "legalPerson",
+        "*_name",                         #可以使用通配符指定字段
+        "companyNameStr^3"                #使用插入符号（^）表示法可以提升单个字段
+      ],
+      "type":"best_fields"                #查询类型
     }
   }
 }
+查询类型
+1.best_fields：（默认）查找与任何字段匹配的文档，但使用 _score最佳字段。
+2.most_fields：查找与任何字段匹配的文档，并组合_score每个字段。
+3.cross_fields：对待字段与analyzer它们是一个大字段一样。在任何 字段中查找每个单词。
+4.phrase：match_phrase对每个字段 运行查询并组合_score每个字段。
+5.phrase_prefix/match_phrase_prefix：对每个字段 运行查询并组合_score每个字段。
 ```
 
 ### 6.bool：bool查询与bool过滤相似，用于合并多个查询子句。
