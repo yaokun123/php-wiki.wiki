@@ -285,8 +285,8 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
 {
   "query": {
     "multi_match": {
-      "query": "上海凭安征信服务有限公司",
-      "fields": [
+      "query": "上海凭安征信服务有限公司",    #查询字符串
+      "fields": [    #要查询的字段
         "companyName",
         "legalPerson"
       ]
