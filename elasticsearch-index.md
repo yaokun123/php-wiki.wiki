@@ -235,7 +235,21 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 }
 ```
 
-### 3.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
+### 3. match_phrase: 短语查询使用,但是并不是matchphrase可以直接对分词字段进行不分词检索
+```
+{
+  "query": {
+    "match_phrase": {
+      "companyName": {
+        "query": "上海凭安"
+      }
+    }
+  }
+}
+只有分词后的短语都匹配上才返回文档
+```
+
+### 4.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
 ```
 {
   "query": {
@@ -250,7 +264,7 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 }
 ```
 
-### 4.bool：bool查询与bool过滤相似，用于合并多个查询子句。
+### 5.bool：bool查询与bool过滤相似，用于合并多个查询子句。
 ```
 不同之处在于：bool过滤可以直接给出是否匹配成功，而bool查询要计算每一个查询子句的_score。
 * must：查询指定文档一定要包含；
