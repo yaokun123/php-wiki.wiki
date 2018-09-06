@@ -263,7 +263,12 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视为匹配。相隔多远的意思是，你需要移动一个词条多少次来让查询和文档匹配？
 ```
 
-### 4.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
+### 4.match_phrase_prefix:
+```
+
+```
+
+### 5.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
 ```
 {
   "query": {
@@ -278,7 +283,7 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
 }
 ```
 
-### 5.bool：bool查询与bool过滤相似，用于合并多个查询子句。
+### 6.bool：bool查询与bool过滤相似，用于合并多个查询子句。
 ```
 不同之处在于：bool过滤可以直接给出是否匹配成功，而bool查询要计算每一个查询子句的_score。
 * must：查询指定文档一定要包含；
