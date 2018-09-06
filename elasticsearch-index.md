@@ -280,7 +280,7 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
 }
 ```
 
-### 5.multi_match：multi_match查询允许做match查询的基础上同时搜索多个字段。
+### 5.multi_match：多重匹配查询允许做match查询的基础上同时搜索多个字段。
 ```
 {
   "query": {
