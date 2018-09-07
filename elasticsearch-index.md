@@ -192,7 +192,7 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
       "companyName": {
         "query": "上海凭安征信服务有限公司",
         "operator": "or"    #用来控制match查询匹配词条的逻辑条件，默认值是or，如果设置为and，表示查询满足所有条件；
-        "minimum_should_match":2    #当operator参数设置为or时，该参数用来控制应该匹配的分词的最少数量；
+        "minimum_should_match":"30%"    #当operator参数设置为or时，该参数用来控制应该匹配的分词的最少数量；
       }
     }
   }
