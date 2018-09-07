@@ -189,41 +189,16 @@ ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜�
 {
   "query": {
     "match": {
-      "companyName": "上海凭安征信服务有限公司"
-    }
-  }
-}
-```
-
-分词的时候默认使用操作符是or,以上查询条件等价于：
-```
-{
-  "query": {
-    "match": {
       "companyName": {
         "query": "上海凭安征信服务有限公司",
-        "operator": "or"
+        "operator": "or"    #用来控制match查询匹配词条的逻辑条件，默认值是or，如果设置为and，表示查询满足所有条件；
+        "minimum_should_match":2    #当operator参数设置为or时，该参数用来控制应该匹配的分词的最少数量；
       }
     }
   }
 }
-```
-返回所有与分词后的词语相关的文档
-
 注意：操作符可以改为and(改为and后每个分词后的词语都要匹配上才会有结果返回)
 ```
-{
-  "query": {
-    "match": {
-      "companyName": {
-        "query": "上海凭安征信服务有限公司",
-        "operator": "and"
-      }
-    }
-  }
-}
-```
-
 #### 如果使用match查询确切值（譬如数字、日期、布尔值、not_analyzed字符串），ES将会搜索给定值。(companyNameStr为未分词字段)
 ```
 {
