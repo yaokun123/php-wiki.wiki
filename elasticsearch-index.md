@@ -293,6 +293,7 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
         "companyNameStr^3"                #使用插入符号（^）表示法可以提升单个字段
       ],
       "type":"best_fields"                #查询类型
+      "minimum_should_match":"30%"
     }
   }
 }
