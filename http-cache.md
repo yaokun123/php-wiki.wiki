@@ -52,6 +52,44 @@ no-store:           所有内容都不会缓存，强制缓存，对比缓存都
 再次请求数据时，客户端将备份的缓存标识发送给服务器，服务器根据缓存标识进行判断，判断成功后，返回304状态码，通知客户端比较成功，可以使用缓存数据。
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-eg2.png)
+通过两图的对比，我们可以很清楚的发现，在对比缓存生效时，状态码为304，并且报文大小和请求时间大大减少。\
+原因是，服务端在进行标识比较后，只返回header部分，通过状态码通知客户端使用缓存，不再需要将报文主体部分返回给客户端。
+
+对于对比缓存来说，缓存标识的传递是我们着重需要理解的，它在请求header和响应header间进行传递，一共分为两种标识传递，接下来，我们分开介
+绍。
+
+* 1.Last-Modified/If-Modified-Since：
+Last-Modified:\
+服务器在响应请求时，告诉浏览器资源的最后修改时间。
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-last-modified.png)
+
+If-Modified-Since:\
+再次请求服务器时，通过此字段通知服务器上次请求时，服务器返回的资源最后修改时间。\
+服务器收到请求后发现有头If-Modified-Since 则与被请求资源的最后修改时间进行比对。\
+若资源的最后修改时间大于If-Modified-Since，说明资源又被改动过，则响应整片资源内容，返回状态码200；\
+若资源的最后修改时间小于或等于If-Modified-Since，说明资源无新修改，则响应HTTP 304，告知浏览器继续使用所保存的cache。
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-if-modified-since.png)
+
+* 2.Etag/If-None-Match(优先级高于Last-Modified/If-Modified-Since）
+Etag：\
+服务器响应请求时，告诉浏览器当前资源在服务器的唯一标识（生成规则由服务器决定）。
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-etag.png)
+
+If-None-Match：
+再次请求服务器时，通过此字段通知服务器客户段缓存数据的唯一标识。\
+服务器收到请求后发现有头If-None-Match 则与被请求资源的唯一标识进行比对，\
+不同，说明资源又被改动过，则响应整片资源内容，返回状态码200；\
+相同，说明资源无新修改，则响应HTTP 304，告知浏览器继续使用所保存的cache。
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-if-none-match.png)
+
+## 二、总结
+对于强制缓存，服务器通知浏览器一个缓存时间，在缓存时间内，下次请求，直接用缓存，不在时间内，执行比较缓存策略。\
+对于比较缓存，将缓存信息中的Etag和Last-Modified通过请求发送给服务器，由服务器校验，返回304状态码时，浏览器直接使用缓存。\
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-1.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-2.png)
+
+
 
 
 以上内容摘自：https://www.cnblogs.com/chenqf/p/6386163.html
