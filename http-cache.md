@@ -47,5 +47,11 @@ no-store:           所有内容都不会缓存，强制缓存，对比缓存都
 ### 对比缓存
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-comparison.png)
 ```
-
+对比缓存，顾名思义，需要进行比较判断是否可以使用缓存。
+浏览器第一次请求数据时，服务器会将缓存标识与数据一起返回给客户端，客户端将二者备份至缓存数据库中。
+再次请求数据时，客户端将备份的缓存标识发送给服务器，服务器根据缓存标识进行判断，判断成功后，返回304状态码，通知客户端比较成功，可以使用缓存数据。
 ```
+![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-eg2.png)
+
+
+以上内容摘自：https://www.cnblogs.com/chenqf/p/6386163.html
