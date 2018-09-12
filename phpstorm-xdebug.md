@@ -42,4 +42,4 @@ https://github.com/yaokun123/resource/blob/master/xdebug%20helper-1.4.3.crx
 右击，选择管理扩展程序
 点击扩展程序
 选择phpstorm
-https://github.com/yaokun123/images/blob/master/github/phpstorm/xdebug-chrom.png
+![](https://github.com/yaokun123/images/blob/master/github/phpstorm/xdebug-chrom.png)
