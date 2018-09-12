@@ -91,7 +91,11 @@ If-None-Match：
 这时候，如果直接使用标记内容的某种ETag算法，就可以避免这些问题。
 ```
 
-## 二、总结
+## 二、如何请求页面
+* 1.Ctrl+F5
+
+
+## 三、总结
 对于强制缓存，服务器通知浏览器一个缓存时间，在缓存时间内，下次请求，直接用缓存，不在时间内，执行比较缓存策略。\
 对于比较缓存，将缓存信息中的Etag和Last-Modified通过请求发送给服务器，由服务器校验，返回304状态码时，浏览器直接使用缓存。\
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-1.png)
