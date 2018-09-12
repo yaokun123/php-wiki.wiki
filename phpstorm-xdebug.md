@@ -31,3 +31,15 @@ xdebug.remote_port = 9001    #默认的9000端口号已经被php-fpm占用了，
 ![](https://github.com/yaokun123/images/blob/master/github/phpstorm/xdebug-webpage.png)
 如下：
 ![](https://github.com/yaokun123/images/blob/master/github/phpstorm/xdebug-webpage-add.png)
+
+到此phpstorm的设置就完成了
+
+## 八、下载chrom的xdebug 插件（这里是我自己下载的，可以根据自己需求去下载）
+https://github.com/yaokun123/resource/blob/master/xdebug%20helper-1.4.3.crx
+
+## 九、打开chrom的更多工具-》扩展程序。将下载的文件拖进来。
+之后浏览器的右上角会出现一个小虫一样的图标
+右击，选择管理扩展程序
+点击扩展程序
+选择phpstorm
+https://github.com/yaokun123/images/blob/master/github/phpstorm/xdebug-chrom.png
