@@ -72,7 +72,7 @@ If-Modified-Since:\
 
 * 2.Etag/If-None-Match(优先级高于Last-Modified/If-Modified-Since）
 Etag：\
-服务器响应请求时，告诉浏览器当前资源在服务器的唯一标识（生成规则由服务器决定）。
+服务器响应请求时，告诉浏览器当前资源在服务器的唯一标识（生成规则由服务器决定,比如一种简单的方法是对文件内容计算md5值作为ETag）。
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-etag.png)
 
 If-None-Match：
