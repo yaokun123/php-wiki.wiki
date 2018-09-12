@@ -82,6 +82,7 @@ If-None-Match：
 相同，说明资源无新修改，则响应HTTP 304，告知浏览器继续使用所保存的cache。
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-if-none-match.png)
 
+### 两种对比缓存的比较（last-modified/etag）
 ```
 使用基于最后修改时间的缓存存在一些缺点，比如，有时候一些文件需要频繁的更新，但是内容可能并没有变化，那么如果采用
 基于最后修改时间的缓存，那么每次文件的最后修改时间变化后，不论内容是否真的变化，浏览器都会重新获取全部内容；
