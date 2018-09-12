@@ -44,6 +44,17 @@ no-store:           所有内容都不会缓存，强制缓存，对比缓存都
 图中Cache-Control仅指定了max-age，所以默认为private，缓存时间为31536000秒（365天）
 也就是说，在365天内再次请求这条数据，都会直接获取缓存数据库中的数据，直接使用。
 
+### 强制缓存的数据存放
+```
+from memory cache：字面理解是从内存中，其实也是字面的含义，这个资源是直接从浏览器的内存中拿到的，
+不会请求服务器，一般已经加载过该资源且缓存在了内存当中，点那个关闭该页面时，此资源就被内存释放掉了，
+再次重新打开相同的页面时不会出现from memory cache的情况而会出现from disk cache并且将缓存再次
+加载到内存中，所以再刷新一下又会出现from memory cache。
+
+from disk cache：同上类似，此资源是从磁盘当中取出的，也是再已经再之前的某个时间加载过该资源，
+不会请求服务器，但是此资源不会随着该页面的关闭而释放掉，因为是存在硬盘当中的，下次打开仍会from disk cache
+```
+
 ### 对比缓存
 ![](https://github.com/yaokun123/images/blob/master/github/http/http-cache-comparison.png)
 ```
