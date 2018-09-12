@@ -2,3 +2,4 @@
 * [安装php扩展](php-extension-install)
 * [PM项目管理系统](pm-sys)
 * [Python安装MYSQL-python](python-mysql-python)
+* [Phpstorm配置xdebug](phpstorm-xdebug)
