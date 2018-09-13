@@ -41,4 +41,26 @@ URL映射也许还没有结束，假如Web服务器作为反向代理(Reverse Pr
 在实际情况中，URL映射的过程可能还需要经历更多的环节，比如SSI模式下对于内容的通读。如果我们不看过程，只关注URL和最终的响应内容，则它们的确就像一系列的对应关系。
 
 ## 二、缓存响应内容
-你也许想到了
+你也许想到了，我们为什么不将这些对应关系缓存起来呢？很多时候，一个URL在一段较长的时间内对应一个唯一的响应内容，比如静态内容或者更新不太频繁的动态内容，一旦将最终的内容缓存后，下次Web服务器便可以在收到请求后立即拿出事先缓存好的响应内容并返回给浏览器，因为这个操作发生在所有其他行为之前，所以必定会节省一定时间。
+
+幸运的是，将这部分任务交给Web服务器来做是最合适不过的了，而且大多数情况下我们不需要亲自去实现它，主流的Web服务器软件都会提供类似的支持，比如apache的mod_cache，它在URL映射开始时检查缓存，如果缓存存在并处于有效期内，那么将直接取出作为响应内容返回给浏览器。
+
+### 准备好缓存区
+当然还有一点很重要，那就是将缓存内容存储在什么位置，一般来说本机内存和磁盘是主要选择，当然，也可以采用分布式设计，存储到其他服务器的内存或磁盘中。
+
+同样apache也提供了两个扩展，分别是mod_disk_cache和mod_mem_cache,他们为mod_cache提供存储引擎，前者使用磁盘文件系统来存储缓存，后者使用内存。但实际上，这两个存储引擎一直都处于实验阶段，到目前为止，我看到apache官方已经将mod_mem_cache从apache最新文档的模块列表里清除掉了，根据Apache社区的一些讨论，可能是mod_mem_cache的实现机制导致它在Apache多进程模型下共享内存缓存的开销较大，官方推荐使用mod_disk_cache来取代mod_mem_cache，因为他在磁盘上维护了一块多个进程共享的缓存区，并且由于磁盘文件系统缓冲区以及MMAP的作用，磁盘缓存的访问速度甚至要超过mod_mem_cache实现的内存缓存。
+
+另外，Lighttpd、Nginx等也都有类似机制的缓存支持。在apache中开启磁盘缓存很容易，但是你必须在apache编译的时候，为configure追加必要的模块，如下所示：
+```
+--enable-cache=shared --enable-disk-cache=shared --enable-so
+```
+
+然后为apache增加如下配置：
+```
+LodeModule cache_module modules/mod_cache.so
+LodeModule disk_cache_module modules/mod_disk_cache.so
+CacheRoot /data/apache_cache
+CacheEnable disk /
+CacheDirLevels 5
+CacheDirLength 3
+```
