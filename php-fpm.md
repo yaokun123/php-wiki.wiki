@@ -243,3 +243,15 @@ pm.max_spare_servers = 3    #保证空闲进程数最大值，如果空闲进程
 ;catch_workers_output = yes    #重定向运行过程中的stdout和stderr到主要的错误日志文件中。
                                #如果没有设置, stdout 和 stderr 将会根据FastCGI的规则被重定向到 /dev/null .
 ```
+
+## 四、一些重要的配置
+在之前的文章中就说过了。在fasgcgi模式下，php会启动多个php-fpm进程，来接收nginx发来的请求，那是不是进程越多，速度就越快呢？这可不一定！得根据我们的机器配置和业务量来决定。
+
+我们先来看下，设定进程的配置在哪里？
+```
+pm = static | dynamic | ondemand
+```
+pm可以设置成这样3种，我们用的最多的就上前面2种。
+
+* 1.pm = static 模式
+>pm = static 表示我们创建的php-fpm子进程数量是固定的，那么就只有pm.max_children = 50这个参数生效。你启动php-fpm的时候就会一起全部启动51(1个主＋50个子)个进程，颇为壮观。
