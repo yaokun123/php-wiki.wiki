@@ -7,4 +7,3 @@
 * [Mysql](mysql)
 * [Http](http)
 * [IO模型](io)
-* [缓存](cache)
