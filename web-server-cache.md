@@ -64,3 +64,10 @@ CacheEnable disk /
 CacheDirLevels 5
 CacheDirLength 3
 ```
+
+在以上的配置中，CacheRoot指定了缓存内容的存储目录，CacheEnable指定了缓存引擎，即磁盘，同时指定将站点根目录下的所有请求都进行缓存，如果你只需要缓存某个目录，那么可以进行如下配置
+```
+CacheEnable disk /images
+```
+
+后面的CacheDirLevels和CacheDirLength两个参数，指定了缓存的目录分级结构。
