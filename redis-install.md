@@ -49,6 +49,195 @@ redis-server /usr/local/etc/redis.conf
 # include /path/to/other.conf
 #有一个标准的模板，适用于所有Redis服务器，但也需要为每个服务器定制一些设置。可以包含配置文件
 
+protected-mode yes    #保护模式，只允许本机连接
 
+bind 127.0.0.1 ::1    #绑定的主机地址,你可以绑定单一接口，如果没有绑定，所有接口都会监听到来的连接
+port 6379    #指定Redis监听端口，默认端口为6379,如果指定0端口，表示Redis不监听TCP连接
+
+tcp-backlog 511
+
+timeout 0    #当客户端闲置多长时间后关闭连接，如果指定为0，表示关闭该功能
+
+tcp-keepalive 300
+
+daemonize yes    #Redis默认不是以守护进程的方式运行，可以通过该配置项修改，使用yes启用守护进程
+                 #启用守护进程后，Redis会把pid写到一个pidfile中
+pidfile /var/run/redis_6379.pid    #pid的文件
+
+supervised no
+
+loglevel notice    #指定日志记录级别，Redis总共支持四个级别：debug、verbose、notice、warning
+logfile ""    #日志记录方式，默认为标准输出，如果配置为redis为守护进程方式运行，而这里又配置为标准输出，则日志将会发送给/dev/null
+
+# To enable logging to the system logger, just set 'syslog-enabled' to yes,
+# and optionally update the other syslog parameters to suit your needs.
+# syslog-enabled no
+
+# Specify the syslog identity.
+# syslog-ident redis
+
+# Specify the syslog facility. Must be USER or between LOCAL0-LOCAL7.
+# syslog-facility local0
+
+databases 16    #设置数据库的数量
+
+always-show-logo yes
+
+save 900 1    #900秒（15分钟）内有1个更改
+save 300 10    #300秒（5分钟）内有10个更改
+save 60 10000    #60秒内有10000个更改
+#指定在多长时间内，有多少次更新操作，就将数据同步到数据文件，可以多个条件配合
+#满足以上条件将会同步数据:
+
+stop-writes-on-bgsave-error yes
+
+rdbcompression yes    #指定存储至本地数据库时是否压缩数据，默认为yes，Redis采用LZF压缩，
+                      #如果为了节省CPU时间，可以关闭该选项，但会导致数据库文件变的巨大
+rdbchecksum yes    #
+
+dbfilename dump.rdb    #指定本地数据库文件名，默认值为dump.rdb
+dir /usr/local/var/db/redis/    #指定本地数据库存放目录，文件名由上一个dbfilename配置项指定
+                                #注意，这里只能指定一个目录，不能指定文件名
+
+
+
+################################# REPLICATION #################################
+主从复制。使用slaveof从 Redis服务器复制一个Redis实例。注意，该配置仅限于当前slave有效
+设置当本机为slav服务时，设置master服务的ip地址及端口，在Redis启动时，它会自动从master进行数据同步
+# slaveof <masterip> <masterport>
+
+# 当master服务设置了密码保护时，slav服务连接master的密码
+# masterauth <master-password>
+
+slave-serve-stale-data yes
+
+slave-read-only yes    #从节点只读
+
+repl-diskless-sync no
+
+repl-diskless-sync-delay 5
+
+# repl-ping-slave-period 10
+
+# repl-timeout 60
+
+repl-disable-tcp-nodelay no
+
+# repl-backlog-size 1mb
+
+# repl-backlog-ttl 3600
+
+slave-priority 100
+
+# min-slaves-to-write 3
+# min-slaves-max-lag 10
+
+
+
+
+
+################################## SECURITY ###################################
+设置Redis连接密码，如果配置了连接密码，客户端在连接Redis时需要通过auth <password>命令提供密码，默认关闭
+
+# requirepass foobared
+
+
+
+################################### CLIENTS ####################################
+# maxclients 10000
+
+
+
+############################## MEMORY MANAGEMENT ################################
+# maxmemory <bytes>
+# maxmemory-policy noeviction
+# maxmemory-samples 5
+
+
+
+############################# LAZY FREEING ####################################
+lazyfree-lazy-eviction no
+lazyfree-lazy-expire no
+lazyfree-lazy-server-del no
+slave-lazy-flush no
+
+
+
+############################## APPEND ONLY MODE ###############################
+appendonly no
+appendfilename "appendonly.aof"
+# appendfsync always
+appendfsync everysec
+# appendfsync no
+no-appendfsync-on-rewrite no
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+aof-load-truncated yes
+aof-use-rdb-preamble no
+
+
+
+
+################################ LUA SCRIPTING  ###############################
+lua-time-limit 5000
+
+
+
+
+################################ REDIS CLUSTER  ###############################
+# cluster-enabled yes
+# cluster-config-file nodes-6379.conf
+# cluster-node-timeout 15000
+# cluster-slave-validity-factor 10
+# cluster-migration-barrier 1
+# cluster-require-full-coverage yes
+# cluster-slave-no-failover no
+
+
+
+########################## CLUSTER DOCKER/NAT support  ########################
+# cluster-announce-ip 10.1.1.5
+# cluster-announce-port 6379
+# cluster-announce-bus-port 6380
+
+
+
+################################## SLOW LOG ###################################
+slowlog-log-slower-than 10000
+slowlog-max-len 128
+
+
+
+
+################################ LATENCY MONITOR ##############################
+latency-monitor-threshold 0
+
+
+
+
+
+############################# EVENT NOTIFICATION ##############################
+notify-keyspace-events ""
+
+
+
+
+
+############################### ADVANCED CONFIG ###############################
+hash-max-ziplist-entries 512
+hash-max-ziplist-value 64
+list-max-ziplist-size -2
+list-compress-depth 0
+set-max-intset-entries 512
+zset-max-ziplist-entries 128
+zset-max-ziplist-value 64
+hll-sparse-max-bytes 3000
+client-output-buffer-limit normal 0 0 0
+client-output-buffer-limit slave 256mb 64mb 60
+client-output-buffer-limit pubsub 32mb 8mb 60
+# client-query-buffer-limit 1gb
+# proto-max-bulk-len 512mb
+hz 10
+aof-rewrite-incremental-fsync yes
 
 ```
