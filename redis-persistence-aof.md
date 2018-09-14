@@ -10,7 +10,7 @@
 ## 二、aof的配置
 >appendonly yes #是否打开aof日志功能，默认是no，如果需要改为yes即可
 
->appendfsync always #每一个命令，都立即同步到aod安全，速度慢
+>appendfsync always #每一个命令，都立即同步到aof安全，速度慢
 
 >appendfsync everysec #折衷方案，每秒写一次
 
