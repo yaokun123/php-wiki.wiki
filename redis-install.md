@@ -30,5 +30,25 @@ redis-server /usr/local/etc/redis.conf
 上面只介绍了redis的一个后台运行的配置，下面将详细分析redis的配置文件
 
 ```
+################################## INCLUDES ###################################
+
+# Include one or more other config files here.  This is useful if you
+# have a standard template that goes to all Redis servers but also need
+# to customize a few per-server settings.  Include files can include
+# other files, so use this wisely.
+#
+# Notice option "include" won't be rewritten by command "CONFIG REWRITE"
+# from admin or Redis Sentinel. Since Redis always uses the last processed
+# line as value of a configuration directive, you'd better put includes
+# at the beginning of this file to avoid overwriting config change at runtime.
+#
+# If instead you are interested in using includes to override configuration
+# options, it is better to use include as the last line.
+#
+# include /path/to/local.conf
+# include /path/to/other.conf
+#有一个标准的模板，适用于所有Redis服务器，但也需要为每个服务器定制一些设置。可以包含配置文件
+
+
 
 ```
