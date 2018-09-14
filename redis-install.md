@@ -144,11 +144,16 @@ slave-priority 100
 
 
 ################################### CLIENTS ####################################
+# 设置同一时间最大客户端连接数，默认无限制，Redis可以同时打开的客户端连接数为Redis进程可以打开的最大文件描述符数，
+# 如果设置maxclients 0，表示不作限制。当客户端连接数到达限制时，Redis会关闭新的连接并向客户端返回max Number of clients reached错误信息
 # maxclients 10000
 
 
 
 ############################## MEMORY MANAGEMENT ################################
+# 指定Redis最大内存限制，Redis在启动时会把数据加载到内存中，达到最大内存后，Redis会先尝试清除已到期或即将到期的Key
+# 当此方法处理后，仍然到达最大内存设置，将无法再进行写入操作，但仍然可以进行读取操作。
+# Redis新的vm机制，会把Key存放内存，Value会存放在swap区
 # maxmemory <bytes>
 # maxmemory-policy noeviction
 # maxmemory-samples 5
@@ -164,9 +169,14 @@ slave-lazy-flush no
 
 
 ############################## APPEND ONLY MODE ###############################
-appendonly no
-appendfilename "appendonly.aof"
-# appendfsync always
+# 指定是否在每次更新操作后进行日志记录，Redis在默认情况下是异步的把数据写入磁盘，如果不开启，可能会在断电时导致一段时间内的数据丢失。
+# 因为redis本身同步数据文件是按上面save条件来同步的，所以有的数据会在一段时间内只存在于内存中。
+appendonly no    #是否开启
+appendfilename "appendonly.aof"    #指定更新日志文件名
+# appendfsync always    # 指定更新日志条件共有3个可选值
+                        # no:表示等操作系统进行数据缓存同步到磁盘（快）
+                        # always:表示每次更新操作后手动调用fsync()将数据写到磁盘（慢，安全）
+                        # everysec:表示每秒同步一次（折衷，默认值）
 appendfsync everysec
 # appendfsync no
 no-appendfsync-on-rewrite no
