@@ -4,4 +4,3 @@
 * [redis 主从复制](redis-master-slave)
 * [redis 运维常用命令](redis-operations)
 * [redis aof恢复与rdb服务器迁移](redis-aof-and-rdb)
-* [redis的5种数据结构](redis-data-structure)
