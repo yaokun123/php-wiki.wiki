@@ -10,3 +10,5 @@
 * [PHP](php)
 * [Nginx](nginx)
 * [Redis](redis)
+* [C](c)
+* [C++](c++)
