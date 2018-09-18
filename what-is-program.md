@@ -34,9 +34,7 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/c/c-intruduce.png)
 
-## 四、C程序结构
-
-## 五、使用集成开发工具书写代码
+## 四、使用集成开发工具书写代码
 * 1.记事本+命令行
 >专业大牛的身份标识，上手慢
 
@@ -50,5 +48,14 @@
 >目前如日种田的开源免费c/c++开发工具，专业开发人员推荐使用
 
 ![](https://github.com/yaokun123/images/blob/master/github/c/codeBlocks.png)
+
+## 五、hello world
+```
+#include <stdio.h>
+int main(){
+    printf("Hello World");
+    return 0;
+}
+```
 
 ## 六、C程序的编译和执行
