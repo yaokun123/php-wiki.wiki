@@ -49,7 +49,7 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/c/codeBlocks.png)
 
-## 五、hello world
+## 五、C语言的基本结构(hello world)
 ```
 #include <stdio.h>
 //standared标准
