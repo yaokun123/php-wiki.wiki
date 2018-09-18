@@ -12,4 +12,5 @@
 迭代法
 递归法
 ```
+![](https://github.com/yaokun123/images/blob/master/github/c/ercode.png)
 
