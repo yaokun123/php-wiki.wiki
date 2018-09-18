@@ -52,6 +52,7 @@
 ## 五、hello world
 ```
 #include <stdio.h>
+//standared input output
 int main(){
     printf("Hello World");
     return 0;
