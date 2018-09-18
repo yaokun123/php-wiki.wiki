@@ -17,7 +17,7 @@ squid作为Web服务，内容缓存到内存和本地文件，页面访问速度
 带宽价格更便宜\
 
 ## 三、CDN的具体使用
-参考阿里云的接口教程
+[参考阿里云的接口教程](https://help.aliyun.com/document_detail/27112.html?spm=a2c4g.11186623.6.559.7a7a25b6Mbb2Kw)
 
 ## 四、DNS是什么
 Domain Name System，域名系统\
