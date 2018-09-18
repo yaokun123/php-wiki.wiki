@@ -1,5 +1,4 @@
 * [1.什么是程序](what-is-program)
-* [2.算法流程图](algorithm-flow-chart)
 * [3.C语言简介](c-introduction)
 * [4.C程序结构](c-construction)
 * [5.使用集成开发工具书写代码](develpope-tool)
