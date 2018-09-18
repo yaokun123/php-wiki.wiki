@@ -1,5 +1,1 @@
 * [1.什么是程序](what-is-program)
-* [3.C语言简介](c-introduction)
-* [4.C程序结构](c-construction)
-* [5.使用集成开发工具书写代码](develpope-tool)
-* [6.C程序的编译和执行](c-make-execute)
