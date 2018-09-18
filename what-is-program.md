@@ -52,7 +52,7 @@
 ## 五、hello world
 ```
 #include <stdio.h>
-//standared input output
+//standared input output header的缩写
 int main(){
     printf("Hello World");
     return 0;
