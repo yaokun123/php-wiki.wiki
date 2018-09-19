@@ -177,3 +177,7 @@ int main(){
     printf("\n");
 }
 ```
+
+## 三、二维数组
+### 语法
+>datatype name[rowSize][colSize];
