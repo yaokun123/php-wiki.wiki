@@ -36,6 +36,7 @@ int days[] = {1,15};
 int array[] = {};
 ```
 
+### 示例
 ```
 #include <stdio.h>
 
