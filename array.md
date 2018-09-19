@@ -89,7 +89,7 @@ int main(){
 }
 ```
 
-### 字符串数组
+### 字符数组和字符串常量
 ```
 # include <stdio.h>
 # include <string.h>
