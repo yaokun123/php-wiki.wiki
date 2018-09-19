@@ -89,6 +89,37 @@ int main(){
 }
 ```
 
+### 字符串数组
+```
+# include <stdio.h>
+# include <string.h>
+//字符数组
+
+/*
+# 字符串常量："FishC","小甲鱼","鱼C工作室"（一旦确认就不能改变）
+# 字符数组：char a[] = {'',''}
+*/
+int main(){
+    //初始化字符数组的每个元素
+    char str1[] = {'F','i','s','h','C','\0'};
+
+    //使用字符串常量初始化
+    char str2[] = "FishC";
+
+    //字符串处理函数(避免重新造轮子)
+    //1、获取字符串的长度：strlen
+    printf("sizeof str2 = %d\n",sizeof(str2));//包含'\0'
+    printf("strlen str2 = %u\n",strlen(str2));
+    //2、拷贝字符串：strcpy/strncpy
+
+    //3、连接字符串：strcat/strncat
+
+    //4、比较字符串：strcmp/strncmp
+
+    return 0;
+}
+```
+
 ## 三、数组排序
 ### 1.冒泡排序
 将相邻的两个数两两比较，每次外循环都将最大（最小）的数移到最后，如果后一个数小于（大于）前一个数，两个数交换。
