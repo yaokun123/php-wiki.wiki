@@ -50,3 +50,20 @@
 
 ### 定义时初始化变量
 >DataType variableName = value;    数据类型 变量名 = 值;
+
+```
+//已知长方形的宽高，求长方形的面积
+#include <stdio>
+void main(){
+    float width = 2.5f;
+    float height = 4.0f;
+    float s = width*height;
+    printf("长方形面积是:%f\n",s)
+}
+```
+
+>1.float类型变量赋值时需要在数值的末尾加上一个f
+
+>2.float类型的占位符是%f
+
+>3.%.2f可以控制数字的显示精度
