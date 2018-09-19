@@ -45,3 +45,8 @@
 
 
 ## 四、变量的声明及使用
+### 声明变量
+>DataType variableName;            数据类型 变量名;
+
+### 定义时初始化变量
+>DataType variableName = value;    数据类型 变量名 = 值;
