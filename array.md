@@ -119,3 +119,61 @@ int main(){
 冒泡排序运行时间31747605.000000\
 最好情况下，冒泡排序法表现如下：23207438.000000秒\
 最坏情况下，冒泡排序法表现如下：34457264.000000秒
+
+>冒泡排序法是最慢的排序算法，实际运用中效率最低。
+
+### 2.选择排序
+每进行一次外循环都找到最大（最小）的数移到后面，每次内循环将最大的数与数组重的某个数比较，如果最大值小于（大于）那个数，将那个数的下标记录到max中。
+```
+#include <stdio.h>
+int main(){
+    int arr[8] = {9,5,6,12,1,3,18,11};
+    int array_length = sizeof(arr)/sizeof(arr[0]);
+    int temp,max;
+    for(int i = 0;i<(array_length-1);i++){
+        max = 0;//每次外循环都认为第一个元素为最大的
+        for(int j = 1;j<(array_length-i);j++){
+            if(arr[max]<arr[j]){
+                max = j;
+            }
+        }
+        temp = arr[max];
+        arr[max] = arr[array_length-1-i];
+        arr[array_length-1-i] = temp;
+    }
+
+    //打印排序过后的数组
+    for(int k = 0;k<array_length;k++){
+        printf("%d,",arr[k]);
+    }
+    printf("\n");
+}
+```
+
+>选择排序和冒泡排序差不多，使用较少
+
+### 3.插入排序法
+从第二个数开始，与已拍好的序列的周后哟个数比较，如果其值小雨最后一个数，则与前一个数比较，找到小于它的数，将其插入到这个数后面
+```
+#include <stdio.h>
+int main(){
+    int arr[8] = {9,5,6,12,1,3,18,11};
+    int array_length = sizeof(arr)/sizeof(arr[0]);
+    int temp;
+    for(int i = 1;i<array_length;i++){
+        temp = arr[i];
+        for(int j = i-1 ;j>=0;j--){
+            if(temp > arr[j]){
+                arr[j+1] = arr[j];
+                arr[j] = temp;
+            }
+        }
+    }
+
+    //打印排序过后的数组
+    for(int k = 0;k<array_length;k++){
+        printf("%d,",arr[k]);
+    }
+    printf("\n");
+}
+```
