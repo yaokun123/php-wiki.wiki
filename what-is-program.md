@@ -94,3 +94,5 @@ int main(){
 
 * 3.执行
 在特定的机器环境下运行C应用程序。
+
+![](https://github.com/yaokun123/images/blob/master/github/c/c-make.png)
