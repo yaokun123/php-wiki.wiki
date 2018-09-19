@@ -59,6 +59,7 @@ void main(){
     float height = 4.0f;
     float s = width*height;
     printf("长方形面积是:%f\n",s);
+    printf("长方形面积是:%.2f\n",s);
 }
 ```
 
