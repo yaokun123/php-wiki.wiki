@@ -124,3 +124,101 @@ int main(){
 # 对比标准的下表法访问数组元素，这种使用指针进行间接访问的方法叫做指针法
 */
 ```
+
+## 三、指针数组和数组指针
+```
+#include <stdio.h>
+
+/**
+# 指针和数组的区别：
+# 数组名只是一个地址，而指针是一个左值
+*/
+int main(){
+    char str[] = "shuidi.cn";
+    char *target = str;
+    int count = 0;
+    while(*target++ != '\0'){//此处不能直接使用str++，因为str是数组名字，不是左值；
+        count++;
+    }
+    printf("一共有%d字符\n",count);
+    return 0;
+}
+
+
+//指针数组和数组指针
+
+
+/**
+# 指针数组是一个数组，每个数组元素存放一个指针变量
+#
+# 指针数组（数组）
+#eg: int *p1[5];//[]的优先级大于*
+#
+#
+#
+*/
+
+int main(){
+    int a = 1;
+    int b = 2;
+    int c = 3;
+    int d = 4;
+    int e = 5;
+
+    int *p1[5] = {&a,&b,&c,&d,&e};
+
+    int i;
+
+    for(i=0;i<5;i++){
+        printf("%d\n",*p1[i]);
+    }
+    return 0;
+}
+
+int main(){
+    char *p1[5] = {
+        "aaaa",
+        "bbbb",
+        "cccc",
+        "dddd",
+        "eeee"
+    };
+    int i;
+    for(i=0;i<5;i++){
+        printf("%s\n",p1[i]);
+    }
+}
+
+/**
+ # 数组指针是一个指针，它指向的是一个数组
+ #
+ # 数组指针（指针）
+ #eg: int (*p1)[5];//[]的优先级大于*,但是()的优先级与[]一样，但是结合是从左到右
+ #
+ #
+ #
+*/
+
+
+int main(){
+    int temp[5] = {1,2,3,4,5};
+    int (*p1)[5] = &temp;
+    int i;
+    for(i=0;i<5;i++){
+        printf("%d\n",*(*p1+i));
+    }
+    return 0;
+}
+
+
+int main(){
+    int temp[5] = {1,2,3,4,5};
+    int *p = temp;
+
+    int i;
+
+    for(i=0;i<5;i++){
+        printf("%d\n",*(p+i));
+    }
+}
+```
