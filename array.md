@@ -38,7 +38,7 @@ int array[] = {};
 
 ## 三、数组排序
 ### 1.冒泡排序
-相邻两个比较
+将相邻的两个数两两比较，每次外循环都将最大（最小）的数移到最后，如果后一个数小于（大于）前一个数，两个数交换。
 ```
 #include <stdio.h>
 int main(){
@@ -61,3 +61,61 @@ int main(){
     }
 }
 ```
+
+性能测试
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+unsigned long long a[50000000];
+double maopao(unsigned long long a[],int n){
+    int i,j,temp;
+    clock_t beg,end;//起始时间和结束时间
+    double time;
+    beg = clock();
+    for(i=0;i<n-1;i++){
+        for(j=0;j<n-1-i;j++){
+            if(a[j]<a[j-1]){
+                temp = a[j];
+                a[j] = a[j+1];
+                a[j+1] = temp;
+            }
+        }
+    }
+    end = clock();
+    time = (double)(end-beg);//CLOCKS_PER_SEC
+    return time;//运行时间
+}
+
+
+
+
+int main(){
+    int n,i;
+    printf("请输入一个数：");
+    scanf("%d",&n);
+    srand(time(NULL));
+    for(i=0;i<n;i++){//随机生成带牌数组
+        a[i] = rand();
+    }
+    printf("冒泡排序运行时间%f\n",maopao(a,n));
+
+
+    for(i=0;i<n;i++){
+        a[i] = i;
+    }
+    printf("最好情况下，冒泡排序法表现如下：%f秒\n",maopao(a,n));
+
+
+    for(i=0;i<n;i++){
+        a[n-i-1] = i;
+    }
+    printf("最坏情况下，冒泡排序法表现如下：%f秒\n",maopao(a,n));
+    return 0;
+}
+```
+请输入一个数：100000
+冒泡排序运行时间31747605.000000
+最好情况下，冒泡排序法表现如下：23207438.000000秒
+最坏情况下，冒泡排序法表现如下：34457264.000000秒
