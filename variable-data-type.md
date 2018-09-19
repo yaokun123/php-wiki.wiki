@@ -53,7 +53,7 @@
 
 ```
 //已知长方形的宽高，求长方形的面积
-#include <stdio>
+#include <stdio.h>
 void main(){
     float width = 2.5f;
     float height = 4.0f;
