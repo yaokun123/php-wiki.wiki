@@ -36,6 +36,22 @@
 ### 字符
 >char（8位）
 
+```
+//打印字符对应的ASCII
+#include <stdio.h>
+int main(){
+    char ch1 = 'a';
+    char ch2 = 'A';
+    char ch3 = ' ';
+
+    printf("字符\tASCII码\n");
+    printf("%c\t%d\n",ch1,ch1);
+    printf("%c\t%d\n",ch2,ch2);
+    printf("%c\t%d\n",ch3,ch3);
+    return 0;
+}
+```
+
 ### 其他类型
 >构造类型
 
