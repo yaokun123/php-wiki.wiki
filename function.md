@@ -183,5 +183,33 @@ int main(){
 
 ## 五、函数指针
 ```
+#include <stdio.h>
 
+
+//函数指针
+
+//指向函数的指针
+//int (*p)()
+
+int square(int num);
+int square(int num){
+    return num*num;
+}
+
+
+int main(){
+    int num;
+    //申明一个函数指针
+    int (*fp)(int);
+
+    printf("请输入一个整数:");
+    scanf("%d",&num);
+
+    fp = square;
+
+    printf("%d\n",(*fp)(num));
+    return 0;
+}
 ```
+
+## 六、
