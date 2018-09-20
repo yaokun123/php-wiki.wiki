@@ -475,5 +475,71 @@ int main(){
 
 ## 九、递归
 ```
+#include<stdio.h>
+
+//递归
+
+/**
+ 注意“递归必须要有结束条件，否则程序将崩溃
+ */
+
+void recursion(void);
+void recursion(void){
+    printf("------");
+    static int count = 10;
+    printf("Hi,%d\n",count);
+    if(--count){//这里是终止递归的关键
+        recursion();
+    }
+}
+int main_1(){
+    recursion();
+    return 0;
+}
+
+//递归求阶乘
+/**
+ 循环
+ */
+long fact(int num);
+long fact(int num){
+    long result;
+    for(result = 1;num>1;num--){
+        result *= num;
+    }
+    return result;
+}
+int main_2(void){
+    int num;
+    printf("请输入一个正整数:");
+    scanf("%d",&num);
+    printf("%d的阶乘是：%d\n",num,fact(num));
+    return 0;
+}
+
+/**
+ 递归实现
+ */
+
+long fact1(int num);
+long result = 1;
+long fact1(int num){
+    result *= num;
+    if(num>1){
+        fact1(num-1);
+    }
+    return result;
+}
+int main(void){
+    int num;
+    printf("请输入一个正整数:");
+    scanf("%d",&num);
+    printf("%d的阶乘是：%d\n",num,fact1(num));
+    return 0;
+}
+```
+
+## 十、汉诺塔
+```
 
 ```
