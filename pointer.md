@@ -402,3 +402,39 @@ int main(){
     return 0;
 }
 ```
+
+## 七、指向常量的指针
+```
+#include <stdio.h>
+//定义常量
+#define PI 3.14
+
+
+int main(){
+    //还可以使用const关键字将一个变量变为常量
+    int a = 1;
+    const int b = 2;
+
+    a = 2;//此时可以修改变量a
+    printf("%d\n",a);
+
+    //b = 1;//此时不能修改用const关键字定义的变量
+    printf("%d\n",b);
+
+
+
+
+    //指向常量的指针
+    int num = 520;
+    const int cnum = 880;
+    const int *pc = &cnum;
+
+    printf("cnum:%d,&cnum:%p\n",cnum,&cnum);
+    printf("*pc:%d,pc:%p\n",*pc,pc);
+
+    //*pc = 1024;//不允许
+    pc = &num;//这个是可以的
+
+    return 0;
+}
+```
