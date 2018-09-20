@@ -43,4 +43,49 @@ int main(){
 }
 ```
 
-## 二、
+## 二、函数的参数和返回值
+```
+#include <stdio.h>
+
+//函数的参数和返回值
+
+/*
+# 函数的参数
+*/
+
+int sum(int n);
+int sum(int n){
+    int sum = 0;;
+    while(n>=0){
+        sum+=n;
+        n--;
+    }
+    return sum;
+}
+
+int cmp(int a,int b);
+int cmp(int a,int b){
+    if(a>=b){
+        return a;
+    }else{
+        return b;
+    }
+}
+
+
+int main(){
+    int n;
+    printf("请输入n的值:");
+    scanf("%d",&n);
+    int result;
+    result = sum(n);
+    printf("和为:%d\n",result);
+
+    int max;
+    max = cmp(5,4);
+    printf("较大值为:%d\n",max);
+    return 0;
+}
+```
+
+## 三、
