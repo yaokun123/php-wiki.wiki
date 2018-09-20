@@ -140,4 +140,48 @@ int main(){
 }
 ```
 
-## 四、
+## 四、指针函数
+```
+#include <stdio.h>
+
+
+//指针函数 与 函数指针
+
+/**
+
+#指针函数:使用指针变量作为函数的返回值
+
+不要
+
+*/
+
+char *getWord(char c);
+char *getWord(char c){
+    switch(c){
+            case 'A':
+            return "Apple";
+            case 'B':
+            return "Banana";
+            case 'C':
+            return "Cat";
+            case 'D':
+            return "Dog";
+            default:
+            return "NULL";
+    }
+}
+int main(){
+    char input;
+    printf("请输入一个字母:");
+    scanf("%c",&input);
+
+    printf("%s\n",getWord(input));
+
+    return 0;
+}
+```
+
+## 五、函数指针
+```
+
+```
