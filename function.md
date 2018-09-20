@@ -88,4 +88,56 @@ int main(){
 }
 ```
 
-## 三、
+## 三、参数和指针
+```
+#include <stdio.h>
+//一个函数仅实现一个功能
+
+
+
+//参数和指针
+
+
+/**
+# 传值和传址
+
+指针也是一个变量，你可以通过参数传递给函数
+*/
+
+void swap(int x ,int y);
+void swap(int x ,int y){
+    int temp;
+    printf("In swap互换前为x=%d,y=%d\n",x,y);
+    temp = x;
+    x = y;
+    y = temp;
+    printf("In swap互换后为:x=%d,y=%d\n",x,y);
+}
+
+void swap2(int *a, int *b);
+void swap2(int *a, int *b){
+    printf("In swap2互换前为a=%d,b=%d\n",*a,*b);
+    int temp;
+    temp = *a;
+    *a = *b;
+    *b = temp;
+    printf("In swap2互换后为:a=%d,b=%d\n",*a,*b);
+}
+int main(){
+    int x = 3,y = 5;
+    printf("In main互换前为x=%d,y=%d\n",x,y);
+    swap(x,y);
+    printf("In main互换后为:x=%d,y=%d\n",x,y);
+
+
+    printf("-------------------------------\n");
+    int a = 3,b = 5;
+    printf("In main互换前为a=%d,b=%d\n",a,b);
+    swap2(&a,&b);
+    printf("In main互换后为:a=%d,b=%d\n",a,b);
+
+    return 0;
+}
+```
+
+## 四、
