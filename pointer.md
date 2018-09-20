@@ -305,3 +305,100 @@ int main(){
 NULL 不是 NUL(表示空字符'\0')
 **/
 ```
+
+## 六、指向指针的指针
+```
+#include <stdio.h>
+
+
+//指向指针的指针
+
+
+/*int main(){
+    int num = 520;
+    int *p = &num;
+    int **pp = &p;//pp就是指向指针的指针（pp里面存放的是指针的地址）
+
+
+    printf("num:%d\n",num);
+    printf("*p:%d\n",*p);
+    printf("**pp:%d\n",**pp);
+
+    printf("&p:%p,pp:%p\n",&p,pp);
+    printf("&num:%p,p:%p,*pp:%p\n",&num,p,*pp);
+    return 0;
+}
+*/
+
+/*int main(){
+    //定义一个数组指针
+    char *cBooks[] = {
+        "《C程序设计语言》",
+        "《C专家编程》",
+        "《C和指针》",
+        "《C陷阱与缺陷》",
+        "《C Primer Plus》",
+        "《带你学C带你飞》"
+    };
+
+    //定义一个指向指针的指针
+    char **byFishC;
+
+    //定义一个
+    char **jiayuLoves[4];
+    int i;
+
+    byFishC = &cBooks[5];
+    jiayuLoves[0] = &cBooks[0];
+    jiayuLoves[1] = &cBooks[1];
+    jiayuLoves[2] = &cBooks[2];
+    jiayuLoves[3] = &cBooks[3];
+
+    printf("FishC出版的图书有：%s\n",*byFishC);
+    printf("小甲鱼喜欢的图书有：\n");
+
+    for(i=0;i<4;i++){
+        printf("%s\n",*jiayuLoves[i]);
+    }
+    return 0;
+}
+*/
+
+
+int main(){
+    int array[10] = {0,1,2,3,4,5,6,7,8,9};
+    int *p = array;
+    int i;
+
+    for(i=0;i<10;i++){
+        printf("%d\n",*(p+i));
+    }
+
+
+
+    printf("-----------\n");
+    int a[3][4] = {
+        {1,2,3,4},
+        {5,6,7,8},
+        {9,10,11,12}
+    };
+    int m,n;
+    for(m=0;m<3;m++){
+        for(n=0;n<4;n++){
+            printf("%d ",*(*(a+m)+n));
+        }
+        printf("\n");
+    }
+    int (*q)[4] = a;
+    for(m=0;m<3;m++){
+        for(n=0;n<4;n++){
+            printf("%d ",*(*(q+m)+n));
+        }
+        printf("\n");
+    }
+
+
+
+    return 0;
+}
+```
