@@ -247,3 +247,61 @@ int main(){
     return 0;
 }
 ```
+
+## 五、void指针和NULL指针
+```
+#include <stdio.h>
+
+
+//void指针 和 NULL指针
+
+/**
+# void无类型
+
+void指针我们把它称之为通用指针,就是可以指向任意数据类型的。
+也就是说，任何类型的指针都可以赋值给void指针
+*/
+
+
+/**
+将void类型的指针指向为其他类型的指针就需要强制转换
+*/
+int main(){
+    int num = 1024;
+    int *pa = &num;
+    char *pb = "shuidi";
+    void *pc;
+
+    pc = pa;
+    printf("pa:%p,pc:%p\n",pa,pc);
+    printf("pa=%d,pc=%d\n",*pa,*(int *)pc);//注意强制转换
+
+    pc = pb;
+    printf("pb:%p,pc:%p\n",pb,pc);
+    printf("pb=%s,pc=%s\n",pb,(char *)pc);
+
+    return 0;
+}
+
+
+
+/**
+NULL代表该指针不指向任何东西
+#define NULL ((void *)0)
+当你还不清楚要将指针初始化为什么地址时，请将它初始化为NULL;
+在对指针进行解引用时，先检查该指针是否为NULL。
+这种策略可以为你今后编写大型程序节省大量的调试时间。
+*/
+int main(){
+    int *pa;
+    int *pb = NULL;
+
+    printf("%d\n",*pa);
+    printf("%d\n",*pb);
+    return 0;
+}
+
+/**
+NULL 不是 NUL(表示空字符'\0')
+**/
+```
