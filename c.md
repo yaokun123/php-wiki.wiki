@@ -3,3 +3,4 @@
 * [数组和常用算法](array)
 * [指针](pointer)
 * [函数](function)
+* [内存管理](memory-manage)
