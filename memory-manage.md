@@ -190,3 +190,4 @@ int mian(void){
     printf("addr of local_var2 -> %p\n",&local_var2);
 }
 ```
+![](https://github.com/yaokun123/images/blob/master/github/c/memory.png)
