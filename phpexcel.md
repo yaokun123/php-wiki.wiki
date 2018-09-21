@@ -23,3 +23,5 @@ ob_start();
 
 加上 exit($contents); 后问题解决。
 ```
+
+来自：https://www.cnblogs.com/imustun/p/9156851.html
