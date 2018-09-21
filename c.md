@@ -4,3 +4,4 @@
 * [指针](pointer)
 * [函数](function)
 * [内存管理](memory-manage)
+* [高级宏定义](macro-definition)
