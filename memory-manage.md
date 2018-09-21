@@ -1,5 +1,6 @@
 # 内存管理
 
+## 一、内存管理
 ```
 #include<stdio.h>
 #include<stdlib.h>
@@ -100,4 +101,9 @@ int main_2(void){
  
  函数原型：*realloc(void *ptr,size_t size);
  */
+```
+
+## 二、内存布局
+```
+
 ```
