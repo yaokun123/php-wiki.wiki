@@ -191,3 +191,9 @@ int mian(void){
 }
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/c/memory.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/c/memory-1.png)
+
+```
+
+```
