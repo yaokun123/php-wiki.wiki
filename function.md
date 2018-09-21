@@ -568,5 +568,63 @@ int main(void){
 
 ## 十一、快速排序
 ```
+#include<stdio.h>
+
+//快速排序
+
+
+/**
+ 分治法：
+ 
+ 大事化小，小事化了（递归就是分治法的一种实现）
+ */
+
+
+/**
+ 快速排序算法的基本思想是：通过一趟排序将待排序数据分割成独立的两部分，其中一部分的所有元数据均比另一部分的元素小，然后分别对这两部分继续进行排序，重复上述步骤直到排序完成。
+ */
+void quick_sort(int arr[],int left,int right);
+void quick_sort(int arr[],int left,int right){
+    int i = left,j = right;
+    int temp;
+    int pivot;//基准点
+    pivot = arr[(left+right)/2];
+    
+    while (i<=j) {
+        //从左到右找到大于等于基准点的元素
+        while(arr[i] < pivot){
+            i++;
+        }
+        //从左到右找到小于等于基准点的元素
+        while(arr[j] > pivot){
+            j--;
+        }
+        //如果i<=j则互换
+        if(i<=j){
+            temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+            i++;
+            j--;
+        }
+    }
+    if(left<i){
+        quick_sort(arr,left,j);
+    }
+    if(i<right){
+        quick_sort(arr,i,right);
+    }
+}
+
+int main(void){
+    int arr[] = {71,107,110,118,101,70,105,115,104,67,46,99,111,109};
+    int i,length;
+    length = sizeof(arr)/sizeof(arr[0]);
+    quick_sort(arr,0,length-1);
+    for(i=0;i<length;i++){
+        printf("%d ",arr[i]);
+    }
+    return 0;
+}
 
 ```
