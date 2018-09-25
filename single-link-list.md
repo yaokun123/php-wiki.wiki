@@ -85,12 +85,12 @@ void printLibrary(struct Book *library){
     }
 }
 
-void releaseLibrary(struct Book * library){
-    struct Book *book;
-    book = library;
+void releaseLibrary(struct Book **library){
+    struct Book *temp;
     while (book!=NULL) {
-        free(book);
-        book = book->next;
+        temp = *library;
+        *library = (*library)->next;
+        free(temp)
     }
 }
 int main(){
@@ -119,8 +119,13 @@ int main(){
     if(ch == 'Y'){
         printLibrary(library);
     }
-    releaseLibrary(library);
+    releaseLibrary(&library);
     return 0;
 }
+```
+
+## 四、单链表的尾插法
+![](https://github.com/yaokun123/images/blob/master/github/c/link-list-last.png)
+```
 
 ```
