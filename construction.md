@@ -135,3 +135,39 @@ int main(){
 }
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/c/contruction-2.png)
+
+## 七、结构体嵌套
+```
+struct Date{
+    int year;
+    int month;
+    int day;
+};
+struct Book{
+    char title[128];
+    char author[40];
+    float price;
+    struct Date date;//一个结构体作为另外一个结构体的成员
+    char publisher[40];
+} book1 = {
+    "《带你学C带你飞》",
+    "小甲鱼",
+    48.8,
+    {2017,11,11},
+    "清华大学出版社"
+};
+
+int main(){
+    printf("书名：%s\n",book1.title);
+    printf("作者：%s\n",book1.author);
+    printf("售价：%.2f\n",book1.price);
+    printf("出版日期：%d-%d-%d\n",book1.date.year,book1.date.month,book1.date.day);
+    printf("出版社：%s\n",book1.publisher);
+    return 0;
+}
+```
+
+## 八、
+```
+
+```
