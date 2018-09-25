@@ -134,3 +134,4 @@ int main(){
     return 0;
 }
 ```
+![](https://github.com/yaokun123/images/blob/master/github/c/contruction-2.png)
