@@ -121,3 +121,16 @@ int main(){
 //说白了，内存对齐就是让CPU可以更快的读取和处理数据的方式。
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/c/contruction-1.png)
+
+```
+int main(){
+    struct A{
+        char a;
+        char c;
+        int b;
+    } a = {'x','0',520};
+    
+    printf("size of a = %d\n",sizeof(a));//size of a = 8
+    return 0;
+}
+```
