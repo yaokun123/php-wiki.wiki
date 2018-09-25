@@ -103,3 +103,21 @@ int main(){
     .date = 20171111
  }
 ```
+
+## 六、算一算
+```
+int main(){
+    struct A{
+        char a;
+        int b;
+        char c;
+    } a = {'x',520,'0'};
+    
+    printf("size of a = %d\n",sizeof(a));//size of a = 12
+    return 0;
+}
+//不应该是1+4+1=6吗？怎么会是12
+//这是编译器对结构体的成员进行内存对齐后的结果。
+//说白了，内存对齐就是让CPU可以更快的读取和处理数据的方式。
+```
+![](https://github.com/yaokun123/images/blob/master/github/c/contruction-1.png)
