@@ -12,17 +12,30 @@ c语言是结构化和模块化的语言，面向过程。未完全实现解决�
 C++保留了c语言原有的所有优点，增加了面向对象的机制。
 ```
 
-## 二、C++程序结构
-
-## 三、书写经典的HelloWorld
+## 二、书写经典的HelloWorld
 vim hello_world.cpp
 ```
 #include <iostream>
-
+using namespace std
 int main(){
-    std::cout << "Hello World!" << std::endl;
+    cout << "Hello World!" << endl;
     return 0;
 }
+```
+
+## 三、C++程序结构
+```
+/**
+ 以#开头的语句称为预处理器指令
+ #include语句不是必须的，但是如果一旦语句中有该语句，就必须将它·放在程序的开始处
+ 将iostream文件的内容添加到程序中
+ iostream中包含有关输出语句的函数
+ 使用名称空间std
+ 名称空间是一项C++特性，用来在编写大型程序时组织源代码
+ <<符号表示把字符串"Hello World!"发送给cout打印
+ endl时控制符，表示重启一行(\n)
+ 与其说程序显示了一条消息，不如说它将一个字符串插入到了输出流中
+ */
 ```
 
 ## 四、使用集成开发工具书写代码
