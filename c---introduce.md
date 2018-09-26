@@ -15,6 +15,15 @@ C++保留了c语言原有的所有优点，增加了面向对象的机制。
 ## 二、C++程序结构
 
 ## 三、书写经典的HelloWorld
+vim hello_world.cpp
+```
+#include <iostream>
+
+int main(){
+    std::cout << "Hello World!" << std::endl;
+    return 0;
+}
+```
 
 ## 四、使用集成开发工具书写代码
 * 1.记事本+命令行
