@@ -11,5 +11,5 @@
 * [Nginx](nginx)
 * [Redis](redis)
 * [C](c)
-* [C++](c++)
+* [C++](cpp)
 * [Linux](linux)
