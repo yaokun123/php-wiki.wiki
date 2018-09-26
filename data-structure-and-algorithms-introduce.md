@@ -15,10 +15,26 @@
 * 逻辑结构
 > 逻辑结构是指数据对象中数据元素之间的相互关系，也是我们今后最需要关注和讨论的问题。
 
+>1.集合结构
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/gather.png)
+
+> 2.线性结构
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/line.png)
+
+> 3.树形结构
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree.png)
+
+> 4.图形结构
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map.png)
+
+
 * 物理结构
 > 物理结构是指数据的逻辑结构再计算机中的存储形式。
 
 ## 三、四大结构
 
-* 1.集合结构
-![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/gather.png)
+
