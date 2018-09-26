@@ -326,3 +326,133 @@ int main(){
     return 0;
 }
 ```
+
+## 五、单链表的搜索
+单链表的搜索就是循环遍历单链表
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+//搜索单链表
+
+/**
+ 有时候我们可能会对单链表进行搜索操作，比如输入书名或作者，就可以找到相关的节点数据
+ 
+ */
+
+
+struct Book{
+    char title[128];
+    char author[40];
+    struct Book *next;
+};
+void getInput(struct Book *book){
+    printf("请输入书名：");
+    scanf("%s",book->title);
+    printf("请输入作者：");
+    scanf("%s",book->author);
+    
+}
+void addBook(struct Book **library){
+    struct Book *book;
+    static struct Book *tail;//记录尾部位置
+    
+    book = (struct Book *)malloc(sizeof(struct Book));
+    if(book == NULL){
+        printf("内存分配失败了!\n");
+        exit(1);
+    }
+    
+    getInput(book);
+    
+    if(*library != NULL){
+        tail->next = book;
+        book->next = NULL;
+    }else{
+        *library = book;
+        book->next = NULL;
+    }
+    tail = book;
+}
+void printLibrary(struct Book *library){
+    struct Book *book;
+    int count = 1;
+    book = library;
+    while (book != NULL){
+        printf("Book%d:\n",count);
+        printf("书名：%s\n",book->title);
+        printf("作者：%s\n",book->author);
+        book = book->next;
+        count++;
+    }
+}
+
+void releaseLibrary(struct Book **library){
+    struct Book *temp;
+    while (*library!=NULL) {
+        temp = *library;
+        *library = (*library)->next;
+        free(temp);
+    }
+}
+
+struct Book *searchBook(struct Book *library,char *target){
+    struct Book *book;
+    book = library;
+    while (book!=NULL) {
+        if(strcmp(book->title,target) || strcmp(book->author,target)){
+            break;
+        }
+        book = book->next;
+    }
+    return book;
+}
+
+void printBook(struct Book *book){
+    printf("书名：%s\n",book->title);
+    printf("作者：%s\n",book->author);
+}
+int main(){
+    struct Book *library = NULL;//空链表
+    struct Book *book;
+    char input[128];
+    
+    while (1) {
+        char ch;
+        printf("请问是否需要录入书籍信息(Y/N):");
+        do{
+            ch = getchar();
+        }while(ch != 'Y' && ch !='N');
+        
+        if(ch == 'Y'){
+            addBook(&library);
+        }else{
+            break;
+        }
+    }
+    
+    printf("请问是否需要打印图书信息(Y/N)");
+    char ch;
+    do{
+        ch = getchar();
+    }while(ch != 'Y' && ch !='N');
+    
+    if(ch == 'Y'){
+        printLibrary(library);
+    }
+    printf("请输入书名或作者：\n");
+    scanf("%s",input);
+    book = searchBook(library,input);
+    if(book == NULL){
+        printf("很抱歉没有找到！");
+    }else{
+        do{
+            printf("已找到符合条件的图书...");
+            printBook(book);
+        }while ((book = searchBook(book->next,input)) != NULL);
+    }
+    
+    releaseLibrary(&library);
+    return 0;
+}
+```
