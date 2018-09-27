@@ -32,4 +32,29 @@
 
 >ListLength(L)：返回线性表L的元素个数。
 
-## 四、
+```
+//AUB
+
+//La表示A集合，Lb表示B集合
+void unionL(List *La,List Lb){
+    int La_len ,Lb_len,i;
+    ElemType e;
+    
+    La_len = ListLength(*La);
+    Lb_len = ListLength(Lb);
+    
+    for(i = 1;i<=Lb_len;i++){
+        GetElem(Lb,i,&e)
+        if(!LocateElem(*La,e)){
+            ListInsert(La,++La_len,e);
+        }
+    }
+}
+```
+
+## 四、线性表的顺序存储结构
+线性表的顺序存储结构，指的是用一段地址连续的存储单元依次存储线性表的数据元素。（像C语言的数组）
+
+>物理上的存储方式实际上就是在内存中找个初始地址，然后通过占位的形式，把一定的内存空间给占了，然后把相同数据类型的数据元素依次存放在这块空地中。
+
+## 五、线性表的链式存储结构
