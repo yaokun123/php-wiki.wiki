@@ -238,3 +238,70 @@ Status ListDeleted(SqList *L,int i,ElemType *e){
 头节点不一定是链表的必须要素。
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/head-node-pointer.png)
+
+我们在C语言中可以用结构指针来描述单链表
+```
+typedef struct Node{
+    ElemType data;//数据域
+    struct Node *Next;//指针域
+}Node;
+typedef struct Node *LinkList;
+```
+我们看到节点由存放数据元素的数据域和存放后继节点地址的指针域组成。
+
+
+### 单链表的读取
+在线性表的顺序存储结构中，我们要计算任意一个元素的存储位置是很容易的。
+
+但是在单链表中，由于第i个元素到底在哪？我们压根没办法一开始就知道，必须得从第一个节点开始挨个找。
+
+因此，对于单链表实现获取第i个元素的数据的操作GetElem，在算法上相对要麻烦一些。
+
+获得链表第i个数据的算法思路：
+
+> 1、申明一个节点p指向链表的第一个节点，初始化j从1开始；
+
+> 2、当j<i时，就遍历链表，让p的指针像后移动，不断指向下一个节点，j+1;
+
+> 3、若到链表末尾p为空，则说明第i个元素不存在；
+
+> 4、若查找成功，返回节点p的数据。
+
+GetElem.c
+```
+//初始条件：顺序线性表L已存在，1<=i<=ListLength(L)
+//操作结果：用e返回L中第i个数据元素的值
+
+Status GetElem(LinkList L,int i,ElemType *e){
+    int j;
+    LinkList p;
+    
+    p = L->next;
+    j = 1;
+
+    while(p && j<i){
+        p = p->next;
+        ++j;
+    }
+
+    if(!p || j>i){
+        return ERROR;
+    }
+    *e = p->data;
+    return OK;
+}
+```
+
+说白了，就是从头开始找，知道第i个元素为止。
+
+由于这个算法的时间复杂度取决于i的为止，当i=1时，则不需要遍历，而i=n时则遍历n-1次才可以。因此最坏情况的时间复杂度为O(n)。
+
+由于单链表的结构中没有定义表长，所以不能实现知道要循环多少次，因此也就不方便使用for来控制循环。
+
+其核心思想叫做“工作指针后移”，这其实也是很多算法的常用技术。
+
+### 单链表的插入
+
+
+
+## 六、
