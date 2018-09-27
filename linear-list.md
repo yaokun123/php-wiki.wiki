@@ -145,4 +145,42 @@ Ststus ListInsert(SqList *L,int i;ElemTYpe e){
 }
 ```
 
+### 删除操作
+删除算法的思路
+
+> 1.如果删除位置不合理，抛出异常；
+
+> 2.取出要被删除的元素；
+
+> 3.从删除元素位置开始遍历到最后一个元素位置，分别将他们都向前移动一个位置；
+
+> 4.表长-1。
+
+ListDeleted.c
+```
+//初始条件：顺序线性表L已存在，1<=i<=ListLength(L)
+//操作结果：删除L的第i个数据元素，并用e返回其值，L的长度-1
+
+Status ListDeleted(SqList *L,int i,ElemType *e){
+    int k;
+    
+    if(L->length == 0){
+        return ERROR;
+    }
+    if(i<1 || i>L->length){
+        return ERROR;
+    }
+    *e = L->data[i-1];
+
+    if(i<L->length){
+        for(k=i;k<L->length;k++){
+            L->data[k-1] = L->data[k];
+        }
+    }
+
+    L->length--;
+    return OK;
+}
+```
+
 ## 五、线性表的链式存储结构
