@@ -78,4 +78,71 @@ typedef struct{
 
 ### 地址计算方法
 假设ElemType占用的是C个存储单元（字节），那么线性表中第i+1个数据元素和第i个数据元素的存储位置关系是(Loc表示获得存储位置的函数)：LOC(ai+1) = LOC(ai) + c;
+
+所以对于第i个数据元素ai的存储位置可以由a1推算出：LOC(ai) = LOC(a1) + (i-1)*c;
+
+通过这个公式，我们可以随时计算出线性白哦中任意位置的地址，不管它是第一个还是最后一个，都是相同的时间。那么它的存储时间性能当然就为O(1)，我们通常称为随机存储结构。
+
+### 获得元素操作
+实现GetElem的具体操作，即将线性表L中的第i个位置元素值返回。就程序而言非常简单了，我们只需要把数组第i-1下标的值返回即可。
+
+GetElem.c
+```
+#define OK 1
+#define ERROR 0
+#define TRUE 1
+#define FALSE 0
+
+typedef int Status;
+//Status是函数的类型，其值是函数结果的状态码，入OK等。
+//初始条件：顺序线性表L已存在，1 <= i <= ListLength(L)
+//操作结果：用e返回L中第i个数据元素的值
+
+Status GetElem(SqList L,int i,ElemType *e){
+    if(L.length == 0 || i < 1 || i>L.length){
+        return ERROR;
+    }
+    *e = L.data[i-1];
+    return OK;
+}
+```
+
+### 插入操作
+插入算法的思路：
+
+> 1.如果插入位置不合理，抛出异常；
+
+> 2.如果线性表长度大于等于数组长度，则抛出异常或动态增加数组容量；
+
+> 3.从最后一个元素开始向前遍历到第i个位置，分别将他们都向后移动一个位置；
+
+> 4.将要插入元素填入位置i处；
+
+> 5.线性表长度+1。
+
+ListInsert.c
+```
+//初始条件：顺序线性表L已存在，1<=i<=ListLength(L)
+//操作结果：在L中第i个位置之前插入新的数据元素e,L长度+1
+
+Ststus ListInsert(SqList *L,int i;ElemTYpe e){
+    int k;
+    if(L->length == MAXSIZE){//顺序线性表已经满了
+        return ERROR;
+    }
+    if(i<1 || i>L->length){//当i不在范围内时
+        return ERROR;
+    }
+    if(i<= L->length){//若插入元素位置不再表尾
+        //要将插入位置后元素向后移动一位
+        for(k=L->length-1;k>=i-1;k--){
+            L->data[k+1] = L->data[k];
+        }
+    }
+    L->data[i-1] = e;//将新元素插入
+    L->length++;
+    return OK;
+}
+```
+
 ## 五、线性表的链式存储结构
