@@ -220,3 +220,6 @@ Status ListDeleted(SqList *L,int i,ElemType *e){
 
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/single-link-list.png)
 
+对于线性表来说，总得有个头有个尾，链表也不例外。我们把链表中的第一个节点的存储位置叫做头指针，最后以客观节点指针为空(NULL)
+
+
