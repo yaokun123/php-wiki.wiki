@@ -217,3 +217,6 @@ Status ListDeleted(SqList *L,int i,ElemType *e){
 我们把存储数据元素信息的域称为数据域，把存储直接后继位置的域称为执指针域。指针域中存储的信息称为指针或链。这两部分信息组成数据元素称为存储映像，称为节点(Node)。
 
 因为此链表的每个节点中包含一个指针域，所以叫做单链表。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/single-link-list.png)
+
