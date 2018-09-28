@@ -321,4 +321,106 @@ s->next = p->next;
 如果先执行p->next = s 的话会先被覆盖为s的地址，那么s->next = p->next其实就等于s->next = s 了。
 
 所以这两句是无论如何不能弄反的，这点初学者一定要注意。
+
+单链表第i个数据插入节点的算法思路：
+
+> 1、声明一节点p指向链表头节点，初始化j从1开始；
+
+> 2、当j<1时，就遍历链表，让p的指针向后移动，不断指向下一节点，j累加1;
+
+> 3、若到链表末尾p为空，则说明第i个元素不存在；
+
+> 4、否则查找成功，在系统中生成一个空节点s；
+
+> 5、将数据元素e复制给s->data;
+
+> 6、单链表的插入刚才两个标准语句；
+
+> 7、返回成功。
+
+```
+//初始条件：链表L已经存在，1<=i<=ListLength(L)
+//操作结果：在L中第i个位置前插入新的数据元素e，L的长度加1
+
+Status ListInsert(LinkList *L,int i,ElemType e){
+    int j;
+    LinkList p,s;
+    
+    p = *L;
+    j = 1;
+
+    while(p && j<i){
+        p = p->next;
+        j++;
+    }
+
+    if(!p || j>i){
+        return ERROR;
+    }
+
+    s = (LinkList)malloc(sizeof(Node));
+    s->data = e;
+
+    s->next = p->next;
+    p->next = s;
+
+    return OK;
+}
+```
+
+### 单链表的删除
+假设元素a2的节点为q，要实现节点q删除单链表的操作，其实就是将它的前继节点的指针绕过指向后继节点即可。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/link-list-del.png)
+
+那我们要做的，实际上就是一步：
+```
+p->next = p->next->next;
+或
+q = p->next;
+p->next = q->next;
+```
+
+单链表的删除节点的算法思路：
+
+> 1、申明节点p指向链表第一个节点，初始化j = 1;
+
+> 2、当j<1时，就遍历链表，让P的指针向后移动，不断指向下一个节点，j累加1;
+
+> 3、若到链表末尾p为空，则说明第i个元素不存在；
+
+> 4、否则查找成功，将欲删除节点p->next赋值给q;
+
+> 5、单链表的删除标准语句p->next = q->next;
+
+> 6、将q节点中的数据赋值给e,作为返回；
+
+> 7、释放q节点。
+
+```
+Status ListDeleted(LinkList *L,int i,ElemType e){
+    int j;
+    LinkList p,q;
+    
+    p = *L;
+    j = 1;
+
+    while(p && j<i){
+        p = p->next;
+        j++;
+    }
+
+    if(!(p->next) || j>i){
+        return ERROR;
+    }
+
+    q = p->next;
+    p->next = q->next;
+    
+    *e = q->data;
+    free(q);
+
+    return OK;
+}
+```
 ## 六、
