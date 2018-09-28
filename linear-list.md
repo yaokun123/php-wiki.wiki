@@ -302,6 +302,8 @@ Status GetElem(LinkList L,int i,ElemType *e){
 
 ### 单链表的插入
 
+假设存储元素e的节点为s，要实现节点p、p->next和s之间逻辑关系
 
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/link-list-insert.png)
 
 ## 六、
