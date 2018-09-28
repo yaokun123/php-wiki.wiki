@@ -463,4 +463,46 @@ Status ListDeleted(LinkList *L,int i,ElemType e){
 简单来说，就是把新加进的元素放在表头后的第一个位置：
     先让新节点的next指向头节点之后
     然后让表头的next指向新节点
+
+```
+void CreateListTail(LinkList *L,int n){
+    LinkList p,r;
+    int i;
+
+    srand(time(0));//初始化随机数字
+
+    *L = (LinkList)malloc(sizeof(Node));
+    r = *L;
+
+    for(i=0;i<n;i++){
+        p = (LinkLIst)malloc(sizeof(Node));//生成新节点
+        p->data = rand()%100+1;
+        r->next = p;
+        r = p;//备注：初学者可能很难理解这句，重点解释。
+    }
+    r->next = NULL;
+}
+```
+
+### 尾插法建立单链表
+头插法建立链表虽然算法简单，但生成的链表中节点的次序和输入的顺序相反。
+```
+void CreateListHead(LinkList *L,int n){
+    LinkList p;
+    int i;
+
+    srand(time(0));//初始化随机数字
+
+    *L = (LinkList)malloc(sizeof(Node));
+    (*L)->next = NULL;
+
+    for(i=0;i<n;i++){
+        p = (LinkLIst)malloc(sizeof(Node));//生成新节点
+        p->data = rand()%100+1;
+        p->next = (*L)->next;
+        (*L)->next = p;
+    }
+}
+```
+
 ## 六、
