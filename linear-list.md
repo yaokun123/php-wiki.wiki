@@ -563,3 +563,74 @@ Status ClearList(LinkList *L){
 > 若线性表需要频繁查找，很少进行插入和删除操作时，宜采用顺序存储结构。
 
 > 若需要频繁插入和删除时，宜采用单链表结构。
+
+
+## 七、静态链表
+在讲解原理之前，先让大家直到这种用数组描述的链表叫做静态链表，这种描述方法叫做游标实现法。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/static-link-list.png)
+
+线性表的静态链表存储结构
+```
+#define MAXSIZE 1000
+typedef struct{
+    ElemType data;//数据
+    int cur;//游标
+}Component,StaticLinkList[MAXSIZE];
+```
+
+对静态链表进行初始化相当于初始化数组：
+```
+Status InitList(StaticLinkList space){
+    int i;
+    for(i=0;i<MAXSIZE-1;i++){
+        space[i].cur = i+1;
+    }
+ 
+    space[MAXSIZE-1].cur = 0;
+    return OK;
+}
+```
+
+我们对数组的第一个和最后一个元素做特俗处理，他们的data不存放数据。
+
+我们通常把未使用的数组元素称为备用链表。
+
+数组的第一个元素，即下标为0的那个元素的cur就存放备用链表的第一个节点的下标。
+
+数组的最后一个元素，即下标为MAXSIZE-1的cur则存放第一个有数值的元素的下标，相当于单链表中的头节点作用。
+
+### 静态链表的插入操作
+```
+首先是获得空闲分量的下标：
+int Malloc_SLL(StaticLinkList space){
+    int i = space[0].cur;
+    if(space[0].cur){
+        space[0].cur = space[i].cur;
+        //把它的下一个分量用来作为备用。
+    }
+    return i;
+}
+
+Status ListInsert(StaticLinkList L ,int i,ElemType e){
+    int j,k,l;
+
+    k = MAX_SIZE - 1;//数组的最后一个元素
+
+    if(i<1 || i>ListLength(L)+1){
+        return ERROR;
+    }
+
+    j = Malloc_SLL(L);
+    if(j){
+        L[j].data = e;
+        for(l=1;l<i-1;l++){
+            k = L[k].cur;
+        }
+        L[j].cur = L[k].cur;
+        L[k].cur = j;
+        return OK;
+    }
+    return ERROR;
+}
+```
