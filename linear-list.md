@@ -311,4 +311,12 @@ Status GetElem(LinkList L,int i,ElemType *e){
 s->next = p->next;
 p->next = s;
 ```
+
+那么我们考虑一下大部分初学者最容易搞坏脑子的问题：这两句代码的顺序可以可以交换过来？
+```
+p->next = s;
+s->next = p->next;
+```
+
+如果先执行p->next = s 的话会先被覆盖为s的地址，那么s->next = p->next其实就等于s->next = s 了。
 ## 六、
