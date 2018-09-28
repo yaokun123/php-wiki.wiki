@@ -307,4 +307,8 @@ Status GetElem(LinkList L,int i,ElemType *e){
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/link-list-insert.png)
 
 我们思考后发觉根本用不着惊动其他节点，只需要让s->next和p->next的指针做一点变化。
+```
+s->next = p->next;
+p->next = s;
+```
 ## 六、
