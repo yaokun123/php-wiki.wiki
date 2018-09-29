@@ -717,3 +717,215 @@ Status GetMidNode(LinkList L,ElemType *e){
     return OK;
 }
 ```
+
+## 八、循环链表
+
+对于单链表，由于每个节点只存储了向后的指针，到了尾部标识就停止了向后链的操作。也就是说，按照这样的方式，只能索引后继节点不能索引前驱节点。
+
+这会带来什么问题呢？
+
+例如不从头节点出发，就无法访问到全部节点。
+
+事实上要解决这个问题也并不麻烦，只需要将单链表中终端节点的指针由空指针改为指向头节点，问题就结了。
+
+将单链表中终端节点的指针端由空指针改为指向头节点，就使整个单链表形成一个环，这种头尾相接的单链表成为单循环链表，简称循环链表。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/loop-link-list.png)
+
+### 初始化循环链表
+```
+//链表存储结构定义
+typedef struct CLinkList{
+    int data;
+    struct ClinkList *next;
+}
+
+void ds_init(node **pNode){
+    int item;
+    node *temp;
+    node *target;
+
+    printf("输入节点的值，输入0完成初始化");
+
+    while(1){
+        scanf("%d",&item);
+        fflush(stdin);
+
+        if(item == 0){
+           return;
+        }
+
+        if((*pNode == NULL)){
+            //循环链表中只有一个节点
+            *pNode = (node*)malloc(sizeiof(struct ClinkList));
+            if(!(*pNode)){
+                exit(0);
+            }
+            (*pNode)->data = item;
+            (*pNode)->next = *pNode;
+        }else{
+            //找到next指向第一个节点的节点
+            for(target = (*pNode);target->next!=(*pNode);target = target->next){
+                
+            }
+            //生成一个新的节点
+            temp = (node *)malloc(sizeof(struct CLinkList));
+            if(!temp){
+                exit(0);
+            }
+
+            temp->data = item;
+            temp->next = *pNode;
+            target->next = temp;
+        }
+    }
+}
+```
+
+### 循环链表的插入
+```
+void ds_insert(node **pNode,int i){
+    node *temp;
+    node *target;
+    node *p;
+    int item;
+    int j;
+
+    printf("输入要插入节点的值：");
+    scanf("%d",&item);
+
+    if(i == 1){
+        //新插入的节点作为第一个节点
+        temp = (node *)malloc(sizeof(struct CLinkList));
+
+        if(!temp){
+            exit(0);
+        }
+        temp->data = item;
+
+        //寻找到最后一个节点
+        for(target = (*pNode);target->next != (*pNode);target = target->next){}
+        
+        temp->next = (*pNode);
+        target->next = temp;
+        *pNode = temp;
+    }else{
+        target = *pNode;
+
+        for(j = 1;j<(i-1);++j){
+            target = target->next;
+        }
+        
+        temp = (node *)malloc(sizeof(struct CLinkList));
+
+        if(!temp){
+            exit(0);
+        }
+
+        temp->data = item;
+        p = target->next;
+        target->next = temp;
+        temp->next = p;
+    }
+}
+```
+
+### 循环链表返回节点位置
+```
+int ds_search(node *pNode,int item){
+    node *8target;
+    int i;
+
+    for(target = pNode;target->data!=elem && target->next != pNode;++i){
+        target = target->next;
+    }
+
+    if(target->next == pNode){
+        return 0;
+    }else{
+        return i;
+    }
+}
+```
+
+### 循环链表的特点
+回顾一下，在单链表中，我们有了头节点时，我们可以用O(1)的时间访问第一个节点，但对于要访问最后一个节点，我们必须要挨个向下索引，所以需要O(n)的时间。
+
+如果用上今天我们学的循环链表的特点，用O(1)的时间就可以由链表指针访问到最后一个节点。
+
+不过我们需要改造一下现有的循环链表，我们不用头指针，而是用指向指端节点的尾指针来表示循环链表，此时查找开始节点和终端节点都很方便了。
+
+### 判断单链表中是否有环
+又环的定义是，链表的尾部节点指向了链表中的某个节点（不一定是第一个节点）。
+
+那么要判断单链表中是否有环，主要有一下两种方法。
+
+> 方法一：使用p、q两个指针，p总是向前走，但q每次都从头开始走，对于每个节点，看p走的步数是否和q一样。如图，当p从6走到3时候，用了6步，此时若q从head出发则只需要两部就到3，因为步数不等，出现矛盾，存在环。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/check-loop-link-list.png)
+
+> 方法二：使用p、q两个指针，p每次向前走一步，q每次向前走两步，若在某个时候p==q,则存在环。
+
+
+### 循环链表的应用-约瑟夫问题
+据说著名犹太历史学家Josephus有过以下的故事：
+
+> 在罗马人占领桥塔帕特后，39个犹太人与Josephus及它的朋友躲到一个洞中，39个犹太人决定宁愿死也不要被敌人抓到，于是决定了一个自杀方式，41个人，排成一个圆圈，由第一个人开始报数，没报数到第三个人就必须自杀，然后再由下一个重新报数，直到所有人都自杀身亡为止。然而Josephus和他的朋友并不想遵从，Josephus要他的朋友先假装遵从，它将朋友与自己安排在第16个与第31个位置，于是逃过了这场死亡游戏。
+
+问题：用循环链表模拟约瑟夫问题，把41个人自杀的顺序编号输出。
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct node{
+    int data;
+    struct node *next;
+}node;
+
+node *create(int n){
+    node *p = NULL;
+    node *head;
+    p = head;
+    node *s;
+    int i =1;
+    
+    if(0 != n){
+        while(i<=n){
+            s = (node *)malloc(sizeof(node));
+            s->data = i++;
+            p->next = s;
+            p = s;
+        }
+        s->next = head->next;
+    }
+    //free(head);
+    return s->next;
+}
+
+int main(){
+    int n = 41;
+    int m = 3;
+    int i;
+    node *p = create(n);
+    node *temp;
+    
+    m %= n;//m = 2
+    
+    while(p != p->next){
+        for(i = 1;i<m-1;i++){
+            p = p->next;
+        }
+        printf("%d->",p->next->data);
+        temp = p->next;
+        p->next = temp->next;
+        
+        free(temp);
+        p = p->next;
+    }
+    printf("%d\n",p->data);
+    return 0;
+}
+```
+
+## 九、
