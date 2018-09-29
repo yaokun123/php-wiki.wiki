@@ -928,4 +928,81 @@ int main(){
 }
 ```
 
+### 循环链表的应用-魔术师发牌问题
+> 问题描述：魔术师利用一副牌中的13张黑牌，预先将他们排好后叠放在一起，牌面朝下。对着观众说：“我不看牌，只数数就可以猜到每张牌是什么”
+
+```
+#include <stdio.h>
+#include <stdlib.h>
+
+#define CardNumber 13
+
+typedef struct node{
+    int data;
+    struct node *next;
+}sqlist,*linklist;
+
+linklist CreateLinkList(){
+    linklist head = NULL;
+    linklist s,r;
+    int i;
+    
+    r = head;
+    
+    for(i = 1;i<=CardNumber;i++){
+        s = (linklist)malloc(sizeof(sqlist));
+        s->data = 0;
+        
+        if(head == NULL){
+            head = s;
+        }else{
+            r->next = s;
+        }
+        r = s;
+    }
+    r->next = head;
+    return head;
+}
+
+//发牌顺序计算
+void Magician(linklist head){
+    linklist p;
+    int j;
+    int Countnumber =2;
+    
+    p = head;
+    p->data = 1;//第一张牌数1
+    
+    while(1){
+        for(j = 0;j<Countnumber;j++){
+            p = p->next;
+            if(p->data != 0){//该位置有牌的话，则下一个位置
+                //p->next;
+                j--;
+            }
+        }
+        if(p->data == 0){
+            p->data = Countnumber;
+            Countnumber++;
+            
+            if(Countnumber == 14){
+                break;
+            }
+        }
+    }
+}
+
+int main(){
+    linklist head;
+    head = CreateLinkList();
+    Magician(head);
+    
+    int i;
+    for(i = 0;i<13;i++){
+        printf("%d-->",head->data);
+        head = head->next;
+    }
+    return 0;
+}
+```
 ## 九、
