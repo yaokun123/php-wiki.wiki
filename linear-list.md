@@ -634,3 +634,32 @@ Status ListInsert(StaticLinkList L ,int i,ElemType e){
     return ERROR;
 }
 ```
+
+### 静态链表的删除操作
+
+```
+void Free_SSL(StaticLinkList space,int k){
+    space[k].cur = space[0].cur;
+    space[0].cur = k;
+}
+
+Status ListDeleted(StaticLinkList L ,int i){
+    int j,k;
+    
+    if(i<1 || j>ListLength(L)){
+        return ERROR;
+    }
+
+    k = MAX_SIZE-1;
+
+    for(j=1;j<=i-1;j++){
+        k = L[k].cur;
+    }
+
+    j - L[k].cur;
+    L[k].cur = L[j].cur;
+
+    Free_SLL(L,j);
+    return OK;
+}
+```
