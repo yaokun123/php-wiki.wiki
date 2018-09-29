@@ -1014,4 +1014,62 @@ int main(){
 2   3   1
 
 3   1   2
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef struct node{
+    int data;
+    struct node *next;
+}node;
+
+
+node * makeList(int n){
+    node *head = NULL;
+    node *temp;
+    node *s;
+    int i;
+    temp = head;
+    
+    for(i=1;i<=n;i++){
+        s = (node *)malloc(sizeof(node));
+        s->data = i;
+        
+        if(head == NULL){
+            head = s;
+        }else{
+            temp->next = s;
+        }
+        temp = s;
+    }
+    temp->next = head;
+    return head;
+}
+
+int main(){
+    int n,i,j,k;
+    printf("请输入方阵的大小：");
+    scanf("%d",&n);
+    node * head;
+    node * temp;
+    head = makeList(n);
+    temp = head;
+    for(i = 1;i<=n;i++){
+        for(j = 1;j<=n;j++){
+            printf("%d  ",temp->data);
+            temp = temp->next;
+        }
+        temp = head;
+        for(k=1;k<=i;k++){
+            temp = temp->next;
+        }
+        printf("\n");
+    }
+    
+    return 0;
+    
+}
+
+```
 ## 九、
