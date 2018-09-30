@@ -52,7 +52,6 @@ UTF（Unicode Transformation Format）。而我们最常用的UTF-8就是这些�
 
 **Python2中默认的字符编码是ASCII码**，也就是说Python在处理数据时，只要数据没有指定它的编码类型，Python默认将其当做ASCII码来进行处
 理。这个问题最直接的表现在当我们编写的python文件中包含有中文字符时，在运行时会提示出错。
-
 ```
 #!/usr/bin/python
 
@@ -62,4 +61,38 @@ print name;
 
 >File "test.py", line 1
 SyntaxError: Non-ASCII character '\xe5' in file test.py on line 1, but no encoding declared; see http://python.org/dev/peps/pep-0263/ for details
+
+这个问题出现的原因是：Python2会将整个python脚本中的内容当做ASCII码去处理，当脚本中出现了中文字符，比如这里的“小明”,我们知道ASCII码是
+不能够处理中文字符的，所以出现了这个错误。解决的办法是：在文件头部加入一行编码声明：
+```
+#!/usr/bin/python
+# -*- encoding:utf-8 -*-
+name = '小明';
+print name;
+```
+
+这样，Python在处理这个脚本时，会用UTF-8的编码去处理整个脚本，就能够正确的解析中文字符了。
+
+Python2中字符串有str和unicode两种类型。
+
+
+## 八、decode()与encode()方法
+
+decode()方法将其他编码字符转化为Unicode编码字符。 
+
+encode()方法将Unicode编码字符转化为其他编码字符。
+
+## 九、乱码问题
+
+所谓乱码本质上是系统编码与所提供字符的编码不一致导致的。
+
+当我们需要操作系统正确的输出一个字符时，除了要知道该字符的字符编码，也要知道自己系统所使用的字符编码。如果系统使用的是UTF-8编码，
+处理的却是gb2312的字符就会出现所谓“乱码”。
+
+Python2的对于字符编码的转换要以unicode作为“中间人”进行转化。
+
+知道自己系统的字符编码（Linux默认utf-8，Windows默认GB2312），对症下药。
+
+
+
 
