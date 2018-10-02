@@ -1072,4 +1072,29 @@ int main(){
 }
 
 ```
-## 九、
+## 九、双向链表
+
+### 双向链表节点结构
+```
+typedef struct DualNode{
+    ElemType data;
+    struct DualNode *prior;//前驱节点
+    struct DualNode *next;//后继节点
+}DualNode，*DualList;
+```
+
+既然单链表可以有循环链表，那么双向链表当然也可以有
+
+### 双向链表的插入
+
+插入操作其实并不复杂，不过顺序很重要，千万不能写反了。
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/double-link-list-insert.png)
+
+```
+s->next = p;
+s->prior = p->prior;
+p->prior->next = s;
+p->prior = s;
+```
+
+关键在于交换的过程中不要出现矛盾，例如第四步先被执行了，那么p->prior就会提前变为s,使得插入的工作出错。
