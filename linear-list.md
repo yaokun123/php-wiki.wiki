@@ -1098,3 +1098,19 @@ p->prior = s;
 ```
 
 关键在于交换的过程中不要出现矛盾，例如第四步先被执行了，那么p->prior就会提前变为s,使得插入的工作出错。
+
+### 双向链表的删除操作
+
+如果刚才的插入操作理解了，那么再来理解接下来的删除操作就容易多了。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/double-link-list-del.png)
+
+```
+p->prior->next = p->next;
+p->next->prior = p->proor;
+free(p);
+```
+
+最后总结一下，双向链表相对于单链表来说，是要更复杂一点，买个节点多了一个prior指针，对于插入和删除操作的顺序大家要格外小心。
+
+不过，双向链表可以有效提高算法的时间性能，说白了就是用空间来换取时间。
