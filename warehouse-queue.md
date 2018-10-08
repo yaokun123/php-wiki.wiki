@@ -220,4 +220,50 @@ int main(){
     return 0;
 }
 ```
-## 四、
+
+## 四、栈的链式存储结构
+栈的链式存储结构，简称栈链。（通常我们用的都是栈的顺序存储结构，链式存储我们作为一个知识点，大家知道就好！）
+
+```
+typedef struct StackNode{
+    ElemType data;//存放栈的数据
+    struct StackNode *next;
+}StackNode,*LinkStackPtr;
+
+typedef struct LinkStack{
+    LinkStackPrt top;//top指针
+    int count;//栈元素计数器
+}
+```
+
+### 进栈操作
+对于栈链的Push操作，假设元素值为e的新节点是s，top为栈顶指针，我们得到如代码
+```
+Status Push(LinkStack *s,ElemType e){
+    LinkStackPtr p = (LinkStackPtr) malloc(sizeof(StackNode));
+
+    p->data = e;
+    p->next = s->top;
+    s->top = p;
+    s->count++;
+    return OK;
+}
+```
+
+### 出栈操作
+至于链栈的出栈Pop操作，假设变量p用来存储要删除的栈顶节点，将栈顶指针下移一位，最后释放p即可
+```
+Status Pop(LinkStack *s,ElemType *e){
+    LinkStackPtr p;
+
+    if(StackEmpty(*s)){//判断是否为空栈
+        return ERROR;
+    }
+
+    *e = s->top->data;
+    p = s->top;
+    free(p);
+    s->count--;
+    return OK;
+}
+```
