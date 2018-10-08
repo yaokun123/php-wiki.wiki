@@ -26,12 +26,26 @@
 最开始栈中不含有任何数据，叫做空栈，此时栈顶就是栈底。然后数据从栈顶进入，栈顶栈低分离，整个栈的当前容量变大。数据出栈时从栈顶弹出，栈顶下移，整个栈的当前容量变小。
 
 ```
+typedef int ElemType;
 typedef struct{
     ElemType *base;
     ElemType *top;
     int stackSize;
 }sqStack;
 ```
+
+有些朋友提出疑问：怎么没有data元素存放数据？怎么会有两个ElemType元素？
+
+其实如果按照套路出牌，我们完全可以这样子声明
+```
+typedef int ElemType;
+type struct{
+    ElemType data[MAXSIZE];
+    int top;/用于标注栈顶的位置
+    int stackSize;
+}
+```
+
 
 这里定义了一个顺序存储的栈，它包含了三个元素：base、top、stackSize。其中base是指向栈低的指针变量，top是指向栈顶的指针变量，stackSize指示栈的当前可使用的最大容量。
 
@@ -87,4 +101,42 @@ Pop(sqStack *s,ElemType *e){
     *e = *--(s->top);
 }
 ```
+
+### 清空一个栈
+所谓清空一个栈，就是将栈中的元素全部作废，但栈本身物理空间并不发生改变（不是销毁）。
+
+因此我们只需要将s->top的内容赋值为s->base即可，这样s->base等于s->top，也就标明这个栈是空的了，这个原理跟高级格式化是单纯的清空文件列表而没有覆盖硬盘的原理是一样的。
+```
+ClearStack(sqStack *s){
+    s->top = s->base;
+}
+```
+
+### 销毁一个栈
+销毁一个栈与清空一个栈不同，销毁一个栈是要释放掉该栈所占用的物理内存空间，因此不要把销毁一个栈与清空一个栈这两种操作混淆。
+```
+DestoryStack(sqStack *s){
+    int i,len;
+    len = s->stackSize;
+    
+    for(i = 0;i<len;i++){
+        free(s->base);
+        s->base++;
+    }
+
+    s->base = s->top = NULL;
+    s->stackSize = 0;
+}
+``` 
+
+### 计算栈的当前容量
+计算栈的当前容量也就是计算栈中元素的个数，因此只要返回s.top-s.base即可。
+
+注意，栈的最大容量是指该栈占据内存空间的大小，其实是s.stackSize，它与栈的当前容量不是一个概念。
+```
+int StackLen(){
+    return (s.top - s.base);//初学者需要重点讲解
+}
+```
+
 ## 四、
