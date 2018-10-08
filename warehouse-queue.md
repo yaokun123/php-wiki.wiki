@@ -282,7 +282,7 @@ Status Pop(LinkStack *s,ElemType *e){
 
 ```
 typedef struct QNode{
-    ElemType *data;
+    ElemType data;
     struct QNode *next;
 }QNode,*QueuePrt;
 
@@ -290,4 +290,23 @@ typedef struct QNode{
 typedef struct{
     QueuePrt front,rear;//队头、尾指针
 }LinkQueue;
+```
+我们将队头指针指向链队的头节点，而队尾指针指向终端节点。（注：头节点不是必要的，但是为了方便操作，我们加上了）
+
+空队列时，front和rear都指向头节点。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/queue.png)
+
+### 创建一个队列
+创建一个队列要完成两个任务：一是在内存中创建一个头节点，二是将队列的头指针和尾指针都指向这个生成的头节点，因为此时是空队列。
+
+```
+initQueue(LinkQueue *q){
+    q->front = q->rear = (QueuePtr)malloc(sizeof(QNode));
+
+    if(!q->front){
+        exit(0);
+    }
+    q->front->next = NULL;
+}
 ```
