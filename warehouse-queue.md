@@ -267,3 +267,27 @@ Status Pop(LinkStack *s,ElemType *e){
     return OK;
 }
 ```
+
+## 五、队列
+队列(queue)是只允许在一端进行插入操作，而在另一端进行删除操作的线性表。
+
+与栈相反，队列是一种先进先出(First In First Out,FIFO)的线性表
+
+与栈相同的是，队列也是一种重要的线性结构，实现一个队列同样需要顺序表或链表作为基础。
+
+我们的输入缓冲区接受键盘的输入就是按队列的形式输入和输出的。
+
+### 队列的链式存储结构
+队列既可以用链表实现，也可以用顺序表实现。跟栈相反的是，栈一般我们用顺序表来实现，而队列我们常用链表来实现，简称为链队列。
+
+```
+typedef struct QNode{
+    ElemType *data;
+    struct QNode *next;
+}QNode,*QueuePrt;
+
+
+typedef struct{
+    QueuePrt front,rear;//队头、尾指针
+}LinkQueue;
+```
