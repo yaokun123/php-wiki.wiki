@@ -74,4 +74,17 @@ Push(sqStack *s,ElemType e){
     s->top++;
 }
 ```
+
+### 出栈操作
+出栈操作就是在栈顶取出数据，栈顶指针随之下移的操作。
+
+每当从栈内弹出一个数据，栈的当前容量就-1。
+```
+Pop(sqStack *s,ElemType *e){
+    if(s->top == s->base){//栈已空
+        return;
+    }
+    *e = *--(s->top);
+}
+```
 ## 四、
