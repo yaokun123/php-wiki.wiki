@@ -12,9 +12,66 @@
 
 栈是一种重要的线性结构，可以这样讲，栈是前面讲过的线性表的一种具体形式。
 
-栈这种**“后进先出”**的数据结构应用是非常广泛的。在生活中，例如我们的浏览器，每点击一次“后退”都是退回到最近的一次浏览网页。
+栈这种**后进先出**的数据结构应用是非常广泛的。在生活中，例如我们的浏览器，每点击一次“后退”都是退回到最近的一次浏览网页。
 例如我们的Word、Photoshop等的“撤销”功能也是如此。再例如我们C语言的函数，也是利用栈的基本原理实现的。
 
 ## 二、栈的插入和删除操作
 栈的插入操作(push)，叫做进栈，也称为压栈，入栈。类似子弹放入弹夹的动作。
 
+栈的删除操作(pop)，叫做出栈，也称为弹栈，如同弹夹中的子弹出夹。
+
+## 三、栈的顺序存储结构
+因为栈的本质是一个线性表，线性表有两种存储形式，那么栈也有分为栈的顺序存储结构和栈的链式存储结构。
+
+最开始栈中不含有任何数据，叫做空栈，此时栈顶就是栈底。然后数据从栈顶进入，栈顶栈低分离，整个栈的当前容量变大。数据出栈时从栈顶弹出，栈顶下移，整个栈的当前容量变小。
+
+```
+typedef struct{
+    ElemType *base;
+    ElemType *top;
+    int stackSize;
+}sqStack;
+```
+
+这里定义了一个顺序存储的栈，它包含了三个元素：base、top、stackSize。其中base是指向栈低的指针变量，top是指向栈顶的指针变量，stackSize指示栈的当前可使用的最大容量。
+
+### 创建一个栈
+```
+#define STACK_INIT_SIZE 100
+initStack(sqStack *s){
+    s->base = (ElemType *)malloc(STACK_INIT_SIZE*sizeof(ElemType));
+
+    if(!s->base){
+        exit(0);
+    }
+
+    s->top = s->base;//最开始，栈顶就是栈底
+    s->stackSize = STACK_INIT_SIZE;
+}
+```
+
+### 入栈操作
+入栈操作又叫做压栈操作，就是向栈中存放数据。
+
+入栈操作要在栈顶进行，每次向栈中压入一个数据，top指针就要+1，直到栈满为止。
+```
+#define SATCKINCREMENT 10
+
+Push(sqStack *s,ElemType e){
+    //如果栈满，追加空间
+    if(s->top - s->base >= s->stackSize){
+        s->base = (ElemType *)realloc(s->base,(s->stackSize + STACKINCREMENT) * sizeof(ElemType));
+        
+        if(!s->base){
+            exit(0);
+        }
+
+        s->top = s->base + s->stackSize;//设置栈顶
+        s->stackSize = s->stackSize + STACKINCREMENT;//设置栈的最大容量
+    }
+
+    *(s->top) = e;
+    s->top++;
+}
+```
+## 四、
