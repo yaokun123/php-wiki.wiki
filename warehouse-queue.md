@@ -310,3 +310,101 @@ initQueue(LinkQueue *q){
     q->front->next = NULL;
 }
 ```
+
+### 入队列操作
+```
+InsertQueue(LinkQueue *q,ElemType e){
+    QueuePtr p;
+    p = (QueuePtr)malloc(sizeof(QNode));
+    if(p == NULL){
+        exit(0);
+    }
+
+    p->data = e;
+    p->next = NULL;
+    q->rear->next = p;
+    q->rear = p;
+}
+```
+
+### 出对列操作
+出队列擦欧总是将队列中的第一个元素移除，队头指针不发生改变，改变头节点的next指针即可。
+
+如果元队列只有一个元素，那么我们就应该处理一下队尾指针。
+```
+DeletedQueue(LinkQueue *q,ElemType *e){
+    QueuePtr p;
+    if(q->front == q->rear){
+        return;
+    }
+
+    p = q->front->next;
+    *e = p->data;
+    q->front->next = p->next;
+
+    if(q->rear == p){
+        q->rear = q->front;
+    }
+    free(p);
+}
+```
+
+### 销毁一个队列
+由于链队列建立在内存的动态区，因此当一个队列不再有用时应当把它及时销毁掉，以免过多的占用内存空间。
+```
+DestroyQueue(LinkQueue *q){
+    while(q->front){
+        q->rear = q->front->next;
+        free(q->front);
+        q->front = q->rear;
+    }
+}
+```
+
+## 六、队列的顺序存储结构
+为什么说队列的实现上我们更愿意用链式存储结构来存储？
+
+我们先按照应有的思路来考虑下如何构造队列的顺序存储结构，然后发掘都遇到了什么麻烦。
+
+我们假设一个队列有n个元素，则顺序存储的队列需建立一个大于n的存储单元，并把队列的所有元素存储在数组的前n个单元，数组下标为0的一端则是队头
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/queue-sequence.png)
+
+入队列操作其实就是在队尾追加一个元素，不需要任何移动，时间复杂度为O(1)。出队列则不同，因为我们已经假设下标为0的位置是队头，因此每次出队列操作的所有元素都要向前移动。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/queue-out.png)
+
+可是我们研究数据结构和算法的一个根本目的就是要想方设法提高我们的程序的效率，按刚才的方式，出队列的时间复杂度是O(n)，效率大打折扣！
+
+### 循环队列
+```
+#define MAXSIZE 100
+typedef struct{
+    ElemType *base;//用于存放内存分配基地址
+    int front;
+    int rear;
+}
+```
+
+### 初始化一个循环队列
+```
+initQueue(cycleQueue *q){
+    q->base = (ElemType *)malloc(MAXSIZE*sizeof(ElemType));
+    if(!q->base){
+        exit(0);
+    }
+
+    q->front = q->rear = 0;
+}
+```
+
+### 循环队列入队
+```
+InsertQueue(cycleQueue *q,ElemType e){
+    if((q->rear+1)%MAXSIZE == q->front){
+        return;//队列已满
+    }
+    q->base[q->rear] = e;
+    q->rear = (q->rear+1) % MAXSIZE;
+}
+```
