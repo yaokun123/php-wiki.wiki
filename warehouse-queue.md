@@ -408,3 +408,15 @@ InsertQueue(cycleQueue *q,ElemType e){
     q->rear = (q->rear+1) % MAXSIZE;
 }
 ```
+
+### 循环队列出队列
+```
+DeletedQueue(cycleQueue *q,ElemType *e){
+    if(q->front == q->rear){
+        return;//队列为空
+    }
+
+    *e = q->base[q->front];
+    q->front = (1->front+1)%MAXSIZE;
+}
+```
