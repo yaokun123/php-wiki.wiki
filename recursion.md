@@ -113,7 +113,45 @@ void print(){
 接下来任然将mid所指向的元素与key进行比较，结果相等，查找成功，返回mid的指针值。
 
 ```
+#include<stdio.h>
+#include<stdlib.h>
 
+int searchMid(int arr[],int i,int low,int height,int mid){
+    if(low > height){
+        return -1;
+    }
+    
+    if(arr[mid] == i){
+        return mid;
+    }
+    if(arr[mid] > i){
+        height = mid - 1;
+        mid = (low+height)/2;
+        return searchMid(arr,i,low,height,mid);
+    }
+    if(arr[mid] < i){
+        low = mid +1;
+        mid = (low+height)/2;
+        return searchMid(arr,i,low,height,mid);
+    }
+    
+}
+
+int main(){
+    int arr[11] = {1,1,2,3,5,8,13,21,34,55,89};
+    int low = 0;
+    int height = sizeof(arr)/sizeof(arr[0])-1;
+    int mid  = (low+height)/2;
+    
+    int i;
+    printf("请输入需要查询的数字：");
+    scanf("%d",&i);
+    
+    int loc = searchMid(arr,i,low,height,mid);
+    
+    printf("%d",loc);
+    return 0;
+}
 ```
 
 
