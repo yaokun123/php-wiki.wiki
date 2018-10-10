@@ -189,6 +189,28 @@ int main(){
 
 > 最后将X上的62个盘子移动到Y上
 ```
+#include<stdio.h>
+
+//将n个盘子从x借助y移动到z
+void move(int n,char x,char y,char z){
+    if(1 == n){
+        printf("%c-->%c\n",x,z);
+    }else{
+        move(n-1,x,z,y);//将n-1个盘子从X借助Z移动到Y上
+        printf("%c-->%c\n",x,z);//将第n个盘子从X上移动到Z上
+        move(n-1,y,x,z);//将n-1个盘子从Y借助X移动到Z上
+    }
+}
+
+
+int main(){
+    int n;
+    printf("请输入汉诺塔的层数：");
+    scanf("%d",&n);
+    
+    move(n,'X','Y','Z');
+    return 0;
+}
 
 ```
 
