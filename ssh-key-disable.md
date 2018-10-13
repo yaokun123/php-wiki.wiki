@@ -12,6 +12,7 @@ ssh-keygen -t rsa -C 'jiqiang@xxx'​
 ```
 主要原因是在 gitlab 机器上 git 用户是有 shell 的：
 git:x:497:497::/var/opt/gitlab:/bin/sh​
+
 ssh -T : Disable pseudo-tty allocation.
 具体的解释，就不啰嗦了，stackoverflow 说的挺清楚的：
 
