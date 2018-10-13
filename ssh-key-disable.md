@@ -11,9 +11,11 @@ ssh-keygen -t rsa -C 'jiqiang@xxx'​
 执行 ssh -T git@gitlab.wm.com (注： git 是我 gitlab 服务用户，@后面的那个地址是我gitlab 的服务器域名)​
 ```
 主要原因是在 gitlab 机器上 git 用户是有 shell 的：
+
 git:x:497:497::/var/opt/gitlab:/bin/sh​
 
 ssh -T : Disable pseudo-tty allocation.
+
 具体的解释，就不啰嗦了，stackoverflow 说的挺清楚的：
 
 http://stackoverflow.com/questions/17900760/what-is-pseudo-tty-allocation-ssh-and-github​
