@@ -62,3 +62,15 @@ Don't know how to build task 'backup:restore' (see --tasks)
 
 启动服务
 [root@localhost ~]# gitlab-ctl start
+
+
+
+## 三、备份与还原过程中的权限问题
+更多：https://jianshu.com/p/683a39c7193e7
+```
+mkdir /var/opt/gitlab/backups
+
+chown git /var/opt/gitlab/backups
+
+chmod 700 /var/opt/gitlab/backups
+```
