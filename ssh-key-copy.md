@@ -66,7 +66,7 @@ Don't know how to build task 'backup:restore' (see --tasks)
 
 
 ## 三、备份与还原过程中的权限问题
-更多：https://jianshu.com/p/683a39c7193e7
+更多：https://jianshu.com/p/68a39c7193e7
 ```
 mkdir /var/opt/gitlab/backups
 
