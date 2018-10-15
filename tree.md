@@ -208,5 +208,11 @@ typedef struct BiTNode{
 * 第三种：后序遍历
 > 若树为空，则空操作返回，否则从左到右先叶子后节点的方式遍历访问左右子树，最后访问根节点。
 
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-after.png)
 
 * 第四种：层序遍历
+若树为空，则空操作返回，否则从树的第一层，也就是根节点开始访问，从上而下逐层遍历，在同一层中，按从左到右的顺序对节点逐个访问。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-ordered.png)
+
+## 六、二叉树的建立和遍历算法
