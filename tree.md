@@ -14,4 +14,57 @@
 
 > 度不为0的节点称为分支节点或非终端节点，除根节点外，分支节点也称为内部节点。
 
-## 三、
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-node.png)
+
+### 节点之间的关系
+节点的子树的根称为节点的孩子(Child)，相应的，该节点称为孩子的双亲(Parent)，同一双亲的孩子之间互称为兄弟(Sibling)。
+
+节点的祖先是从根到该节点所经分支上的所有节点。
+
+### 节点的层次
+节点的层次(level)从根开始起，根为第一层，根的孩子为第二层。
+
+其双亲在同一层的节点互为堂兄弟。
+
+树中节点的最大层次称为树的深度(depth)或高度。
+
+### 其他概念
+如果将树中节点的各子树看成从左至右是有次序的，不能互换的，则称该树为有序树，否则称为无序树。
+
+## 三、树的存储结构
+说到存储结构，就会想到我们前面章节讲过的顺序存储和链式存储两种基本结构。
+
+对于线性表来说，很直观就可以理解，但对于树这种一对多的结构，我们应该怎么办呢？
+
+要存储树，简单的顺序存储结构和链式存储结构是不能的。不过如果充分利用他们各自的特点，完全可以间接地来实现。
+
+这里要介绍三种不同的表示法：双亲表示法、孩子表示法、孩子兄弟表示法。
+
+### 双亲表示法
+双亲表示法，言外之意就是以双亲作为索引的关键词的一种存储方式。
+
+我们假设以一组连续空间存储树的节点，同时在每个节点中，附设一个指示其双亲节点在数组中位置的元素。
+
+也就是说，每个节点除了知道自己是谁之外，还知道他的双亲在哪。
+
+```
+//树的双亲表示节点结构定义
+
+#define MAX_TREE_SIZE 100
+
+typedef int ElemType;
+
+typedef struct PTNode{
+    ElemType data;//节点数据
+    int parent;//双亲位置
+}PTNode;
+
+typedef struct{
+    PTNode nodes[MAX_TREE_SIZE];
+    int r;//根的位置
+    int n;//节点数目·
+}PTree
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent.png)
+
