@@ -81,4 +81,84 @@ typedef struct{
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent-3.png)
 
 ### 孩子表示法
+我们这次换个角度来考虑，由于树中每个节点可能有多棵子树，可以考虑用多重链表来实现。
 
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-child.png)
+
+### 双亲孩子表示法
+那只找好孩子找不到双亲貌似还不够完善，那么我们合并上一讲的双亲孩子表示法：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent-child.png)
+
+parent_child.c
+```
+#define MAX_TREE_SIZE = 100
+typedef char ElemType;
+//孩子节点
+typedef struct CTNode{
+    int child;/孩子节点的下标
+    struct CTNode *next;//指向下一个孩子节点的指针
+} *ChildPtr;
+
+//表头结构
+typedef struct{
+    ElemType Data;//存放在树中的节点的数据
+    int parent;//存放双亲的下标
+    ChildPtr firstchild;//指向 第一个孩子的指针
+}CTBox;
+
+//树结构
+typedef struct{
+    CTBox node[MAX_TREE_SIZE];//节点数组
+    int r,n;
+};
+```
+
+## 四、二叉树
+因为二叉树使用范围最广，最具有代表意义，因此我们重点讨论二叉树。
+
+二叉树(Binery Tree)是n（n>=0）个节点的有限集合，该集合或者为空集（空二叉树），或者由一个根节点和两棵互不相交的、分别称为根节点的左子树和右子树的二叉树组成。
+
+### 二叉树的特点
+每个节点最多有两棵子树，所以二叉树中不存在度大于2的节点。（注意：不是都需要两棵子树，而是最多可以是两棵，没有子树或者有一棵子树也都是可以的。）
+
+左子树和右子树是由顺序的，次序不能颠倒。
+
+即使树中某节点只有一棵子树，也要区分它是左子树还是右子树，下面是完全不同的二叉树：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery.png)
+
+### 二叉树的五种基本形态
+* 空二叉树
+* 只有一个根节点
+* 根节点只有左子树
+* 根节点只有右子树
+* 根节点既有左子树又有右子树
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-2.png)
+
+### 特殊二叉树
+* 斜树
+要么往左斜，要么往右斜
+
+* 满二叉树
+在一棵二叉树中，如果所有分支节点都存在左子树和右子树，并且所有叶子都在同一层，这样的二叉树称为满二叉树。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-full.png)
+
+* 完全二叉树
+对一棵具有n个节点的二叉树按层序编号，如果编号为i(1<=i<=n)的节点与同样深度的满二叉树中编号为i的节点位置完全相同，则这棵二叉树称为完全二叉树。
+
+### 二叉树的性质
+> 在二叉树的第i层上至多有2^(i-1)个节点(i>=1)
+
+> 深度为k的二叉树至多有2^k-1个节点
+
+> 对任何一棵二叉树T，如果其终端节点数为n0，度为2的节点数为n2则n0 = n2+1
+
+> 具有n个节点的完全二叉树的深度为[log2 n]+1
+
+> 如果对一棵有n个节点的完全二叉树（其深度为[log2 n] +1）的节点按层序编号，对任一节点i(1<=i<=n)有以下性质：
+  
+### 二叉树的存储结构
+二叉树是一种特殊的树，由于他的特殊性，使得用顺序存储结构或链式存储结构都能简单实现
