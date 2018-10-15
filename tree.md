@@ -201,7 +201,12 @@ typedef struct BiTNode{
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-front.png)
 
 * 第二种：中序遍历
+> 若树为空，则空操作返回，否则从根节点开始（注意并不是先访问根节点），中序遍历根节点的左子树，然后是访问根节点，最后中序遍历右子树。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-mid.png)
 
 * 第三种：后序遍历
+> 若树为空，则空操作返回，否则从左到右先叶子后节点的方式遍历访问左右子树，最后访问根节点。
+
 
 * 第四种：层序遍历
