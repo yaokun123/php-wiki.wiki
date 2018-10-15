@@ -161,4 +161,29 @@ typedef struct{
 > 如果对一棵有n个节点的完全二叉树（其深度为[log2 n] +1）的节点按层序编号，对任一节点i(1<=i<=n)有以下性质：
   
 ### 二叉树的存储结构
-二叉树是一种特殊的树，由于他的特殊性，使得用顺序存储结构或链式存储结构都能简单实现
+二叉树是一种特殊的树，由于他的特殊性，使得用顺序存储结构或链式存储结构都能简单实现。
+
+二叉树的顺序存储结构就是用一维数组存储二叉树中的各个节点，并且节点的存储位置能体现节点之间的逻辑关系。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binry-order.png)
+
+这下看出完全二叉树的优越性了吧，由于他的严格定义，在数组直接能表现出逻辑。
+
+当然对于一般的二叉树，尽管层序编号不能反映逻辑关系，但是也可以按照完全二叉树编号方式修改一下，把不存在的节点用^代替即可。
+
+但是考虑到一种极端的情况，回顾一下斜树，如果是一个右斜树，那么会变成这样
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-order-2.png)
+
+既然顺序存储方式的适用性不强，那么我们就要考虑链式存储结构了。二叉树的存储按照国际惯例来说一般也是采用链式存储结构的。
+
+二叉树的每个节点最多有两个孩子，所以为它设计一个数据域和两个指针域是比较自然的想法，我们称这样的链表叫做二叉链表。
+
+```
+typedef struct BiTNode{
+    ElemType data;
+    struct BiTNode *lchild,*rchild;
+}BiTNode,*BiTTree;
+```
+
+## 五、二叉树的遍历
