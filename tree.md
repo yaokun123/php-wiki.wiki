@@ -68,3 +68,17 @@ typedef struct{
 
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent.png)
 
+这样的存储结构，我们可以根据某节点的parent指针找到他的双亲节点，所用的时间复杂度是O(1)，索引到parent的值为-1时，表示找到了树节点的根。
+
+可是，如果我们要知道某个节点的孩子是什么？那么需要遍历整个树结构。
+
+这真的麻烦，能不能改进以下呢？我们只需稍微改变以下结构即可：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent-2.png)
+
+那现在我们又比较关心他们兄弟之间的关系呢？
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-parent-3.png)
+
+### 孩子表示法
+
