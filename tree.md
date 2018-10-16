@@ -470,7 +470,7 @@ if(a<60){
 }else{
     printf("优秀");
 }
-``
+```
 
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-huffman.png)
 
