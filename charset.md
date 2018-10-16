@@ -80,8 +80,11 @@ Python2中字符串有str和unicode两种类型。
 
 decode()方法将其他编码字符转化为Unicode编码字符。 
 
+>str.decode('gbk');//将gbk编码转化为Unicode编码
+
 encode()方法将Unicode编码字符转化为其他编码字符。
 
+> str.encode('utf-8');//将Unicode编码转化为utf-8
 ## 九、乱码问题
 
 所谓乱码本质上是系统编码与所提供字符的编码不一致导致的。
