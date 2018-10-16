@@ -393,3 +393,26 @@ int main(){
     return 0;
 }
 ``` 
+
+## 八、树、森林及二叉树的相互转换
+在这一章节开始我们是从一棵普通的树开始介绍，在满足树的条件下可以是任意状态，一个节点可以有任意多个孩子，这样对树处理显得要复杂很多。
+
+所以我们研究除了一些条条框框的限定，如：二叉树，完全二叉树，满二叉树等。
+
+那么这时候你就会想，如果所有的树都像二叉树一样方便处理就好了。
+
+### 普通树转换为二叉树
+步骤如下：
+
+> 1、在树中所有的兄弟节点之间加一连线
+
+> 2、对每个节点，除了保留与其长子的连线外，去掉该节点与其他孩子的连线
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-2-binery.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-2-binery-2.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-2-binery-3.png)
+
+### 森林到二叉树的转换
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/moretree-2-binery.png)
