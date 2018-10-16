@@ -216,3 +216,8 @@ typedef struct BiTNode{
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-ordered.png)
 
 ## 六、二叉树的建立和遍历算法
+
+### 题目要求：建立二叉树并输出每个字符所在的层数。如图：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-build.png)
+
