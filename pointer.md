@@ -121,25 +121,15 @@ int main(){
 */
 
 int main(){
-    int a;
-    int *pa = &a;
-
-    printf("请输入一个整数:");
-    scanf("%d",&a);//
-    printf("a = %d\n",a);
-
-    printf("请重新输入一个整数:");
-    scanf("%d",pa);//
-    printf("a = %d\n",a);
-
-    char str[128];
-    printf("请输入域名：");
-    scanf("%s",str);//
-    printf("域名为：%s\n",str);
+    char str[128];//定义一个字符数组
+    printf("请输入域名：");//shuidi.cn
+    
+    scanf("%s",str);//数组名其实是数组第一个元素的地址，所以这里不用&符号
+    printf("域名为：%s\n",str);//shuidi.cn
     //这个例子说明：
     //1、数组名其实是数组第一个元素的地址
-    printf("str的地址是：%p\n",str);
-    printf("str第一个元素的地址是：%p\n",&str[0]);
+    printf("str的地址是：%p\n",str);//0x7ffee3bfe920（每次都不一样）
+    printf("str第一个元素的地址是：%p\n",&str[0]);/0x7ffee3bfe920（每次都不一样）
 
     return 0;
 }
