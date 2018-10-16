@@ -271,3 +271,26 @@ int main(){
     return 0;
 }
 ```
+
+## 七、线索二叉树
+为什么需要线索二叉树呢？
+
+我想正如程序员发觉单链表并不总能满足他们设计的程序某些要求的时候，发明了双向链表来弥补一样，线索二叉树也是在需求中被创造的！
+
+那普通二叉树到底有什么缺陷让我们发指呢？
+
+主要是浪费时间和空间，我们具体分析下如何个浪费法：
+
+> 数序题：请问以下有多少个"^"？总共浪费了多少字节？(32bit的机器)
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-space.png)
+
+> 由于一个指针占用四个字节，一共有10个空指针，一共浪费了40个字节
+
+脑筋急转弯：我们知道通过对二叉树的约定遍历方式，可以得到一个固定的遍历顺序，那么请问那种遍历方式可以节省"^"所浪费的空间？（利用"^"记录该节点的前驱后继）
+
+没错，中序遍历可以拯救地球
+
+上图经过中序遍历后结果是：**H** D **I** B **E** A **F** C **G**
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-clew.png)
