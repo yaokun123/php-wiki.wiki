@@ -293,4 +293,17 @@ int main(){
 
 上图经过中序遍历后结果是：**H** D **I** B **E** A **F** C **G**
 
+我们发现粗体的节点都是刚才的"^"造成浪费的节点，利用中序遍历刚好他们处于字符中间，可以很好的利用"^"来存储前驱和后继的指针。
+
+不过好事总是多磨的，我们是有主观意识所以就可以很容易想到哪些节点可以利用存放前驱后继。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-clew-2.png)
+
+上图经过中序遍历后的结果是：**F** D **G** B A C **E**
+
+B和C只有一个空闲的指针位置，如果是这样的话我们就面临一个问题：机器怎么识别到底存放指针还是线索？
+
+没错，它需要一丁点的提示，为此我们将已经定义好的结构进行“扩容”：
+
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-clew.png)
+
