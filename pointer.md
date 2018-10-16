@@ -85,24 +85,27 @@ int main(){
     int *pb = &f;
 
     //打印指针变量指向的值
-    printf("a = %c\n",*pa);
-    printf("f = %d\n",*pb);
+    printf("a = %c\n",*pa);//F
+    printf("f = %d\n",*pb);//123
 
     //修改指针变量指向的值
     *pa = 'C';
     *pb += 1;
 
     //打印修改后的指针变量指向的值
-    printf("now,a = %c\n",*pa);
-    printf("now,f = %d\n",*pb);
+    printf("now,a = %c\n",*pa);//C
+    printf("now,f = %d\n",*pb);//124
+    //打印修改后的变量的值
+    printf("now,a = %c\n",a);//C
+    printf("now,f = %d\n",f);//124
 
     //打印指针变量占用的内存空间
-    printf("sizeof pa = %d\n",sizeof(pa));
-    printf("sizeof pb = %d\n",sizeof(pb));
+    printf("sizeof pa = %d\n",sizeof(pa));//8
+    printf("sizeof pb = %d\n",sizeof(pb));//8
 
     //打印指针变量指向的地址
-    printf("the addr of a = %p\n",pa);
-    printf("the addr of f = %p\n",pb);
+    printf("the addr of a = %p\n",pa);//0x7ffee6cb19ab（每次都不一样）
+    printf("the addr of f = %p\n",pb);//0x7ffee6cb19a4（每次都不一样）
     return 0;
 }
 ```
