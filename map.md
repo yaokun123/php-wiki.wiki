@@ -52,3 +52,62 @@
 * 稀疏图和稠密图
 > 这里的稀疏图和稠密图是模糊概念，都是相对而言的，通常认为边或弧度小于n*logn（n是顶点的个数）的图称为稀疏图，反之称为稠密图。
 
+> 有些图的边或弧带有与他相关的数字，这种与图的边或弧相关的数叫做权(weight)，带权的图通常称为网(NetWork)。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-7.png)
+
+* 子图
+假设有两个图G1=(V1,E1)和G2=(V2,E2)，如果V2属于V1,E2属于E1,则称G2为G1的子图(Subgraph)。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-8.png)
+
+### 图的顶点与边之间的关系
+对于无向图G=(V,E)，如果边(V1,V2)属于E,则称顶点V1和V2互为邻接点(Adjacent)，即V1和V2相邻接。边(V1,V2)依附(incident)于顶点V1和V2，或者说边(V1,V2)与顶点V1和V2相关联。
+
+顶点V的度(Degree)是和V相关联的边的数目，记为TD(V)，如下图，顶点A与顶点B互为邻接点，边(A,B)依附于顶点A与B上，顶点A的度为3。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-9.png)
+
+对于有向图G=(V,E)，如果有<V1,V2>属于E,则称顶点V1邻接到顶点V2，顶点V2邻接自顶点V1。
+
+以顶点V为头的弧的数目称为V的入度(InDegree)，记为ID(V)，以V为尾的弧的数目称为V的出度(OutDegree)，记为OD(V)，因此顶点V的度TD(V) = ID(V)+OD(V)。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-10.png)
+
+如上图顶点A的入度为2，出度为1，所以顶点A的度为3。
+
+无向图G=(V,E)中从顶点V1到顶点V2的路径(Path)。下图用红线列举了从顶点B到顶点D的四种不同路径:
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-11.png)
+
+如果G是有向图，则路径也是有向的。
+
+下图用红线列举顶点B到顶点D的两种路径，二顶点A到顶点B就不存在路径啦：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-12.png)
+
+路径的长度是路径上的边或弧的数目。
+
+第一个顶点到最后一个顶点相同的路径称为回路或环(Cycle)。
+
+序列中顶点不重复出现的路径称为简单路径，除了第一个顶点和最后一个顶点之外，其余顶点不重复出现的回路，称为简单回路或简单环。
+
+下图左侧是简单环，右侧不是简单环：
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/map-13.png)
+
+在无向图G中，如果从顶点V1到顶点V2有路径，则称为V1和V2是连通的，如果对于途中任意两个顶端Vi和Vj都是连通的，则称G是连通图
+
+无向图中的极大连通子图称为连通分量。
+
+在有向图G中，如果对于每一对Vi到Vj都存在路径，则称G是强连通图。
+
+有向图中的极大强连通子图称为有向图的强连通分量。
+
+所谓的一个连通图的生成树是一个极小的连通子图，它含有图中全部的n个顶点，但只有足以构成一棵树的n-1条边。
+
+如果有一个有向图恰有一个顶点入度为0，其余顶点的入度均为1，则是一棵有向树。
+
+
+## 二、
+
