@@ -415,4 +415,38 @@ int main(){
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-2-binery-3.png)
 
 ### 森林到二叉树的转换
+> 1、先将森林中的每一棵树变为二叉树（方法同上）
+
+> 2、再将各二叉树的根节点视为兄弟从左至右连在一起。
+
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/moretree-2-binery.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/moretree-2-binery-2.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/moretree-2-binery-3.png)
+
+### 二叉树到树、森林的转换
+> 若节点x是其双亲的左孩子，则把x的的右孩子，右孩子的右孩子,...，都与y用线连起来。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/binery-2-tree.png)
+
+> 去掉所有双亲到右孩子之间的连线
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/biner-2-tree-2.png)
+
+### 树与森林的遍历
+树的遍历分为两种方式：一种是先根遍历，另一种是后根遍历。
+
+先根遍历：先访问树的根节点，然后再依次先根遍历根的每一棵子树。
+
+![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-foreach-first-root.png)
+
+后根遍历：先依次遍历每棵子树，然后再访问根节点。
+
+EFBGCHIJDA
+
+森林的遍历也分为前序遍历和后序遍历，其实就是按照树的先根遍历和后根遍历依次访问森林的每一个树。
+
+_我们惊人的发现：树、森林的前根（序）遍历和二叉树的前序遍历结果相同，树、森林的后根（序）遍历和二叉树的终须遍历结果相同_
+
+
