@@ -9,3 +9,58 @@ HTML5定义了一系列**新元素**，如新语义标签、智能表单、多�
 
 ## 二、语法规范
 随着Web技术的更新，HTML爷先后经历了HTML4.01、XHTML1.0、HTML5几个重要的版本，在版本的演变过程中新增或废除了一些属性，同时对语法规范也做了一些调整，为了能够保证浏览器可以兼容不同版本语法规范，我们可以使用<!DOCTYPE>指示浏览器应该如何处理我们的HTML。
+
+> html:4s+tab    html:4t+tab
+```
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <title>Document</title>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+>html:xt+tab     html:xs+tab
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <title>Document</title>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+> !+tab    html:5
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+HTML5在语法规范上也做了比较大的调整，去除了许多冗余，书写规则更加简洁、清晰。
+
+通过以上的比较我们可以总结得出HTML5在语法规范上的特点：
+
+> 1、更简洁
+
+> 2、更宽松
+
+但是我们在实际开发中应规范书写，不建议太随意！并且现在基本上所有网站都采用HTML5的语法规范。
+
+## 三、语义化
