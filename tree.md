@@ -221,3 +221,53 @@ typedef struct BiTNode{
 
 ![](https://github.com/yaokun123/images/blob/master/github/data-structure-algorithms/tree-binery-build.png)
 
+```
+#include<stdio.h>
+#include<stdlib.h>
+
+typedef char ElemType;
+
+typedef struct BiTNode{
+    ElemType data;
+    struct BiTNode *lchild,*rchild;
+}BiTNode,*BiTree;
+
+
+//创建一棵二叉树,约定用户遵照前序遍历的方式输入数据
+void createBiTree(BiTree *T){
+    char c;
+    scanf("%c",&c);
+    
+    if(' ' == c){//说明此子树不存在
+        *T = NULL;
+    }else{
+        *T = (BiTNode *)malloc(sizeof(BiTNode));
+        (*T)->data = c;
+        createBiTree(&(*T)->lchild);//左子树
+        createBiTree(&(*T)->rchild);//右子树
+    }
+}
+
+//访问二叉树节点的具体操作
+void visit(ElemType c,int level){
+    printf("%c位于第%d层\n",c,level);
+}
+//遍历二叉树
+void PreOrderTraverse(BiTree T,int level){
+    if(T){
+        visit(T->data,level);
+        PreOrderTraverse(T->lchild,level+1);
+        PreOrderTraverse(T->rchild,level+1);
+    }
+}
+
+int main(){
+    int level = 1;
+    BiTree T = NULL;
+    
+    createBiTree(&T);
+    
+    PreOrderTraverse(T,level);
+    return 0;
+}
+```
