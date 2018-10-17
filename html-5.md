@@ -72,7 +72,7 @@ HTML5在语法规范上也做了比较大的调整，去除了许多冗余，书
 
 HTML5则是通过增加**语义化标签**的形式来解决这个问题，例如<header></header>、<footer></footer>等，这样就可以保证其**具有通用性**。
 
-### 常用的语义化标签
+### 1.常用的语义化标签
 
 | 标签 | 语义 |
 | ------ | ------ | 
@@ -83,3 +83,39 @@ HTML5则是通过增加**语义化标签**的形式来解决这个问题，例�
 | \<article> | 文章 |
 | \<aside> | 侧边栏 |
 | progress | 进度条 |     
+
+本质上新语义标签与\<div>、\<span>没有区别，只是其**具有语义性**，使用时除了在HTML结构上需要注意外，其他和普通标签的使用无任何差别，可以理解成<div class='nav'>相当于<nav>。
+
+尽量避免全局使用header、footer、aside等语义标签。
+
+### 2.兼容性处理
+在不支持HTML5新标签的浏览器里，会将这些新的标签解析成**行内元素**(inline)对待，所以我们只需要将其转换成**块元素**(block)即可使用，但是在IE9版本以下，并不能正常解析这些新标签，但是可以识别通过document.createElement('tagName')创建的自定义标签，于是我们的解决方案就是将HTML5的新标签全部通过document.createElement('tagName')来创建一遍，这样IE低版本也能正常解析HTML5新标签了，但是在实际开发中我们更多采用的是通过检测IE浏览器的版本来加载第三方的一个JS库来解决兼容问题，这个库文件会帮自动通过document.createElement('tagName')创建所有HTML5的新标签。(html5shiv.min.js)
+```
+<!--[if lte IE 8]>
+    <script src='./js/html5shiv.min.js'></script>
+<![endif]-->
+```
+
+### 3.微数据
+微数据是在如span、div的标签内添加**属性**，让机器（如搜索引擎）识别其含义，某些特定类型的信息，例如评论、人物信息或事件都有相应的属性，用来描述其含义，可以理解成新语义标签的一种补充。(itemprop)
+
+## 四、表单
+### 1.输入类型
+| 类型 | 使用示例 | 含义 |
+| ------ | ------ | ------ |
+| email | \<input type="email"> | 输入邮箱格式 |
+| tel | \<input type="tel"> | 输入手机号码格式 |
+| url | \<input type="url"> | 输入url格式 |
+| number | \<input type="number"> | 输入数字格式 |
+| search | \<input type="search"> | 搜索框 |
+| range | \<input type="range"> | 自由拖动滑块 |
+| color | \<input type="color"> | 拾色器 |
+| time | <input type="time"> |  |
+| date | <input type="date"> |  |
+| datetime | <input type="datetime"> |  |
+| month | <input type="month"> |  |
+| week | <input type="week"> |  |
+
+部分类型是针对移动设备生效的，且具有一定的兼容性，在实际应用当中应选择性的使用。
+
+## 2.表单元素
