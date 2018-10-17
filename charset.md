@@ -104,7 +104,3 @@ encode()方法将Unicode编码字符转化为其他编码字符。
 Python2的对于字符编码的转换要以unicode作为“中间人”进行转化。
 
 知道自己系统的字符编码（Linux默认utf-8，Windows默认GB2312），对症下药。
-
-
-
-
