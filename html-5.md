@@ -76,10 +76,10 @@ HTML5则是通过增加**语义化标签**的形式来解决这个问题，例�
 
 | 标签 | 语义 |
 | ------ | ------ | 
-| <nav> | 导航 | 
-| <header> | 页眉 | 
-| <footer> | 页脚|
-| <section> | 区块 |
-| <article> | 文章 |
-| <aside> | 侧边栏 |
+| \<nav> | 导航 | 
+| \<header> | 页眉 | 
+| \<footer> | 页脚|
+| \<section> | 区块 |
+| \<article> | 文章 |
+| \<aside> | 侧边栏 |
 | progress | 进度条 |     
