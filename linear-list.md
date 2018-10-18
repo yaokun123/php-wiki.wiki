@@ -488,7 +488,9 @@ void CreateListHead(LinkList *L,int n){
 
 
 ### 尾插法建立单链表
-头插法建立链表虽然算法简单，但生成的链表中节点的次序和输入的顺序相反。```
+头插法建立链表虽然算法简单，但生成的链表中节点的次序和输入的顺序相反。
+
+```
 void CreateListTail(LinkList *L,int n){
     LinkList p,r;
     int i;
