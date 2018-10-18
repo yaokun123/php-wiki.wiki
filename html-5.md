@@ -119,3 +119,104 @@ HTML5则是通过增加**语义化标签**的形式来解决这个问题，例�
 部分类型是针对移动设备生效的，且具有一定的兼容性，在实际应用当中应选择性的使用。
 
 ## 2.表单元素
+
+| 类型 | 含义 |
+| ------ | ------ |
+| \<datalist> | 数据列表 |
+| \<keygen> | 生成加密字符串 |
+| \<output> | 输出结果 |
+| \<meter> | 度量器 |
+
+## 3.表单属性
+| 属性 | 用法 | 含义 |
+| ------ | ------ | ------ |
+| placeholder | \<input type="text" placeholder="请输入用户名"> | 占位符 |
+| autofocus | \<input type="text" autofocus> | 自动获得焦点 |
+| multiple | \<input type="file" multiple> | 多文件上传 |
+| autocomplete | \<input type="file" autocomplete> | 自动完成 |
+| form | \<input type="file" form="某表单ID"> |  |
+| novalidate | \<form novalidate></form> | 关闭验证 |
+| required | \<input type="text" required> | 必填项 |
+| pattern | \<input type="text" pattern="\d"> | 自定义验证 |
+
+## 五、多媒体
+在HTML5之前，在网页上播放视频/音频的通用方法是利用Flash来播放，但是大多情况下，并非所有用户的浏览器都安装了Flash插件，由此使得处理音频/视频播放变得非常复杂，并且移动设备的浏览器并不支持Flash插件。
+### 1.音频
+HTML5通过<audio>标签来解决音频播放的问题使用相当简单。
+
+```
+<audio src='../test.mp3'></audio>
+```
+
+并且可以通过附加属性可以更友好控制音频的播放，如
+> autoplay 自动播放
+
+> controls 是否显示默认播放控件
+
+> loop 循环播放
+
+由于版权等原因，不同浏览器可支持播放的格式是不一样的。
+
+多浏览器支持方案：
+```
+<audio controls>
+    <source src='../test.mp3'>
+    <source src='../test.wav'>
+    <source src='../test.ogg'>
+</audio>
+```
+
+### 2.视频
+HTML5通过<video>标签来解决视频播放的问题。
+
+```
+<video src="../test.mp4"></video>
+```
+
+同样，通过附加属性可以更友好的控制视频的播放
+
+> autoplay 自动播放
+
+> controls 是否显示默认播放控件
+
+> loop 循环播放
+
+> width 设置播放窗口的宽度
+
+> height 设置播放窗口的高度
+
+由于版权等原因，不同的浏览器可支持播放的格式是不一样的。
+
+多浏览器支持的方案
+
+```
+<video>
+    <source src='../test.mp4'>
+    <source src='../test.ogg'>
+</video>
+```
+
+## 六、DOM扩展
+
+### 1.获取元素
+* document.getElementByClassName('class')通过类名获取元素，以**类数组**形式存在。
+
+* document.querySelector('selector')通过CSS选择器获取元素，符合匹配条件的**第1个**元素。
+
+* document.querySelectorAll('selector')通过CSS选择器获取元素，以**类数组**形式存在。
+
+### 2.类名操作
+* Node.classList.add('class') 添加class
+
+* Node.classList.remove('class') 移除class
+
+* Node.classList.toggle('class') 切换class，有则移除，无则添加
+
+* Node.classLIst.contains('class') 检测是否存在class
+
+Node指一个有效的DOM节点，是一个通称。
+
+### 3.自定义属性
+在HTML5中我们可以自定义属性，其格式如下data-*=""，例如date-info="我是自定义属性"，通过Node.dataset['info']我们便可以获取到自定义的属性值。
+
+Node.dataset是以**对象**形式存在的，当我们为同一个DOM节点指定了多个自定义属性时，Node.dataset则存储了所有的自定义属性值。
