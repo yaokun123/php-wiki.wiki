@@ -11,34 +11,42 @@ F(n) = |1，当n = 1
        |F(n-1)+F(n-2)，当n>1
 ```
 
-### 迭代实现斐波那契数列
+### 1.迭代实现斐波那契数列
 ```
 #include<stdio.h>
-#include<stdlib.h>
-
-//迭代实现斐波那契数列
-
-
-//1 1 2 3 5 8 13 21 34 55 89 144 ......
 
 int main(){
-    int i;
-    int a[40];
-    
-    a[0] = 0;
-    a[1] = 1;
-    
-    printf("%d %d ",a[0],a[1]);
-    
-    for(i=2;i<40;i++){
-        a[i] = a[i-1] + a[i-2];
-        printf("%d ",a[i]);
+
+    int i,j,k;
+
+    printf("请输入斐波那契数列的层数:");
+    scanf("%d",&i);
+
+    int arr[i+1];
+    if(i<=0){
+        printf("层数不能小于等于0\n");
+        return 0;
     }
-    
+
+    arr[0] = 0;
+    arr[1] = 1;
+
+    if(i>1){
+        for(j=2;j<=i;j++){
+            arr[j] = arr[j-1]+arr[j-2];
+        }
+    }
+
+    for(k=1;k<=i;k++){
+        printf("%d ",arr[k]);
+    }
+    printf("\n");
+
     return 0;
 }
 ```
-### 递归实现斐波那契数列
+
+### 2.递归实现斐波那契数列
 ```
 #include<stdio.h>
 #include<stdlib.h>
