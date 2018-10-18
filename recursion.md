@@ -49,26 +49,19 @@ int main(){
 ### 2.递归实现斐波那契数列
 ```
 #include<stdio.h>
-#include<stdlib.h>
-
-//递归实现斐波那契数列
-
-
-//1 1 2 3 5 8 13 21 34 55 89 144 ......
-
 int fib(int i){
     return i<2 ? i : fib(i-1)+fib(i-2);
 }
 
-
 int main(){
     int i,j;
-    printf("请输入斐波那契数列的长度：");
+    printf("请输入斐波那契数列的长度:");
     scanf("%d",&i);
-    
+
     for(j=1;j<=i;j++){
         printf("%d ",fib(j));
     }
+    printf("\n");
     return 0;
 }
 ```
