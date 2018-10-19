@@ -168,44 +168,42 @@ int main(){
 ```
 
 ## 八、结构体数组
+* 第一种方法是在申明结构体的时候进行定义
+
 ```
-/**
- 第一种方法是在申明结构体的时候进行定义：
  struct 结构体名称{
  结构体成员;
  } 数组名[长度];
+```
  
- 
- 第二种方法是先申明一个结构体类型（比如上面Book），在用此类型定义一个结构体数组
+* 第二种方法是先申明一个结构体类型（比如上面Book），在用此类型定义一个结构体数组
+```
  struct 结构体名称{
     结构体成员;
  };
  struct 结构体名称 数组名[长度];
- */
+```
 
-
-/**
- 初始化结构体数组：
- struct Book{
- char title[128];
- char author[40];
- float price;
- unsigned int date;
- char publisher[40];
- };
+### 初始化结构体数组：
+```
+struct Book{
+    char title[128];
+    char author[40];
+    float price;
+    unsigned int date;
+    char publisher[40];
+};
  
- struct Book book[3] = {
+struct Book book[3] = {
     {"《零基础入门学习Python》","小甲鱼",49.5,20161111,"清华大学出版社"},
     {"《零基础入门学习Scratch》","不二如是",49.9,2017101,"清华大学出版社"},
     {"《带你学C带你飞》","小甲鱼",49.5,20171111,"清华大学出版社"}
- }
- */
+}
 ```
 
 ## 九、结构体指针
-```
 指向结构体变量的指针叫做结构体指针。
- 
+```
  struct Book *pt;
  pt = &book;
  
