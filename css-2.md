@@ -199,11 +199,36 @@ HTML标签一般分为块标签和行内标签两种类型，他们也称块元�
 ```
 子元素选择器只能选择作为某元素子元素的元素，其写法就是把父级标签写在前面，子集标签写在后面，中间用一个 > 进行连接，注意：符号左右两侧各保留一个空格。
 ```
+* 5、属性选择器
+```
+E[attr]//存在attr属性即可
+E[attr=val]//属性值完全等于val
+E[attr*=val]//属性值里包含val字符并且在“任意”位置
+E[attr^=attr]//属性值里包含val字符并且在“开始”位置
+E[attr^=attr]//属性值里包含val字符并且在“结束”位置
+```
+* 6、伪元素选择器(CSS3)
+```
+E::first-letter//文本的第一个单词或字
+E::first-line//文本第一行
+E::selection//可改变选中文本样式
+```
+## 八、CSS书写规范
+```
+【强制】选择器与{之间必须包含空格。
+【强制】属性名与之后的:之间不允许包含空格，:与属性值之间必须包含空格。
+【强制】当一个rule包含多个selector时，每个选择器声明必须独占一行。
+```
+## 九、背景(background)
+css可以添加背景颜色和背景图片，以及来进行图片设置
+* 1、background-color：背景颜色
+* 2、background-image：背景图片（可以设置问多背景，用逗号隔开）
+```
+background-repeat：是否平铺
+background-postion：背景位置
+background-attachment：背景固定还是滚动
+background:背景颜色 背景图片地址 背景平铺 背景滚动 背景位置
 
-
-
-
-
-
-
+background-size(css3)：通过background-size设置背景图片的尺寸，就像我们设置img尺寸一样，在移动web开发中做屏幕适配应用非常广泛。
+```
 
