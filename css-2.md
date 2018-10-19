@@ -124,6 +124,14 @@ color:rgba(r,g,b,a)  a是alpha透明的意思    取之范围0~1之间。
 以后我们可以给我们的文字添加阴影效果了Shadow影子
 属性值为：h-shadow、v-shadow、blur、color
 ```
+* 9、text-decoration：文本装饰
+```
+属性值：
+none：默认。定义标准的文本
+underline：定义文本下的一条线
+overline：定义文本上的一条线
+line-through：定义穿过文本下的一条线
+```
 ## 五、引入CSS样式表
 * 1、内部样式表
 ```
