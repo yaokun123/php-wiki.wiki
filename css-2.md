@@ -264,7 +264,28 @@ background-size(css3)：通过background-size设置背景图片的尺寸，就�
 CSS定义了一个!important命令，该命令被赋予最大的优先级。
 权重是可以叠加的（注意：数位之间没有进制，比如说0,0,0,5+0,0,0,5=0,0,0,10所以不存在10个div能赶上一个类选择器的情况）
 ```
-## 十一、
+## 十一、盒子模型
+* 1、盒子边框（boder）
+```
+语法：boder: boder-width || boder-style ||border-color
+
+border-style的属性值：
+none：没有边框即忽略所有边框的宽度(默认值)
+solid：单实现
+dashed：虚线
+dotted：点线
+double：双实线
+
+table{border-collapse:collapse}//collapse单词是合并的意思
+
+圆角边框(css3)
+从此以后，我们的世界不只有矩形。radius半径(距离)
+border-radius:左上角 右上角 右下角 左下角
+```
+* 2、盒子内边距
+```
+
+```
 
 
 
