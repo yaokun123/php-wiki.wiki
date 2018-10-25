@@ -758,3 +758,48 @@ transition:要过渡的属性 花费时间 运行曲线  何时开始
 | transition-duration | 定义过渡效果花费的时间。默认是0。单位是s |
 | transition-timing-function | 规定过渡效果的时间曲线。默认是"ease" |
 | transition-delay | 规定过渡效果何时开始。默认是0 |
+
+## 二十二、2D变形(CSS3)transform
+transform是CSS3中具有颠覆性的特征之一，可以实现元素的位移、旋转、倾斜、缩放，甚至支持矩阵方式，配合过渡和即将学习的东湖知识，可以取
+代大量之前只能靠flash才可以实现的效果。
+
+属性值如下：
+* 移动(translate)
+```
+translate(x,y);//水平方向和垂直方向同时移动
+translateX(x);//仅水平方向移动
+translateY(y);//仅垂直方向移动
+```
+* 缩放scale(x,y)
+可以对元素进行水平和垂直方向的缩放。
+```
+scale(x,y);//使元素水平方向和垂直方向同时缩放（也就是x轴和y轴同时缩放）
+scaleX(x);//元素仅水平方向缩放（x轴缩放）
+scaleY(y);//元素仅垂直方向缩放（y轴缩放）
+```
+scale()的取值默认的值为1，当设置为0.01到0.99之间的任何值，作用使一个元素缩小；而任何大于或等于1.01的值，作用是让元素放大。
+* 旋转rotate(deg)
+可以对元素进行旋转，正值为顺时针，负值为逆时针
+注意单位是deg度数
+```
+transform:rotate(90deg)
+```
+* transform0origin可以调整元素转换变形的原点
+```
+div{transform-origin:left top;transform:rotate(45deg);}//改变元素原点到左上角，然后进行顺时针旋转45度
+```
+如果是4个角，可以用left top这些，如果想要精确的位置，可以使用px像素。
+
+```
+div{transform-origin:10px 10px;transform:rotate(45deg);}//改变元素原点到x为10 y为10，然后进行顺时针旋转45度
+```
+
+
+
+
+
+
+
+
+
+
