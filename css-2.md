@@ -755,6 +755,6 @@ transition:要过渡的属性 花费时间 运行曲线  何时开始
 | ------ | ------ |
 | transition | 简写属性，用于在一个属性中设置四个过渡属性 |
 | transition-property | 规定应用过渡的css属性的名称 |
-| transition-duration | 定义过渡效果花费的时间。默认是0 |
+| transition-duration | 定义过渡效果花费的时间。默认是0。单位是s |
 | transition-timing-function | 规定过渡效果的时间曲线。默认是"ease" |
 | transition-delay | 规定过渡效果何时开始。默认是0 |
