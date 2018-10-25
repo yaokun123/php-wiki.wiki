@@ -748,5 +748,13 @@ selection.json重新上传，然后，选中自己想要新的图标，重新下
 语法格式：
 ```
 transition:要过渡的属性 花费时间 运行曲线  何时开始
+如果有多组属性变化，还是用逗号隔开。
 ```
 
+| 属性 | 描述 |
+| ------ | ------ |
+| transition | 简写属性，用于在一个属性中设置四个过渡属性 |
+| transition-property | 规定应用过渡的css属性的名称 |
+| transition-duration | 定义过渡效果花费的时间。默认是0 |
+| transition-timing-function | 规定过渡效果的时间曲线。默认是"ease" |
+| transition-delay | 规定过渡效果何时开始。默认是0 |
