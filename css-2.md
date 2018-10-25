@@ -793,6 +793,14 @@ div{transform-origin:left top;transform:rotate(45deg);}//改变元素原点到�
 ```
 div{transform-origin:10px 10px;transform:rotate(45deg);}//改变元素原点到x为10 y为10，然后进行顺时针旋转45度
 ```
+* 倾斜skew(deg,deg)
+```
+transform:skew(30deg,0deg);
+```
+该示例通过skew方法把元素水平方向上倾斜30度，垂直方向保持不变。
+可以使元素按一定的角度进行倾斜，可为负值，第二个参数不写默认为0。
+
+## 二十三、3D变形(CSS3)transform
 
 
 
