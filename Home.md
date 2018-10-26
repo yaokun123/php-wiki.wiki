@@ -2,6 +2,7 @@
 * [HTML](html)
 * [CSS](css)
 * [PhotoShop](photo-shop)
+* [Javascript](javascript)
 * [一些思考](think-of)
 * [Solr](solr)
 * [Es](elasticsearch)
