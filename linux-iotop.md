@@ -8,6 +8,8 @@ yum -y install iotop
 ```
 
 ## 二、命令
+> iotop -选项
+
 ```
 选项
        --version 显示版本号然后退出
