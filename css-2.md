@@ -33,9 +33,8 @@ p{font-family:"微软雅黑"}
 font属性用于对字体样式进行综合设置，其基本语法格式如下：
 选择器{font:font-style font-weight font-size/line-height font-family;}
 使用font属性时，必须按照上面语法格式中的顺序书写，不能更换顺序，各个属性以空格隔开。
-
-注意：其中不需要设置的属性可以省略（取默认值），但必须保留font-size和font-family属性，否则font属性将不起作业。
 ```
+注意：其中不需要设置的属性可以省略（取默认值），但必须保留font-size和font-family属性，否则font属性将不起作用。
 ## 三、选择器
 要想将CSS样式应用于特定的HTML元素，首先需要找到该目标元素。在CSS中，执行这一任务的样式规则部分被称为选择器。
 > 1、标签选择器
