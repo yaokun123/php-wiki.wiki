@@ -3,7 +3,7 @@
 * [CSS](css)
 * [PhotoShop](photo-shop)
 * [Javascript](javascript)
-* [Http](http)
+* [Http](http-new)
 * [一些思考](think-of)
 * [Solr](solr)
 * [Es](elasticsearch)
