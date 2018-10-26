@@ -245,7 +245,8 @@ background-postion：背景位置
 background-attachment：背景固定还是滚动
 background:背景颜色 背景图片地址 背景平铺 背景滚动 背景位置
 
-background-size(css3)：通过background-size设置背景图片的尺寸，就像我们设置img尺寸一样，在移动web开发中做屏幕适配应用非常广泛。
+background-size(css3)：通过background-size设置背景图片的尺寸，就像我们设置img尺寸一样
+在移动web开发中做屏幕适配应用非常广泛。
 ```
 ## 十、CSS三大特性
 层叠 继承 优先级 是我们学习CSS必须掌握的三个特性。
