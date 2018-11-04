@@ -84,3 +84,12 @@ java.sun.com
 2、通过javac命令对该java文件进行编译
 3、通过java命令对生成的class文件进行运行。
 ```
+示例：
+hello_word.java
+```
+class Demo{
+    public static void main(String[] args){
+        System.out.println("hello world!");
+    }   
+}
+```
