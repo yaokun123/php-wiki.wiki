@@ -37,7 +37,7 @@
 是为开发企业环境下的应用程序提供的一套解决方案。
 该技术体系中包含的技术如Servlet Jsp等，主要针对于Web应用程序的开发
 ```
-*2、J2SE(Java 2 Platform Standard Edition)标准版
+* 2、J2SE(Java 2 Platform Standard Edition)标准版
 ```
 是为开发普通桌面和商务应用程序提供的解决方案
 该技术体系是其他两者的基础，可以完成一些桌面应用程序的开发。
