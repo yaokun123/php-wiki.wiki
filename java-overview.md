@@ -53,6 +53,29 @@ JAVA5.0版本后更名为JAVAEE、JAVASE、JAVAME
 ## 四、java语言的特点
 * 1、跨平台性
 ```
-因为有了JVM，所以同一个java程序在三个不同的操作系统中(win/linux/mac)都可以执行。这样就实现了java程序的跨平台性
-也称java具有良好的可移植性。
+因为有了JVM，所以同一个java程序在三个不同的操作系统中(win/linux/mac)都可以执行。
+这样就实现了java程序的跨平台性也称java具有良好的可移植性。
 ```
+
+## 五、java语言环境的搭建
+* 1、明确什么是JRE、JDK
+```
+JRE(java Runtime Environment运行环境)
+包括Java虚拟机(Java Virtual Machine)和Java程序所需的核心类库等
+如果想要运行一个开发好的java程序，计算机中只需要安装JRE即可。
+
+JDK(Java Developement Kit开发工具包)
+JDK是提供给开发人员使用的，其中包含了Java的开发工具(编译工具:javac.exe；打包工具:jar.exe)，也包括了JRE。
+所以安装了JDK之后就不需要单独安装JRE了。
+```
+简单而言就是使用JDK开发完成的java程序，交给JRE去运行。
+
+* 2、下载、安装JDK
+```
+官方网址：
+www.oracle.com
+java.sun.com
+```
+
+* 3、配置环境变量
+## 六、
