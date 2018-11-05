@@ -1,6 +1,8 @@
 ## Java语言基础
 
 ## 一、关键字
+关键字都是小写
+例如：class、static、public、void
 
 ## 二、标识符
 
