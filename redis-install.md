@@ -49,6 +49,14 @@ redis-server /usr/local/etc/redis.conf
 # include /path/to/other.conf
 #有一个标准的模板，适用于所有Redis服务器，但也需要为每个服务器定制一些设置。可以包含配置文件
 
+################################## MODULES #####################################
+
+# Load modules at startup. If the server is not able to load modules
+# it will abort. It is possible to use multiple loadmodule directives.
+#
+# loadmodule /path/to/my_module.so
+# loadmodule /path/to/other_module.so
+
 protected-mode yes    #保护模式，只允许本机连接
 
 bind 127.0.0.1 ::1    #绑定的主机地址,你可以绑定单一接口，如果没有绑定，所有接口都会监听到来的连接
