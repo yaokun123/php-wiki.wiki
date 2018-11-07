@@ -211,23 +211,78 @@ databases 16    #设置数据库的数量
 always-show-logo yes
 
 ################################ SNAPSHOTTING  ################################
+#
+# Save the DB on disk:
+#
+#   save <seconds> <changes>
+#
+#   Will save the DB if both the given number of seconds and the given
+#   number of write operations against the DB occurred.
+#
+#   In the example below the behaviour will be to save:
+#   after 900 sec (15 min) if at least 1 key changed
+#   after 300 sec (5 min) if at least 10 keys changed
+#   after 60 sec if at least 10000 keys changed
+#
+#   Note: you can disable saving completely by commenting out all "save" lines.
+#
+#   It is also possible to remove all the previously configured save
+#   points by adding a save directive with a single empty string argument
+#   like in the following example:
+#
+#   save ""
+
 save 900 1    #900秒（15分钟）内有1个更改
 save 300 10    #300秒（5分钟）内有10个更改
 save 60 10000    #60秒内有10000个更改
 #指定在多长时间内，有多少次更新操作，就将数据同步到数据文件，可以多个条件配合
 #满足以上条件将会同步数据:
 
+# By default Redis will stop accepting writes if RDB snapshots are enabled
+# (at least one save point) and the latest background save failed.
+# This will make the user aware (in a hard way) that data is not persisting
+# on disk properly, otherwise chances are that no one will notice and some
+# disaster will happen.
+#
+# If the background saving process will start working again Redis will
+# automatically allow writes again.
+#
+# However if you have setup your proper monitoring of the Redis server
+# and persistence, you may want to disable this feature so that Redis will
+# continue to work as usual even if there are problems with disk,
+# permissions, and so forth.
 stop-writes-on-bgsave-error yes
 
+# Compress string objects using LZF when dump .rdb databases?
+# For default that's set to 'yes' as it's almost always a win.
+# If you want to save some CPU in the saving child set it to 'no' but
+# the dataset will likely be bigger if you have compressible values or keys.
 rdbcompression yes    #指定存储至本地数据库时是否压缩数据，默认为yes，Redis采用LZF压缩，
                       #如果为了节省CPU时间，可以关闭该选项，但会导致数据库文件变的巨大
-rdbchecksum yes    #
 
+# Since version 5 of RDB a CRC64 checksum is placed at the end of the file.
+# This makes the format more resistant to corruption but there is a performance
+# hit to pay (around 10%) when saving and loading RDB files, so you can disable it
+# for maximum performances.
+#
+# RDB files created with checksum disabled have a checksum of zero that will
+# tell the loading code to skip the check.
+rdbchecksum yes
+
+# The filename where to dump the DB
 dbfilename dump.rdb    #指定本地数据库文件名，默认值为dump.rdb
+
+# The working directory.
+#
+# The DB will be written inside this directory, with the filename specified
+# above using the 'dbfilename' configuration directive.
+#
+# The Append Only File will also be created inside this directory.
+#
+# Note that you must specify a directory here, not a file name.
+# dir ./
 dir /usr/local/var/db/redis/    #指定本地数据库存放目录，文件名由上一个dbfilename配置项指定
                                 #注意，这里只能指定一个目录，不能指定文件名
-
-
 
 ################################# REPLICATION #################################
 主从复制。使用slaveof从 Redis服务器复制一个Redis实例。注意，该配置仅限于当前slave有效
@@ -259,10 +314,6 @@ slave-priority 100
 
 # min-slaves-to-write 3
 # min-slaves-max-lag 10
-
-
-
-
 
 ################################## SECURITY ###################################
 设置Redis连接密码，如果配置了连接密码，客户端在连接Redis时需要通过auth <password>命令提供密码，默认关闭
@@ -377,5 +428,4 @@ client-output-buffer-limit pubsub 32mb 8mb 60
 # proto-max-bulk-len 512mb
 hz 10
 aof-rewrite-incremental-fsync yes
-
 ```
