@@ -85,7 +85,21 @@ System.out.println(b);
 byte b = 4;
 byte b1 = 3;
 byte b2 = 4;
-b = b1+b2;//由于此时b1与b2都是变量，所以编译器不能确定其值得范围，会报错的
+b = b1+b2;//由于此时b1与b2都是变量，所以编译器不能确定其值得范围，会报错的，将类型改为int就可以了。
+System.out.println(b);
+
+改正：
+int b = 4;
+int b1 = 3;
+int b2 = 4;
+b = b1+b2;//虽然b1与b2都是变量，但是整数的运算范围在int范围内就可以
+System.out.println(b);
+
+那么问题来了，如果b1和b2足够大，导致相加之后的值范围超过int的范围怎么办？
+int b = 4;
+int b1 = Integer.MAX_VALUE;//int范围的最大值
+int b2 = 4;
+b = b1+b2;//此时的值已经超过了int的最大范围，会丢失精度变成负数
 System.out.println(b);
 ```
 ## 五、运算符
