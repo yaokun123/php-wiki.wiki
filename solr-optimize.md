@@ -23,7 +23,9 @@ optimize操作会创建一个全新的的索引结构，所以，你需要预备
 ```
 The <optimize> operation requests Solr to merge internal data structures in order to improve search
 performance. For a large index, optimization will take some time to complete, but by merging many small
-segment files into a larger one, search performance will improve. If you are using Solr’s replication mechanism to distribute searches across many systems, be aware that after an optimize, a complete index will need to be transferred. In contrast, post-commit transfers are usually much smaller.
+segment files into a larger one, search performance will improve. If you are using Solr’s replication mechanism 
+to distribute searches across many systems, be aware that after an optimize, a complete index will need to be 
+transferred. In contrast, post-commit transfers are usually much smaller.
 --------------------- 
 optimize操作是合并内部的数据结构来提供搜索性能。对于大型的索引，optimize耗时较多，
 但是通过合并一些索引结构，到一个大的，那么索引性能会得到提高，需要注意的是一个完整的索引需要传送，
@@ -35,3 +37,9 @@ optimize操作是合并内部的数据结构来提供搜索性能。对于大型
 ![](https://github.com/yaokun123/images/blob/master/github/solr/solr-optimize.png)
 
 此外，他解释一些运行参数：
+
+| Optional Attribute | Description |
+| ------ | ------ |
+| waitSearch | Default is true. Blocks until a new searcher is opened and registered as the main query searcher, making the changes visible |
+| expungeDeleteds | (commit only)Default is false. Merges segments that have more than 10% deleted docs,expunging them in the process.|
+| maxSegments | (optimize only)Default is 1. Merges the segments down to no more than this number of segments |
