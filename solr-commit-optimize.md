@@ -91,16 +91,21 @@ autoSoftCommit功能。
 ```
 
 ## 在URL中使用commit参数
-下面的URL使用了commit操作使得测试文档被插入后可以立即生效： 
+下面的URL使用了commit操作使得测试文档被插入后可以立即生效：
+``` 
 http://localhost:8983/solr/core0/update?stream.body=<add><doc> 
 <field name="id">testdoc</field></doc></add>&commit=true
+```
 
 接下来，你可能会用到下面这个URL： 
+```
 http://localhost:8983/solr/core0/update?stream.body=<optimize/>
+```
 
 还可以添加更多的参数，比如优化为10个片段，不需要等待操作结束：
-
+```
 http://localhost:8983/solr/core0/update?optimize=true&maxSegments=10&waitFlush=false
+```
 
 ## 改变默认的commitWithin行为
 参数commitWithin会使文档在一个确定的时间段内commit，因此常常用于NRT检索。但是，对于master/slave 环境，可能会导致新的文档不能复制到slave中（因为只有commit操作才会触发复制机制，softcommit不会使 replicate生效）。如果你需要这样的做，那就只能使用hard commit了，例如：
