@@ -26,7 +26,7 @@ solr的日志配置可以在 ../server/resources/log4j.properties中修改：
       <!-- org.apache.log4j.WriterAppender(将日志信息以流格式发送到任意指定的地方)   -->
   <!-- ========================================================================== -->
 
-## 四、solr示例日志配置
+## 四、solr日志配置详细示例
 ```
 log4j.properties 文件：
 # priority  :debug<info<warn<error
@@ -96,4 +96,44 @@ log4j.appender.file.layout=org.apache.log4j.PatternLayout
 log4j.appender.file.layout.ConversionPattern=%m%n
 #设置输出日志文件编码（可以控制乱码情况）
 log4j.appender.file.encoding=UTF-8
+```
+
+## 六、生产环境配置示例
+```
+#  Logging level
+solr.log=../logs/
+
+#  Logging level
+log4j.appender.root.encoding=utf-8
+log4j.rootLogger=INFO, root
+log4j.category.root= INFO, root
+log4j.additivity.root=true
+log4j.appender.root=org.apache.log4j.RollingFileAppender
+log4j.appender.root.File=${solr.log}/solr.log
+log4j.appender.root.RollingPolicy=org.apache.log4j.rolling.TimeBasedRollingPolicy
+log4j.appender.root.layout=org.apache.log4j.PatternLayout
+log4j.appender.root.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss,SSS} [%t] %-5p %c{1}:%L - %m%n
+
+#log4j.rootLogger=INFO, file, CONSOLE
+
+#log4j.appender.CONSOLE=org.apache.log4j.ConsoleAppender
+
+#log4j.appender.CONSOLE.layout=org.apache.log4j.PatternLayout
+#log4j.appender.CONSOLE.layout.ConversionPattern=%-4r [%t] %-5p %c %x \u2013 %m%n
+
+##- size rotation with log cleanup.
+#log4j.appender.file=org.apache.log4j.RollingFileAppender
+#log4j.appender.file.MaxFileSize=4MB
+#log4j.appender.file.MaxBackupIndex=9
+
+##- File to log to and log format
+#log4j.appender.file.File=${solr.log}/solr.log
+#log4j.appender.file.layout=org.apache.log4j.PatternLayout
+#log4j.appender.file.layout.ConversionPattern=%-5p - %d{yyyy-MM-dd HH:mm:ss.SSS}; %C; %m\n
+
+log4j.logger.org.apache.zookeeper=WARN
+log4j.logger.org.apache.hadoop=WARN
+
+# set to INFO to enable infostream log messages
+log4j.logger.org.apache.solr.update.LoggingInfoStream=OFF
 ```
