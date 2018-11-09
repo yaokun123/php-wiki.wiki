@@ -45,4 +45,4 @@ optimize操作是合并内部的数据结构来提供搜索性能。对于大型
 | maxSegments | (optimize only)Default is 1. Merges the segments down to no more than this number of segments |
 
 example：
-http://solr5.test.pingansec.com/solr/db/update?optimize=true&waitFlush=true&wt=json&_=1541554644867&maxSegments=8&expungeDeleteds=true
+http://solr5.test.pingansec.com/solr/db/update?optimize=true&waitFlush=true&wt=json&_=1541554644867&maxSegments=8&expungeDeletes=true
