@@ -1,9 +1,11 @@
 # solr的日志管理
 
+## 一、solr日志配置文件的位置
 solr的日志配置可以在 ../server/resources/log4j.properties中修改：
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/solr-log.png)
 
+## 二、自定义输出格式说明
 <!-- ========================== 自定义输出格式说明================================ -->
       <!-- %p 输出优先级，即DEBUG，INFO，WARN，ERROR，FATAL -->
       <!-- %r 输出自应用启动到输出该log信息耗费的毫秒数  -->
@@ -14,10 +16,7 @@ solr的日志配置可以在 ../server/resources/log4j.properties中修改：
       <!-- %l 输出日志事件的发生位置，包括类目名、发生的线程，以及在代码中的行数。举例：Testlo4.main(TestLog4.java:10)  -->
       <!-- ========================================================================== -->
 
-
-***
-
-
+## 三、输出方式说明
 <!-- ========================== 输出方式说明================================ -->
       <!-- Log4j提供的appender有以下几种:  -->
       <!-- org.apache.log4j.ConsoleAppender(控制台),  -->
@@ -27,7 +26,7 @@ solr的日志配置可以在 ../server/resources/log4j.properties中修改：
       <!-- org.apache.log4j.WriterAppender(将日志信息以流格式发送到任意指定的地方)   -->
   <!-- ========================================================================== -->
 
-
+## 四、solr示例日志配置
 ```
 log4j.properties 文件：
 # priority  :debug<info<warn<error
@@ -76,8 +75,8 @@ log4j.appender.error.layout = org.apache.log4j.PatternLayout
 log4j.appender.error.layout.ConversionPattern = %d{yyyy-MM-dd HH:mm:ss a} [Thread: %t][ Class:%c >> Method: %l ]%n%p:%m%n
 ```
 
-
--------------------------------------------------------------------------------------------------
+## 五、关于solr日志配置的编码问题说明
+```
 log4j日志文件中文乱码处理方法
 #定义DEBUG优先级，R为日志输出目的的
 log4j.rootLogger=debug,file
@@ -97,3 +96,4 @@ log4j.appender.file.layout=org.apache.log4j.PatternLayout
 log4j.appender.file.layout.ConversionPattern=%m%n
 #设置输出日志文件编码（可以控制乱码情况）
 log4j.appender.file.encoding=UTF-8
+```
