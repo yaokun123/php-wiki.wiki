@@ -41,7 +41,7 @@ optimize操作是合并内部的数据结构来提供搜索性能。对于大型
 | Optional Attribute | Description |
 | ------ | ------ |
 | waitSearch | Default is true. Blocks until a new searcher is opened and registered as the main query searcher, making the changes visible |
-| expungeDeleteds | (commit only)Default is false. Merges segments that have more than 10% deleted docs,expunging them in the process.|
+| expungeDeletes | (commit only)Default is false. Merges segments that have more than 10% deleted docs,expunging them in the process.|
 | maxSegments | (optimize only)Default is 1. Merges the segments down to no more than this number of segments |
 
 example：
