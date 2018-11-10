@@ -389,5 +389,69 @@ System.out.println(arr);
 ```
 
 * 4、数组常见操作
+对数组操作最基本的动作就是存和取
+
+核心思想：就是对角标的操作
+```
+1、获取数组的长度：数组的属性arr.length
+2、获取最值（最大值，最小值）
+public static int getMax(int[] arr){
+    int maxElement = arr[0];
+    for(int x = 1;x<arr.length;x++){
+        if(arr[x]>maxElement ){
+            maxElement  = arr[x];
+        }
+    }
+    return maxElement;
+}
+3、排序（选择排序，冒泡排序，插入排序）
+选择排序：
+public static void selectSort(int[] arr){
+    for(int x = 0;x<arr.length-1;x++){
+        for(int y = x+1;y<arr.length;y++){
+            if(arr[x]>arr[y]){
+                int temp = arr[x];
+                arr[x] = arr[y];
+                arr[y] = temp;
+            }
+        }
+    }
+}
+冒泡排序：
+public static void bubbleSort(int[] arr){
+    for(int x = 0;x<arr.length-1;x++){
+        for(int y = 0;y<arr.length-1-x;y++){
+            if(arr[y]>arr[y+1]){
+                int temp = arr[y];
+                arr[y] = arr[y+1];
+                arr[y+1] = temp;
+            }
+        }
+    }
+}
+4、折半查找（二分查找）
+public static int halfSearch(int[] arr,int key){
+    int max,min,mid;
+    min = 0;
+    max = arr.length-1;
+    mid = (max+min)/2;
+
+    while(arr[mid]!=key){
+        if(key>arr[mid]){
+            min = mid + 1;
+        }else if(key < arr[mid]){
+            max = mid -1;
+        }
+
+        if(max <min){
+            return -1;
+        }
+    }
+    return mid;
+}
+```
+![](https://github.com/yaokun123/images/blob/master/github/java/java-select-sort.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/java/java-bubble-sort.png)
 
 * 5、数组中的数组
