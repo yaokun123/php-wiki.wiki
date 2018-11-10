@@ -331,5 +331,6 @@ int add(int a,int b,int c){return a+b+c;}
 //返回两个小数的和
 double add(double a,double b){return a+b;}
 ```
+> 注意：如果参数个数，参数类型，函数名都一样的话，编译直接报错
 
 ## 八、数组
