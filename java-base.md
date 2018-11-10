@@ -211,6 +211,18 @@ if(条件表达式){
 }
 ```
 
+局部代码块
+```
+public static void main(String[] args){
+    
+    {//这就是局部代码块
+         int m = 89;//在局部代码块中定义的变量，作用于是局部的
+         System.out.println("hello world" + "...." + m);
+    }
+    System.out.println("over" + "...." + m);//编译错误，找不到变量m
+}
+```
+
 * 2、选择结构
 
 * 3、循环结构
