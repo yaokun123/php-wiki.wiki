@@ -212,6 +212,7 @@ if(条件表达式){
 ```
 
 局部代码块
+局部代码块可以定义局部变量的声明周期。
 ```
 public static void main(String[] args){
     
@@ -224,6 +225,24 @@ public static void main(String[] args){
 ```
 
 * 2、选择结构
+```
+switch语句
+格式：
+switch(表达式){
+    case 取值1:
+        执行语句;
+        break;
+    case 取值2:
+        执行语句;
+        break;
+    case 取值3:
+        执行语句;
+        break;
+    default:
+        执行语句;
+        break;
+}
+```
 
 * 3、循环结构
 
