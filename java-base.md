@@ -310,6 +310,8 @@ return：用于结束函数。
 * 3、函数的内存加载过程
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-fun-memory.png)
 
+这片内存空间叫做栈。主函数先入栈。
+
 * 4、函数的重载
 
 ## 八、数组
