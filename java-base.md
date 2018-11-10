@@ -368,7 +368,25 @@ int[] arr = {1,2,3,4}
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-arr-memory.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/java/java-arr-memory-2.png)
+
 * 3、数组操作常见问题
+```
+问题一：ArrayIndexOutOfBoundsException（执行错误）
+当访问到数组中不存在的角标时，就会发生该异常。
+int[] arr = new int[3];
+System.out.println(arr[3]);
+
+问题二：NUllPointerException
+当引用型变量没有任何实体指向时，还在用其操作实体，就会发生该异常
+int[] arr = new int[3];
+arr = null;
+System.out.println(arr[3]);
+
+问题三：直接将数组名打印出来
+int[] arr = new int[3];
+System.out.println(arr);
+```
 
 * 4、数组常见操作
 
