@@ -83,5 +83,81 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/lucene/indexing-document.png)
 
+左边保存的是一系列字符串，称为**词典**。
 
+每个字符串都指向包含此字符串的文档(Document)链表，此文档链表称为倒排表(Posting List)。
 
+有了索引，便使保存的信息和要搜索的信息一致，可以大大加快搜索的速度。
+
+比如说，我们要寻找既包含字符串“lucene”又包含字符串“solr”的文档，我们只需要以下几步：
+
+```
+1. 取出包含字符串“lucene”的文档链表。
+2. 取出包含字符串“solr”的文档链表。
+3. 通过合并链表，找出既包含“lucene”又包含“solr”的文件。
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/lucene/index-search.png)
+
+看到这个地方，有人可能会说，全文检索的确加快了搜索的速度，但是多了索引的过程，两者加起来不一定比顺序扫描快多少。的确，加上索引的过程，全文检索不一定比顺序扫描快，尤其是在数据量小的时候更是如此。而对一个很大量的数据创建索引也是一个很慢的过程。
+
+然而两者还是有区别的，顺序扫描是每次都要扫描，而创建索引的过程仅仅需要一次，以后便是一劳永逸的了，每次搜索，创建索引的过程不必经过，仅仅搜索创建好的索引就可以了。
+
+**这也是全文搜索相对于顺序扫描的优势之一：一次索引，多次使用。**
+
+## 三、如何创建索引
+全文检索的索引创建过程一般有以下几步：
+### 第一步：一些要索引的原文档(Document)。
+为了方便说明索引创建过程，这里特意用两个文件为例：
+```
+文件一：Students should be allowed to go out with their friends, but not allowed to drink beer.
+
+文件二：My friend Jerry went to school to see his students but found them drunk which is not allowed.
+```
+
+### 第二步：将原文档传给分词组件(Tokenizer)。
+分词组件(Tokenizer)会做以下几件事情(此过程称为Tokenize)：
+```
+1. 将文档分成一个一个单独的单词。
+2. 去除标点符号。
+3. 去除停词(Stop word)。
+```
+所谓停词(Stop word)就是一种语言中最普通的一些单词，由于没有特别的意义，因而大多数情况下不能成为搜索的关键词，因而创建索引时，这种词会被去掉而减少索引的大小。
+
+英语中停词(Stop word)如：“the”,“a”，“this”等。
+
+对于每一种语言的分词组件(Tokenizer)，都有一个停词(stop word)集合。
+
+**经过分词(Tokenizer)后得到的结果称为词元(Token)。**
+
+在我们的例子中，便得到以下词元(Token)：
+
+```
+“Students”，“allowed”，“go”，“their”，“friends”，“allowed”，“drink”，“beer”，“My”，“friend”，“Jerry”，“went”，“school”，“see”，“his”，“students”，“found”，“them”，“drunk”，“allowed”。
+```
+
+### 第三步：将得到的词元(Token)传给语言处理组件(Linguistic Processor)。
+语言处理组件(linguistic processor)主要是对得到的词元(Token)做一些同语言相关的处理。
+
+对于英语，语言处理组件(Linguistic Processor)一般做以下几点：
+
+```
+1. 变为小写(Lowercase)。
+
+2. 将单词缩减为词根形式，如“cars”到“car”等。这种操作称为：stemming。
+
+3. 将单词转变为词根形式，如“drove”到“drive”等。这种操作称为：lemmatization。
+```
+
+**Stemming 和 lemmatization的异同：**
+```
+相同之处：Stemming和lemmatization都要使词汇成为词根形式。
+
+两者的方式不同：
+Stemming采用的是“缩减”的方式：“cars”到“car”，“driving”到“drive”。
+Lemmatization采用的是“转变”的方式：“drove”到“drove”，“driving”到“drive”。
+两者的算法不同：
+Stemming主要是采取某种固定的算法来做这种缩减，如去除“s”，去除“ing”加“e”，将“ational”变为“ate”，将“tional”变为“tion”。
+Lemmatization主要是采用保存某种字典的方式做这种转变。比如字典中有“driving”到“drive”，“drove”到“drive”，“am, is, are”到“be”的映射，做转变时，只要查字典就可以了。
+Stemming和lemmatization不是互斥关系，是有交集的，有的词利用这两种方式都能达到相同的转换。
+```
