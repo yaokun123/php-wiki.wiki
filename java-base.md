@@ -455,3 +455,16 @@ public static int halfSearch(int[] arr,int key){
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-bubble-sort.png)
 
 * 5、数组中的数组
+二维数组
+```
+格式一：
+int[][] arr = new int[3][2];
+
+格式二：
+int[][] arr = new int[3][];
+
+格式三：
+int[][] arr = {{},{},{}}
+```
+二维数组的长度就是一维数组的个数。
+
