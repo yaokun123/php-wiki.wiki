@@ -165,7 +165,7 @@ Lucene的索引结构中存在这样的情况，某个值A后面可能存在某�
 .prx文件中的PositionDelta,Payload? (但不完全是，如下表分析)
 ```
 
-当然还有一些带的但不属于此规则的：
+当然还有一些带?的但不属于此规则的：
 ```
 .frq文件中的SkipChildLevelPointer?，是多层跳跃表中，指向下一层表的指针，当然如果是最后一层，此值就不存在，也不需要标志。
 .tvf文件中的Positions?, Offsets?。
