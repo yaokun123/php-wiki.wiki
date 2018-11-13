@@ -48,7 +48,15 @@ class CarDemo{
 ### 对象的内存体现
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-object-in-memory.png)
 
+
+***
+
+
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-object-in-memory-2.png)
+
+
+***
+
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-object-in-memory-3.png)
 
