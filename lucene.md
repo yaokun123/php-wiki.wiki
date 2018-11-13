@@ -2,3 +2,4 @@
 * [Lucene学习总结之二：Lucene的总体架构](lucene-framework)
 * [Lucene学习总结之三：Lucene的索引文件格式(1)](lucene-index-file-format-1)
 * [Lucene学习总结之三：Lucene的索引文件格式(2)](lucene-index-file-format-2)
+* [Lucene学习总结之三：Lucene的索引文件格式(3)](lucene-index-file-format-3)
