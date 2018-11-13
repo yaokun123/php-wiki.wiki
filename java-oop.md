@@ -60,7 +60,80 @@ class CarDemo{
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-object-in-memory-3.png)
 
+### 成员变量和局部变量的区别
+```
+1、成员变量定义在类中，整个类中都可以访问。
+   局部变量定义在函数、语句、局部代码块中，只在所属区域有效
+
+2、成员变量存在于堆内存的对象中。
+   局部变量存在于栈内存的方法中。
+
+3、成员变量随着对象的创建而存在，随着对象的消失而消失。
+   局部变量随着所属区域的执行而存在，随着所属区域的结束而释放。
+
+4、成员变量都有默认初始化值。（堆内存会初始化变量的值）
+   局部变量没有默认初始化值。（栈内存不会初始化变量的值）
+```
+注意：成员变量和局部变量同名时候
+
+###类类型参数
+```
+public static void show(Car c){//类类型的变量一定指向对象，要不就是null。
+    c.num = 3;
+    c.color = "black";
+    System.out.println(c.num + "..." + c.color);
+}
+```
+
+###匿名对象
+```
+匿名对象：没有名字的对象
+
+new Car();//匿名对象，其实就是定义对象的简写格式
+
+new Car().run();//当对象对方法仅进行一次调用的时候，就可以简化成匿名对象。
+```
+注意：匿名对象可以作为实际参数进行传递。
+
+###基本数据类型参数传递和引用数据类型才参数传递图解
+
+![](https://github.com/yaokun123/images/blob/master/github/java/java-memory-map.png)
+
+
 ## 三、封装
+封装：是指隐藏对象的属性和实现细节，仅对外提供公共访问方式
+
+好处：
+```
+1、将变化隔离
+2、便于使用
+3、提高重用性
+4、提高安全性
+```
+
+封装原则：
+```
+将不需要对外提供的内容都隐藏起来。
+把属性都隐藏，提供公共方法对其访问。
+```
+
+### 示例：
+```
+class Person{
+    private int age;//私有属性
+    public void setAge(int a){
+        age = a;
+    }
+
+    public void getAge(){
+        return age;
+    }
+
+    public void speck(){
+        System.out.println("age="+age);
+    }
+}
+```
 
 ## 四、构造函数
 
