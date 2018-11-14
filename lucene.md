@@ -5,4 +5,3 @@
 * [Lucene学习总结之三：Lucene的索引文件格式(3)](lucene-index-file-format-3)
 * [Lucene学习总结之四：Lucene索引过程分析(1)](lucene-index-search-1)
 * [Lucene学习总结之四：Lucene索引过程分析(2)](lucene-index-search-2)
-* [Lucene学习总结之四：Lucene索引过程分析(3)](lucene-index-search-3)
