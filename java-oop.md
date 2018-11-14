@@ -136,9 +136,206 @@ class Person{
 ```
 
 ## 四、构造函数
+一个类中如果没有定义过构造函数，那么该类中会有一个默认的空参数构造函数。Person(){}\
+如果在类中定义了指定的构造函数，那么类中的默认构造函数就没有了。//Person(){}
+
+### 什么时候定义构造函数呢？
+```
+在描述事物时，该事物已存在就具备的一些内容，这些内容都定义在构造函数中。
+```
+
+### 特点：
+```
+1、函数名与类名相同。
+2、不用定义返回值类型。
+3、没有具体的返回值
+```
+
+### 作用：
+```
+给对象进行初始化。
+```
+> 注意：
+
+> 1、默认构造函数的特点
+
+> 2、多个构造函数是以重载的形式存在
+
+示例代码：
+```
+class Person{
+    private String name;
+    private int age;
+
+    //定义一个Person类的构造函数
+    Person(){//构造函数，而且是空参数的。
+        System.out.println("person run...");
+    }
+
+    Person(String n){
+        name = n;
+    }
+
+    Person(String n,int a){
+        name = n;
+        age = a;
+    }
+
+    public void speck(){
+        System.out.println(name + "..." + age);
+    }
+}
+
+class ConsDemo{
+    public static void main(String[] args){
+        Person p = new Person();//构造函数：构建创造对象时调用的函数。作用：可以给对象进行初始化
+        p.speck()
+
+        Person p1 = new Person("xiaoming");
+        p1.speck()
+
+        Person p2 = new Person("xiaozhang",10);
+        p2.speck()
+    }
+}
+``` 
+
+### 一般函数与构造函数有什么区别？
+```
+构造函数：对象创建时，就会调用与之对应的构造函数，对对象进行初始化。
+一般函数：对象创建后，需要函数功能时才调用。
+
+构造函数：对象创建时，会调用只调用一次。
+一般函数：对象创建后，可以调用多次。
+```
+
+### 构造函数内存图解
+![](https://github.com/yaokun123/images/blob/master/github/java/java-construct-fun-memory.png)
+
 
 ## 五、this关键字
+### 特点：
+```
+this代表其所在函数所属对象的引用。
+换言之：this代本类对象的引用。那个对象调用了this所在的函数，this就代表哪个对象。
+```
+
+### 什么时候使用this关键字？
+```
+当在函数内部需要用到调用该函数的对象时，就用this
+当成员变量和局部变量重名，可以用关键字this来区分。
+```
+
+示例代码：
+```
+class Person{
+    private String name;
+    private int age;
+
+    //定义一个Person类的构造函数
+    Person(){//构造函数，而且是空参数的。
+        System.out.println("person run...");
+    }
+
+    Person(String name){
+        this.name = name;//用this来区分成员变量和局部变量
+    }
+
+    Person(String name,int age){
+        this.name = name;
+        this.age = age;
+    }
+
+    public void speck(){
+        System.out.println(this.name + "..." + this.age);
+    }
+}
+
+class ConsDemo{
+    public static void main(String[] args){
+        Person p = new Person();//构造函数：构建创造对象时调用的函数。作用：可以给对象进行初始化
+        p.speck()
+
+        Person p1 = new Person("xiaoming");
+        p1.speck()
+
+        Person p2 = new Person("xiaozhang",10);
+        p2.speck()
+    }
+}
+``` 
+
 
 ## 六、satic关键字
+static 用于修饰成员（成员变量、成员函数）
+
+### 被修饰后的成员具备以下特点
+```
+优先于对象存在，随着类的加载而加载
+被所有对象共享
+可以直接被类名调用
+```
+
+### 注意使用
+```
+静态方法只能访问静态成员。（非静态即可访问静态，又可访问非静态）
+静态方法中不可以写this/super关键字。
+主函数是静态的。
+```
+
+### 成员变量和静态变量的区别
+```
+两个变量的声明周期不同：
+成员变量随着对象的创建而创建，随着对象的被回收而释放。
+静态变量随着类的加载而存在，随着类的消失而消失。
+
+调用方式不同：
+成员变量只能被对象调用。
+静态变量可以被对象调用，还可以被类名调用。
+
+别名不同：
+成员变量也称为实例变量。
+静态变量称为类变量。
+
+数据存储位置不同
+成员变量数据存储在堆内存的对象中，所以也叫对象的特有数据。
+静态变量数据存储在方法区（静态区），所以也叫对象的共享数据。
+```
+
+### 什么时候使用
+```
+1、静态变量
+当分析对象中所具备的成员变量的值都是相同的。这时这个成员就可以被静态修饰。
+只要数据在对象中都是不同的，就是对象的特有数据，必须存储在对象中，是非静态的。
+如果是相同的数据，对象不需要修改，只需要使用即可，不需要存储在对象中，定义为静态的。
+
+2、静态函数
+函数是否用静态修饰，就参考一点，就是该函数功能是否有访问到对象中特有的数据。
+简单点说，从源代码看，该功能是否需要访问非静态的成员变量，如果需要就是非静态的，如果不需要，就可以将该功能定义成静态的。
+```
+
+### 静态代码块
+随着类的加载而执行，而且只执行一次。
+
+作用：
+用于给类进行初始化。（当类不需要创建对象时候）
+```
+class StaticCode{
+    static{
+        System.out.println("hahahaha");
+    }
+
+    void show(){
+        System.out.println("show run");
+    }
+}
+
+class StaticCodeDemo{
+    public static void main(String[] args){
+        new StaticCode().show();//hahahaha \n show run
+    }
+}
+```
+
 
 ## 七、单例设计模式
