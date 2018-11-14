@@ -4,7 +4,6 @@
 * [PhotoShop](photo-shop)
 * [Javascript](javascript)
 * [Http](http-new)
-* [一些思考](think-of)
 * [Solr](solr)
 * [Es](elasticsearch)
 * [solr 和 es的比较](solr-elasticsearch)
