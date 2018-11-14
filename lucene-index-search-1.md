@@ -391,5 +391,248 @@ refCounts    HashMap<K,V>  (id=84)
 
 ***
 
+
+***
+
+
 有关SimpleFSLock进行JVM之间的同步：
 
+```
+有时候，我们写java程序的时候，也需要不同的JVM之间进行同步，来保护一个整个系统中唯一的资源。
+
+如果唯一的资源仅仅在一个进程中，则可以使用线程同步的机制
+
+然而如果唯一的资源要被多个进程进行访问，则需要进程间同步的机制，无论是Windows和Linux在操作系统层面都有很多的进程间同步的机制。
+
+但进程间的同步却不是Java的特长，Lucene的SimpleFSLock给我们提供了一种方式。
+```
+
+示例代码：
+
+```
+Lock的抽象类 
+public abstract class Lock {
+
+  public static long LOCK_POLL_INTERVAL = 1000;
+
+  public static final long LOCK_OBTAIN_WAIT_FOREVER = -1;
+
+  public abstract boolean obtain() throws IOException;
+
+  public boolean obtain(long lockWaitTimeout) throws LockObtainFailedException, IOException {
+
+    boolean locked = obtain();
+
+    if (lockWaitTimeout < 0 && lockWaitTimeout != LOCK_OBTAIN_WAIT_FOREVER) 
+      throw new IllegalArgumentException("...");
+
+    long maxSleepCount = lockWaitTimeout / LOCK_POLL_INTERVAL;
+
+    long sleepCount = 0;
+
+    while (!locked) {
+
+      if (lockWaitTimeout != LOCK_OBTAIN_WAIT_FOREVER && sleepCount++ >= maxSleepCount) { 
+        throw new LockObtainFailedException("Lock obtain timed out."); 
+      } 
+      try { 
+        Thread.sleep(LOCK_POLL_INTERVAL); 
+      } catch (InterruptedException ie) { 
+        throw new ThreadInterruptedException(ie); 
+      } 
+      locked = obtain(); 
+    } 
+    return locked; 
+  }
+
+  public abstract void release() throws IOException;
+
+  public abstract boolean isLocked() throws IOException;
+
+}
+
+LockFactory的抽象类
+
+public abstract class LockFactory {
+
+  public abstract Lock makeLock(String lockName);
+
+  abstract public void clearLock(String lockName) throws IOException; 
+}
+
+SimpleFSLock的实现类
+
+class SimpleFSLock extends Lock {
+
+  File lockFile; 
+  File lockDir;
+
+  public SimpleFSLock(File lockDir, String lockFileName) { 
+    this.lockDir = lockDir; 
+    lockFile = new File(lockDir, lockFileName); 
+  }
+
+  @Override 
+  public boolean obtain() throws IOException {
+
+    if (!lockDir.exists()) {
+
+      if (!lockDir.mkdirs()) 
+        throw new IOException("Cannot create directory: " + lockDir.getAbsolutePath());
+
+    } else if (!lockDir.isDirectory()) {
+
+      throw new IOException("Found regular file where directory expected: " + lockDir.getAbsolutePath()); 
+    }
+
+    return lockFile.createNewFile();
+
+  }
+
+  @Override 
+  public void release() throws LockReleaseFailedException {
+
+    if (lockFile.exists() && !lockFile.delete()) 
+      throw new LockReleaseFailedException("failed to delete " + lockFile);
+
+  }
+
+  @Override 
+  public boolean isLocked() {
+
+    return lockFile.exists();
+
+  }
+
+}
+
+SimpleFSLockFactory的实现类
+
+public class SimpleFSLockFactory extends FSLockFactory {
+
+  public SimpleFSLockFactory(String lockDirName) throws IOException {
+
+    setLockDir(new File(lockDirName));
+
+  }
+
+  @Override 
+  public Lock makeLock(String lockName) {
+
+    if (lockPrefix != null) {
+
+      lockName = lockPrefix + "-" + lockName;
+
+    }
+
+    return new SimpleFSLock(lockDir, lockName);
+
+  }
+
+  @Override 
+  public void clearLock(String lockName) throws IOException {
+
+    if (lockDir.exists()) {
+
+      if (lockPrefix != null) {
+
+        lockName = lockPrefix + "-" + lockName;
+
+      }
+
+      File lockFile = new File(lockDir, lockName);
+
+      if (lockFile.exists() && !lockFile.delete()) {
+
+        throw new IOException("Cannot delete " + lockFile);
+
+      }
+
+    }
+
+  }
+
+};
+```
+
+**2、创建文档Document对象，并加入域(Field)**
+
+代码：
+
+```
+Document doc = new Document();
+
+doc.add(new Field("path", f.getPath(), Field.Store.YES, Field.Index.NOT_ANALYZED));
+
+doc.add(new Field("modified",DateTools.timeToString(f.lastModified(), DateTools.Resolution.MINUTE), Field.Store.YES, Field.Index.NOT_ANALYZED));
+
+doc.add(new Field("contents", new FileReader(f)));
+```
+
+Document对象主要包括以下部分：
+
+> 此文档的boost，默认为1，大于一说明比一般的文档更加重要，小于一说明更不重要。
+
+> 一个ArrayList保存此文档所有的域
+
+> 每一个域包括域名，域值，和一些标志位，和fnm，fdx，fdt中的描述相对应。
+
+```
+doc    Document  (id=42)    
+    boost    1.0    
+    fields    ArrayList<E>  (id=44)    
+        elementData    Object[10]  (id=46)    
+            [0]    Field  (id=48)    
+                binaryLength    0    
+                binaryOffset    0    
+                boost    1.0    
+                fieldsData    "exampledocs\\file01.txt"    
+                isBinary    false    
+                isIndexed    true    
+                isStored    true    
+                isTokenized    false    
+                lazy    false    
+                name    "path"    
+                omitNorms    false    
+                omitTermFreqAndPositions    false    
+                storeOffsetWithTermVector    false    
+                storePositionWithTermVector    false    
+                storeTermVector    false    
+                tokenStream    null    
+            [1]    Field  (id=50)    
+                binaryLength    0    
+                binaryOffset    0    
+                boost    1.0    
+                fieldsData    "200910240957"    
+                isBinary    false    
+                isIndexed    true    
+                isStored    true    
+                isTokenized    false    
+                lazy    false    
+                name    "modified"    
+                omitNorms    false    
+                omitTermFreqAndPositions    false    
+                storeOffsetWithTermVector    false    
+                storePositionWithTermVector    false    
+                storeTermVector    false    
+                tokenStream    null    
+            [2]    Field  (id=52)    
+                binaryLength    0    
+                binaryOffset    0    
+                boost    1.0    
+                fieldsData    FileReader  (id=58)    
+                isBinary    false    
+                isIndexed    true    
+                isStored    false    
+                isTokenized    true    
+                lazy    false    
+                name    "contents"    
+                omitNorms    false    
+                omitTermFreqAndPositions    false    
+                storeOffsetWithTermVector    false    
+                storePositionWithTermVector    false    
+                storeTermVector    false    
+                tokenStream    null     
+        modCount    3    
+        size    3   
+```
