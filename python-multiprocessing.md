@@ -199,8 +199,123 @@ for idx in range(0,process_count):
 ```
 
 ## 三、Pool
-如果要启动大量的子进程，可以用进程池的方式批量创建子进程：
+> 介绍
+```
+Multiprocessing.Pool可以提供指定数量的进程供用户调用，当有新的请求提交到pool中时，如果池还没有满，那么就会创建一个新的进程用来执行该请求；但如果池中的进程数已经达到规定最大值，那么该请求就会等待，直到池中有进程结束，才会创建新的进程来执行它。在共享资源时，只能使用Multiprocessing.Manager类，而不能使用Queue或者Array。
+```
 
+> 用途
+```
+Pool类用于需要执行的目标很多，而手动限制进程数量又太繁琐时，如果目标少且不用控制进程数量则可以用Process类。
+```
+
+> 构造方法
+```
+Pool([processes[, initializer[, initargs[, maxtasksperchild[, context]]]]])
+processes ：使用的工作进程的数量，如果processes是None那么使用 os.cpu_count()返回的数量。
+initializer： 如果initializer是None，那么每一个工作进程在开始的时候会调用initializer(*initargs)。
+maxtasksperchild：工作进程退出之前可以完成的任务数，完成后用一个新的工作进程来替代原进程，来让闲置的资源被释放。maxtasksperchild默认是None，意味着只要Pool存在工作进程就会一直存活。
+context: 用在制定工作进程启动时的上下文，一般使用 multiprocessing.Pool() 或者一个context对象的Pool()方法来创建一个池，两种方法都适当的设置了context。
+```
+
+> 实例方法
+```
+apply_async(func[, args[, kwds[, callback]]]) 它是非阻塞。
+apply(func[, args[, kwds]])是阻塞的。
+close() 关闭pool，使其不在接受新的任务。
+terminate() 关闭pool，结束工作进程，不在处理未完成的任务。
+join() 主进程阻塞，等待子进程的退出， join方法要在close或terminate之后使用。
+```
+
+> Pool+map函数
+```
+说明：此写法缺点在于只能通过map向函数传递一个参数。
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+from multiprocessing import Pool
+def test(i):
+    print i
+if __name__=="__main__":
+	lists=[1,2,3]
+	pool=Pool(processes=2) #定义最大的进程数
+	pool.map(test,lists)        #p必须是一个可迭代变量。
+	pool.close()
+	pool.join()
+
+
+异步进程池（非阻塞）
+from multiprocessing import Pool
+def test(i):
+    print i
+if __name__=="__main__":
+	pool = Pool(processes=10)
+	for i  in xrange(500):
+		'''
+		For循环中执行步骤：
+		（1）循环遍历，将500个子进程添加到进程池（相对父进程会阻塞）
+		（2）每次执行10个子进程，等一个子进程执行完后，立马启动新的子进程。（相对父进程不阻塞）
+		
+		apply_async为异步进程池写法。
+		异步指的是启动子进程的过程，与父进程本身的执行（print）是异步的，而For循环中往进程池添加子进程的过程，与父进程本身的执行却是同步的。
+		'''
+	    pool.apply_async(test, args=(i,)) #维持执行的进程总数为10，当一个进程执行完后启动一个新进程.       
+	print “test”
+	pool.close()
+	pool.join()
+
+
+同步进程池（阻塞）
+
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+from multiprocessing import Pool
+def test(p):
+       print p
+       time.sleep(3)
+if __name__=="__main__":
+	pool = Pool(processes=10)
+	for i  in xrange(500):
+	'''
+	实际测试发现，for循环内部执行步骤：
+	（1）遍历500个可迭代对象，往进程池放一个子进程
+	（2）执行这个子进程，等子进程执行完毕，再往进程池放一个子进程，再执行。（同时只执行一个子进程）
+	for循环执行完毕，再执行print函数。
+	'''
+	    pool.apply(test, args=(i,))   #维持执行的进程总数为10，当一个进程执行完后启动一个新进程.
+	print “test”
+	pool.close()
+	pool.join()
+```
+
+
+> 如果要启动大量的子进程，可以用进程池的方式批量创建子进程：
 ```
 from multiprocessing import Pool
 import os, time, random
