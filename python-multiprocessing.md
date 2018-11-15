@@ -71,6 +71,22 @@ Process end.
 
 join()方法可以等待子进程结束后再继续往下运行，通常用于进程间的同步。
 
+示例代码（python）：
+```
+for idx in range(0,process_count):
+        start_num = per_process_filenum * idx
+        stop_num = start_num + per_process_filenum
+        if(idx == process_count-1):
+            process_files = file_list[start_num:]
+        else:
+            process_files = file_list[start_num:stop_num]
+        if(len(process_files) == 0):
+            continue
+        p = Process(target=start_import, args=(process_files,))
+        processes.append(p)
+    [x.start() for x in processes]
+```
+
 ## 二、Pool
 
 
