@@ -231,17 +231,6 @@ join() 主进程阻塞，等待子进程的退出， join方法要在close或ter
 ```
 说明：此写法缺点在于只能通过map向函数传递一个参数。
 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
 from multiprocessing import Pool
 def test(i):
     print i
@@ -275,26 +264,6 @@ if __name__=="__main__":
 
 
 同步进程池（阻塞）
-
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
 from multiprocessing import Pool
 def test(p):
        print p
