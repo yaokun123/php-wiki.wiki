@@ -1,4 +1,37 @@
-# 多进程
+# 多进程（multiprocessing）
+
+## 一、multiprocessing介绍
+multiprocessing是Python的标准模块，它既可以用来编写多进程，也可以用来编写多线程。如果是多线程的话，用multiprocessing.dummy即可，用法与multiprocessing基本相同，这里主要介绍多进程的用法
+
+> 为什么要使用python多进程？
+```
+因为python使用全局解释器锁(GIL)，他会将进程中的线程序列化，也就是多核cpu实际上并不能达到并行提高速度的目的，
+而使用多进程则是不受限的，所以实际应用中都是推荐多进程的。
+
+如果每个子进程执行需要消耗的时间非常短（执行+1操作等），这不必使用多进程，因为进程的启动关闭也会耗费资源。
+
+当然使用多进程往往是用来处理CPU密集型（科学计算）的需求，如果是IO密集型（文件读取，爬虫等）则可以使用多线程去处理。
+```
+
+> multiprocessing常用组件及功能
+```
+创建管理进程模块：
+Process（用于创建进程模块）
+Pool（用于创建管理进程池）
+Queue（用于进程通信，资源共享）
+Value，Array（用于进程通信，资源共享）
+Pipe（用于管道通信）
+Manager（用于资源共享）
+
+同步子进程模块：
+Condition
+Event
+Lock
+RLock
+Semaphore
+```
+
+
 
 要让Python程序实现多进程（multiprocessing），我们先了解操作系统的相关知识。
 
@@ -39,7 +72,7 @@ I am child process (877) and my parent is 876.
 
 由于Python是跨平台的，自然也应该提供一个跨平台的多进程支持。multiprocessing模块就是跨平台版本的多进程模块。
 
-## 一、multiprocessing模块提供了一个Process类来代表一个进程对象，下面的例子演示了启动一个子进程并等待其结束：
+## 二、multiprocessing模块提供了一个Process类来代表一个进程对象，下面的例子演示了启动一个子进程并等待其结束：
 
 ```
 from multiprocessing import Process
@@ -88,7 +121,7 @@ for idx in range(0,process_count):
 [x.start() for x in processes]//循环开启这个进程列表的进程
 ```
 
-## 二、Pool
+## 三、Pool
 如果要启动大量的子进程，可以用进程池的方式批量创建子进程：
 
 ```
@@ -140,7 +173,7 @@ p = Pool(5)
 
 由于Pool的默认大小是CPU的核数，如果你不幸拥有8核CPU，你要提交至少9个子进程才能看到上面的等待效果。
 
-## 三、子进程
+## 四、子进程
 很多时候，子进程并不是自身，而是一个外部进程。我们创建了子进程后，还需要控制子进程的输入和输出。
 
 subprocess模块可以让我们非常方便地启动一个子进程，然后控制其输入和输出。
@@ -206,7 +239,7 @@ mail.python.org    has AAAA address 2001:888:2000:d::a6
 Exit code: 0
 ```
 
-## 四、进程间通信
+## 五、进程间通信
 Process之间肯定是需要通信的，操作系统提供了很多机制来实现进程间的通信。Python的multiprocessing模块包装了底层的机制，提供了Queue、Pipes等多种方式来交换数据。
 
 我们以Queue为例，在父进程中创建两个子进程，一个往Queue里写数据，一个从Queue里读数据：
