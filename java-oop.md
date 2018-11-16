@@ -337,5 +337,85 @@ class StaticCodeDemo{
 }
 ```
 
+### 如果一个类中的函数都是静态的，那么就不需要实例这个类了。为了防止任意实例化可以将构造函数设置为private
+```
+class ArrayTool{
+    //该类中的方法都是静态的，所以该类是不需要创建对象的。为了保证不让其他程序创建该类对象
+    //可以将构造函数私有化。
+    private ArrayTool(){}    
+
+    public static int getMax(int[] arr){
+
+    }
+    public static selectSort(int[] arr){
+        
+    }
+}
+```
+
+### 创建文档注释
+> javadoc
 
 ## 七、单例设计模式
+单例模式可以保证一个类在内存中的对象唯一性。
+
+### 如何保证对象的唯一性呢？
+```
+1、不允许其他程序用new创建该类对象。
+2、在该类创建一个本类实例。
+3、对外提供一个方法让其他程序可以获取该对象
+```
+
+### 具体步骤
+```
+1、私有化该类的构造函数。
+2、通过new在本类中创建一个本类对象。
+3、定义一个公有的方法，将创建的对象返回。
+```
+
+### 示例代码
+```
+class Single{
+    //第一步
+    private Single(){}
+
+    //第二步
+    private static Single s = new Single();
+
+    //第三步
+    public static Single getInstance(){
+        return s;
+    }
+
+}
+
+class SingleDemo{
+    public static void main(String[] arg){
+        Single s1 = Single.getInstance();//直接使用类名调用静态方法
+        Single s1 = Single.getInstance();//直接使用类名调用静态方法
+
+
+        //校验一下是不是一个对象
+        System.out.println(s1==s2);//true
+    }
+}
+```
+
+### 单例设计模式内存图解
+![](https://github.com/yaokun123/images/blob/master/github/java/java-single-memory.png)
+
+### 单例模式的另一种表现形式
+```
+class Single2{
+    private Single2(){}
+
+    private static Single2 s = null;
+
+    public static Single2 getInstance(){
+        if(s==null){
+            s = new Single2();
+        }
+        return s;
+    }
+}
+```
