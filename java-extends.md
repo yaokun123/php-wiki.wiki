@@ -33,7 +33,7 @@ super代表一个父类空间
 ### 子父类中的成员变量内存图解
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-extends-memory.png)
 
-https://github.com/yaokun123/images/blob/master/github/java/java-exyends-memory.png
+![](https://github.com/yaokun123/images/blob/master/github/java/java-exyends-memory.png)
 ## 三、super关键字
 
 ## 四、函数覆盖
