@@ -373,7 +373,7 @@ class ArrayTool{
 3、定义一个公有的方法，将创建的对象返回。
 ```
 
-### 示例代码
+### 示例代码---饿汉式
 ```
 class Single{
     //第一步
@@ -404,7 +404,7 @@ class SingleDemo{
 ### 单例设计模式内存图解
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-single-memory.png)
 
-### 单例模式的另一种表现形式
+### 单例模式的另一种表现形式---懒汉式
 ```
 class Single2{
     private Single2(){}
