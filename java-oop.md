@@ -76,7 +76,7 @@ class CarDemo{
 ```
 注意：成员变量和局部变量同名时候
 
-###类类型参数
+### 类类型参数
 ```
 public static void show(Car c){//类类型的变量一定指向对象，要不就是null。
     c.num = 3;
