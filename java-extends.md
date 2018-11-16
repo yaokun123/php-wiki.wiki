@@ -46,10 +46,4 @@ super代表一个父类空间
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-extends-memory.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-exyends-memory.png)
-## 三、super关键字
-
-## 四、函数覆盖
-
-## 五、子类的实例化过程
-
-## 六、final关键字
+## 三、final关键字
