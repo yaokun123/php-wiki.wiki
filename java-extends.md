@@ -94,4 +94,42 @@ class ExtendsDemo{
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-extends-memory.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/java-exyends-memory.png)
+
+### 子父类中的构造函数-子类的实例化过程图解
+```
+class Fu{
+    Fu(){
+        super();
+        show();
+        return;
+    }
+    void show(){
+        System.out.println("fu show");
+    }
+}
+
+class Zi extends Fu{
+    int num = 8;
+    Zi(){
+        super();
+        //-->通过super初始化父类内容时，子类的成员变量并未显示初始化。等super()父类初始化完毕后
+        //才进行子类成员变量的显示初始化。
+        System.out.println("zi cons run...."+num);
+        return;
+    }
+
+    void show(){
+ 
+        System.out.println("zi show..."+num);
+    }
+}
+
+class ExtendsDemo{
+    public static void main(String[] args){
+        
+    }
+}
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/java/java-)
 ## 三、final关键字
