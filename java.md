@@ -4,4 +4,4 @@
 * [JAVA面向对象-继承](java-extends)
 * [JAVA面向对象-多态](java-polymorphism)
 * [JAVA面向对象-异常](java-exception)
- [JAVA多线程](java-multithreading)
+* [JAVA多线程](java-multithreading)
