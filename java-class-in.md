@@ -52,3 +52,69 @@ class InnerClassDemo{
     }
 }
 ```
+
+> 注意：内部类大部分的情况下都是私有化的。
+
+```
+class Outer{
+    private static int num = 3;
+    static class Inner{//内部类
+        void show(){
+            System.out.println("inner show"+num);
+        }
+    }
+
+    public void method(){
+        Inner in = new Inner();
+        in.show();
+    }
+}
+
+class InnerClassDemo{
+    public static void main(){
+        //如果内部类是静态的，相当于一个外部类
+        Outer.Inner in = new Outer.Inner();//不需要先建立外部对象。
+        in.show();
+    }
+}
+```
+
+
+```
+class Outer{
+    private static int num = 3;
+    static class Inner{//内部类
+        static void show(){//如果内部类中定义了静态成员，该内部类也必须是静态的。
+            System.out.println("inner show"+num);
+        }
+    }
+
+    public void method(){
+        Inner in = new Inner();
+        in.show();
+    }
+}
+
+class InnerClassDemo{
+    public static void main(){
+        //如果内部类是静态的，成员是静态的
+        //就不需要对象了
+        Outer.Inner.show();
+    }
+}
+```
+
+```
+class Outer{
+    int num = 3;
+    class Inner{
+        int num = 4;
+        void show(){
+            int num = 5;
+            System.out.println(num);//5
+            System.out.println(this.num);//4
+            System.out.println(Outer.this.num);//3
+        }
+    }
+}
+```
