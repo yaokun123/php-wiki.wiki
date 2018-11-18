@@ -36,6 +36,7 @@ class InnerClassDemo{
 ## 二、内部类的访问特点
 ```
 1、内部类可以直接访问外部类中的成员，包括私有成员。
+那是因为内部类持有外部类的引用，外部类.this
 
 2、而外部类要访问内部类中的成员必须要建立内部类对象。
 ```
@@ -115,6 +116,54 @@ class Outer{
             System.out.println(this.num);//4
             System.out.println(Outer.this.num);//3
         }
+    }
+}
+```
+
+## 四、局部内部类
+内部类可以存放在局部位置上
+```
+class Outer{
+    int num = 3;
+    void method(){
+        class Inner{
+            void(){
+                System.out.println("show ..."+num);//3
+            }
+
+            Inner in = new Inner();
+            in.show();
+        }
+    }
+}
+
+class InnerClassDemo{
+    public static void main(Srring[] args){
+        new Outer().method();
+    }
+}
+```
+
+### 访问局部变量
+```
+class Outer{
+    int num = 3;
+    void method(){
+        final int x = 9;//注意：此处必须加final关键字
+        class Inner{
+            void(){
+                System.out.println("show ..."+x);//9
+            }
+
+            Inner in = new Inner();
+            in.show();
+        }
+    }
+}
+
+class InnerClassDemo{
+    public static void main(Srring[] args){
+        new Outer().method();
     }
 }
 ```
