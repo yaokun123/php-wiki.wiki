@@ -1,0 +1,68 @@
+# JAVA面向对象-异常
+
+## 一、异常概述
+
+* 异常的体系
+```
+Throwable
+    ->Error
+        通常出现重大问题如，运行的类不存在或者内存溢出等。
+        不编写针对代码对其处理。
+    ->Exceptiom
+        在运行时运行出现的一些情况，可以通过try catch finally
+```
+
+* Exception和Error的子类名都是以父类名作为后缀。
+
+## 二、异常体系
+用异常类对其进行描述
+
+不同的问题用不同的类进行具体的描述。比如角标越界，空指针等等。
+
+```
+问题很多，意味着描述的类也很多
+
+将其共性进行向上抽取，形成了异常体系
+
+最总问题（不正常情况）就分成了两大类.
+
+Throwable:无论是error还是异常，问题，问题发生就应该可以抛出，让调用者知道并处理。
+         //该体系的特点就在于Throwable及其所有的子类都具有可抛性。
+         //可抛性到底指的是什么呢？怎么体现可抛性呢？
+         //其实是通过两个关键字来实现的。
+         //throws throw，凡是可以被这两个关键字所操作的类和对象都具备可抛性。
+    |--1、一般不可处理的Error
+         //特点：是由JVM抛出的严重性问题。这种问题发生一般不针对性处理。直接修改程序
+    |--2、可以处理的Exception
+```
+
+### 该体系的特点
+
+子类的后缀名都是用其父类名作为后缀，阅读性很强。
+
+### 数组角标越界示例
+```
+class ExceptionDemo{
+    public static void main(String[] args){
+        int[] arr = new int[3];
+        //System.out.println(arr[3]);//数组越界
+
+        Demo d = new Demo();
+        d.method(arr,3);
+    }
+}
+
+class Demo{
+    public static void method(int[] arr,int index){
+
+        if(index>=arr.length){//不用JVM自带的抛出异常机制，自己抛出异常
+            throw new ArrayIndexOutOfBoundsException("数组角标越界了："+index);
+        }
+
+        if(index<0){//不用JVM自带的抛出异常机制，自己抛出异常
+            throw new ArrayIndexOutOfBoundsException("数组角标不能为负数："+index);
+        }
+        System.out.println(arr[index]);
+    }
+}
+```
