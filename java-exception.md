@@ -112,3 +112,27 @@ class Demo{
     }
 }
 ```
+
+### 编译时检测异常和运行时异常的区别（throw&throws）
+异常分类：
+> 1、编译时被检测异常：只要是Exception和其子类都是，除了特殊子类RuntimeException体系
+这种问题一旦出现，希望在编译时就进行检测，让这种问题有对应的处理方式。
+
+> 2、编译时不检测异常（运行时异常）：就是Exception中的RuntimeException体系和其子类
+这种问题的发生，无法让功能继续，运算无法进行，更多是调用者的原因导致的或者引发了内部状态的改变导致的。
+那么这种问题一般不处理，直接编译通过，在运行时，让调用者调用时的程序强制停止，让调用者对代码进行修改。
+
+```
+class FuShuIndexException extends RuntimeException{//继承运行时异常体系，就不需要throws
+    FuShuIndexException(){}//空参数构造函数
+    
+    FuShuIndexException(String msg){//字符串参数构造函数
+        super(msg);//直接使用父类的构造方法
+    }
+}
+```
+
+> 所以自定义异常时，要么继承Exception要么继承RuntimeException
+
+
+## 四
