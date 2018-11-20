@@ -75,3 +75,40 @@ class Demo{
 负数角标这种异常在java中并没有定义过。
 那就按照java异常的创建思想，面向对象，将负数角标进行自定义描述，并封装成对象。
 这种自定义的问题描述称为**自定义异常**
+
+> 注意：如果让一个类成为异常类，必须要继承异常体系，因为只有成为异常体系的子类才有资格具备可抛性。
+才可以被两个关键字所操作。（throw,throws）
+
+```
+class FuShuIndexException extends Exception{
+    FuShuIndexException(){}//空参数构造函数
+    
+    FuShuIndexException(String msg){//字符串参数构造函数
+        super(msg);//直接使用父类的构造方法
+    }
+}
+
+class ExceptionDemo{
+    public static void main(String[] args)throws FuShuIndexException{//声明抛出
+        int[] arr = new int[3];
+        //System.out.println(arr[3]);//数组越界
+
+        Demo d = new Demo();
+        d.method(arr,3);
+    }
+}
+
+class Demo{
+    public static void method(int[] arr,int index)throws FuShuIndexException{//声明抛出
+
+        if(index>=arr.length){//不用JVM自带的抛出异常机制，自己抛出异常
+            throw new ArrayIndexOutOfBoundsException("数组角标越界了："+index);
+        }
+
+        if(index<0){//不用JVM自带的抛出异常机制，自己抛出异常--使用自定义异常类
+            throw new FuShuIndexException("角标变成负数了！");
+        }
+        System.out.println(arr[index]);
+    }
+}
+```
