@@ -30,4 +30,38 @@ class PackageDemo{
 > 可以创建多级包（不建议写太多级包）  
 
 ## 三、包与包之间的访问
-                           
+
+```
+包与包之间的类进行访问，被访问的包中的类必须是public的，被访问的包中的类的方法也必须是public的。
+```                        
+
+|  | public | protected | default | private |
+| ------ | ------ | ------ |
+| 同一类中 | ok | ok | ok | ok |
+| 同一包中 | ok | ok | ok | no |   
+| 子类中 | ok | ok | ok | no |   
+| 不同包中 | ok | no | no | no |   
+
+### import
+```
+import packa.DemoA;//导入packa包中的DemoA类
+import packa.*;//导入packa包中的所有类不导入其中的包，注意真正开发的时候不建议使用*
+
+假设packa包下面结构如下
+packa/DemoA.class
+packa/abc/DemoAbc.class//没有导入这个
+```
+
+## 四、jar包
+> jar：java的压缩包
+```
+package pack;
+
+class JarDemo{
+    public static void main(String[] args){
+        System.out.println("Hello Jar!");
+    }
+}
+```
+
+> jar -cf haha.jar pack
