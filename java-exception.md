@@ -199,3 +199,32 @@ class Demo{
     }
 }
 ```
+
+### finally代码块
+```
+class Demo{
+    public void show(int index){
+        if(index<0){
+            throw new ArrayIndexOutOfBoundsException("越界了");
+        }
+        int[] arr = new int[3];
+        return arr[index];
+    }
+}
+
+class ExceptionDemo{
+    public static void main(String[] args){
+        Demo d = new Demo();
+        try{
+            int num = d.show(-3)
+        }catch(ArrayIndexOutOfBoundsException e){
+            System.out.println(e.toString());
+            return;
+        }finally{//finally代码块一定会被执行（除了在上面调用System.exit(0)推出JVM）
+            System.out.println("finally");
+        }
+        
+        System.out.println("over");
+    }
+}
+```
