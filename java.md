@@ -5,4 +5,5 @@
 * [JAVA面向对象-多态](java-polymorphism)
 * [JAVA面向对象-内部类](java-class-in)
 * [JAVA面向对象-异常](java-exception)
+* [JAVA面向对象-Object](java-object)
 * [JAVA多线程](java-multithreading)
