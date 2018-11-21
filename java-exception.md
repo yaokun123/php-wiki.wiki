@@ -134,5 +134,68 @@ class FuShuIndexException extends RuntimeException{//继承运行时异常体系
 
 > 所以自定义异常时，要么继承Exception要么继承RuntimeException
 
+### throw和throws区别
+```
+1、throws使用在函数上
+throw使用在函数内
 
-## 四
+2、throws抛出的是异常类，可以抛多个，用逗号隔开
+throw抛出的是异常对象
+```
+
+
+## 四、异常捕捉try...catch...finally
+### 异常处理的捕捉形式
+```
+这是可以对异常进行针对性处理的方式。
+
+具体格式是：
+
+try{
+    //需要被检测异常的代码
+}catch(异常类 变量){//该变量用于接受发生的异常对象
+    //处理异常的代码
+}finally{
+    //一定会被执行的代码
+}
+```
+
+### 代码示例
+```
+class FuShuIndexException extends Exception{
+    FuShuIndexException(){}//空参数构造函数
+    
+    FuShuIndexException(String msg){//字符串参数构造函数
+        super(msg);//直接使用父类的构造方法
+    }
+}
+
+class ExceptionDemo{
+    public static void main(String[] args){/
+        int[] arr = new int[3];
+        //System.out.println(arr[3]);//数组越界
+
+        Demo d = new Demo();
+        try{
+            int num = d.method(arr,-30);
+            System.out.println(num);
+        }catch(FuShuIndexException e){
+            System.out.println(e.getMessage());
+            System.out.println(e.toString());
+            e.printStackTrace();//JVM的默认异常处理机制就是调用异常对象的这个方法
+            System.out.println("负数角标异常");
+        }
+        System.out.println("over");
+    }
+}
+
+class Demo{
+    public static void method(int[] arr,int index)throws FuShuIndexException{//声明抛出
+
+        if(index<0){//不用JVM自带的抛出异常机制，自己抛出异常--使用自定义异常类
+            throw new FuShuIndexException("角标变成负数了！");
+        }
+        System.out.println(arr[index]);
+    }
+}
+```
