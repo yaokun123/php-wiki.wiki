@@ -230,3 +230,14 @@ output {
      }
 }
 ```
+保存文件。键入：
+
+```
+bin/logstash -f logstash.conf
+```
+
+启动成功后，我们输入
+
+```
+55.3.244.1 GET /index.html 15824 0.043
+```
