@@ -95,3 +95,5 @@ class Demo extend Thread{
 ## 六、多线程运行内存图解
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/thread-memory.png)
+
+## 七、线程的状态
