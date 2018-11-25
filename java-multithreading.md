@@ -96,4 +96,18 @@ class Demo extend Thread{
 
 ![](https://github.com/yaokun123/images/blob/master/github/java/thread-memory.png)
 
-## 七、线程的状态
+## 七、线程的四种状态
+
+![](https://github.com/yaokun123/images/blob/master/github/java/thread-status-2.png)
+
+> cpu的执行资格：可以背cpu处理，在处理队列中排队。
+
+> cpu的执行权：正在被cpu处理。
+
+```
+运行状态的线程具备cpu的执行资格和cpu的执行权
+
+临时阻塞状态的线程具备cpu的执行资格但不具备cpu的执行权
+
+冻结状态的线程不具备cpu的执行资格和cpu的执行权
+```
