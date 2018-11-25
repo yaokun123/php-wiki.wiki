@@ -26,7 +26,7 @@ JVM启动时就启动了多个线程，至少有两个线程可以分析的出�
 ## 四、线程的创建方式-Thread类
 创建新执行线程有两种方法：
 
-> 一种方法是将类声明为Thread的子类。该子类重写Thread的run方法
+> 第一种方法是将类声明为Thread的子类。该子类重写Thread的run方法
 
 ```
 class Demo extend Thread{
@@ -63,6 +63,39 @@ class ThreadDemo{
         Demo d2 = new Demo("xiaoqiang");
         d1.start();//开启线程后，jvm会自动调用该线程的run方法
         d2.start();//不用自己手动调用run方法
+    }
+}
+```
+
+> 第二种方法是实现Runnable接口
+```
+class Demo implements Runnable{//准备扩展Deno类的功能，让其中的内容可以作为线程的任务执行，通过接口的形式完成
+    private String name;
+    Demo(name){
+        this.name = name;
+    }
+
+    public void run(){
+        this.show();
+    }
+    public void show(){
+        for(int x = 0;x<10;x++){
+            System.out.println(name+"...x="+x);
+        }
+    }
+}
+
+
+class ThreadDemo{
+    public static void main(){
+        Demo d1 = new Demo();//这时候不是线程对象，不能调用start
+       
+
+        Thread t1 = new Thread(d1);//线程对象
+        Thread t2 = new Thread(d1);
+
+        t1.start();
+        t2.start();
     }
 }
 ```
