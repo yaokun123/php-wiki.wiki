@@ -105,6 +105,8 @@ class ThreadDemo{
 
 > 2、避免了java单继承的局限性
 
+> 所以常见线程的第二种方式比较常用。
+
 ## 五、Thread类中的方法-线程名称
 
 可以通过Thread的getName获取现场的名称 Thread-编号（从0开始）
