@@ -192,6 +192,7 @@ class Ticket implements Runnable{
         while(true){
             if(num>0){
                 try{//由于线程的安全问题，可能会导致负数票的出现
+                    Thread.sleep(10);
                     System.out.println(Thread.currentThread().getName()+"...sale..."+num--);
                 }catch{}
             }
@@ -244,9 +245,9 @@ class Ticket implements Runnable{
 
     public void run(){
         while(true){
-            synchronized(obj){
+            synchronized(obj){//同步代码块
                 if(num>0){
-                    try{//由于线程的安全问题，可能会导致负数票的出现
+                    try{
                         System.out.println(Thread.currentThread().getName()+"...sale..."+num--);
                     }catch{}
                 }
@@ -271,3 +272,9 @@ class TicketDemo{
     }
 }
 ```
+
+> 同步代码块的好处与弊端
+
+> 同步的好处：解决了线程安全问题
+
+> 同步的弊端：相对以前降低了效率，因为同步外的线程都会判断同步锁。
