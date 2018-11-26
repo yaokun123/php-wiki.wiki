@@ -278,3 +278,84 @@ class TicketDemo{
 > 同步的好处：解决了线程安全问题
 
 > 同步的弊端：相对以前降低了效率，因为同步外的线程都会判断同步锁。
+
+同步的前提：必须有多个线程必须使用同一个锁。
+
+## 十一、解决多线程问题-》同步函数
+```
+class Back{
+    private int sum;
+    private Object obj = new Object();
+
+    public void add(int num){
+        synchronized(obj){//同步代码块
+            sum = sum+num;
+            try{Thread.sleep(10)}catch(InterruptedExpection e){}
+            System.out.println("sum="+sum);
+        }
+    }
+
+
+    //同步的第二种表现形式
+    public void synchronized add(int num){//同步函数 (只需要用synchronized关键字修饰即可，不用使用锁)
+            sum = sum+num;
+            try{Thread.sleep(10)}catch(InterruptedExpection e){}
+            System.out.println("sum="+sum);
+    }
+}
+
+class Cus implements Runnable{
+    private Bank b = new Bank();
+
+    public void run(){
+        for(int x=0;x<3;x++){
+            b.add(100);
+        }
+    }
+}
+```
+
+> 使用同步代码块时候的锁是自己new的一个对象，那么同步函数的锁是什么呢？(this)
+
+> 建议使用同步代码块
+
+> 静态同步函数用的锁就不是this了。当前的字节码对象(this.getClass()/类名.class)
+
+## 十二、单例模式涉及的多线程问题
+```
+//饿汉式（不存在线程安全问题）
+class Single{
+    private static final Single s = new Single();
+    private Single(){}
+    public static Single getInstance(){
+        return this.s;
+    }
+}
+
+//懒汉式（存在安全问题需要解决）
+class Single{
+    private static Single s = null;
+    private Single(){}
+    public static Single getInstance(){
+        if(s==null){
+            s = new Single();
+        }
+        return this.s;
+    }
+
+    //解决线程安全
+
+    public static Single getInstance(){
+        if(s==null){
+            synchronized(Single.class/this.getClass()){
+                if(s==null){
+                    s = new Single();
+                }
+            }
+        }
+        return this.s;
+    }
+}
+```
+
+## 十三、死锁
