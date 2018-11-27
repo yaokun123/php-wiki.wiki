@@ -8,3 +8,4 @@
 * [JAVA面向对象-Object](java-object)
 * [JAVA面向对象-包](java-package)
 * [JAVA多线程](java-multithreading)
+* [JAVA多线程之间的通信](java-multithreading-communication)
