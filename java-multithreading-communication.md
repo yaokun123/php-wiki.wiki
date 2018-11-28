@@ -132,7 +132,9 @@ class Input implement Runnable{
         while(true){
             synchronized(this.r){
                 if(this.r.flag){
-                    this.r.wait();
+                    try{
+                        this.r.wait();
+                    }catch(InterruptedException){}
                 }
 
                 if(x%2==0){
@@ -160,7 +162,9 @@ class Output implement Runnable{
         while(true){
             synchronized(this.r){
                 if(!this.r.flag){
-                    this.r.wait();
+                    try{
+                        this.r.wait();
+                    }catch(InterruptedException){}
                 }
                 System.out.println(this.r.name+"..."+this.r.sex);
                 this.r.flag = false;
