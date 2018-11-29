@@ -104,6 +104,7 @@ class Output implement Runnable{
 
 ## 二、线程间通信-等待唤醒机制
 > 涉及的方法
+
 1、wait()：是让线程处于冻结状态，释放cpu的执行权和执行资格。被wait的线程会被存储到线程池中。
 2、notify()：唤醒线程池中一个线程（任意）。
 3、notifyAll()：唤醒线程池中的所有线程。
@@ -181,6 +182,83 @@ class Demo{
 
         Thread t1 = new Thread(i);
         Thread t2 = new Thread(o);
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+## 三、线程间通信-多生产者多消费者问题
+
+```
+class Resource{
+    private String name;
+    private int count = 1;
+    private boolean flag = false;
+
+    public synchronized void setName(String name){
+        if(this.flag){//多生产者这里不能在用if，必须用while，进程唤醒之后再进行判断标记
+            try{this.wait();}catch(InterruptedException e){}
+        }
+        this.name = name + this.count;
+        this.count++;
+        System.out.println(Thread.currentThread().getName()+"...生产者..."+this.name);
+
+        this.flag = true;
+        this.notify();//多生产者这里必须使用notifyAll()唤醒所有线程，不然会导致所有线程都被休眠现象
+    }
+
+    public synchronized void out(){
+        if(!this.flag){//多生产者这里不能在用if，必须用while，进程唤醒之后再进行判断标记
+            try{this.wait();}catch(InterruptedException e){}
+        }
+        System.out.println(Thread.currentThread().getName()+"......消费者......"+this.name);
+        this.flag = false;
+        this.notify();
+    }
+}
+
+class Producer implement runnable{
+    private Resource r;
+    Producer(Resource r){
+        this.r = r;
+    }
+
+    public void run(){
+        while(true){
+           this.r.setName("烤鸭"); 
+        }
+    }
+}
+
+class Consummer implement runnable{
+    private Resource r;
+    Consummer(Resource r){
+        this.r = r;
+    }
+
+    public void run(){
+        while(true){
+           this.r.out(); 
+        }
+    }
+}
+
+class ProducerConsumerDemo{
+    public static void main(String[] args){
+        Resource r = new Resource();
+
+        Producer p = new Producer(r);
+        Consummer c = new Consummer(r);
+
+        //多生产者
+        Thread t0 = new Thread(p);
+        Thread t1 = new Thread(p);
+
+        //多消费者 
+        Thread t2 = new Thread(c);
+        Thread t3 = new Thread(c);
 
         t1.start();
         t2.start();
