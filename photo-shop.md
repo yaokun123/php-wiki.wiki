@@ -137,6 +137,54 @@ ctrl+e可以合并图层
 用吸管工具单击后，前景色变为吸管吸取的颜色。
 ```
 ## 三、切图方法(重点)
+### PhotoShop切图的三种方式
+
+#### 第一种：原始切图
+（1）选择工具栏中的切片工具
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-choose-cut-tool.png)
+
+（2）找到要切片的元素，在右侧的图层框中，使元素背景隐藏，然后用切片工具选择需要切片的元素
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-select-item.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-hidden-background.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-choose-cut-item.png)
+
+（3）导出为web常用格式，一般为png-24。
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-export-web-style.png)
+
+#### 第二种：基于参考线的切图
+（1）设置显示参考线和标尺（视图->显示->参考线/ctrl+r）
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-choose-line-of-reference.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-choose-scaleplate.png)
+
+（2）画参考线
+直接从 左边/上边 的标尺上 拖出/送回 参考线
+
+（3）选择切片工具，点击属性栏中的“基于参考线的切片”
+
+![](https://github.com/yaokun123/images/blob/master/github/photoshop/ps-cut-based-on-reference.png)
+
+（4）导出。
+
+#### 第三种：自动切图
+
+（1）选择文件->导出->将图层导出到文件。
+
+（2）选择导出格式和其他配置项，运行。
+
+（3）photoshop自动导出所有图层的切片，速度可能较慢。
+
+
+***
+
+
+
 ps切图可以分为：手动利用切片切图 以及 利用ps的插件快速切图
 * 1、利用切片工具手动划出
 * 2、图层-->新建基于图层的切片
