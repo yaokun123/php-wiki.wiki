@@ -206,7 +206,7 @@ class Resource{
         System.out.println(Thread.currentThread().getName()+"...生产者..."+this.name);
 
         this.flag = true;
-        this.notify();//多生产者这里必须使用notifyAll()唤醒所有线程，不然会导致所有线程都被休眠现象
+        this.notify();//多生产者这里必须使用notifyAll()唤醒所有线程，不然会导致所有线程都被休眠现象（死锁）
     }
 
     public synchronized void out(){
@@ -265,3 +265,4 @@ class ProducerConsumerDemo{
     }
 }
 ```
+> 多生产者多消费者使用notify()是造成另一种死锁的原因。
