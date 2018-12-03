@@ -271,3 +271,51 @@ class ProducerConsumerDemo{
 }
 ```
 > 多生产者多消费者使用notify()是造成另一种死锁的原因。
+
+## 四、线程间通信-多生产者多消费者问题-JDK1.5新特性-Lock
+
+对于同步代码块，对于锁的操作是隐式的。
+
+```
+import java.util.concurrent.locks.*;
+class Resource{
+    private String name;
+    private int count = 1;
+    private boolean flag = false;
+
+    Look look = new ReentrantLock();//jdk1.5新特性
+
+    public void setName(String name){
+        lock.lock();//使用显式锁
+ 
+        try{
+            while(this.flag){
+                try{this.wait();}catch(InterruptedException e){}
+            }
+            this.name = name + this.count;
+            this.count++;
+            System.out.println(Thread.currentThread().getName()+"...生产者..."+this.name);
+
+            this.flag = true;
+            this.notify()
+        }finally{
+            lock.unlock();
+        }
+    }
+
+    public void out(){
+        try{
+            if(!this.flag){//多生产者这里不能在用if，必须用while，进程唤醒之后再进行判断标记
+                try{this.wait();}catch(InterruptedException e){}
+            }
+            System.out.println(Thread.currentThread().getName()+"......消费者......"+this.name);
+            this.flag = false;
+            this.notify();
+        }finally{
+            lock.unlock();
+        }   
+    }
+}
+```
+
+## 五、线程间通信-多生产者多消费者问题-JDK1.5新特性-Condition
