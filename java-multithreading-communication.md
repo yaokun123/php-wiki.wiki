@@ -320,6 +320,8 @@ class Resource{
 }
 ```
 
+> Lock接口：出现替代了同步代码块或者同步函数，将同步的隐式锁操作变为显式锁操作。同时更为灵活。可以在一个锁上加上多个监视器
+
 ## 五、线程间通信-多生产者多消费者问题-JDK1.5新特性-Condition
 
 ```
@@ -369,3 +371,5 @@ class Resource{
     }
 }
 ```
+
+> Condition接口：出现替代了Object中的wait notify notifyAll方法。将这些监视器方法单独进行了封装，变成Condition监视器对象，可以任意锁进行组合(await signal signalAll)
