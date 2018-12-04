@@ -285,13 +285,13 @@ class Resource{
     private int count = 1;
     private boolean flag = false;
 
-    Look look = new ReentrantLock();//jdk1.5新特性
+    Look look = new ReentrantLock();//jdk1.5新特性-创建一个锁对象
 
     public void setName(String name){
         lock.lock();//使用显式锁
  
         try{
-            while(this.flag){
+            while(this.flag){//此处就不能再用this了,要用锁上的wait
                 try{this.wait();}catch(InterruptedException e){}
             }
             this.name = name + this.count;
@@ -299,7 +299,7 @@ class Resource{
             System.out.println(Thread.currentThread().getName()+"...生产者..."+this.name);
 
             this.flag = true;
-            this.notify()
+            this.notify();//此处就不能再用this了
         }finally{
             lock.unlock();
         }
@@ -307,12 +307,12 @@ class Resource{
 
     public void out(){
         try{
-            if(!this.flag){//多生产者这里不能在用if，必须用while，进程唤醒之后再进行判断标记
+            if(!this.flag){//此处就不能再用this了
                 try{this.wait();}catch(InterruptedException e){}
             }
             System.out.println(Thread.currentThread().getName()+"......消费者......"+this.name);
             this.flag = false;
-            this.notify();
+            this.notify();//此处就不能再用this了
         }finally{
             lock.unlock();
         }   
@@ -321,3 +321,51 @@ class Resource{
 ```
 
 ## 五、线程间通信-多生产者多消费者问题-JDK1.5新特性-Condition
+
+```
+import java.util.concurrent.locks.*;
+class Resource{
+    private String name;
+    private int count = 1;
+    private boolean flag = false;
+
+    Look look = new ReentrantLock();//jdk1.5新特性-创建一个锁对象
+
+    //通过已有的锁获取该锁上的监视器对象
+    Condition con1 = lock.newCondition();//两组监视器，一组监视生产者，一组监视消费者
+    Condition con2 = lock.newCondition();
+
+    public void setName(String name){
+        lock.lock();//使用显式锁
+ 
+        try{
+            while(this.flag){
+                try{con1.await();}catch(InterruptedException e){}//此处就不能再用this了,要用锁上的wait
+            }
+            this.name = name + this.count;
+            this.count++;
+            System.out.println(Thread.currentThread().getName()+"...生产者..."+this.name);
+
+            this.flag = true;
+            //this.notify();//此处就不能再用this了
+            con2.signalAll();/con2.signal();
+        }finally{
+            lock.unlock();
+        }
+    }
+
+    public void out(){
+        try{
+            if(!this.flag){//此处就不能再用this了
+                try{con2.await();}catch(InterruptedException e){}
+            }
+            System.out.println(Thread.currentThread().getName()+"......消费者......"+this.name);
+            this.flag = false;
+            //this.notify();//此处就不能再用this了
+            con1.signalAll();/con1.signal();
+        }finally{
+            lock.unlock();
+        }   
+    }
+}
+```
