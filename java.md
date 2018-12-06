@@ -10,3 +10,4 @@
 * [JAVA多线程](java-multithreading)
 * [JAVA多线程之间的通信](java-multithreading-communication)
 * [JAVA常用对象Api](java-common-api)
+* [JAVA基本数据类型包装类](java-base-data-type)
