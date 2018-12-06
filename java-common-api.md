@@ -111,7 +111,8 @@ boolean endsWith(String str);
 3、查找：char charAt(index);
         int indexOf(string);
         int lastIndexOf(string);
-4
+4、修改：StringBuffer replace(start,end,string)
+        void setCharAt(index,char);
 public static void main(String[] args){
     //创建缓冲区对象
     StringBuffer s = new StringBuffer();
@@ -127,6 +128,7 @@ public static void main(String[] args){
 }
 ```
 
+## 三、StringBuilder(1.5)
 
 
 
