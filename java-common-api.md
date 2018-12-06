@@ -128,7 +128,13 @@ public static void main(String[] args){
 }
 ```
 
-## 三、StringBuilder(1.5)
+## 三、StringBuilder(jdk1.5)
 
+jdk1.5以后出现了功能和StringBuffer一样的对象，就是StringBuilder
+
+不同的是：
+> StringBuffer是线程同步的，适用于多线程。
+
+> StringBuilder是线程不同步的，速度更快，适用于单线程。
 
 
