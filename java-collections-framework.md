@@ -80,3 +80,36 @@ public class CollectionDemo{
     }
 }
 ```
+
+## 三、集合框架-List和Set的区别
+List：有序的collection（也称为序列，存入和取出的顺序一致）。元素都有索引（角标），元素可以重复。
+
+Set：元素不能重复，无序。
+
+* 1、List（子类：Vector（内部是数组数据结构，是同步的，增删查询都慢）/ArrayList（内部是数组数据结构，是不同步的。替代了Vector，查询的速度快）/LinkedList（内部是链表数据结构，是不同步的，增删元素的速度快））
+
+```
+1、添加：
+void add(index,element);
+void add(index,collection)
+
+2、删除
+Object remove(index);
+
+3、修改
+Object set(index,element);
+
+4、获取
+Object get(index);
+int indexOf(object);
+int lastIndexOf(object);
+List subList(from,to);
+```
+Iterator it = list.iterator();/ListIterator it = list.listIterator()
+> 注意：在迭代器过程中，不要使用集合操作元素，容易出现异常。
+
+> 可以使用Iterator接口的子接口ListIterator，拿到列表迭代器，来完成再迭代中对元素进行更多操作。（通过list的listIterator()方法）
+
+> 注意：只有list集合具备该迭代功能
+
+* 2、set
