@@ -70,8 +70,13 @@ public class CollectionDemo{
         coll.add("abc1");
         coll.add("abc2");
         coll.add("abc3");
-
         System.out.println(coll);
+
+        //2、删除元素
+        coll.remove("abc2");
+        System.out.println(coll);
+
+        
     }
 }
 ```
