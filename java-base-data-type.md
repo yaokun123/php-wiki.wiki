@@ -21,3 +21,15 @@ Integer.parseInt();
 System.out.println("123"+1);//1231
 System.out.println(Integer.parseInt("123"+1));//124
 ```
+
+## 三、基本数值转字符串
+* 1、基本数据类型+""
+* 2、用String类中的静态方法valueOf(基本类型数值)
+
+
+## 四、字符串转基本类型
+* 1、使用包装类中的静态方法：xxx parseXxx("xxx类型的字符串")
+> 注意：只有Character没有parse方法。
+
+* 2、如果字符串被Integer进行对象的封装
+可以使用另一个非静态的方法：intValue()将一个Integer对象转成基本数据类型值。
