@@ -12,3 +12,5 @@
 * [JAVA常用对象Api](java-common-api)
 * [JAVA基本数据类型包装类](java-base-data-type)
 * [JAVA集合框架](java-collections-framework)
+* [JAVA泛型](java-genericity)
+* [JAVAMap](java-map)
