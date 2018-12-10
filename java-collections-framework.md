@@ -112,4 +112,4 @@ Iterator it = list.iterator();/ListIterator it = list.listIterator()
 
 > 注意：只有list集合具备该迭代功能
 
-* 2、set
+* 2、set（子类：HashSet(内部数据结构是哈希表，是不同步的)/LinkHashSet()/TreeSet(可以对set集合中的元素进行排序，是不同步的)）
