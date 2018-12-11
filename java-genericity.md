@@ -61,6 +61,7 @@ class Intermpl1<Q> implements Inter<Q>{
 ```
 
 ## 五、泛型限定-上限
+> 一般在存储元素的时候都是用上限，因为这样取出都是按照上限类型来运算的。不会出现类型安全隐患。
 泛型的通配符：?（未知类型）。
 ```
 public static void main(String[] args){
@@ -99,6 +100,7 @@ public static void printCollection(Collection<? extends Person> al){
 ```
 
 ## 六、泛型限定-下限
+> 通常对集合中的元素进行取出操作时，可以是用下限。
 ```
 public static void printCollection(Collection<?> al){}
 等价于：
