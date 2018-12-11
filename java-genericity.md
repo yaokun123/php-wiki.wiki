@@ -59,3 +59,50 @@ class Intermpl1<Q> implements Inter<Q>{
 }
 
 ```
+
+## 五、泛型限定-上限
+泛型的通配符：?（未知类型）。
+```
+public static void main(String[] args){
+    ArrayList<String> al = new ArrayList<String>();
+    al.add("abc1");
+    al.add("abc2");
+
+    ArrayList<Integer> al2 = new ArrayList<Integer>();
+    al.add(1);
+    al.add(2);
+
+    printCollection(al);
+    printCollection(al2);
+}
+
+public static void printCollection(Collection<String> al){
+    Iterator<String> it = al.iterator();
+
+    while(it.hasNext()){
+        String str = it.next();
+        System.out.println(str);
+    }
+}
+修改如下：
+public static void printCollection(Collection<?> al){
+    Iterator<?> it = al.iterator();
+
+    while(it.hasNext()){
+        System.out.println(it.next());
+    }
+}
+还可以对类型进行限定：? extends E(接受E类型或者E的子类型对象)->上限：
+public static void printCollection(Collection<? extends Person> al){
+   Iterator<? extends Person> it = al.iterator();
+}
+```
+
+## 六、泛型限定-下限
+```
+public static void printCollection(Collection<?> al){}
+等价于：
+public static void printCollection(Collection<? extends Object> al){}
+
+还可以对类型进行限定：? super E(接受E类型或者E的父类型对象)->下限：
+```
