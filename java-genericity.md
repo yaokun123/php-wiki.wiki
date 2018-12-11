@@ -4,7 +4,7 @@ java的泛型是JDK1.5以后出现的安全机制
 ```
 public static void main(){
     ArrayList al = new ArrayList();
-    //ArrayList<String> al2 = new ArrayList<String();
+    //ArrayList<String> al2 = new ArrayList<String>();
 
     al.add("abc1");
     al.add("abc2");
