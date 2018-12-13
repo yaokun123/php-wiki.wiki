@@ -60,6 +60,17 @@ public class MapDemo{
           System.out.println(value);
       }
 
+      //另外一种方法：通过Map转成set就可以迭代
+      //找到了另一个方法，entrySet。
+      //该方法将键和值的映射关系作为对象存储到了Set集合中，而这个映射关系的类型就是Map.Entry类型（结婚证）
+      Set<Map.Entry<Integer,String>> entrySet = map.entrySet();
+      Iterator<Map.Entry<Integer,String>> it = entrySet.inerator();
+      while(it.hasNext()){
+          Map.Entry<Integer,String> me = it.next();
+          Integer key = me.getKey();
+          String value = me.getValue();
+          System.out.println(key+"..."+value);
+      }
     }
 }
 ```
