@@ -72,5 +72,20 @@ public class MapDemo{
           System.out.println(key+"..."+value);
       }
     }
+
+
+    Collection<String> values = map.values();
+    IteratorString> it = values.inerator();
+    while(it.hasNext()){
+          System.out.println(it.next());
+    }
 }
+```
+
+## Map集合常见子类对象
+```
+Hashtable：内部结构是哈希表，是同步的。不允许null作为键，null作为值。
+    Properties：用来存储键值对型的配置文件的信息，可以和IO技术相结合。
+HashMap：内部结构是哈希表，不是同步的。允许null作为键，null作为值。
+TreeMap：内部结构是二叉树，不是同步的。可以对Map集合中的键进行排序。
 ```
