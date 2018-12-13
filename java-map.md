@@ -82,7 +82,7 @@ public class MapDemo{
 }
 ```
 
-## Map集合常见子类对象
+## 三、Map集合常见子类对象
 ```
 Hashtable：内部结构是哈希表，是同步的。不允许null作为键，null作为值。
     Properties：用来存储键值对型的配置文件的信息，可以和IO技术相结合。
