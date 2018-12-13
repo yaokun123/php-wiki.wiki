@@ -198,6 +198,20 @@ output {
 bin/logstash -f logstash.conf
 ```
 
+
+```
+codec =>multiline {
+     charset=>...          #可选                    字符编码        
+     max_bytes=>...        #可选     bytes类型       设置最大的字节数
+     max_lines=>...        #可选     number类型      设置最大的行数,默认是500行
+     multiline_tag...      #可选     string类型      设置一个事件标签,默认是multiline
+     pattern=>...          #必选     string类型      设置匹配的正则表达式
+     patterns_dir=>...     #可选     array类型       可以设置多个正则表达式
+     negate=>...           #可选     boolean类型     默认false不显示，可设置ture
+     what=>...             #必选                    向前previous ， 向后 next
+ }
+```
+
 ### 4.4 过滤器插件
 过滤器插件位于 Logstash 管道的中间位置，对事件执行过滤处理，配置在 filter {}，且可以配置多个。
 
