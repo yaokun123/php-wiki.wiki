@@ -14,3 +14,4 @@
 * [JAVA集合框架](java-collections-framework)
 * [JAVA泛型](java-genericity)
 * [JAVAMap](java-map)
+* [JAVA集合框架-工具类](java-collections-framework-tool)
