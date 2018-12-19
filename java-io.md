@@ -107,3 +107,92 @@ while(len=fr.read(buf)!=-1){
 }
 
 ```
+
+## 六、示例
+
+> 1、将C盘的一个文本文件复制到d盘
+```
+第一种方式：
+public static void main(String[] args)throws IOException{
+    //1、读取一个已有的文本文件，使用字符读取流和文件相关联
+    FileReader fr = new FileReader("c:/io.txt");
+
+    //2、创建一个目的，用于存储读到的数据
+    FileWrite fw = new FileWrite("d:/io.txt");
+
+    //3、频繁的读写操作
+    int ch = 0;
+    while((ch = fr.read())!=-1){
+        fw.write(ch);
+    }
+
+    //4、关闭流资源
+    fw.close();
+    fr.close();
+}
+
+第二种方式：
+public static void main(String[] args){
+    FileReader fr = null;
+    FileWrite fw = null;
+
+    try{
+        fr = new FileReader("c:/io.txt");
+        fw = new FileWrite("d:/io.txt");
+
+        //创建一个临时容器，用于缓存读到的字符
+        char[] buf = new char[1024]
+
+        //定义一个变量记录读取到的字符数（其实就是往数组里装的字符个数）
+        int len = 0;
+        while(len=fr.read(buf) != -1){
+            fw.write(buf,0,len);
+        }
+    }catch(Exception e){
+        
+    }finally{
+        if(fw!=null){
+            try{fw.close()}catch(){}
+        }
+
+        if(fr!=null){
+            try{fr.close()}catch(){}
+        }
+    }
+}
+```
+
+## 七、字符流-缓冲区
+缓冲区的出现提高了对数据的读写效率。
+
+对应类
+```
+BufferedWriter
+BufferedReader
+```
+
+缓冲区要结合流才可以使用
+
+在流的基础上对流的功能进行了增强
+```
+public static void main(String[] args) throws IOException{
+    FileWrite fw = new FileWrite("buf.txt");
+    
+    //为了提高写入的效率。使用字符流的缓冲区
+    //创建了一个字符写入流的缓冲区对象，并和指定要被缓冲的流对象相关联
+    BufferedWriter bufw = new BufferedWriter(fw);
+
+    //使用缓冲区的写入方法将数据先写入到缓冲区中
+    bufw.write("abcdef");
+
+    //使用缓冲区的刷新方法将数据刷到目的地
+    bufw.flush();
+
+    //关闭缓冲区（其实关闭的就是被缓冲的流对象）
+    bufw.close();
+
+    //fw.write("abcdef");
+
+    //fw.close();
+}
+```
