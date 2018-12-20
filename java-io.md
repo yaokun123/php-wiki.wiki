@@ -195,4 +195,30 @@ public static void main(String[] args) throws IOException{
 
     //fw.close();
 }
+
+public static void main(String[] args)  throws IOException{
+    FileReader fr = new FileReader("buf.txt");
+
+    BufferedReader bufr = new BufferedReader(fr);
+ 
+    String line1 = bufr.readLine();
+    System.out.println(line1);
+
+    String line2 = bufr.readLine();
+    System.out.println(line2);
+
+    //或
+    String line = null;
+    while(line=bufr.readLine() !=null){
+        System.out.println(line);
+    }
+
+    bufr.close();
+
+
+    //char[] buf = new char[1024];
+    //int len = 0;
+    //while(len=fr.read(buf) != -1){
+    //}
+}
 ```
