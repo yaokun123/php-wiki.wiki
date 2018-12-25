@@ -326,3 +326,18 @@ class LineNumberReaderDemo{
     }
 }
 ```
+
+## 十、字节流
+基本操作于字符流类相同
+
+但它不仅可以操作字符，还可以操作其他媒体文件
+
+```
+public static void demo_write() throws IOException{
+    //1、创建字节流输出流对象。用于操作文件
+    FileOutputStream fos = new FileOutputStream("bytedemo.txt");
+
+    //2、写数据
+    fos.write("abcde".getBytes());
+}
+```
