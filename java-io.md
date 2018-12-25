@@ -222,3 +222,107 @@ public static void main(String[] args)  throws IOException{
     //}
 }
 ```
+
+## 八、字符流-缓冲区-装饰设计模式
+对一组对象的功能进行增强时，就可以使用该模式进行问题的解决。
+```
+public class PersonDemo{
+    public static void main(String[] args){
+        Person p = new Person();
+        p.chifan();
+
+        NewPerson p1 = new NewPerson();
+        p1.chifan();
+
+        NewPerson2 p2 = new NewPerson2();
+        p2.chifan();
+    }
+}
+
+class Person{
+    void chifan(){
+        System.out.println("吃饭");
+    }
+}
+
+//这个类的出现是为了增强Person而出现的。
+class NewPerson{
+    private Person p;
+    NewPerson(NewPerson p){
+        this.p = p;
+    }
+
+    public void chifan(){
+        System.out.println("开胃菜");
+        p.chifan();
+        System.out.println("甜点");
+    }
+}
+
+//继承和覆盖
+class NewPerson2 extends Person{
+    public void chifan(){
+        System.out.println("开胃菜");
+        super.chifan();
+        System.out.println("甜点");
+    }
+}
+```
+
+> 装饰和继承都能实现一样的特点：进行功能的扩展增强
+
+> 有什么区别呢？
+
+```
+首先有一个继承体系：
+Writer
+    |--TextWriter：用于操作文本
+        |--BUfferTextWriter：加入了缓冲技术的操作文本的对象
+    |--MediaWriter：用于操作媒体
+        |--BufferMediaWriter：加入了缓冲技术的操作媒体的对象
+
+但是这样做好像并不理想，如果这个体系进行功能扩展，有多个流对象。
+那么这个流要提高效率，是不是也要产生子类呢？
+是，这时就会发现只为提高功能，进行的继承，导致继承体系越来越臃肿，不够灵活。
+
+重新思考这个问题？
+既然加入的都是同一种技术-缓冲。
+前一种是让缓冲和具体的对象相结合。
+可不可以将缓冲进行单独的封装，哪个对象需要缓冲就将哪个对象和缓冲关联。
+class BufferWriter TextWriter{
+    BufferWriter(Writer w){
+        
+    }
+}
+
+Writer
+    |--TextWriter：用于操作文本
+    |--MediaWriter：用于操作媒体
+    |--BufferWriter：加入了缓冲技术的操作写的对象
+```
+> 装饰要比继承灵活
+
+> 特点：装饰类和别装饰类都必须所属同一个接口或者父类。
+
+## 九、字符流-缓冲区-LineNumberReader
+
+//跟踪行号的缓冲字符输入流
+LineNumberReader extends BufferedReader
+
+```
+class LineNumberReaderDemo{
+    public static void main(String[] args){
+        FileRead fr = new FileRead("test.txt");
+
+        LineNumberReader lnr = new LineNumberReader(fr);
+
+        String line = null;
+        lnr.setLineNumber(100)
+        while(line=lnr.readLine()!=null){
+            System.out.println(lnr.getLineNumber()+":"+line);
+        }
+        lnr.close();
+        fr.close();
+    }
+}
+```
