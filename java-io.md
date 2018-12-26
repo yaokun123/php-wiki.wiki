@@ -337,7 +337,99 @@ public static void demo_write() throws IOException{
     //1、创建字节流输出流对象。用于操作文件
     FileOutputStream fos = new FileOutputStream("bytedemo.txt");
 
-    //2、写数据
+    //2、写数据。直接写入目的地中。不用flush
     fos.write("abcde".getBytes());
+
+    //3、关闭资源
+    fos.close();
+}
+
+public static void demo_read() throws IOException{
+    //1、创建一个读取流对象。和指定文件关联
+    FileInputStream fis = new FileInputStream("bytedemo.txt");
+
+    /*byte[] buf = new byte[1024];
+    int len = 0;
+    while(len=fis.read(buf) != -1){
+        System.out.println(new String(buf,0,len));
+    }*/
+
+    System.out.println(fis.available());//5
+    byte[] buf = new byte[fis.available()]
+    fis.read(buf);
+    System.out.println(new String(buf));
+}
+```
+
+示例：复制mp3
+```
+class CopyMp3Test{
+    public static void main(String[] args) throws IOException{
+        copy_1();//第一种方式
+        copy_2();//第二种方式
+        copy_3();//第三种方式
+        copy_4();//第四种方式
+    }
+
+    public static void copy_1() throws IOException{
+        FileInputStream fis = new FileInputStream("test.mp3");
+
+        FileOutputStream fos = new FileOutputStream("test1.mp3");
+
+        byte[] buf = new byte[1024];
+        int len = 0;
+        while(len=fis.read(buf) != -1){
+            fos.write(buf,0,len);
+        }
+
+        fis.close();
+        fos.close();
+    }
+
+    public static void copy_2() throws IOException{
+        FileInputStream fis = new FileInputStream("test.mp3");
+        BufferedInputStream bufis = new BufferedInputStream(fis);
+
+        FileOutputStream fos = new FileOutputStream("test1.mp3");
+        BufferedOutputStream bufos = new BufferedOutputStream(fos);
+
+        
+        int ch = 0;
+        while(ch=bufis.read() != -1){
+            bufos.write(ch);
+        }
+
+        bufis.close();
+        bufos.close();
+    }
+
+    //不建议
+    public static void copy_3() throws IOException{
+        FileInputStream fis = new FileInputStream("test.mp3");
+
+        FileOutputStream fos = new FileOutputStream("test1.mp3");
+
+        byte[] buf = new byte[fis.available()];
+        fis.read(buf);
+        fos.write(buf);
+
+        fis.close();
+        fos.close();
+    }
+
+    //千万不要用，效率没有
+    public static void copy_3() throws IOException{
+        FileInputStream fis = new FileInputStream("test.mp3");
+
+        FileOutputStream fos = new FileOutputStream("test1.mp3");
+
+        int ch = 0;
+        while(ch = fis.read() != -1){
+            fos.write(ch);
+        }
+
+        fis.close();
+        fos.close();
+    }
 }
 ```
