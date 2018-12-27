@@ -433,3 +433,87 @@ class CopyMp3Test{
     }
 }
 ```
+
+## 十一、标准输入、输出
+ System.in;//标准输入（键盘）
+
+ System.out;//标准输出
+```
+public static void main(String[] args) throws IOException{
+    InputStream in = System.in;//标准输入（键盘）
+
+    int ch = in.read();//阻塞方法
+
+    System.out.println(ch);
+}
+```
+
+## 十二、转换流
+> //InputStreamReader是字节流通向字符流的桥梁，解码
+
+> //OutputStreamWrite是字符流通向的字节流桥梁，编码
+
+```
+public static void main(String[] args) throws IOException{
+    //字节流
+    InputStream in = System.in;
+
+    //字符流
+    //BufferedReader bufr = new BufferedReader(in);//字符流不能操作字节流对象，因此需要转换流
+
+    //InputStreamReader是字节流通向字符流的桥梁
+    //OutputStreamWrite是字符流通向的字节流桥梁
+    //将字节转换为字符的桥梁，转换流
+    InputStreamReader isr = new InputStreamReader(in);
+
+    //字符流
+    BufferedReader bufr = new BufferedReader(isr);
+    
+    String line = null;
+
+    while(line=bufr.readLine()!=null){
+        if("over".equals(line)){
+            break;
+        }
+        System.out.println(line.toUpperCase());
+    }
+}
+```
+
+>流的操作规律
+
+```
+之所以要弄清楚这个规律，是因为流对象太多，开发时不知道用哪个对象合适。
+
+想要知道开发时候用到哪个对象。只要通过四个明确即可。
+
+1、明确源和目的
+    源：InputStream  Read
+    目的：OutputStream  Write
+
+2、明确数据是否是纯文本数据
+    源：是纯文本：Reader
+      ：否：InputStream
+    目的：是纯文本：Write
+      ：否：OutputStream
+
+到这里，就可以明确需求中具体要使用哪个体系。
+
+3、明确集体的设备
+    源设备：
+        硬盘：File
+        键盘：System.in
+        内存：数组
+        网络：Socket流
+
+    目的设备：
+        硬盘：File
+        键盘：System.out
+        内存：数组
+        网络：Socket流
+
+4、是否需要其他额外功能
+    是否需要高效（缓冲区）
+        是：就加上buffer
+
+```
