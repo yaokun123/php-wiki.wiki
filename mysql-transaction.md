@@ -90,6 +90,8 @@
 
 >值得一提的是：大多数数据库默认的事务隔离级别是Read committed，比如Sql Server , Oracle。Mysql的默认隔离级别是Repeatable read。
 
+>查看mysql的默认事务隔离级别：show global variables like 'tx_isolation';
+
 更多：http://www.cnblogs.com/luyucheng/p/6297480.html
 
 更多：https://blog.csdn.net/qq_33290787/article/details/51924963
