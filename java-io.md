@@ -517,3 +517,57 @@ public static void main(String[] args) throws IOException{
         是：就加上buffer
 
 ```
+
+## 十三、转换流的编码解码
+OutputStreamWrite是字符流通向字节流的桥梁，可使用指定的charset将要写入流中的字符编码成字节。它使用的字符集可以由名称指定或显式给定
+否则将接受平台默认的字符集。
+
+```
+public static void writeText() throws IOException{
+    //这两句代码的功能是等同的。
+    //FileWriter：其实就是转换流指定了本机默认码表的体现。而且这个转换流的子类对象。可以方便操作文本文件。
+    //简单说：操作文件的字节流+本机默认的编码表。这是按照默认码表来操作文件的便捷类
+
+    //如果操作文本文件需要明确具体的编码。FileWrite就不行了。必须要用转换流
+    OutputStreamWrite osw = new OutputStreamWrite(new FileOutputStream("gbk_1.txt"));
+    FileWriter fw = new FileWriter("gbk_1.txt")
+
+
+    osw.write("你好");
+    osw.close();
+
+    //指定编码
+    OutputStreamWrite osw = new OutputStreamWrite(new FileOutputStream("utf8.txt","UTF-8"));
+}
+
+public static void readText() throws IOException{
+    FileReader fr = new FileReader("gbk_1.txt");
+
+    char[] buf = new char[10];
+    int len = fr.read(buf);
+    String str = new String(buf,0,len);
+    System.out.println(str);
+    fr.close();
+
+    FileReader fr = new FileReader("utf8.txt");//读utf-8的会乱码
+//修改如下：
+
+    InputStreamReader isr = new InputStreamReader(new FileInputStream("utf8.txt"),"UTF-8");
+    char[] buf = new char[10];
+    int len = isr.read(buf);
+    String str = new String(buf,0,len);
+    System.out.println(str);
+    fr.close();
+}
+```
+
+
+
+
+
+
+
+
+
+
+
