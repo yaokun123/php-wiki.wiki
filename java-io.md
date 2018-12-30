@@ -561,12 +561,32 @@ public static void readText() throws IOException{
 }
 ```
 
+## 十四、File对象-构造函数&字段
 
+* 用来将文件或者文件夹封装成对象
 
+* 方便对文件与文件夹的属性信息进行操作
 
+* File对象可以作为参数传递给流的构造函数
 
+* 了解File类中的常用方法
 
+```
+public static void constructorDemo(){
+    //可以将一个已存在的，或者不存在的文件或者目录封装成File对象
+    File f1 = new File("c:\\a.txt");
 
+    File f2 = new File("c:\\","a.txt");
+
+    File f = new File("c:\\");
+    File f3 = new File(f,"a.txt");
+
+    File f4 = new File("c:"+System.getProperty("file.separator")+"abc\\a.txt");//分隔符
+    File f5 = new File("c:"+File.separator+"abc"+File.separator+"a.txt");//分隔符
+    System.out.println(f4);
+    System.out.println(f4);
+}
+```
 
 
 
