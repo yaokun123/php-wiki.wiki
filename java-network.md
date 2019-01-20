@@ -194,7 +194,7 @@ public class ClientDemo{
 }
 ```
 
-## 六、TCP协议-服务端
+## 七、TCP协议-服务端
 ```
 public class ServerDemo{
     public static void main(String[] args){
@@ -218,6 +218,53 @@ public class ServerDemo{
         System.out.println(ip+":"+text);
   
         //5、关闭资源。（关客户端、关服务端）
+        s.close();
+        ss.close();
+    }
+}
+```
+
+## 八、TCP协议-服务端h和客户端交互
+```
+public class ClientDemo{
+
+    public static void main(String[] args) throws IOException,UnknowHostException{
+        Socket socket = new Socket("192.168.109.100",10000);
+  
+        OutputStream out = socket.getOutputStream();
+
+        out.write("TCP演示".getBytes());
+
+        //读取服务端返回的数据，使用socket读取流
+        InptuStream in = socket.getInputStream();
+        byte[] buf = new byte[1024];
+        int len in.read(buf);
+        String text = new String(buf,0,len);
+        System.out.println(text);
+
+        socket.close();
+    }
+}
+
+public class ServerDemo{
+    public static void main(String[] args){
+        ServerSocket ss = new ServerSocket(10000);
+
+        Socket s = ss.accept();
+        String ip = s.getInetAdress().getHostAdress();
+
+        InputStream in = s.getInputStream();
+
+        byte[] buf = new byte[1024];
+        int len = in.read(buf);
+        String text = new String(buf,0,len);
+        System.out.println(ip+":"+text);
+
+        //使用客户端socket对象输出流，给客户端返回数据
+        OutputStream = s.getOutputStream();
+        out.write("收到".getBytes());
+  
+
         s.close();
         ss.close();
     }
