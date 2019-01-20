@@ -75,3 +75,80 @@ Socket就是为网络服务提供的一种机制
 
 数据在两个socket间通过IO传输
 ```
+
+## 四、UDP协议-发送端
+```
+DatagramSocket（此类表示用来发送和接收数据包的套接字）和DatagramPacket（此类表示数据报包）
+
+建立发送端和接收端
+
+建立数据包
+
+调用Socket的发送接收方法
+
+关闭Socket
+```
+
+> 发送端和接收端是两个独立的运行程序
+
+示例
+```
+import java.net.InetAdress;
+import java.net.DatagramSocket;
+import java.net.DatagramPacket;
+import java.net.SocketException;
+import java.net.UnknowHostException;
+public class UDPSendDemo{
+    public static void main(String[] args) throws SocketException,UnknowHostException{
+        //创建UDP传输的发送端
+
+        //1、建立udp的socket服务
+        DatagramSocket ds  = new DatagramSocket();
+
+        //2、将要发送的数据封装到数据包中
+        String str = "udp数据传输演示";
+        byte[] buf = str.getBytes();
+        DatagramPacket dp = new DatagramPacket(buf,buf.length,InetAdress.getByName("192.168.1.100"),10000);
+
+        //3、通过udp的socket服务将数据包发送出去
+        ds.send(dp);
+
+        //4、关闭socket服务
+        ds.close();
+    }
+}
+```
+
+## 五、UDP协议-接收端
+```
+import java.net.InetAdress;
+import java.net.DatagramSocket;
+import java.net.DatagramPacket;
+import java.net.SocketException;
+import java.net.UnknowHostException;
+public class UDPReceDemo{
+    public static void main(String[] args) throws SocketException,UnknowHostException{
+        //创建UDP传输的接收端
+
+        //1、建立udp的socket服务，因为是要接受数据，所以必须要明确一个端口号。
+        DatagramSocket ds  = new DatagramSocket(10000);
+
+        //2、创建数据包，用于存储接收到的数据。方便用数据包对象的方法解析这些数据。
+        byte[] buf = new byte[1024];//提前知道数据有多大了，不写循环了
+        DatagramPacket dp = new DatagramPacket();
+
+        //3、使用socket服务的receive方法将数据存储到数据包中。
+        ds.receive(dp);//阻塞式的
+
+        //4、通过数据包的方法解析数据包中的数据（比如，地址、端口、数据内容）
+        String ip = dp.getAdress().getHostAdress();
+        int port = dp.getPort();
+        String text = new String(dp.getData(),o.dp.getLength());
+
+        System.out.println(ip+":"+port+":"+text);
+
+        //5、关闭资源
+        ds.close();
+    }
+}
+```
