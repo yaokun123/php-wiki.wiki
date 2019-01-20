@@ -152,3 +152,74 @@ public class UDPReceDemo{
     }
 }
 ```
+
+
+## 六、TCP协议-客户端
+```
+Socket（此类实现客户端套接字）和ServerSocket（此类实现服务器套接字）
+
+建立客户端和服务端
+
+建立连接后，通过Socket中的io流进行数据的传输
+
+关闭socket
+```
+
+> 同样，客户端与服务器端是两个独立的应用程序。
+
+示例
+```
+import java.IOException;;
+import java.net.UnknowHostException;
+public class ClientDemo{
+
+    public static void main(String[] args) throws IOException,UnknowHostException{
+        //TCP传输，客户端建立过程
+
+        //1、创建tcp客户端socket服务，使用的是Socket对象。
+        //建议该对象一创建就明确目的地。要连接的主机。
+        Socket socket = new Socket("192.168.109.100",10000);
+  
+        //2、如果连接建立成功，说明数据传输通道已建立。
+        //该通道就是socket流，是底层建立好的。既然是流，说明这里既有输入又有输出。
+        //要想输入或者输出流对象，可以找Socket来获取（getOutputStream/getInputStream）。
+        OutputStream out = socket.getOutputStream();
+
+        //3、使用输出流，将数据写出。
+        out.write("TCP演示".getBytes());
+
+        //4、关闭资源
+        socket.close();
+    }
+}
+```
+
+## 六、TCP协议-服务端
+```
+public class ServerDemo{
+    public static void main(String[] args){
+        //TCP传输，服务端建立过程
+
+        //1、创建tcp服务端socket服务，使用的是ServerSocket对象。
+        ServerSocket ss = new ServerSocket(10000);
+
+        //2、服务端必须对外提供一个端口，否则客户端无法连接     
+ 
+        //3、获取连接过来的客户端对象
+        Socket s = ss.accept();
+        String ip = s.getInetAdress().getHostAdress();
+
+        //4、通过客户端对象，获取socket流读取客户端发来的数据
+        InputStream in = s.getInputStream();
+        //读取数据
+        byte[] buf = new byte[1024];
+        int len = in.read(buf);
+        String text = new String(buf,0,len);
+        System.out.println(ip+":"+text);
+  
+        //5、关闭资源。（关客户端、关服务端）
+        s.close();
+        ss.close();
+    }
+}
+```
