@@ -206,7 +206,7 @@ public class ServerDemo{
         //2、服务端必须对外提供一个端口，否则客户端无法连接     
  
         //3、获取连接过来的客户端对象
-        Socket s = ss.accept();
+        Socket s = ss.accept();//阻塞式
         String ip = s.getInetAdress().getHostAdress();
 
         //4、通过客户端对象，获取socket流读取客户端发来的数据
@@ -250,7 +250,7 @@ public class ServerDemo{
     public static void main(String[] args){
         ServerSocket ss = new ServerSocket(10000);
 
-        Socket s = ss.accept();
+        Socket s = ss.accept();//阻塞式
         String ip = s.getInetAdress().getHostAdress();
 
         InputStream in = s.getInputStream();
