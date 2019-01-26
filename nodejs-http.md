@@ -246,3 +246,16 @@ request.on('end',function(){
     postBody = querystring.parse(postBody);
 })
 ```
+
+## 十三、工具函数库underscore使用
+```
+template(templateString,[settings]);//模版引擎
+
+var _ = require('underscore');
+
+var html = '<h2><%= name %></h2>';
+
+var fn = _.template(html);
+
+var text = fn({'name' : '哈哈'});
+```
