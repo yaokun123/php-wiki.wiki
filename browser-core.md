@@ -25,11 +25,14 @@ Microsoft Edge浏览器：EdgeHTML引擎（Trident的一个分支）
 ```
 1、解析HTML构建Dom树（Document Object Model，文档对象模型），DOM 是w3c租住推荐的处理可扩展置标语言的标准编程接口。
 
-2、构建“渲染树”。“渲染树”并不等同于Dom树，因为向head标签 或 display: none这样的元素就没有必要放到“渲染树”中了，但是他们在DOM树中
+2、构建css规则树。
 
-3、对“渲染树”进行布局，定位坐标和大小、确定是否换行、确定position、overflow、z-index等等，这个过程叫"layout"或者“reflow”
+3、合并Dom树 与 css规则树 构建“渲染树”。“渲染树”并不等同于Dom树，因为向head标签 或 display: none这样的元素
+就没有必要放到“渲染树”中了，但是他们在DOM树中
 
-4、绘制“渲染树”，待哦用操作系统底层API进行绘图操作。
+4、对“渲染树”进行布局，定位坐标和大小、确定是否换行、确定position、overflow、z-index等等，这个过程叫"layout"或者“reflow”
+
+5、绘制“渲染树”，待哦用操作系统底层API进行绘图操作。
 ```
 
 
