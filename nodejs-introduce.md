@@ -41,5 +41,16 @@ Current版本：Latest Features版本，最新版本，新特性会在该版本�
 ```
 安装完毕后通过命令：node -v 来确定是否安装成功。
 
-可以通过nvm-windows管理一台计算机上的多个node版本。
+可以通过nvm(Linux/Unix/OS X)、nvm-windows(Windows)管理一台计算机上的多个node版本。
+
+nvm:http://github.com/creationix/nvm
+nvm install node（安装最新版的node）
+nvm use node（使用指定版本的node）
+
+nvm-windows:http://github.com/creationix/nvm-windows
+nvm version
+nvm install latest
+nvm install 版本号
+nvm uninstall 版本号
+nvm use 版本号
 ```
