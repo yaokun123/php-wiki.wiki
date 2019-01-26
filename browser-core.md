@@ -42,6 +42,10 @@ Microsoft Edge浏览器：EdgeHTML引擎（Trident的一个分支）
 
 ![](https://github.com/yaokun123/images/blob/master/github/nodejs/brower-core-gecko.png)
 
+* Layout 和 Reflow过程
+
+![](https://github.com/yaokun123/images/blob/master/github/nodejs/chrom-rendering.png)
+
 
 
 
