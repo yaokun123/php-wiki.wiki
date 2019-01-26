@@ -4,5 +4,37 @@
 * 人际交互部分（UI）
 * 网络请求部分(Socket)
 * Javascript引擎部分(解析执行Javascript)
-* 渲染部分(渲染HTML、CSS)
+* 渲染引擎部分(渲染HTML、CSS)
 * 数据存储部分(cookie、HTML5中的本地存储LocalStorage、SessionStorage)
+
+
+## 二、主流渲染引擎
+渲染引擎 又叫 排版引擎 或 浏览器内核
+
+* 主流的 渲染引擎 有
+```
+Chrom浏览器：Blink引擎（WebKit的一个分支）
+Safari浏览器：WebKit引擎，windows版本2008年3月18日推出正式版，但苹果已于2012年7月25日停止开发Windows版的Safari
+FireFox浏览器：Gecko引擎
+Opera浏览器：Blink引擎(早起版使用Presto引擎)
+Internet Exploer浏览器：Trident引擎
+Microsoft Edge浏览器：EdgeHTML引擎（Trident的一个分支）
+```
+
+* 工作原理
+```
+1、解析HTML构建Dom树（Document Object Model，文档对象模型），DOM 是w3c租住推荐的处理可扩展置标语言的标准编程接口。
+
+2、构建“渲染树”。“渲染树”并不等同于Dom树，因为向head标签 或 display: none这样的元素就没有必要放到“渲染树”中了，但是他们在DOM树中
+
+3、对“渲染树”进行布局，定位坐标和大小、确定是否换行、确定position、overflow、z-index等等，这个过程叫"layout"或者“reflow”
+
+4、绘制“渲染树”，待哦用操作系统底层API进行绘图操作。
+```
+
+
+
+
+
+
+
