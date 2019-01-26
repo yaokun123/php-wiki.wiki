@@ -20,3 +20,13 @@ server.on('request',function(request,response){
     response.end();
 })
 ```
+
+## 二、通过服务器端设置响应报文头来解决乱码问题
+```
+var http = require('http');
+var server = http.createServer();
+server.on('request',function(request,response){
+    response.write('Hello World!!!');
+    response.end();
+}
+```
