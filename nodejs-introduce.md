@@ -23,4 +23,23 @@
 
 * 4、拥有世界最大的开源库生态系统 - npm
 
-## 三、
+## 三、Nodejs安装和配置
+
+* 1、下载地址
+```
+当前版本：https://nodejs.org/en/download
+历史版本：https://nodejs.org/en/download/releases
+```
+
+* 2、官网术语解释
+```
+LTS版本：Long-Time-Support 版本，长期支持版，即稳定版
+Current版本：Latest Features版本，最新版本，新特性会在该版本中最先加入。
+```
+
+* 3、注意：
+```
+安装完毕后通过命令：node -v 来确定是否安装成功。
+
+可以通过nvm-windows管理一台计算机上的多个node版本。
+```
