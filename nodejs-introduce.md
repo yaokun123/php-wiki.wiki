@@ -80,3 +80,22 @@ L 循环 - 循环操作以上步骤，直到用户两次按下 ctrl+c 按钮退�
 * 3、按两次 ctrl+c 退出REPL界面 或者 输入 .exit 退出REPL界面
 按住ctrl键不要放开，然后按两下c键
 
+## 六、第一个程序
+hello-world.js
+```
+var m = 10;
+var n = 100;
+
+function add(x,y){
+    return x+y;
+}
+
+var result = add(m,n);
+
+console.log('计算结果是：'+result);
+```
+
+> 执行：node hello-world.js即可
+
+
+
