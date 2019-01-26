@@ -65,3 +65,18 @@ nvm use 版本号
 
 ![](https://github.com/yaokun123/images/blob/master/github/nodejs/node-server.png)
 
+## 五、REPL介绍
+* 1、RPEL全称： Read-Eval-Print-Loop（交互式解释器）
+```
+R 读取 - 读取用户的输入，解析输入了javascript 数据结构并存储在内存中。
+E 执行 - 执行输入的数据结构
+P 打印 - 输出结果
+L 循环 - 循环操作以上步骤，直到用户两次按下 ctrl+c 按钮退出
+```
+
+* 2、在REPL中编写程序（类似于浏览器开发人员工具中的控制台功能）
+直接在控制台输入node命令进入 REPL 环境
+
+* 3、按两次 ctrl+c 退出REPL界面 或者 输入 .exit 退出REPL界面
+按住ctrl键不要放开，然后按两下c键
+
