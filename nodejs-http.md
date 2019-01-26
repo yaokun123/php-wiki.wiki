@@ -169,4 +169,29 @@ response.statusCode = 404
 response.statusMessage = 'Not Found'
 ```
 
-## 八、
+## 八、npm
+```
+npm(node package manager，即node包管理器)
+
+npm是node.js默认的软件包管理系统，安装完毕node后，会默认安装好npm
+
+npm本身也是基于node.js开发的包（软件）
+
+查看当前npm版本：npm -v
+更新npm：npm install npm@latest -g//更新最新的。-g指的是全局安装（把这个模块全局安装之后，就可以将其作为命令行使用了）
+
+全局安装只是为了可以当做命令行工具使用
+
+常用命令：
+install:安装包
+uninstall:卸载包
+version:查看当前版本
+init:创建一个package.json文件。npm init
+```
+
+## 九、模块（Modules）和 包（Packages）的区别
+```
+1、模块可以是任何一个文件或目录（目录下可以有很多个文件），只要能被node.js通过require()即可
+
+2、包是一个文件或目录（目录下可以有多个文件）必须有一个package.json文件来描述，就可以是一个包。
+```
