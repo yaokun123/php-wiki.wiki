@@ -100,11 +100,17 @@ server.on('request',function(request,response){
             if(err,data){
                 throw err;
             }
-            response.setHeader('Content-Type','image/png');//图片
+            response.setHeader('Content-Type','image/png');//带图片的
             response.end(data);
         })
-    }else if(request.url == '/register'){
-        //...
+    }else if(request.url == '/css/index.css'){
+         fs.readFile(path.join(__diename,'css','index.css'),function(err,data){
+            if(err,data){
+                throw err;
+            }
+            response.setHeader('Content-Type','text/css');//带css的
+            response.end(data);
+        })
     }else{
         //...
     }
