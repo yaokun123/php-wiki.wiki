@@ -81,7 +81,7 @@ server.listen(8080,function(){
 })
 ```
 
-## 五、根据用户不同请求-读取不同html文件
+## 五、根据用户不同请求-读取不同html文件、图片
 ```
 var http = require('http');
 var path = require('path');
