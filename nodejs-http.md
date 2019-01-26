@@ -201,7 +201,7 @@ package.json就是一个包描述文件或项目描述文件-元数据
 package-lock.json并不是每个人都会看到，npm5开始引进新的东西，为了让安装速度变快（第一次安装第三方包的时候才会产生）
 ```
 
-## 十、url模块parse()
+## 十、获取用户提交的get数据。url模块parse()
 要获取用户get提交的数据，需要用到url模块（这个模块是node.js内置模块，不是第三方模块）
 
 既然是get提交数据，可以通过request.url就可以直接获取这些数据，但是这样使用起来不方便（得自己去截取字符串，然后获取想要的数据）
@@ -214,4 +214,35 @@ response.statusCode = 302;
 response.statusMessage = 'Found';
 response.setHeader('Location','/');
 response.end();
+```
+
+## 十二、获取用户提交的post数据
+因为post提交数据的时候，数据量可能比较大，所以会分多次进行提交，每次提交一部分数据。
+因此，想要在服务器中获取用户提交的所有数据，就必须监听request事件的data事件。
+因为每次浏览器提交一部分数据到服务器
+那么，什么时候才表示浏览器把所有的数据都提交到服务器了呢？
+就是当request对象的end事件被触发的时候。
+```
+var arr = [];
+request.on('data',function(chunk){
+    //此处的chunk参数，就是浏览器本次提交过来的一部分数据
+    //chunk的数据类型是Buffer（chunk就是一个Buffer对象）
+    arr.push(chunk);
+})
+
+//监听request对象的end事件
+//当end事件被触发的时候，表示所有数据都已经提交完毕
+request.on('end',function(){
+    //在这个事件中只要把arr中的数据汇总起来就好了
+    //把arr中的每个buffer对象，集合起来转换为一个buffer对象
+ 
+    var postBody = BUffer.concat(arr);
+    
+    //把获取到的buffer对象转换为一个字符串
+    postBody = postBody.toString('utf-8');
+
+    //把post请求的查询字符串，转换为一个 json 对象
+    //var querystring = require('querystring');
+    postBody = querystring.parse(postBody);
+})
 ```
