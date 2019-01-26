@@ -9,3 +9,18 @@
 * 3、nodsjs平台是基于Chrome V8 Javascript 引擎构建的。
 
 * 4、基于 nodejs 可以开发控制台程序（命令行程序、CLI程序）、桌面应用程序（GUI借助node-webkit、electron等框架实现）、WEB应用程序（网站）
+
+> php开发技术栈：LAMP - Linux Apache Mysql Php
+
+> node.js全栈开发技术栈：MEAN - MongoDB Express Angular Node.js
+
+## 二、Nodejs有哪些特点
+* 1、事件驱动（当事件被触发时，执行传递过去的回调函数）
+
+* 2、非阻塞 I/O 模型（当执行I/O操作时，不会阻塞线程）
+
+* 3、单线程
+
+* 4、拥有世界最大的开源库生态系统 - npm
+
+## 三、
