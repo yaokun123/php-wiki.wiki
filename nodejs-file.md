@@ -58,8 +58,3 @@ var filename = __dirname + '/hello.txt';//但是这样写不好，建议使用�
 var path = require('path');//加载path模块
 path.join([...paths]); 
 ```
-
-4、启动服务
-server.listen(8080,function(){
-    console.log('服务器启动了，请访问：localhost:8080');
-})
