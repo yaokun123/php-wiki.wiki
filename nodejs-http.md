@@ -93,10 +93,16 @@ server.on('request',function(request,response){
             if(err,data){
                 throw err;
             }
-            res.end(data);
+            response.end(data);
         })
-    }else if(request.url=='/login'){
-        //...
+    }else if(request.url=='/images/index.png'){
+        fs.readFile(path.join(__diename,'images','index.png'),function(err,data){
+            if(err,data){
+                throw err;
+            }
+            response.setHeader('Content-Type','image/png');//图片
+            response.end(data);
+        })
     }else if(request.url == '/register'){
         //...
     }else{
