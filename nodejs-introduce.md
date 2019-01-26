@@ -54,3 +54,14 @@ nvm install 版本号
 nvm uninstall 版本号
 nvm use 版本号
 ```
+
+## 四、Node.js 开发 Web应用程序 和 PHP、Java、Asp.Net等传统模式开发Web应用程序区别
+
+* 1、传统模式 有Web容器
+
+![](https://github.com/yaokun123/images/blob/master/github/nodejs/web-server.png)
+
+* 2、Node.js开发Web应用程序 没有 Web容器
+
+![](https://github.com/yaokun123/images/blob/master/github/nodejs/node-server.png)
+
