@@ -119,3 +119,54 @@ server.listen(8080,function(){
     console.log('服务器启动了，请访问：localhost:8080');
 })
 ```
+
+## 六、模拟Apache服务器
+```
+var http = require('http');
+var path = require('path');
+var fs = require('fs');
+var mime = require('mime');
+
+http.createServer(function(req,res){
+    var publicDir = path.join(__dirname,'public');
+
+    var filename = path.join(publicDir,req.url);
+
+    fs.readFile(filename,function(err,data){
+        if(err){
+            res.end('文件不存在 404');
+        }
+        //通过第三方模块mime，来判断不同的资源对应的Content-Type的类型（npm install mime）
+        res.setHeader('Content-Type',mime.getType(filename));
+        res.end(data);
+    });
+}).listen(9090,function(){
+    console.log('http://localhost:9090');
+})
+```
+
+> 注意：对于服务器来说请求url就是一个标识符
+
+## 七、request对象 和 response对象
+```
+request（http.IncomingMessage）: 服务器解析用户提交的http请求报文，将结果解析到request对象中。
+凡是要获取和用户请求相关的数据都可以通过request对象对象获取。
+常用成员：
+request.headers//键值对的形式
+request.rawHeaders//数组的形式
+request.httpVersion
+request.method
+request.url
+
+response（http.ServerResponse）：在服务器端用来向用户做出响应的对象。
+凡是需要向用户（客户端）响应的操作，都需要通过 response 对象来进行。
+常用方法：
+response.write()
+response.setHeader()
+response.end()
+response.writeHead()
+response.statusCode = 404
+response.statusMessage = 'Not Found'
+```
+
+## 八、
