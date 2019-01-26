@@ -200,3 +200,18 @@ package.json就是一个包描述文件或项目描述文件-元数据
 
 package-lock.json并不是每个人都会看到，npm5开始引进新的东西，为了让安装速度变快（第一次安装第三方包的时候才会产生）
 ```
+
+## 十、url模块parse()
+要获取用户get提交的数据，需要用到url模块（这个模块是node.js内置模块，不是第三方模块）
+
+既然是get提交数据，可以通过request.url就可以直接获取这些数据，但是这样使用起来不方便（得自己去截取字符串，然后获取想要的数据）
+
+通过url模块，可以将用户get提交的数据解析成一个 json 对象，使用起来很方便。
+
+## 十一、重定向
+```
+response.statusCode = 302;
+response.statusMessage = 'Found';
+response.setHeader('Location','/');
+response.end();
+```
