@@ -37,3 +37,11 @@
 
 * 8、建议加载文件模块的时候，始终添加文件后缀名，不要省略。
 
+## 四、module.exports介绍
+用于设置模块返回值使用（require()的返回值）
+```
+module.exports = 'hello'
+module.exports = 666
+module.exports = function(){}
+```
+> 注意：不设置的时候返回是{}
