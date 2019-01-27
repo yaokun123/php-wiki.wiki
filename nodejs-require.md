@@ -45,3 +45,9 @@ module.exports = 666
 module.exports = function(){}
 ```
 > 注意：不设置的时候返回是{}
+
+### module.exports与exports区别
+
+```
+最终require()返回的是module.exports对象中的数据
+```
