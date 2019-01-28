@@ -58,7 +58,7 @@ res.end() 参数类型只能是 Buffer 对象或者是字符串
 2、res.send()会自动发送更多的响应报文头，其中就包括Content-Type:text/html;chartset=utf-8,所以没有乱码
 ```
 
-* 4、app.get 和 app.use注册路由的区别
+* 4、app.get 和 app.use 和app.all 注册路由的区别
 ```
 app.get/app.post
 1、请求的方法必须是get/post。
@@ -67,6 +67,25 @@ app.get/app.post
 app.use('/index',function(){})
 1、在进行路由匹配的时候不限定方法，什么请求方法都可以。
 2、请求路径的第一部分只要与index相等即可，并不要求请求路劲完全匹配。
+
+app.all('/inedx',function(){})
+1、在进行路由匹配的时候不限定方法，什么请求方法都可以。
+2、请求路径的 pathname 必须等于（===）路由。
 ```
 
-## 五、
+* 5、通过正则表达式注册路由
+```
+app.get('/^\/index(\/.+)*$/i',function(){})
+```
+
+* 6、通过req.params获取路由中的参数
+```
+app.get('/news/:years/:month/:day',function(req,res){
+    res.send(req.params);
+})
+```
+
+## 五、通过express模拟apache实现静态资源托管服务
+```
+
+```
