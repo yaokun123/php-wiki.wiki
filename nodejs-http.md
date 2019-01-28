@@ -32,7 +32,7 @@ var server = http.createServer();
 server.on('request',function(request,response){
 
     //解决乱码的思路：服务器通过设置 http 响应报文头，告诉浏览器使用相应的编码来解析网页
-    response.setHrader('Content-Type','text/plain;charset=utf-8');
+    response.setHeader('Content-Type','text/plain;charset=utf-8');
 
     response.write('Hello World!!!你好世界！');//此时中文会有乱码问题
     response.end();
