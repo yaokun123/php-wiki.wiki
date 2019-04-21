@@ -16,7 +16,6 @@
 * [Nginx](nginx)
 * [Redis](redis)
 * [C](c)
-* [C++](cpp)
 * [Linux](linux)
 * [数据结构和算法](data-structure-and-algorithms)
 * [Python](python)
