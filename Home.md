@@ -13,7 +13,6 @@
 * [缓存](http)
 * [IO模型](io)
 * [PHP](php)
-* [Nginx](nginx)
 * [Redis](redis)
 * [C](c)
 * [Linux](linux)
