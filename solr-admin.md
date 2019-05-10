@@ -37,7 +37,9 @@ mm(minimum match)：最小“应该”匹配，指定查询中必须匹配的最
 此参数允许表达式中的各种空格（例如，" 3 < -25% 10 < -3\n", " \n-25%\n ", " \n3\n "）。
 Solr支持三种查询clause，即“必须出现”， “不能出现”和“可以出现”，分别对应于AND, -, OR
 
-pf(boosting phrases over words)：用于指定一组field，当query完全匹配pf指定的某一个field时，来进行boost，给搜索匹配到的字段打分  如pf =字段1^0.5 字段2^0.2  
+pf(phrase fields)：短语字段：在q参数中的所有项都非常接近的情况下提高文档的分数。
+用于指定一组field，当query完全匹配pf指定的某一个field时，来进行boost，给搜索匹配到的字段打分
+如pf =字段1^0.5 字段2^0.2  
 
 ps(phrase slop)：短语坡度。短语查询的坡度量用在pf字段，影响boost。
 
