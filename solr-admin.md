@@ -31,9 +31,17 @@ sort:[1 TO 5]
 ```
 q.alt：当q字段为空时，用于设置缺省的query，通常设置q.alt为*:*。 如q.alt = title:计算机
 
-qf(query fields)：指定solr从哪些field中搜索，如果不存在，则默认为df。 如qf=title
+qf(query fields)：指定solr从哪些field中搜索，如果不存在，则默认为df。
+该qf参数引入了一个字段列表，每个字段都分配了一个提升因子，以增加或减少特定字段在查询中的重要性。
+例如，下面的查询：
+qf="fieldOne^2.3 fieldTwo fieldThree^0.4"
+指定fieldOne2.3的提升，fieldTwo使用默认提升离开（因为没有指定提升因子），并且fieldThree提升为0.4。
+这些提升因素使得匹配fieldOne比匹配中的fieldTwo更重要，而匹配fieldTwo比其中的匹配fieldThree更重要。
 
 mm(minimum match)：最小“应该”匹配，指定查询中必须匹配的最小子句数。
+处理查询时，Lucene / Solr识别三种类型的子句：强制，禁止和“可选”（也称为“应该”子句）。
+默认情况下，q参数中指定的所有单词或短语都被视为“可选”子句，除非它们前面带有“+”或“ - ”。
+在处理这些“可选”子句时，该mm参数可以说这些子句的某个最小数量必须匹配。默认值为mm100％（表示所有子句必须匹配）。
 此参数允许表达式中的各种空格（例如，" 3 < -25% 10 < -3\n", " \n-25%\n ", " \n3\n "）。
 Solr支持三种查询clause，即“必须出现”， “不能出现”和“可以出现”，分别对应于AND, -, OR
 
@@ -41,11 +49,13 @@ pf(phrase fields)：短语字段：在q参数中的所有项都非常接近的�
 用于指定一组field，当query完全匹配pf指定的某一个field时，来进行boost，给搜索匹配到的字段打分
 如pf =字段1^0.5 字段2^0.2  
 
-ps(phrase slop)：短语坡度。短语查询的坡度量用在pf字段，影响boost。
+ps(phrase slop)：短语坡度。指定两个术语可以分开的位置数，以匹配指定的短语。
+短语查询的坡度量用在pf字段，影响boost。
 
 qs(query phrase slop)：查询短语坡度。查询短语坡度是指短语查询明确包含用户查询的字符串(在qf字段，影响匹配)。
 
-tie(tie breaker)：float值作为决胜局中DisjunctionMaxQueries使用（应该是远小于1）。
+tie(tie breaker)：指定在DisMax查询中用作仲裁器的浮点值（应该远小于1）。默认值：0.0
+float值作为决胜局中DisjunctionMaxQueries使用（应该是远小于1）。
 
 bq(boost query)：对某个field的value进行boost，例如brand:xq^5.0。
 
