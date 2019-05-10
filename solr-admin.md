@@ -31,7 +31,7 @@ sort:[1 TO 5]
 ```
 q.alt：当q字段为空时，用于设置缺省的query，通常设置q.alt为*:*。 如q.alt = title:计算机
 
-qf(query fields)：指定solr从哪些field中搜索，如果不存在，则默认为df。。 如qf=title
+qf(query fields)：指定solr从哪些field中搜索，如果不存在，则默认为df。 如qf=title
 
 mm(minimum match)：最小匹配。Solr支持三种查询clause，即“必须出现”， “不能出现”和“可以出现”，分别对应于AND, -, OR
 
