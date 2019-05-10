@@ -33,7 +33,9 @@ q.alt：当q字段为空时，用于设置缺省的query，通常设置q.alt为*
 
 qf(query fields)：指定solr从哪些field中搜索，如果不存在，则默认为df。 如qf=title
 
-mm(minimum match)：最小匹配。Solr支持三种查询clause，即“必须出现”， “不能出现”和“可以出现”，分别对应于AND, -, OR
+mm(minimum match)：最小“应该”匹配，指定查询中必须匹配的最小子句数。
+此参数允许表达式中的各种空格（例如，" 3 < -25% 10 < -3\n", " \n-25%\n ", " \n3\n "）。
+Solr支持三种查询clause，即“必须出现”， “不能出现”和“可以出现”，分别对应于AND, -, OR
 
 pf(boosting phrases over words)：用于指定一组field，当query完全匹配pf指定的某一个field时，来进行boost，给搜索匹配到的字段打分  如pf =字段1^0.5 字段2^0.2  
 
