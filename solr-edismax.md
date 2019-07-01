@@ -21,12 +21,13 @@ elasticsearch的短语查询才了解相关含义。这里就先介绍phraseQuer
 
 上面只是了解了phraseQuery的查询语法（什么样的查询才会被解析为phraseQuery），但是phraseQuery有什么作用?
 
-```
-比如一个文档中含有"hello world"
+普通的boolQuery找出一个文档中的独立单词是没有问题的，但有时候想要精确匹配一系列单词或者短语 。
+比如， 我们想执行这样一个查询，仅匹配同时包含 “上海” 和 “凭安” ，并且 二者以短语 “上海凭安” 的形式紧挨着的公司记录。
+如果你使用短语匹配的话查询关键字如果为"凭安上海"是匹配不到记录的。
 
-那么找出一个属性中的独立单词(hello或world)是没有问题的，但有时候想要精确匹配一系列单词或者短语 。
-```
+当一个字符串被分词后，这个分析器不但会 返回一个词项列表，而且还会返回各词项在原始字符串中的 位置 或者顺序关系
 
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/analyze_postion.png)
 
 ```
 phraseQuery（短语查询）其实更注重的是“位置”。当你用boolQuery的时候你可以通过"world hello"来
