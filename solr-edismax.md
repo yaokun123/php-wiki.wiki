@@ -121,7 +121,7 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-3.png)
 
-> 因此，pf字段的打分前提是，搜索索引必须100%匹配文档，虽然文档token与搜索的token的顺序可以不同，但是文档的token与搜索token中间不能出现其他词项（可以通过下文的ps参数来调整）。
+> 因此，pf字段的打分前提是，搜索索引必须100%匹配文档，虽然文档token与搜索的token的顺序可以不同（这点跟phraseQuery不同），但是文档的token与搜索token中间不能出现其他词项（可以通过下文的ps参数来调整）。
 
 ### 5、ps
 ```
