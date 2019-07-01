@@ -98,10 +98,10 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 所以有效率至少为67%，因为67%*9=6.03，那么取整之后就是6，正好满足
 如果设置为78%，那么取整之后就是7，所以正百分数时78%是一个分界点
 
-同理可的负百分数时的分界点为：-45%，因为-45%*9=-4.05，取整之后就是-4
+同理可的负百分数时的分界点为：-34%，因为-34%*9=-3.06，取整之后就是-3
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-4.png)
 
-
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-5.png)
 
 
