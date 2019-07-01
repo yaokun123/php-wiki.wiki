@@ -1,0 +1,35 @@
+# solr的edismax详解-干货
+
+## 一、简介
+对于solr的edismax影响打分的策略一直都很模糊，因此也给工作带来了极大的不便。苦于国内相关solr介绍的博客等极少，且大都介绍的不是很深入，更没有详细的示例，因此买了两本书自己慢慢吭。现将自己的一些总结（心得）记录在此，以便自己以后翻阅，同时也可给有需要的开发人员参考，算是抛砖引玉吧。话不多说，上来开干吧！！！
+
+## 二、先前准备phraseQuery（短语查询）
+
+查询关键字q的介绍相信大部分都知道，这里大致介绍一下，q的查询常见的分为boolQuery和phraseQuery。
+
+对于boolQuery查询我们很常见，就是将多个搜索的关键字用布尔连接符（AND OR）连接作为查询条件
+
+那么，什么叫做phraseQuery（短词）查询呢？
+
+其实这个名称很早之前就已经听过，但是一直也没有弄明白到底是什么意思。于是到百度上查询solr短词也是没有很好的答案，最后参考的是
+elasticsearch的短语查询才了解相关含义。这里就先介绍phraseQuery与普通的boolQuery查询不同之处，详细的会在下文举出示例。
+在solr中被双引号包裹的关键字会被认为是phraseQuery（短语查询）。
+
+先看一个示例：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/diff-of-boolQuery-and-phraseQuery.png)
+
+上面只是了解了phraseQuery的查询语法（什么样的查询才会被解析为phraseQuery），但是phraseQuery有什么作用?
+
+```
+比如一个文档中含有"hello world"
+
+那么找出一个属性中的独立单词(hello或world)是没有问题的，但有时候想要精确匹配一系列单词或者短语 。
+```
+
+
+```
+phraseQuery（短语查询）其实更注重的是“位置”。当你用boolQuery的时候你可以通过"world hello"来
+搜索到
+```
+
