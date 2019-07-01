@@ -91,5 +91,17 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-3.png)
 
 使用百分数demo:
+```
+9个token6个有效，3个无效，所以有效率为6/9=0.66666666，无效率3/9=0.33333333
+
+如果设置有效率为60%的话，那么60%*9=5.4，那么取整之后就是5，肯定不行
+所以有效率至少为67%，因为67%*9=6.03，那么取整之后就是6，正好满足
+如果设置为78%，那么取整之后就是7，所以正百分数时78%是一个分界点
+
+同理可的负百分数时的分界点为：-45%，因为-45%*9=-4.05，取整之后就是-4
+```
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-4.png)
+
+
 
 
