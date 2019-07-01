@@ -33,8 +33,24 @@ elasticsearch的短语查询才了解相关含义。这里就先介绍phraseQuer
 位置信息可以被存储在倒排索引中，因此 phraseQuery 查询这类对词语位置敏感的查询， 就可以利用位置信息去匹配包含所有查询词项，且各词项顺
 序也与我们搜索指定一致的文档，中间不夹杂其他词项。
 phraseQuery（短语查询）其实更注重的是“位置”。
+一个被认定为和短语 quick brown fox 匹配的文档，必须满足以下这些要求：
+
+quick 、 brown 和 fox 需要全部出现在域中。
+brown 的位置应该比 quick 的位置大 1 。
+fox 的位置应该比 quick 的位置大 2 。
 ```
 短语的搜索示例如下：
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/preaseQuery-result-demo.png)
+
+## 三、edismax各选项详细介绍
+
+来咯来咯他们真的来咯……^-^
+
+### 1、q.alt
+```
+定义q参数为空时候的输入字符串，也就是说当q查询的字符串不存在时会使用该参数定义的值去查询。
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-of-qalt.png)
 
