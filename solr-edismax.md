@@ -147,7 +147,7 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 ps设置短语之间的编辑距编辑距。之间讲过phraseQuery与boolQuery的主要区别是，phraseQuery更注重位置。但是如果位置的前后顺序对了，
 但是中间隔了几个单词，此时也不能索引到相应的文档。如果你任然想索引到相应的文档，那么可以通过设置ps短语查询编辑距。
 
-注意：ps参数仅对phraseQuery查询有效
+注意：qs参数仅对phraseQuery查询有效
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-4.png)
