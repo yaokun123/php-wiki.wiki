@@ -54,3 +54,11 @@ fox 的位置应该比 quick 的位置大 2 。
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-of-qalt.png)
 
+### 2、qf
+```
+query field。q中的词项要在哪些字段上执行查询。可以设置多列以及每一列的权重（查询重要性）。
+如果没有设置，那么将会使用df默认字段（一般在配置文件中配置好）。
+```
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-qf.png)
+
+### 3、
