@@ -121,3 +121,23 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-3.png)
 
+> 因此，pf字段的打分前提是，搜索索引必须100%匹配文档，而且文档的token与搜索token中间不能出现其他词
+
+## 5、ps
+```
+用于配置pf中的词项的短语间隔（默认为0）。
+```
+用“凭安信”匹配“上海凭安征信服务有限公司”
+
+https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-1.png
+
+由上图可以看到，文档的token中间隔了2个，所以要设置ps大于2才可以影响pf的打分
+
+不设置ps(pf无效)：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-2.png)
+
+设置ps(pf有效)
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-3.png)
+
