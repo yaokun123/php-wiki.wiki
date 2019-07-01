@@ -115,7 +115,7 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 
 修改查询关键字为“征信凭安”，验证全词匹配但顺序不符合phraseQuery（pf有效）：
 
-https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-2.png
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-2.png)
 
 修改查询关键字啊为“征信凭安坤”验证非全词匹配但顺序符合phraseQuery（pf无效）：
 
