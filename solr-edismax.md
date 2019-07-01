@@ -123,13 +123,13 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 
 > 因此，pf字段的打分前提是，搜索索引必须100%匹配文档，而且文档的token与搜索token中间不能出现其他词
 
-## 5、ps
+### 5、ps
 ```
 用于配置pf中的词项的短语间隔（默认为0）。
 ```
 用“凭安信”匹配“上海凭安征信服务有限公司”
 
-https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-1.png
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-1.png)
 
 由上图可以看到，文档的token中间隔了2个，所以要设置ps大于2才可以影响pf的打分
 
@@ -141,3 +141,13 @@ https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edisma
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-3.png)
 
+### 6、qs
+```
+当q被解析为phraseQuery短语时，设置qs有效。
+ps设置短语之间的编辑距编辑距。之间讲过phraseQuery与boolQuery的主要区别是，phraseQuery更注重位置。但是如果位置的前后顺序对了，
+但是中间隔了几个单词，此时也不能索引到相应的文档。如果你任然想索引到相应的文档，那么可以通过设置ps短语查询编辑距。
+
+注意：ps参数仅对phraseQuery查询有效
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-ps-demo-4.png)
