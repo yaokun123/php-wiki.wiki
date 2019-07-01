@@ -104,4 +104,20 @@ mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-5.png)
 
+### 4、pf
+```
+主要用于增加匹配文档得分，用于区分相近的查询结果。
+注意：当搜索索引全部出现在文档中时会对该参数设定的域进行打分。
+```
+查询关键字为“凭安征信”，验证全词匹配且顺序符合phraseQuery（pf有效）:
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-1.png)
+
+修改查询关键字为“征信凭安”，验证全词匹配但顺序不符合phraseQuery（pf有效）：
+
+https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-2.png
+
+修改查询关键字啊为“征信凭安坤”验证非全词匹配但顺序符合phraseQuery（pf无效）：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-demo-3.png)
 
