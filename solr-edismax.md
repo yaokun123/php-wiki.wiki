@@ -75,3 +75,21 @@ Notice:注意使用百分比会向下取整，比如计算值=3.75，那么这�
 
 mm为表达式如：3<90%表示：1-3是都需要的，4-是90%需要的
 ```
+
+比如我的文档索引与查询查询索引如下：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-analyse.png)
+
+当我使用“上海凭安哈哈”去检索“上海凭安征信服务有限公司”的时候，由于查询索引被分为了9个token，而且有3个是不满足的
+
+使用正数demo:
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-2.png)
+
+使用负数demo：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-mm-demo-3.png)
+
+使用百分数demo:
+
+
