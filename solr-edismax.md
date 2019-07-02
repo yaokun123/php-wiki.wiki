@@ -178,3 +178,8 @@ boolQuery那么此时会求2个子查询的总和作为最终的得分，而Disj
 tie=0.0 表示除了最高分所在域贡献得分之外，其他域不贡献任何相关性得分，即完全按照所有域上得分的最高分作为文档的最后得分，
 tie=1.0 则表示所有域都贡献相关性得分，即相当于求所有域上的相关性总和了，这也是lucene中的查询解析器的处理方式。
 ```
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-tie-demo-1.png)
+
+
+### 8、
