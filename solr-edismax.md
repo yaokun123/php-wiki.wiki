@@ -182,4 +182,41 @@ tie=1.0 则表示所有域都贡献相关性得分，即相当于求所有域上
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-tie-demo-1.png)
 
 
-### 8、
+### 8、bq
+bq(boost query)指定一个附加的可选查询子句，将添加到用户的主要查询中以影响 score。
+接受一个和q一样的查询，它和q的区别是不影响返回的结果集，只会影响排名。
+您可以指定多个 bq 参数。如果您希望将查询作为单独的子句进行分析，请使用多个 bq 参数。
+例如，如果您想为最近的文档添加相关性 boost：
+```
+q=cheese
+bq=date:[NOW/DAY-1YEAR TO NOW/DAY]
+
+
+<str name="bq">
+companyType:个体工商户^-1000000000 companyType:农民专业合作社^-1000000000 companyType:农民专业合作经济组织^-1000000000
+ companyType:个人独资企业^-1000000000 companyType:村经济合作社^-1000000000 companyType:合作社^-1000000000 
+companyType:个体^-1000000000
+</str>
+```
+
+### 9、bf
+bf（Boost Functions）参数指定将用于构造 FunctionQueries 的函数（具有可选的 boosts），该函数将作为将影响 score 的可选子句添加
+到用户的主查询中。可以使用由 Solr 本地支持的任何函数，以及 boost 值。
+提升函数，通过数学公式来影响评分，而且不局限在qf中的字段。
+使用 bf 参数指定函数本质上只是使用 bqparam 与 {!func} 解析器结合的简写。
+例如：
+```
+<str name="bf">
+        if(not(exists(companyType)),-1000000000,0)
+</str>
+```
+
+### 10、pf/pf2/pf3
+pf参数可以用于对邻近Term的索引文档的评分进行加权。pf参数与qf参数使用相同的格式，你可以指定多个域，同时可以为每个域单独指定权重，多个
+域之间使用逗号分割，eDisMax会尝试对q参数中指定的查询文本中包含的所有term构造一个phrase query（待定），如果在pf参数指定的域上能够
+精确匹配到索引文档，那么就会将指定的权重应用到匹配到的索引文档上。
+除了pf参数之外，eDisMax查询解析器还支持pf2、pf3参数，这些参数的功能与pf参数类似，但是pf2、pf3参数并不需要匹配q参数中包含的所有
+trem，pf2参数只需要匹配两个词组成的trem，而pf3参数只需要匹配三个词组成的trem即可。
+
+### 11、ps/ps2/ps3
+当你使用pf参数时，你可能
