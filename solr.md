@@ -4,3 +4,4 @@
 * [solr的启动命令改写](solr-bin)
 * [solr的软提交和硬提交](solr-commit-optimize)
 * [solr的edismax详解-干货](solr-edismax)
+* [solr的高亮详解](solr-hl)
