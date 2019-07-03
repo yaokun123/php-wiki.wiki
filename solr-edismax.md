@@ -219,4 +219,18 @@ pf参数可以用于对邻近Term的索引文档的评分进行加权。pf参数
 trem，pf2参数只需要匹配两个词组成的trem，而pf3参数只需要匹配三个词组成的trem即可。
 
 ### 11、ps/ps2/ps3
-当你使用pf参数时，你可能
+当你使用pf参数时，你可能不希望查询中所有trem都精确匹配，你可以使用ps(phrase slop)参数，这样只要两个trem之间间隔的其他trem的个数在
+phrase slop限定的范围内，那么就认为该索引文档匹配查询条件应该被返回。eDismax查询解析器还支持ps2、ps3参数，它允许覆盖默认的ps参数
+值，当ps2和ps3参数未指定时，默认会使用ps参数值。ps2与pf2参数相对应，ps3与pf3参数相对应。也就是说ps参数需要跟pf参数搭配使用才有意
+义。
+
+使用搜索关键字“迪卡侬哈哈”检索文档“迪卡侬（上海）体育用品有限公司”分词如下：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-ps-demo-1.png)
+
+我们看到，多了哈哈、哈、哈这三个trem所以没有全部命中文档，因此pf设置的域不会影响到打分，如下：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-ps-demo-2.png)
+
+那么此时如果我们想设置影响打分就可以使用pf2、pf3参数了，在这里的demo选取了ps3，因为上面知道“迪卡侬”会被分成一个trem的，具体示例如下：
+
