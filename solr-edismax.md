@@ -233,5 +233,4 @@ phrase slop限定的范围内，那么就认为该索引文档匹配查询条件
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/edismax-pf-ps-demo-2.png)
 
-那么此时如果我们想设置影响打分就可以使用pf2、pf3参数了，在这里的demo选取了ps3，因为上面知道“迪卡侬”会被分成一个trem的，具体示例如下：
-
+那么此时如果我们想设置影响打分就可以使用pf2、pf3参数了，在这里的demo选取了ps3，因为上面知道“迪卡侬”会被分成一个trem的
