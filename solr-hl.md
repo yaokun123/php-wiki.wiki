@@ -14,3 +14,21 @@ Highlighting（高亮）是solr的另一个核心功能，即在查询返回的�
 显示每个索引文档的一小片短，而该一小片段是基于与用户查询的相关度来动态生成与用户给定查询匹配度最高的最佳片段。而该片段也被称为
 “高亮摘要”，将动态生成最佳的摘要返回给用户也是solr中的Highlighting（高亮）提供的核心功能。
 
+## 二、solr高亮的工作原理
+在solr中使用高亮不需要做太多预先的配置工作，他是开箱即用的。高亮是solr中的一个核心功能，通常也是大部分搜索程序中的一个重要功能。
+
+在solr中开启高亮功能，你只需要添加一个hl=true参数即可。同solr中的其他搜索组建类似，solr中的高亮器也支持一些可选的请求参数，用于
+调整高亮器的行为。
+大部分情况下，每个结果对应一个高亮片段，对于用户来说通过高亮片段的个数来判断索引文档是否值得浏览可能还不够。我们可以添加一个
+hl.snippets参数，让搜索结果中的每个索引文档都返回
+```
+<str name="hl">true</str>
+<str name="hl.snippets">5</str>
+<str name="hl.fl">
+    companyName legalPerson partnerStockName employeeName trademark companyAddress businessScope
+</str>
+```
+示例：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/edismax-highlighting-demo-1.png)
+
