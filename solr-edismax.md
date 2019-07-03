@@ -30,7 +30,8 @@ elasticsearch的短语查询才了解相关含义。这里就先介绍phraseQuer
 ![](https://github.com/yaokun123/images/blob/master/github/solr/edismaxDetail/analyze_postion.png)
 
 ```
-位置信息可以被存储在倒排索引中，因此 phraseQuery 查询这类对词语位置敏感的查询， 就可以利用位置信息去匹配包含所有查询词项，且各词项顺
+位置信息可以被存储在倒排索引中，因此 phraseQuery 查询这类对词语位置敏感的查询，
+ 就可以利用位置信息去匹配包含所有查询词项，且各词项顺
 序也与我们搜索指定一致的文档，中间不夹杂其他词项。
 phraseQuery（短语查询）其实更注重的是“位置”。
 一个被认定为和短语 quick brown fox 匹配的文档，必须满足以下这些要求：
