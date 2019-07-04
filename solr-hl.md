@@ -23,8 +23,18 @@ Highlighting（高亮）是solr的另一个核心功能，即在查询返回的�
 大部分情况下，每个结果对应一个高亮片段，对于用户来说通过高亮片段的个数来判断索引文档是否值得浏览可能还不够。我们可以添加一个
 hl.snippets参数，让搜索结果中的每个索引文档都返回多个高亮片段。默认最多返回一个高亮片段。
 
-但是将hl.snippet设置为2并不能保证每个索引文档最终一定会生成2个高亮片段。hl.snippet参数只是限制每个索引文档最终返回的高亮片段最多有几
-个，但此参数还受其他参数的影响，所以此参数并不是强制要求的。
+但是将hl.snippet设置为2并不能保证每个索引文档最终一定会生成2个高亮片段。hl.snippet参数只是限制每个索引文档最终返回的高亮片段最多有几个，但此参数还受其他参数的影响，所以此参数并不是强制要求的。
+hl.snippet=1的示例：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/highlighting-demo-1.png)
+
+hl.snippet=2的示例：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/highlighting-demo-2.png)
+
+hl.snippet=3的示例：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/highlighting-demo-3.png)
 
 如果你想要在多个域上执行高亮，那么你可以通过指定hl.fl参数来实现，加入你的索引文档中有title和body这两个域，那么这时你可以指定
 hl.fl=title,body。
