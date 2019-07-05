@@ -122,4 +122,16 @@ solr同时支持对多值域进行高亮，下面的示例演示如何对多值�
 ```
 http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_objects_en&wt=json&hl=true&hl.snippets=2
 ```
-上面的示例与对单值域进行高亮没什么区别，因为尽管我们在
+上面的示例与对单值域进行高亮没什么区别，因为尽管我们在多值域的值的时候，多个值是分开多次add的，比如像下面这样
+
+```
+doc.addField("nearby_objects_en","arc of red fire");
+doc.addField("nearby_objects_en","cluster of dark clouds");
+doc.addField("nearby_objects_en","thunder and lighting");
+```
+然而多个值之间是存在间隙的，即positionIncrementGap的属性值，但positionIncrementGap默认值是0，也就是实际存储的时候你可以认为他们是紧挨在一起的，比如我们的示例中，你可以认为索引文档是存在”clouds thunder“这个Trem的，所以当你查询fire cluster clouds thunder时，包含这四个Term的高亮结果都返回了。但是默认情况下，solr只会返回包含搜索关键字的高亮结果，不包含的不返回。如果你希望返回的高亮结果直接就是该多值域的每个值，只是命中了搜索关键字的会进行高亮，没有命中的就直接显示原始值域，那么，此时你需要添加一个hl.preserveMulti参数，并将其设置为true，此参数默认值为false，它表示在高亮结果中保留多值域的每个值，直接在原始值域的基础上进行高亮，这样便于用户确认是多值域中的哪几个值被高亮了。
+```
+http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_objects_en&wt=json&hl=true&hl.snippets=10$hl.preserveMulti=true
+```
+
+## 八、高亮参数
