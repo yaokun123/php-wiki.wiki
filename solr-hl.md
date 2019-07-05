@@ -146,5 +146,5 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl.q | 用于高亮的查询，你可以添加与q参数的主查询不同的额外的Term | 没有默认值 |
 | hl.alternateField | 当没有生成任何高亮片段时，指定一个存储域（即stored=true的域）用于显示 | 没有默认值 |
 | hl.formatter| 指定使用哪种Formatter组件，Formatter组件需要在solrconfig.xml中注册 | simple |
-| hl.simple.pre| 为每个高亮Trem的开头添加的高亮标签，一般是HTML中的标签 | <em> |
-| hl.simple.post| 为每个高亮Trem的末尾添加的高亮标签，一般是HTML中的标签，与hl.simple.pre搭配使用 | </em> |
+| hl.simple.pre| 为每个高亮Trem的开头添加的高亮标签，一般是HTML中的标签 | \<em> |
+| hl.simple.post| 为每个高亮Trem的末尾添加的高亮标签，一般是HTML中的标签，与hl.simple.pre搭配使用 | \</em> |
