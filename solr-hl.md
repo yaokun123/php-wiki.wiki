@@ -135,3 +135,9 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 ```
 
 ## 八、高亮参数
+
+| 参数名称 | 描述 | 默认值 |
+| ------ | ------ |------ |
+| hl | 表示是否为你的查询开启高亮功能 | false |
+| hl.snippets | 为每个域生成高亮片段的最大个数 | 1 |
+| hl.fl | 为哪些域生成高亮片段，多个域名称之间采用逗号分隔 | 如果未设置会以df参数为准 |
