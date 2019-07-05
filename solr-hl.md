@@ -51,3 +51,38 @@ hl.fl=title,body。
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/edismax-highlighting-demo-1.png)
 
+## 三、Fragmenter
+Fragmenter会根据高亮域的原始文本与用户输入关键字生成Fragment，然后交由Scorer对每个Fragment进行相关性打分。最后评分前N个Fragment会被构造成Snippet，这里的N由参数hl.snippets决定。在solr中生成Fragment有两种方式，使用GapFragmenter和RegexFragmenter。默认是使用GapFragmenter。
+GapFragmenter是基于一个目标长度来生成Fragmenter，默认fragment的长度是100，但是他可以通过hl.fragsize参数进行修改。但是hl.fragsize参数并不表示Fragment的固定长度。GapFragmenter之所以叫做GapFragmenter，是因为它在为多值域创建Fragment时能够避免生成的Fragment跨越了很大一个位置间隙，而多值域的两个值之间的间隙可以通过positionIncrementGap属性来控制，
+
+```
+<highlighting>
+   <!-- Configure the standard fragmenter -->
+   <!-- This could most likely be commented out in the "default" case -->
+   <fragmenter name="gap" class="org.apache.solr.highlight.GapFragmenter" default="true">
+    <lst name="defaults">
+     <int name="hl.fragsize">100</int>
+    </lst>
+   </fragmenter>
+
+   <!-- A regular-expression-based fragmenter (f.i., for sentence extraction) -->
+   <fragmenter name="regex" class="org.apache.solr.highlight.RegexFragmenter">
+    <lst name="defaults">
+      <!-- slightly smaller fragsizes work better because of slop -->
+      <int name="hl.fragsize">70</int>
+      <!-- allow 50% slop on fragment sizes -->
+      <float name="hl.regex.slop">0.5</float>
+      <!-- a basic sentence pattern -->
+      <str name="hl.regex.pattern">[-\w ,/\n\"']{20,200}</str>
+    </lst>
+   </fragmenter>
+
+   <!-- Configure the standard formatter -->
+   <formatter name="html" class="org.apache.solr.highlight.HtmlFormatter" default="true">
+    <lst name="defaults">
+     <str name="hl.simple.pre"><![CDATA[<em>]]></str>
+     <str name="hl.simple.post"><![CDATA[</em>]]></str>
+    </lst>
+   </formatter>
+  </highlighting>
+```
