@@ -57,6 +57,18 @@ Fragmenter会根据高亮域的原始文本与用户输入关键字生成Fragmen
 GapFragmenter是基于一个目标长度来生成Fragmenter，默认fragment的长度是100，但是他可以通过hl.fragsize参数进行修改。但是hl.fragsize参数并不表示Fragment的固定长度。
 
 GapFragmenter之所以叫做GapFragmenter，是因为它在为多值域创建Fragment时能够避免生成的Fragment跨越了很大一个位置间隙，而多值域的两个值之间的间隙可以通过positionIncrementGap属性来控制，你可以在schema.xml中定义field时为其添加positionIncrementGap属性。
+```
+<fieldType name="text_mmseg4j_maxword" class="solr.TextField" autoGeneratePhraseQueries="false" positionIncrementGap="100">
+    <analyzer type="index">
+      <tokenizer class="com.chenlb.mmseg4j.solr.MMSegTokenizerFactory" mode="max-word" dicPath="dic"/>
+    </analyzer>
+    <analyzer type="query">
+      <tokenizer class="com.chenlb.mmseg4j.solr.MMSegTokenizerFactory" mode="custom-max-word" dicPath="dic"/>
+    </analyzer>
+   </fieldType>
+```
+
+同时solr还支持RegexFragmenter实现，它使用正则表达式的方式来生成Fragment。比如你可以使用正则表达式[-\w,/\n\"']{20,200}来匹配Fragment。由于RegexFragmenter并不是默认实现，所以如果你想要默认使用RegexFragmenter，那么需要你在solrconfig.xml中提前配置RegexFragmenter，当然你也可以在查询的时候再临时指定这些高亮参数。
 
 ```
 <highlighting>
