@@ -101,3 +101,25 @@ GapFragmenter之所以叫做GapFragmenter，是因为它在为多值域创建Fra
    </formatter>
   </highlighting>
 ```
+
+## 四、Scorer
+Scorer用于对Fragmenter生成的每个Fragment进行相关性评分，默认Scorer的实现是QueryScorer。它会统计每个Fragment中出现用户输入的查询关键字的次数，出现次数越频繁说明相关性越高，那么Fragment的得分就越高，自然就优先返回。
+
+高亮器PostingHighlighter中使用的是另一种Scorer，它采用的是一种更高级的打分算法来实现对每个Fragment的相关性打分，具体稍后再做讲解。
+
+## 五、Encoder & Formatter
+hl.formatter参数用来指定采用什么formatter来指定对高亮的Term进行格式化，默认实现的是hl.formatter=simple，这种方式对于使用HTML标签来包裹高亮的Term比较合适，设置两头的包裹HTML标签，你可以使用hl.simple.pre和hl.simple.post这两个参数，比如你想要使用css没话高亮Term，那么你再查询参数请求中如下所示添加2个请求参数：
+hl.simple.pre=<span class="foo">&hl.simple.post=</span>
+这样高亮Term就被格式化成<span class="foo">Term</span>，之后就可以在你的css样式文件中任意定义foo类样式。
+
+Encoder组建负责在每个Fragment传递给Formatter组建之前对特殊字符进行编码，当你想要生成HTML标签格式的高亮Fragment时，HTML Encoder会转义HTML字符实体，比如双引号(")会转义成&quot。
+
+## 六、Facet & Highlighting
+
+
+## 七、高亮多值域
+solr同时支持对多值域进行高亮，下面的示例演示如何对多值域进行高亮
+```
+http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_objects_en&wt=json&hl=true&hl.snippets=2
+```
+上面的示例与对单值域进行高亮没什么区别，因为尽管我们在
