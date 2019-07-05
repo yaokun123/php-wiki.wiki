@@ -141,3 +141,10 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl | 表示是否为你的查询开启高亮功能 | false |
 | hl.snippets | 为每个域生成高亮片段的最大个数 | 1 |
 | hl.fl | 为哪些域生成高亮片段，多个域名称之间采用逗号分隔 | 如果未设置会以df参数为准 |
+| hl.fragmenter | 指定使用什么Fragmenter组件来生成Fragment，Fragmenter组件需要在solrconfig.xml中注册 | gap |
+| hl.fragsize | 设置每个fragment的目标长度，并不是一个严格的字符最大限制 | 100 |
+| hl.q | 用于高亮的查询，你可以添加与q参数的主查询不同的额外的Term | 没有默认值 |
+| hl.alternateField | 当没有生成任何高亮片段时，指定一个存储域（即stored=true的域）用于显示 | 没有默认值 |
+| hl.formatter| 指定使用哪种Formatter组件，Formatter组件需要在solrconfig.xml中注册 | simple |
+| hl.simple.pre| 为每个高亮Trem的开头添加的高亮标签，一般是HTML中的标签 | <em> |
+| hl.simple.post| 为每个高亮Trem的末尾添加的高亮标签，一般是HTML中的标签，与hl.simple.pre搭配使用 | </em> |
