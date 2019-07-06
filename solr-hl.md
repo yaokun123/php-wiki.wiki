@@ -36,7 +36,7 @@ hl.snippet=3的示例：
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/highlighting-demo-3.png)
 
-如果你想要在多个域上执行高亮，那么你可以通过指定hl.fl参数来实现，加入你的索引文档中有title和body这两个域，那么这时你可以指定
+如果你想要在多个域上执行高亮，那么你可以通过指定hl.fl参数来实现，假如你的索引文档中有title和body这两个域，那么这时你可以指定
 hl.fl=title,body。
 
 在solr高亮器执行高亮之前，它需要首先访问域的原始文本即域值，要想访问域的原始文本，那么该域必须stored=true。获取到高亮域的域值后，高亮器需要根据域类型中配置的索引时使用的分词器对域值进行分词。高亮器为什么要对其分词呢？主要是出于两方面原因考虑。首先高亮片段中的trem需要与用户输入的搜索关键字进行比较，分词后才能与用户输入的关键字相匹配。第二点，当用户输入查询关键字中包含的trem与高亮域分词后得到的trem相匹配了，要想实现高亮，那么对于solr中的FastVectorHighlighter高亮器需要知道这些trem在域的域值原始文本中的起始位置，这样才能够在他们两头添加高亮标签。
