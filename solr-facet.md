@@ -60,4 +60,4 @@ http://localhost:8080/solr/restaurants/select?q=*:*&rows=0&facet=true&facet.fiel
 | facet.limit | >=-1的Integer数字 | 表示每个facet组只返回前N项，此参数可以对每个facet域进行设置 |
 | facet.mincount | >=0的Integer数字 | 表示统计的每一项数字的最小值，此参数可以对每个facet域进行设置 |
 | facet.method | enum/fc/fcs | method=enum时会遍历索引中的所有Term，计算这些Term的交集。method=fc（即File Cache的缩写）时会遍历匹配facet查询的所有文档，然后找出包含该term的文档。当域包含的唯一值只是几个，那么使用enum方式会更快一点。对于所有域（Boolean域除外）,facet method默认值是fc。fcs会对单值StringField域提供基于每个段文件的Field Cache（域缓存）,当你的索引数据需要频繁更新时，对于StringField使用fcs，执行性能会更好。它还可以接受一个本地参数，即通过指定处理不同段文件的线程数参数来加快facet的执行速度。此参数可以对每个facet域进行设置 |
-| facet.enum.cache.minDf | >=0的Integer数字 | 高级参数，表示Term至少匹配多少个Document才启用域缓存，若此参数设置为0，则表示始终都启用域缓存 |
+| facet.enum.cache.minDf | >=0的Integer数字 | 高级参数，表示Term至少匹配多少个Document才启用域缓存，若此参数设置为0，则表示始终都启用域缓存，默认值就是零。若此参数设置为大于0 |
