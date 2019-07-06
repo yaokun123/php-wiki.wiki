@@ -158,3 +158,16 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl.maxMultiValuedToMatch | 限制最后有多少个多值域的域值匹配，当hl.maxMultiValuedToExamine参数也设置了那么哪个参数先达到限制就先终止 | Integer.MAX_VALUE |
 | hl.maxAlternateFieldLength | 设置hl.alternateField参数指定的域的字符最大长度，设置为小于等于0的数值表示不做限制 | 无限制 |
 | hl.highlightAlternate | 如果此参数设置为true，且设置了hl.alternateField，solr会显示整个alternate field并显示高亮，如果hl.maxAlternateFieldLength=N参数设置了，那么solr会返回最多N个字符作为高亮摘要。如果此参数设置为false，或者hl.alternateField参数指定的可选域没有匹配搜索关键字，那么会直接显示可选域的域值文本但不包含高亮片段 | true |
+| hl.tag.pre/hl.tag.post | 与hl.simple.pre、hl.simple.post参数类似，用于PostingsHighlighter高亮组建 | \<em></em> |
+| hl.phraseLimit | 用于提升FastVcctorHighlighter高亮器的执行性能，表示最多对多少短语进行匹配 | Integer.MAX_VALUE |
+| hl.fragListBuilder | 用于指定什么类型SolrFragListBuilder。其他可选值有single、simple，single他会将整个值域当作一个高亮片段 | weighted |
+| hl.fragmentsBuilder | fragments builder主要负责格式化Fragmenter，它默认\<em></em>装饰高亮Trem，用于指定什么类型SolrFragmentsBuilder。SolrFragmentsBuilder配置示例请接着往下看 | default |
+| hl.regex.slop| 表示hl.gragsize会发生变化以适应正则表达式的因子，默认是0.6，意思是如果hl.gragsize=100那么gragsize的大小会从40～160。当你使用RegexFragmenter时，此参数会有用 | 0.6 |
+| hl.regex.pattern | 当你使用RegexFragmenter时需要用的正则表达式，根据指定的正则表达式来匹配 | 无默认值 |
+| hl.regex.maxAnalyzedChars | 当你使用RegexFragmenter时需要用到此参数，用于限制RegexFragmenter只处理限定字符长度范围内的域值进行处理 | 10000 |
+| hl.boundaryScanner | 用于匹配如何确定Fragment的边界，默认是以字符级别来划分边界，可选值有breakIterator、simple。SimpleBoundaryScanner会根据hl.fragsize参数决定的关键字的起始偏移量和结束偏移量，重新计算摘要的起始偏移量。关于如何在solrconfig.xml中配置boundaryScanner请继续往下看 | simple |
+| hl.bs.maxScan | 用于指定SimpleBoundaryScanner边界扫描器扫描字符的长度 | 10 |
+| hl.bs.chars | 用于指定能够确定Fragment边界的字符 | .,!\t\n以及空格 |
+| hl.bs.type | 决定BreakIterator怎么划分界定符，可选值有:CHARACTER、WORD、SENTENCE、LINE、WHOLE。SENTENCE是按照句子来划分 | WORD |
+| hl.bs.language | 当你使用BreakIteratorBoundaryScanner时会需要此参数，用于指定Local使用什么本地语言 | 空字符串 |
+| hl.bs.country | 当你使用BreakIteratorBoundaryScanner时会需要此参数，用于为Local类指定国家信息 | 空字符串 |
