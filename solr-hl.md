@@ -145,6 +145,16 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl.fragsize | 设置每个fragment的目标长度，并不是一个严格的字符最大限制 | 100 |
 | hl.q | 用于高亮的查询，你可以添加与q参数的主查询不同的额外的Term | 没有默认值 |
 | hl.alternateField | 当没有生成任何高亮片段时，指定一个存储域（即stored=true的域）用于显示 | 没有默认值 |
-| hl.formatter| 指定使用哪种Formatter组件，Formatter组件需要在solrconfig.xml中注册 | simple |
-| hl.simple.pre| 为每个高亮Trem的开头添加的高亮标签，一般是HTML中的标签 | \<em> |
-| hl.simple.post| 为每个高亮Trem的末尾添加的高亮标签，一般是HTML中的标签，与hl.simple.pre搭配使用 | \</em> |
+| hl.formatter | 指定使用哪种Formatter组件，Formatter组件需要在solrconfig.xml中注册 | simple |
+| hl.simple.pre | 为每个高亮Trem的开头添加的高亮标签，一般是HTML中的标签 | \<em> |
+| hl.simple.post | 为每个高亮Trem的末尾添加的高亮标签，一般是HTML中的标签，与hl.simple.pre搭配使用 | \</em> |
+| hl.requireFieldMatch | 当对多个域进行高亮，如果此参数设置为true，则表示查询结果不为空才会执行高亮，如果此参数设置为false，则表示它可能匹配某个域，但是却对另一个域进行高亮。如果hl.fl使用了通配符，那就表示自动设置此参数为true，如果你查询的是所有域，那么还是将此参数设置为false吧，这样便于你清楚到底是哪些域匹配了搜索关键字。 | false |
+| hl.maxAnalyzedChars | 当Formatter对一个大文本域进行分词时需要设置最大支持对多长的字符进行分词处理。如果不想做任何限制，那么请设为-1 | 51200 |
+| hl.usePhraseHighlighlingter | 如果设置为true，则表示高亮器只对匹配的短语进行高亮，匹配的单个Term不进行高亮，且solr会使用Lucene中的SpanScorer去对Phrase打分 | false |
+| hl.mergeContiguous | 若此参数设置为true，那么solr会将临近的Formatt合并为一个Formatt | false（为了向后兼容） |
+| hl.highlightMultiTerm | 若此参数设置为true，即表示启用高亮器对range/wildcard/fuzzy/prefix这些查询的支持 | false |
+| hl.preserveMulti | 若此参数设置为true，则表示对多值域的每个值执行高亮处理，不管该值是否与搜索关键字匹配。并且返回的高亮结果会保留多值域的原始值域的添加顺序 | false |
+| hl.maxMultiValuedToExamine | 限制最多对多少个多值域的域值进行检查 | Integer.MAX_VALUE |
+| hl.maxMultiValuedToMatch | 限制最后有多少个多值域的域值匹配，当hl.maxMultiValuedToExamine参数也设置了那么哪个参数先达到限制就先终止 | Integer.MAX_VALUE |
+| hl.maxAlternateFieldLength | 设置hl.alternateField参数指定的域的字符最大长度，设置为小于等于0的数值表示不做限制 | 无限制 |
+| hl.highlightAlternate | 如果此参数设置为true，且设置了hl.alternateField，solr会显示整个alternate field并显示高亮，如果hl.maxAlternateFieldLength=N参数设置了，那么solr会返回最多N个字符作为高亮摘要。如果此参数设置为false，或者hl.alternateField参数指定的可选域没有匹配搜索关键字，那么会直接显示可选域的域值文本但不包含高亮片段 | true |
