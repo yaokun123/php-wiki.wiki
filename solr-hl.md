@@ -55,6 +55,8 @@ hl.fl=title,body。
 
 ![](https://github.com/yaokun123/images/blob/master/github/solr/highlighting/edismax-highlighting-demo-1.png)
 
+# Highlighter包括了三个主要部分：段划分器（Fragmenter）、 计分器 （ Scorer ）和格式..
+
 ## 三、Fragmenter（片段划分器）
 Fragmenter会根据高亮域的原始文本与用户输入关键字生成Fragment（片段），然后交由Scorer（计分器）对每个Fragment进行相关性打分。最后评分前N个Fragment会被构造成Snippet，这里的N由参数hl.snippets决定。在solr中生成Fragment有两种方式，使用GapFragmenter和RegexFragmenter。默认是使用GapFragmenter。
 
