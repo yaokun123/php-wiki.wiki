@@ -184,3 +184,20 @@ f.body.hl.snippets=3
 ```
 
 ## 九、FastVectorHighlighter
+使用默认的高亮器最大的问题就是对于大文本域执行高亮查询会非常慢。导致查询速度慢的主要原因就是他需要在查询时对域值文本进行重新分词。为解决这个问题，sole提供了FastVectorHighlighter快速高亮器，它的执行速度比默认高亮器要快，因为它跳过了在生成Fragment阶段需要重新分词的步骤。
+
+注意：默认高亮器性能问题并不是很突出，在我们的UFO示例中甚至很难重现这种问题，默认高亮器通常运行速度很快，甚至当你将每页返回的索引文档大小设置为50，性能问题依然不是很突出。但是如果你每页返回的索引文档成千上万了，又或者同时需要对多个域进行高亮，那么此默认高亮器的性能就显现出来了，变得越来越慢，尽管当默认高亮器运行速度很慢时我们可以使用FastVectorHighlighter高亮器来救急，但是并不意味着默认高亮器就100%不适合于你的应用，也并不意味着FastVectorHighlighter高亮器在任何时候都比默认高亮器优秀。
+
+FastVectorHighlighter高亮器在高亮时需要访问每个Trem的位置信息以及偏移量信息，所以它依赖于你在索引创建时就提前计算好并存储到索引结构中。因此用FastVectorHighlighter高亮器时，任何高亮的域都必须在索引创建时启用termVectors、termPositions、termOffsets。在我们的示例中，如果我们想要为sighting_en域启用FastVectorHighlighter高亮器，那么需要如下进行定义：
+
+```
+<field name="sighting_en" type="text_en" indexed="true" stored="true" termVectors="true" termPositions="true" termOffsets="true">
+```
+这看起来似乎很简单，但是修改完域的定义之后，别忘了，你需要对所有索引文档重新建立索引，这样才能使你的设置生效。但是带来更大的问题是这些属性会使你的索引体积变得臃肿，对于UFO示例来说，开启了3个属性重建索引之后，索引体积由原来的69MB增加到109MB，这种索引体积的增长对于小数据集来说可能微不足道，但是对于大规模的索引文档来说，那简直就是灾难。存储vectors、positions、offsets这些信息同时还会稍微减缓你索引创建的速度，在高吞吐环境下要求能够近实时搜索时这可能会是一个问题。
+
+要想使用FastVectorHighlighter高亮器，你需要首先在schema.xml中修改域的定义启用那3个属性，然后重新启动Solr Server服务，紧接着你需要对所有索引文档重新创建索引。想要激活FastVectorHighlighter高亮器，你需要传递hl.useFastVectorHighlighter参数并将其设为true，使用示例如下
+```
+http://localhost:8080/solr/ufo/select?q="blue fireball"&df=sighting_en&wt=json&hl=true&hl.snippets=10&hl.useFastVectorHighlighter=true
+```
+
+在上面的查询示例中，我们的高亮返回结果会将整个查询短语进行高亮，而不仅仅是对单个高亮Term进行高亮，这也是FastVectorHighlighter高亮器与默认高亮器相比，他的另一个优势。
