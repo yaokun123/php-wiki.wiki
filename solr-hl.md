@@ -159,7 +159,7 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl.usePhraseHighlighlingter | 如果设置为true，则表示高亮器只对匹配的短语进行高亮，匹配的单个Term不进行高亮，且solr会使用Lucene中的SpanScorer去对Phrase打分 | false |
 | hl.mergeContiguous | 若此参数设置为true，那么solr会将临近的Formatt合并为一个Formatt | false（为了向后兼容） |
 | hl.highlightMultiTerm | 若此参数设置为true，即表示启用高亮器对range/wildcard/fuzzy/prefix这些查询的支持 | false |
-| hl.preserveMulti | 若此参数设置为true，则表示对多值域的每个值执行高亮处理，不管该值是否与搜索关键字匹配。并且返回的高亮结果会保留多值域的原始值域的添加顺序 | false |
+| hl.preserveMulti | 多值域高亮使用。若此参数设置为true，则表示对多值域的每个值执行高亮处理，不管该值是否与搜索关键字匹配。并且返回的高亮结果会保留多值域的原始值域的添加顺序 | false |
 | hl.maxMultiValuedToExamine | 限制最多对多少个多值域的域值进行检查 | Integer.MAX_VALUE |
 | hl.maxMultiValuedToMatch | 限制最后有多少个多值域的域值匹配，当hl.maxMultiValuedToExamine参数也设置了那么哪个参数先达到限制就先终止 | Integer.MAX_VALUE |
 | hl.maxAlternateFieldLength | 设置hl.alternateField参数指定的域的字符最大长度，设置为小于等于0的数值表示不做限制 | 无限制 |
