@@ -201,3 +201,21 @@ http://localhost:8080/solr/ufo/select?q="blue fireball"&df=sighting_en&wt=json&h
 ```
 
 在上面的查询示例中，我们的高亮返回结果会将整个查询短语进行高亮，而不仅仅是对单个高亮Term进行高亮，这也是FastVectorHighlighter高亮器与默认高亮器相比，他的另一个优势。
+
+## 十、PostingsHighlighter
+Solr中还提供一种新的高亮器：PostingsHighlighter，他的执行速度比FastVectorHighlighter还快。PostingsHighlighter需要在倒排索引表中存储Term的偏移量，与FastVectorHighlighter相比，FastVectorHighlighter需要在索引中创建一个独立的数据结构用于检索Term的位置信息和偏移量。回顾下Lucene的倒排索引表，我们知道在Lucene的倒排索引表中的倒排索引信息是存储在posting list中的，其中包含term、term出现的document列表、termfrequency。如果想要使用PostingsHighlighter你还需要在创建索引是在倒排索引表的posting list中再额外存储Trem的位置信息和偏移量信息，在Solr中，你需要做的就是必须在schema.xml中为高亮域添加storeOffsetsWithPositions属性，并将其设置为true，配置示例如下所示
+```
+<field name="sighting_en" type="text_en" indexed="true" stored="true" storeOffsetsWithPositions="true">
+```
+同理，当你修改schema.xml中域的定义信息，那么需要重新建立你的索引，然后重启你的Solr Server服务或者重新加载Core。启用storeOffsetsWithPositions之后索引体积只是从69MB增大到85MB，相比FastVectorHighlighter而言，索引体积增长的不是那么迅猛了，这对于大规模的索引文档来说具有重大意义。
+
+要想使用PostingsHighlighter高亮组件，还需要在solrconfig.xml中显式的注册它。
+
+由于PostingsHighlighter高亮器在Solr5.3.1版本中还只是实验性功能，并没有提供类似FastVectorHighlighter高亮器的请求参数hl。useFastVectorHighlighter。具体Solr支持哪些高亮请求参数，请查阅org.apache.solr.common.params.HighlightParams类，因为每个版本经过迭代后支持的功能特性会有所不同。
+
+PostingsHighlighter高亮器与其他高亮器不同的是，多个高亮片段是采用“...”省略号的形式拼接在一起形成一个高亮片段返回，你可以通过hl.tag.ellipsis参数来修改默认的拼接符。
+
+除了高亮执行的速度快以及索引创建开销减少之外，PostingsHighlighter高亮器还使用了以各种更高级的相似度计算，被称作“BM25”，用于对Fragment进行相关性打分，默认的Scorer打分器是统计查询Term在每个Fragment中出现的频率，而BM25是一种先进的tf-idf打分函数，用于计算索引文档或Fragment与Query之间的相似性。BM25Scorer默认会提高包含在搜素中出现不那么频繁的Trem的Fragment的权重。
+
+PostingsHighlighter高亮器的主要缺点就是他需要Trem精确的位置偏移量信息，这些信息需要在索引创建时提前设置。因此在使用PostingsHighlighter高亮器之前，你需要对高亮域所应用的域类型配置的分词器进行测试，确保分词器正确处理了每个Token的位置偏移量信息，即token的start、end、position数据。
+
