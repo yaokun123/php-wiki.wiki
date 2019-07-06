@@ -26,7 +26,9 @@ state:表示饭店所在州
 tags：表示体现饭店特色或优势的标签
 price:表示饭店主营食物的价格
 
-注：这里的所有域我们都定义成indexed=true且stored=true，只是为了演示目的，实际项目中stored是不是设置为true需要根据需求决定。但Facet查询要求Facet Field必须是indexed=true，如果一个域indexed不等于true那就无法在该域上进行查询，这点需要注意。
+注：这里的所有域我们都定义成indexed=true且stored=true，只是为了演示目的，
+实际项目中stored是不是设置为true需要根据需求决定。但Facet查询要求Facet Field必须是indexed=true，
+如果一个域indexed不等于true那就无法在该域上进行查询，这点需要注意。
 ```
 
 先从Solr最常见的方式开始：在指定域的每个唯一值上执行Facet查询即Field Facet。
