@@ -60,4 +60,8 @@ http://localhost:8080/solr/restaurants/select?q=*:*&rows=0&facet=true&facet.fiel
 | facet.limit | >=-1的Integer数字 | 表示每个facet组只返回前N项，此参数可以对每个facet域进行设置 |
 | facet.mincount | >=0的Integer数字 | 表示统计的每一项数字的最小值，此参数可以对每个facet域进行设置 |
 | facet.method | enum/fc/fcs | method=enum时会遍历索引中的所有Term，计算这些Term的交集。method=fc（即File Cache的缩写）时会遍历匹配facet查询的所有文档，然后找出包含该term的文档。当域包含的唯一值只是几个，那么使用enum方式会更快一点。对于所有域（Boolean域除外）,facet method默认值是fc。fcs会对单值StringField域提供基于每个段文件的Field Cache（域缓存）,当你的索引数据需要频繁更新时，对于StringField使用fcs，执行性能会更好。它还可以接受一个本地参数，即通过指定处理不同段文件的线程数参数来加快facet的执行速度。此参数可以对每个facet域进行设置 |
-| facet.enum.cache.minDf | >=0的Integer数字 | 高级参数，表示Term至少匹配多少个Document才启用域缓存，若此参数设置为0，则表示始终都启用域缓存，默认值就是零。若此参数设置为大于0 |
+| facet.enum.cache.minDf | >=0的Integer数字 | 高级参数，表示Term至少匹配多少个Document才启用域缓存，若此参数设置为0，则表示始终都启用域缓存，默认值就是零。若此参数设置为大于0，则可以减少内存占用，但却是以减缓Facet查询速度为代价的。一般这个值推荐设置为20～50，他并不影响最终的Facet返回结果，只是影响Facet查询性能。此参数可以对每个Facet域进行设置 |
+| facet.prefix | 任意字符串 | 表示只对指定前缀的Term进行Facet查询，对于想要查找相似Term或用于构建autocomplete功能时会有用 |
+| facet.missing | true/false | 表示是否对空值Term也进行Facet统计，默认值false |
+| facet.offset| >=0的Integer数字 | 用于指定Facet查询返回结果集的偏移量，偏移量从0开始计算。当你需要对Facet查询返回的结果集进行分页时会使用 |
+| facet.threads| Integer数字 | 用于指定当对多个域执行Facet查询时使用的处理线程个数。默认值为零，表示默认情况下，会使用单线程串行的方式执行每个域上的Facet查询。此参数设置为正数，则表示会创建指定数量的线程以多线程并行的方式去执行Facet查询。设置为负数即表示线程数不受限制。 |
