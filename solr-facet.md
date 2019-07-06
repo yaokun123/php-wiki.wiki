@@ -64,4 +64,77 @@ http://localhost:8080/solr/restaurants/select?q=*:*&rows=0&facet=true&facet.fiel
 | facet.prefix | 任意字符串 | 表示只对指定前缀的Term进行Facet查询，对于想要查找相似Term或用于构建autocomplete功能时会有用 |
 | facet.missing | true/false | 表示是否对空值Term也进行Facet统计，默认值false |
 | facet.offset| >=0的Integer数字 | 用于指定Facet查询返回结果集的偏移量，偏移量从0开始计算。当你需要对Facet查询返回的结果集进行分页时会使用 |
-| facet.threads| Integer数字 | 用于指定当对多个域执行Facet查询时使用的处理线程个数。默认值为零，表示默认情况下，会使用单线程串行的方式执行每个域上的Facet查询。此参数设置为正数，则表示会创建指定数量的线程以多线程并行的方式去执行Facet查询。设置为负数即表示线程数不受限制。 |
+| facet.threads| Integer数字 | 用于指定当对多个域执行Facet查询时使用的处理线程个数。默认值为零，表示默认情况下，会使用单线程串行的方式执行每个域上的Facet查询。此参数设置为正数，则表示会创建指定数量的线程以多线程并行的方式去执行Facet查询。设置为负数即表示线程数不受限制。当你有多个域需要执行Facet查询时，采用多进程方式会明显加快Facet查询速度。注意：此参数只适用于Field Facet Query，并且当你的Solr查询并发量很大时请不要开启此参数，比如互联网电商项目中请不要使用。 |
+
+facet.field参数可以指定多次，比如像下面这样
+
+```
+&facet.field=tags&facet.field=type
+```
+
+有些Facet参数支持对每个域单独设置，基本语法如下：
+
+```
+f.<fieldName>.<FacetParameter>=<value>
+
+其中<fieldName>表示域名称，<FacetParameter>表示Facet参数名称，<value>表示该参数对应的参数值
+```
+
+## 三、Query Facet
+除了能够对任意的索引域执行Facet查询之外，你还可以对任意的子查询统计匹配的索引文档总个数，而后你能够根据统计的数据进行分析。Solr提供这种功能，它被称为Query Facet。
+
+演示这种功能的最好的方式就是通过示例。假如你想通过一个查询，统计处价格落在[5,25]区间内的饭店，但同时你又想了解美国东岸、西岸和中部各有多少饭店。你当然可以通过4个独立的查询来实现这个需求，如下所示
+
+```
+//查询价格落在[5,25]区间的饭店
+http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]
+
+//过滤出价格落在[5,25]区间内美国东部饭店个数
+http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&fq=state:("New York" OR "Georgia" OR "South Carolina")
+
+//过滤出价格落在[5,25]区间内美国西部饭店个数
+http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&fq=state:("Hlinois" OR "Texas")
+
+//过滤出价格落在[5,25]区间内美国中部饭店个数
+http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&fq=state:("California")
+```
+
+上面采用的方式通过4此独立查询虽然也能达到同样的目的，但是这种方式并不可取，下面我们将演示如何使用Query Facet将多个查询合并为一个查询
+
+```
+http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&facet=true&facet.query=state:("New York" OR "Georgia" OR "South Carolina")&facet.query=state:("Hlinois" OR "Texas")&facet.query=state:("California")
+
+查询结构如下所示：
+"facet_counts""{
+    "facet_queries"{
+        "state:("New York" OR "Georgia" OR "South Carolina")":5,
+        "state:("Hlinois" OR "Texas")":3,
+        "state:("California")":3
+    }
+}
+```
+正如你看到的那样，多个子查询可以通过facet.query参数结合成一个查询请求。同理，也可以将多个价格区间组合成一个Query，这样可以重构我们的查询请求，如下所示
+
+```
+http://localhost:8080/solr/restaurants/select?q=*:*&rows=0&facet=true&
+facet.query=price:[* TO 5]&
+facet.query=price:[5 TO 10]&
+facet.query=price:[10 TO 20]&
+facet.query=price:[20 TO 50]&
+facet.query=price:[50 TO *]&
+
+返回的查询结构如下所示：
+"facet_counts":{
+    "facet_queries":{
+        "price:[* TO 5]":6,
+        "price:[5 TO 10]":5,
+        "price:[10 TO 50]":3,
+        "price:[20 TO 50]":6,
+        "price:[50 TO *]":0
+    }
+}
+```
+上面这个示例演示了如何在任意一个Solr Query中构建一个Facet查询并返回统计信息。其实，在上面示例中，你也可以创建一个price_range域即表示当前price落在哪个区间，比如price_range域的域值可以是这样的：2-50，表示价格在[2,50]之间，这样你在添加索引文档时就需要确定每个price落在区间内，然后赋值为price_range域并写入到索引中。
+这样你就只需要根据price_range一个域进行Facet查询了，但是这样做有个弊端，即未来如果price域数据有变化，那么price_range域也要随着更新，你的索引需要重建。这是一个非常痛苦的过程，他别是当你的索引文档数量在不断递增膨胀时，针对这个问题Query Facet提供了一个不错的选择。它允许在查询时非常灵活的指定重新定义哪些Facet Value应该被计算统计和返回。
+
+## 四、Range Facet
