@@ -58,7 +58,7 @@ hl.fl=title,body。
 # Highlighter包括了三个主要部分：段划分器（Fragmenter）、 计分器 （ Scorer ）和格式器（Formatter）
 
 ## 三、Fragmenter（片段划分器）
-Fragmenter会根据高亮域的原始文本与用户输入关键字生成Fragment（片段），然后交由Scorer（计分器）对每个Fragment进行相关性打分。最后评分前N个Fragment会被构造成Snippet，这里的N由参数hl.snippets决定。在solr中生成Fragment有两种方式，使用GapFragmenter和RegexFragmenter。默认是使用GapFragmenter。
+Fragmenter会根据高亮域的原始文本与用户输入关键字生成Fragment（片段），然后交由Scorer（计分器）对每个Fragment（片段）进行相关性打分。最后评分前N个Fragment会被构造成Snippet，这里的N由参数hl.snippets决定。在solr中生成Fragment有两种方式，使用GapFragmenter和RegexFragmenter。默认是使用GapFragmenter。
 
 GapFragmenter是基于一个目标长度来生成Fragmenter，默认fragment的长度是100，但是他可以通过hl.fragsize参数进行修改。但是hl.fragsize参数并不表示Fragment的固定长度。
 
