@@ -39,6 +39,8 @@ hl.snippet=3的示例：
 如果你想要在多个域上执行高亮，那么你可以通过指定hl.fl参数来实现，假如你的索引文档中有title和body这两个域，那么这时你可以指定
 hl.fl=title,body。
 
+以上配置如下：
+
 ```
 <str name="hl">true</str>
 <str name="hl.snippets">5</str>
