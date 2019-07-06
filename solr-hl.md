@@ -171,3 +171,10 @@ http://localhost:8080/solr/ufo/select?q=fire cluster clouds thunder&df=nearby_ob
 | hl.bs.type | 决定BreakIterator怎么划分界定符，可选值有:CHARACTER、WORD、SENTENCE、LINE、WHOLE。SENTENCE是按照句子来划分 | WORD |
 | hl.bs.language | 当你使用BreakIteratorBoundaryScanner时会需要此参数，用于指定Local使用什么本地语言 | 空字符串 |
 | hl.bs.country | 当你使用BreakIteratorBoundaryScanner时会需要此参数，用于为Local类指定国家信息 | 空字符串 |
+
+上面表格中的参数你都可以单独每个域进行设置，举个例子，假如你有title和body这两个域，title通常是一些比较短的域，所以一般一个高亮片段就都了，但是你可能希望为body域生成3个高亮片段，那么你可以这样处理：
+```
+f.body.hl.snippets=3
+```
+
+## 九、FastVectorHighlighter
