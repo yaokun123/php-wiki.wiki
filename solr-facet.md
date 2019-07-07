@@ -170,4 +170,22 @@ facet.range.gap=5
 }
 ```
 
-首先Range Query会统计落入每个区间内的索引文档的总个数，尽管有些区间内并没有任何索引文档，但任然返回了该区间统计信息。然后每个区间不再是人工一个个去指定，而是通过指定一个facet.range.gap参数在限定的facet.range.start和facet.range.end参数之间自动进行区间分割，facet.range.gap越大，分割出的每个区间范围越大，gap的值如何设置取决于你的项目需求。
+首先Range Query会统计落入每个区间内的索引文档的总个数，尽管有些区间内并没有任何索引文档，但任然返回了该区间统计信息。然后每个区间不再是人工一个个去指定，而是通过指定一个facet.range.gap参数在限定的facet.range.start和facet.range.end参数之间自动进行区间分割，facet.range.gap越大，分割出的每个区间范围越大，gap的值如何设置取决于你的项目需求。通过这种自动分割区间的方式确实能够为我们节省很多时间，特别是区间范围很多的时候，你不用再动手指定N个facet.query参数。
+
+这里还有其他的可选参数，比如facet.range.hardend，facet.range.other,facet.range.include下面详细描述了每个参数的含义：
+
+| 参数 | 值 | 描述 |
+| ------ | ------ |------ |
+| facet.range | 任何indexed=true的数字域或date域的名称 | 指定你需要在哪个域上面执行Facet Range Query，此参数可以指定多次 |
+| facet.range.start | 数字域或date域的区间范围上限值即最小值 | 区间范围的上限值，此参数可以对每个Facet域进行设置 |
+| facet.range.end | 数字域或date域的区间范围下限值即最大值 | 区间范围的下限值，此参数可以对每个Facet域进行设置 |
+| facet.range.gap | 对于date域而言，gap值可以为DateMath表达式，比如+1DAY、+2MONTHS、+1HOUR，对于数字域，你只需要指定一个数字即可 | gap即表示区间递增的公差，用于按照指定的gap（间隔）对 [facet.range.start,facet.range.end]区间，进行自动划分，生成多个子区间，此参数可以对每个Facet域进行设置|
+| facet.range.hardend | true/false | 比如你facet.range.start=2015-01-01，而facet.range.end=2015-09-20，假如你facet.range.gap=+1MONTH即表示按一个月把start与end之间的时间根据gap值分成9份，如果hardend为true，那最后一份的时间范围是2015-09-01至2015-09-20，如果hardend为false，那最后一份的时间范围是2015-09-01至2015-10-01，即直接无视end参数的限制，严格按照gap的间隔来算，此参数可以对每个Facet域进行设置 |
+| facet.range.other | before/after/between/all/none | before:表示需要对start之前的日期做个统计，after:表示需要对end之后的日期做个统计，between：表示需要对start与end之间的日期做个统计，none：表示不做任何汇总统计，all:表示before、after、between都需要做统计，此参数可以对每个Facet域进行设置 |
+| facet.range.include | lower/upper/edge/outer/all | lower:表示划分的所有子区间都包含上限值即最小值，upper：表示划分的所有子区间都包含下限值即最大值，edge： 表示划分的第一个子区间包含上限值即最小值，最后一个区间都包含下限值即最大值，outer：表示当你的facet.range.other设置为before或after时，是否包含before或after这两个边界值。all:表示分别指定上面四个参数。此参数可以指定多次，且可以对每个域进行单独设置。|
+
+对于Field Facet，你可以通过f.<fieldName>.<FacetParameter>=<value>语法为每个域指定Range Facet相关参数。
+
+当你在对数字域或日期域进行区间范围的Facet查询时使用Range Tacet语法显然要比使用普通的Query Facet更方便更简洁。当Range Query变得超级复杂时，你可以选择使用多个独立的Query Facet来分解Range Facet。在上面3中查询中，Field Facet是使用最广泛的一种，而且它使用起来足够简单。
+
+## 五、FacetFilter
