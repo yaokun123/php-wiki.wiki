@@ -140,3 +140,34 @@ facet.query=price:[50 TO *]&
 这样你就只需要根据price_range一个域进行Facet查询了，但是这样做有个弊端，即未来如果price域数据有变化，那么price_range域也要随着更新，你的索引需要重建。这是一个非常痛苦的过程，他别是当你的索引文档数量在不断递增膨胀时，针对这个问题Query Facet提供了一个不错的选择。它允许在查询时非常灵活的指定重新定义哪些Facet Value应该被计算统计和返回。
 
 ## 四、Range Facet
+
+Range Facet顾名思义，它表示Facet区间范围查询，一般用于对数字或日期的区间范围查询。这类似与我们普通的区间范围查询，但Range Facet会统计每个区间匹配的索引文档总数。以前当你有多个区间范围时可能需要指定3个facet.query参数来实现，通过Range Facet可以简化你的查询，使用示例如下所示：
+
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.range=price&
+facet.range.start=0&
+facet.range.end=50&
+facet.range.gap=5
+```
+
+上面示例中facet.range参数表示对哪个域执行Facet区间查询，facet.range.start参数表示区间的上限值，facet.range.end表示区间的下限值，facet.range.gap参数按照每个区间分布多少个值进行自动区间划分，返回的查询结果如下所示：
+```
+"facet_ranges":{
+    "price":{
+        "counts"[
+            "0.0",6,
+            "5.0",5,
+            "10.0",0,
+            "15.0",3,
+            ........,
+            "45.0",1
+         ],
+        "gap":5.0,
+        "start":0.0,
+        "end":50.0
+    }
+}
+```
+
+首先Range Query会统计落入每个区间内的索引文档的总个数，尽管有些区间内并没有任何索引文档，但任然返回了该区间统计信息。然后每个区间不再是人工一个个去指定，而是通过指定一个facet.range.gap参数在限定的facet.range.start和facet.range.end参数之间自动进行区间分割，facet.range.gap越大，分割出的每个区间范围越大，gap的值如何设置取决于你的项目需求。
