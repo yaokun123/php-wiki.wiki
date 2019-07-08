@@ -403,3 +403,91 @@ facet.field=name&
 facet.field=tags&
 fq=_query_:"{! term f=tags}coffee" AND _query_:"{! term f=tags}hamburgers"
 ```
+Notice:有些内容尚未覆盖到，比如处于友好显示目的为Facet重命名，以及已经被Filter Query过滤掉的索引文档如何也纳入Facet统计。
+
+## 六、Multiselect Faceting
+当我们发起一个Facet Query，Facet返回Facet名称可能并不是我们想要的，为此，Solr允许你再Facet Query返回结果之前修改Facet的显示名称，以更友好的名称返回给用户。对于那些已经被Filter Query过滤掉的Document，Solr也允许将其纳入Facet统计之内，Solr中将这种功能称为Multiselect Faceting。
+
+即Filter Query能过滤查询结果集中将要返沪的索引文档，但并不影响最终统计的索引文档总个数，看起来就像Filter Query并没有起到作用一样。
+
+### 1、key
+所有的Facet(维度)都有一个方便开发者区分它们彼此的名称，如果是Field Facet或Range Facet，那么Facet的名称就是Field的名称，如果是Query Facet，那么Facet的名称就是query的查询表达式或者Facet Value或Function动态计算的值。通过使用key本地参数，你可以很容易的对任何Facet名称进行重命名，具体请看下面示例：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field={! key="Location"}city&
+facet.query={! key="<$10"}price:[* TO 10]&
+facet.query={! key="$10-$25"}price:[10 TO 25]&
+facet.query={! key="$25-$50"}price:[25 TO 50]&
+facet.query={! key=">$50"}price:[50 TO *]&
+```
+
+最终返回的查询结果如下所示：
+```
+"facet_queries":{
+    "<$10":11,
+    "$10-$25":5,
+    "$25-$50":4,
+    ">$50":0,
+},
+"facet_fields":{
+    "Location"[
+        "Atlanta,GA",6,
+        ......
+        "Los Angeles,GA",1,
+    ]
+}
+```
+
+Facet的重命名功能在很多场景下非常有用，它允许你的搜索程序请求Query Facet。举个例子，你不需要在接收到Facet Query返回的结果集之后的处理阶段去理解底层的Query，Facet返回的结果集会以比较友好的名称显示每项统计数据，而你也不用关心当前Facet Query查询在底层是基于哪个域或者关联哪个Query。此外可以为每个Facet定义一个唯一的名称，通过指定key参数的方式可以为同一个域指定多个唯一的名称，这对于Field Facet和Range Facet来说会比较有用。同时多个域也可以映射到同一个名称上，不过这依赖于你查询时定义的查询条件。
+
+### 2、tag
+Solr中提供tag参数，它能够为某些Facet的Filter Query打上标签，以便于你能够控制它与Solr其他功能之间的交互。
+当一个Filter Query应用到一个Solr Query请求上时，最终返回的结果集是求Query查询返回的结果集与Filter Query查询返回的结果集之间的交集。默认情况下，Facet Query也是这种查询机制。不符合Filter Query的Facet Value以及被排除在外，不会纳入Facet查询统计，这在大多数情况下是有用的。
+
+但是这种查询机制仍然存在问题，比如你想查询统计"California"州下的饭店数量，你可能会应用一个Filter Query：fq=state:California。此时其他州的饭店数量就不会统计了，如果你仍然希望能够统计其他州的数据，以便于继续单击其他州继续你的浏览查询行为，而不是通过浏览器返回到上一级页面，那么你就需要使用Facet Exclusion功能。
+
+Facet Exclusion功能允许你将那些已经被应用在域Facet Query之上的任意Filter Query移除掉的索引文档重新添加到Facet查询统计中。这样在统计Facet数量的时候完全可以忽略任意Filter Query的影响，而应用于Facet Query之上的Filter Query将只会影响最终返回的索引文档，但并不影响每个Facet统计的文档总个数。实现这种功能你需要tag和ex这两个本地参数。下面的示例演示如何使用这两个参数：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.filed={! ex=tagForState}state&
+facet.filed={! ex=tagForCity}city&
+facet.query={! ex=extagForPrice}price:[* TO 5]&
+facet.query={! ex=extagForPrice}price:[5 TO 10]&
+........
+facet.query={! ex=extagForPrice}price:[50 TO *]&
+fq={! tag="tagForState"}state:California
+```
+
+上面的示例中，重点就是我们为Facet Query定义了Filter Query，即过滤掉不在California州的饭店，同时通过tag参数为Filter Query打上了一个标签，名为tagForState，标签名称是可以随意取的。然后在每个Query Facet上通过ex参数来应用我们刚刚打的那个标签，应用一个标签的隐含的含义就是当前Facet Query自动忽略该标签指代的Filter Query对索引文档总个数统计阶段的影响，但是Facet Query最终返回的索引文档任然会进行过滤。其中ex即exclude的缩写即排除的意思。
+
+你会发现，最终返回的索引文档却又全部是California州下的饭店信息，跟Filter Query的过滤条件相吻合。
+
+那么设计这种功能到底又什么用呢？或者说到底什么场景下可以使用到它呢？我想这是大家此刻最想知道的事情。下面依然搜“饭店”为例进行说明，假如你进入一个饭店的搜索界面，界面初始在网页左侧或者其他位置显示了每个州下的饭店数量，当然可能还有其他Facet（维度）的统计，比如价格区间，这里暂且以州这个维度进行讲解说明。看到下面这个界面展示，你可以很清楚的了解到每个州下有多少饭店：
+
+```
+Georgia(6)
+California(4)
+New York(4)
+Texas(3)
+Illinois(2)
+```
+
+假设随机单击了Georgia州这个连接，那么此刻后台的搜索程序会将你单击的这个Georgia作为一个过滤条件，过滤出仅仅在Georgia州下的饭店，底层构建的Filter Query可能是类似这样的：fq=state:Georgia，正常情况下会在网站界面的右侧为你展示所有Georgia州下的饭店，但默认情况下Filter Query还会影响最终Facet Query的对每个Facet（维度）下匹配的索引文档总个数的统计。即在你单击Georgia州这个连接只会，网页左侧的Facet统计数据展示部分可能会变成这样:
+```
+Georgia(6)
+```
+
+其他州的统计数据不显示了，因为它们不符合fq=state:Georgia这个过滤条件已经被Filter Query排除掉。此时，这并不是我们想要的结果，因为可能你还想要再浏览California州有哪些饭店，怎么办？没办法，你只能通过浏览器后退返回上一级重新选择单击，这是一个很不好的用户体验。但是如果我们单击某个州的连接，能够在右侧展示符合该过滤条件下的所有饭店，但左侧的Facet统计不受影响，那么就可以实现连续单击浏览行为，即此刻我们希望在单击了某个州连接之后，左侧的Facet统计数据展示部分保存不变，即依然如下显示：
+```
+Georgia(6)
+California(4)
+New York(4)
+Texas(3)
+Illinois(2)
+```
+
+那么此刻你就需要结合tag+ex这两个本地参数来实现这个功能。
+
+在Solr中，Facet查询大量使用了Solr的缓存，所以如果想要最大化的提升Facet查询性能的话，那么你需要优化solr的内置缓存。有关solr缓存将在后续章节详细讲解。除了solr性能调优，你可能还希望了解Facet更高级方面的知识，其中一个就是Pivot Faceting。solr提供了两个和Facet叠加分组统计的功能类似SQL里的Group By两个字段的意思。即在某个Facet Query执行后返回的结果集基础之上在执行其他Facet Query。如果没有Pivot Faceting，要想是想这种功能，你可能需要执行多次独立Facet Query，不过这种做法它没有很好的系统伸缩性，而且索引文档数据量不断增长的时候，他很容易导致你必须运行十几甚至几百个Facet查询，这显然不可取，sole中的Pivot Faceting就是设计用来解决此类问题的。Pivot Faceting允许你跨多个维度在一个查询中进行Facet查询统计。有关Facet留到后续章节再做详解。
