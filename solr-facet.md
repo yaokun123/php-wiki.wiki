@@ -189,3 +189,217 @@ facet.range.gap=5
 当你在对数字域或日期域进行区间范围的Facet查询时使用Range Tacet语法显然要比使用普通的Query Facet更方便更简洁。当Range Query变得超级复杂时，你可以选择使用多个独立的Query Facet来分解Range Facet。在上面3中查询中，Field Facet是使用最广泛的一种，而且它使用起来足够简单。
 
 ## 五、FacetFilter
+基本上，在Facet查询上应用一个Filter Query相比在Query上应用一个Filter Query并不难。假设在3个维度进行查询统计，分别是state域、city域、以及根据price域的一个查询。那么你可以这样查询。
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.field=state&
+facet.field=city&
+facet.query=price:[* TO 10]&
+facet.query=price:[10 TO 25]&
+facet.query=price:[25 TO 50]&
+facet.query=price:[50 TO *]
+```
+
+返回的查询结果如下所示：
+```
+"facet_queries":{
+    "price:[* TO 10]:11",
+    "price:[10 TO 25]:5",
+    "price:[25 TO 50]:4",
+    "price:[50 TO *]:0",
+    "facet_field":{
+        "state":[
+            "Georgia",6,
+            "California",4,
+            "New York",4,
+            "Texas",3,
+            "Illinois",2,
+            "South Carolina",1
+         ],
+         "city":[
+            "Atlanta,GA",6,
+            "New York,NY",4,
+            "Austin,TX",3,
+            "San Francisco,CA",3,
+            "Chicago,IL",2,
+            "GreenVille,SC",1,
+            "Los Angeles,CA",1
+         ]
+    }
+}
+```
+
+我们以及知道如何为一个普通Query添加Filter Query，那么如果为Facet查询也添加一个Filter会发生什么呢？请看下面示例：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=state&
+facet.field=city&
+facet.query=price:[* TO 10]&
+facet.query=price:[10 TO 25]&
+facet.query=price:[25 TO 50]&
+facet.query=price:[50 TO *]&
+fq=state:California
+```
+
+上面的查询中，我们为Facet Query添加一个Filter Query，最终返回结果如下所示：
+```
+"facet_queries":{
+    "price:[* TO 10]:2",
+    "price:[10 TO 25]:0",
+    "price:[25 TO 50]:2",
+    "price:[50 TO *]:0",
+    "facet_field":{
+        "state":[
+            "California",4,
+         ],
+         "city":[
+            "San Francisco,CA",3,
+            "Los Angeles,CA",1
+         ]
+    }
+}
+```
+
+上面示例中的fq参数表示的Filter Query作用于state域，同时对Field Query和Query Facet返回的结果集进行过滤，这点类似于普通Query上的Filter Query。由于Filter Query会过滤掉不符合条件的索引文档，因此会影响每个Facet查询最终统计的数字。此外，你可以为Facet Query添加多个Filter Query，请看下面查询示例：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=state&
+facet.field=city&
+facet.query=price:[* TO 10]&
+facet.query=price:[10 TO 25]&
+facet.query=price:[25 TO 50]&
+facet.query=price:[50 TO *]&
+fq=state:California&
+fq=price:[* TO 10]
+```
+
+上面示例中我们为Facet Query应用了两个Filter Query，对Facet查询返回的索引文档进行过滤，不符合条件的索引文档不进行Facet统计，最终返回的结果集如下啊所示：
+```
+"facet_queries":{
+    "price:[* TO 10]:2",
+    "price:[10 TO 25]:0",
+    "price:[25 TO 50]:0",
+    "price:[50 TO *]:0",
+    "facet_field":{
+        "state":[
+            "California",4,
+         ],
+         "city":[
+            "San Francisco,CA",2,
+         ]
+    },
+    "facet_dates":{},
+    "facet_range":{}
+}
+```
+
+正如你看到的那样，价格区间的Facet查询只有第一个区间有统计数字，其他区间由于都不符合fq=price:[* TO 10]这个条件，所以最终返回的索引文档总个数都为0.
+
+我们的示例中的域都是单值域StringField，因此如果单值域域值不符合Filter Query的查询条件，那么就会导致对该域进行Facet Query时该域的某些值统计出来的数值为0，这对于单值域来说是有意义的。但是如果域是分词域（即域类型为TextField）或者多值域（即multivalued=true的索引域，比如我们示例中的tag域）时，在这些域上执行Facet查询，会返回什么结果呢？那么，请看下面的示例：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=name&
+facet.field=tags&
+```
+
+上面的示例中，我们对name和tags域分别进行Facet查询统计，其中tags域是多值域，最终返回结果如下所示：
+```
+"facet_field":{
+        "name":[
+            "Starbucks",4,
+            "McDonalds",5,
+            "Pizza Hut",3,
+            "Red Lobster",3,
+            "Freddy's Pizza Shop",1,
+            "Sprig",1,
+            "The Iberian Pig",1,
+         ],
+         "tags":[
+            "breakfast",11,
+            "coffee",11,
+            "sit-down",8,
+            ......（太多）
+            "upscale",1,
+         ]
+    }
+```
+
+你会发现多值域的值列表中的每一项都会单独统计，分词域同理。tags域上Facet查询返回的项太多，同样可以为其添加Filter Query进行过滤，比如我们希望tags域上的Facet查询只返回包含coffeee的索引文档的总个数，那么此时可以像下面这样执行查询：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=name&
+facet.field=tags&
+fq=tags:coffee
+```
+
+返回的查询结果如下所示：
+```
+"facet_field":{
+        "name":[
+            "Starbucks",6,
+            "McDonalds",5
+         ],
+         "tags":[
+            "breakfast",11,
+            "coffee",11,
+            "fast food",5,
+            "hamburgers",5,
+            "wi-fi",5,
+         ]
+    }
+```
+
+同理，你也可以为多值域的Facet Query添加多个Filter Query。请看下面的查询示例：
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=name&
+facet.field=tags&
+fq=tags:coffee&
+fq=tags:hamburgers
+```
+
+上面的示例中，我们为Facet Query添加了两个Filter Query，用于对Facet Query进行过滤，他只是最终每项返回的统计数字，并不会过滤掉某些统计项，最终返回的查询结果如下所示：
+```
+"facet_field":{
+        "name":[
+            "McDonalds",5
+         ],
+         "tags":[
+            "breakfast",5,
+            "coffee",5,
+            "fast food",5,
+            "hamburgers",5,
+            "wi-fi",5,
+         ]
+    }
+```
+
+你会发现对于多值域，如果多值域列表中有部分不符合Filter Query的查询条件，那么符合查询条件的项仍然会被统计并返回的。
+我们在上面示例中指定的每个Filter Query其实是毫无意义的，实际上，你可以将fq=tags:coffee&fq=tags:hamburgers改写成fq=tags:(coffee AND hamburgers)。这种写法会减少在Filter缓存中查找的次数，而且也更容易控制多个Filter Value之间的交互。完全没有必要在Facet Query中使用AND操作符去连接多个fq。
+
+前面的示例中我们大都是在对单值域进行Facet Query，但实际上，通常更具挑战性的是我们需要对多值域或分词域进行Facet Query。举个例子，假如在一个分词域上进行Facet Query，其中有一个值域为Los Angeles，进过分词后生成两个token，即Los、Angeles（假设不考虑大小写转换和词干还原），若我们的Filter Query表达式是fq=city:Los Angeles，此时实际含义是查询包含Los、Angeles的索引文档，然后统计符合要求的索引文档总个数。为了在fq中支持使用空格分割的多个Term的Phrase Query，你需要将多个Term使用双引号包裹起来。因此此时的查询语法就是：fq=city:"Los Angeles"。当你盲目的对多个Trem使用双引号进行包裹，为Facet Query添加Filter Query时，可能会遇到问题。如果使用双引号包裹多个Trem，那么查询语法会被破坏。除非你对查询表达式中特殊字符进行转义。因此，如果你的查询表达式中已经包含了双引号，那么此时需要将查询表达式的双引号转义成\"，比如fq=name:"the\"in\"crowd"。双引号和转义双引号已经够让你心烦了，但是还需要小心谨慎得失Solr对于分词域的处理后生成了哪些Token，因为后续对该分词域进行Facet Query时，需要对分出来的每个Token进行统计查询，你需要在脑海中清楚内部这种分词行为是如何工作的以及最终会生成什么，而且分词还分索引阶段和查询阶段，这又为你增加了点复杂度，庆幸的是，Solr以及为我们提供TermQParserPlugin来解决此类问题，比如你使用fq={!term}the "in"crowd来构建一个TermQuery，此时不需要考虑双引号转义问题。
+
+使用Term Query Parser来构建Facet Query上的Filter Query的一个缺点就是它不支持Boolean语法，所以如果你想在一个Filter Query里连接多个Facet值，可能需要使用Nested Query Parser来实现，下面分别演示两个方式连接你的Filter Query：一种就是通过Term Query Parser定义多个Filter Query；另一种就是通过Nested Query Parser连接两个Term Query，而后在Filter Query中通过AND操作符连接两个_query_（Nested Query 即嵌套查询，它能够将任意查询转换成_query_这个伪域）。
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=name&
+facet.field=tags&
+fq={! term f=tags}coffee&
+fq={! term f=tags}hamburgers
+```
+
+//通过Nested Query Parser定义多个伪域_query_，然后在一个Filter Query中通过AND操作符连接两个伪域
+
+```
+http://localhost:8080/restaurants/select?q=*:*&facet=true&
+facet.mincount=1&
+facet.field=name&
+facet.field=tags&
+fq=_query_:"{! term f=tags}coffee" AND _query_:"{! term f=tags}hamburgers"
+```
