@@ -15,4 +15,132 @@ Field Collapsing用于解决对于索引文档中大部分域的域值相同，�
 Result Grouping相比Field Collapsing而言，它表示一种更通用的使用场景即结果集分组，而Field Collapsing更多是对传统的结果集分组功能的一个扩展。Field Collapsing还有一种更高效的实现方式（使用Collapsing Query Parser实现），但这种方式使用起来有一些限制，他要求在Collapsing之前必须先对索引文档进行排序，但是在某些场景下，这种方式会很有用，稍后会详细讲解。本节主要目标是Solr的结果集分组功能即Result Grouping。
 
 ## 三、按照指定域分组
-假设你在访问一个电子商务网站，你输入一个搜索关键字，它可能返回很多结果集，但可能都是同一类的商品仅仅只是颜色尺码不同或者仅仅只是发货方不同，这对于你来说或许并不是你所期望的，你会希望对于同一类商品显示一个就够了。正由于有了Field Collapsing的存在，是的这种需求的实现变得简单，同时它也允许你返回的结果集中的每个索引文档具有多样化或者差异性。假如你搜索关键字"spider man"（蜘蛛侠），如果返回的结果集顶部是"The Amazing Spiderman-2012"，但是随后有100个重复项，且假设这100项结果的相关性评分都是相同的，那么前100项结果应该只返回顶部那个就行了。那么你可以对返回的结果集按照名称分组，那么"The Amazing Spiderman-2012"就只会显示一次。如果你将
+假设你在访问一个电子商务网站，你输入一个搜索关键字，它可能返回很多结果集，但可能都是同一类的商品仅仅只是颜色尺码不同或者仅仅只是发货方不同，这对于你来说或许并不是你所期望的，你会希望对于同一类商品显示一个就够了。正由于有了Field Collapsing的存在，是的这种需求的实现变得简单，同时它也允许你返回的结果集中的每个索引文档具有多样化或者差异性。假如你搜索关键字"spider man"（蜘蛛侠），如果返回的结果集顶部是"The Amazing Spiderman-2012"，但是随后有100个重复项，且假设这100项结果的相关性评分都是相同的，那么前100项结果应该只返回顶部那个就行了。那么你可以对返回的结果集按照名称分组，那么"The Amazing Spiderman-2012"就只会显示一次。如果你将同一个商品在一个页面重复展示10次、100次，这显然会降低用户继续搜索"spider man"的欲望。在大部分情况下，使用Result Grouping来收缩折叠查询结果集可以改善用户体验。
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man
+```
+
+返沪的查询结果部分显示如下：
+```
+"response":{
+    "numFound":18,
+    "start":0,
+    "docs":[
+        {
+            "id":"4",
+            "format":"dvd",
+            "product":"The Amazing Spider Man - 2012"
+        },
+        {
+            "id":"5",
+            "format":"blu-ray",
+            "product":"The Amazing Spider Man - 2012"
+        }
+```
+
+从返沪的查询结果可以看出，部分结果中的product域的域值是相同的，只是format值不同，这跟我们之前举的例子：“衣服的品牌款式等信息都相同只是颜色尺码不同”差不多，同一个商品因为某些值不同而被显示多次，这是很糟糕的用户体验。接下来我们尝试开启Group，请执行如下查询示例：
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=product&
+group.limit=1
+```
+
+返回结果部分显示如下：
+```
+"product":{
+    "matchs":18,
+    "groups":[
+        {
+            "groupValue":"The Amazing Spider Man - 2012",
+            "doclist":{
+                "numFound":2,
+                "start":0,
+                "docs":[
+                    {
+                        "id":"4",
+                        "format":"dvd",
+                        "product":"The Amazing Spider Man - 2012"
+                    }
+```
+
+关于Solr中的Group有几个关键点值得注意一下：首先需要明白Solr中的Group功能必须指定group=true参数来显式开启。然后你需要指定group.field参数，表示对那个域进行分组。根据指定域分组后，该域的域值相同的索引文档会落入同一分组内，而group.limit参数用于指定同一分组内最多返回多少个索引文档，这里我们设置为1即表示对于每个分组内只返回1个索引文档。当你想移除所有“重复”的索引文档时，group.limit参数设置为1对你来说可能会有意义。注意，这里说的“重复”只是我们主管感觉上的重复，其实索引文档的个别域的域值还是不同的，严格意义上来说两者并不是完全重复的，只是看起来像是“重复”了。
+
+返回的groupValue属性表示每个分组，值为分组域的每个唯一域值，"doclist"下的numFound属性表示当前分组下有多少个索引文档。
+
+如果你仅仅只想要移除“重复”的索引文档，并不需要其他额外的分组信息，比如每个分组下匹配的索引文档总数，那么你可以通过设置group.main=true参数来合并每个分组的结果形成一个扁平化的列表并最后在主结果集展示区"docs"部分显示，下面查询示例演示了group.main参数的使用：
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=product&
+group.mian=true
+```
+
+返回的查询结果集部分如下所示：
+```
+"response":{
+    "numFound":18,
+    "start":0,
+    "docs":[
+        {
+            "id":"4",
+            "format":"dvd",
+            "product":"The Amazing Spider Man - 2012"
+        },
+        {
+            "id":"6",
+            "format":"dvd",
+            "product":"The Amazing Spider Man - 2002"
+        }
+```
+
+从上面返回的查询结果集来看，就像我们没有使用group查询似的。但是开启group.mian参数有个最大缺点就是没有返回每个组下匹配的索引文档的总数，但是如果每个分组下匹配的索引文档的总数这个数值对你的搜索程序来说并不关心的话，那么你就可以将group.mian设置为true，同时不用解析处理两种格式的查询结果集。而且开启group.mian参数之后，你还无法获取每个分组的名称即groupValue值，但是这个值通常可以通过分组域的域值推断出来。开启group.mian参数另外一个缺点就是它只支持单个分组，使用Result Grouping来实现Field collapsing最大的缺点就是他的执行性能比标准查询请求还差。值得庆幸的是，自Solr4.6开始，提供了一种全新的基于Collapse Query Parser实现的更高效的Field collapsing，他会在主结果集展示区"docs"部分显示分组查询结果集，就像你使用group.main=true参数。
+
+目前为止，我们还仅仅只是对单个域进行分组，其实Solr Group还支持对多个域进行分组，比如group.field=type & group.field=format，如果同时还指定了group.mian=true，那么solr会只返回之后一个分组。你还可以指定grouping.format参数来设置分组结果集的输出格式，group.format=simple会类似group.main那样扁平化的列表形式展示分组内的每个索引文档，但此时不是在主查询结果集展示区"docs"部分显示：
+```
+//group.format参数的使用
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=product&
+group.format=true
+
+//group.mian参数的使用以及多个域分组
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=type&
+group.field=format&
+group.main=true
+
+//默认多个域分组的结果集输出格式测试
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=type&
+group.field=format
+```
+
+## 四、每个分组返回多个文档
+Solr的Group分组查询实际上并不仅仅只是用来对每个域的唯一值只返回单个索引文档（前提是group.limit=1），回顾我们之前章节中的e-commerce演示示例，假设仅仅只是收缩折叠重复的索引文档，我们可以保证每个分组都返回不超过固定数目的索引文档。当分组数目很多时，我们可以通过rows参数来限制返回的分组总个数，start表示分组返回的起始索引位置（从零开始计算），这里跟普通的Query查询分页有点类似，这里是对返回的所有分组进行分页。
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.field=type&
+group.limit=3&
+rows=5&
+start=0&
+group.offset=0
+```
+
