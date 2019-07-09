@@ -152,3 +152,25 @@ group.offset=0
 
 
 ## 五、按照Function动态计算值分组
+除了能够按照指定域的唯一性域值进行分组外，Solr还支持两种分组方式，第一种有点类似于按照指定域进行分组，但是它允许你对指定域应用Function QUery动态计算值，最后按照动态计算值进行分组。第二种就是按照Query进行分组，它允许同时执行多个Query并返回独立的结果集。
+
+按照Function进行分组你需要指定group.func参数来完成，这里暂时不全面介绍Solr中所有的Function，会留到后面专门讲解。下面这个查询示例演示如何按照Function进行分组:
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,product,format&
+sort=popularity asc&
+q=spider-man&
+group=true&
+group.limit=3&
+rows=5&
+group.func=map(map(map(popularity,1,5,1),6,10,2),11,100,3)
+```
+
+在上面这个示例中，group.func参数指定的函数尝试按照popularity（流行度）将索引文档分3个等级，你会发现返回的分组结果集跟按照指定域进行分组是类似的，唯一的区别就是按照Function分组作用对象是Function(函数)动态计算得到的值，而按照指定域进行分组的作用对象是分组域的每个唯一性的域值。这就有点类似于SQL语句里的按照count()/sum()/avg()这些函数动态计算值进行分组和按照指定字段分组的区别。这里的map(popularity,1,5,1)其实就是对popularity域的域值进行一个映射，表是popularity域值在[1,5]这个区间内的落入第1组，同理(map(popularity,1,5,1),6,10,2)表示popularity域值在[6,10]这个区间内的落入第二个组，以此类推。
+
+Function是可以嵌套的，正如你在上面示例中所看到的那样，我们对map函数嵌套了3次，这意味着你可以结合多个函数灵活控制函数的动态计算值。如果按照函数分组对于你来说，还有太多限制的话，你还可以按照Query进行分组，这样你就可以将任意你指定的值进行分组。
+
+## 六、按照任意Query分组
+通过前面章节了解到，我们可以通过group.field参数对指定的域进行分组，从而达到对分组域的每个特定值下匹配的索引文档进行收缩折叠。如果group.limit参数设置为1，还可以实现对每个分组下重复索引文档进行“删除”。你除了可以对提前指定域的域值进行分组之外，还可以动态的对任意查询进行分组，你可以定义多个Query，同时对多个Query进行分组，就好比对多个域进行分组。为了演示Solr Group的这种功能，让我们尝试对3个Query进行分组：一个查询匹配所有type=Movies的产品，一个查询所有包含"games"关键字的，一个查询所有包含"The Hunger Games"这个短语的。
+```
+
+```
