@@ -4,6 +4,6 @@
 * [solr的启动命令改写](solr-bin)
 * [solr的软提交和硬提交](solr-commit-optimize)
 * [solr的edismax详解-干货](solr-edismax)
-* [solr的高亮详解](solr-hl)
+* [solr的Highlight高亮详解](solr-hl)
 * [solr的Facet详解](solr-facet)
-* [solr的分组详解](solr-group)
+* [solr的Group分组详解](solr-group)
