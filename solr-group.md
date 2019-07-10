@@ -194,3 +194,123 @@ group.query="The Hunger Games"
 在Solr的普通查询中，我们使用rows参数俩告诉solr最多返回多少个索引文档，然而在Group分组查询中，这里有一点复杂，rows参数到底限制的是什么呢？你是想限制每个分组下返回索引文档的个数还是所有分组的个数，还是所有分组总共返回的索引文档总个数？相似的问题还有当你在分组查询中使用start参数进行分页以及使用sort参数对分组内的索引文档进行排序，这些参数表示什么含义呢？Group查询的相关参数如下：
 
 在Group分组查询中，rows参数用于限制返回的分组个数，start参数用于控制对分组进行分页时第一个分组的起始位置（从零开始计算）。因此在Group分组查询中，将start参数与rows参数搭配使用，可以实现对分组的分页查询。sort参数用于控制如何对每个分组进行排序，默认是基于当前分组下评分最高的索引文档的分数从高到低排序，而不是控制分组内每个索引文档的排序。
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/group/group-demo-1.png)
+
+group.limit参数用于指定每个分组内最多返回多少个索引文档，group.offset参数用于分组内返回的索引文档的起始位置（从零开始计算），将此参数与group.limit参数结合使用，可以实现对分组内的索引文档进行分页。而group.sort参数允许你对分组内部的每个索引文档进行排序。
+
+## 八、Group & Facet
+默认Facet查询统计是基于q参数的查询结果集的，而不是Group分组查询返回的结果集，这意味着不管你是否开启分组查询，Facet查询统计的结果都是一样的。
+```
+http://localhost:8080/solr/ecommerce/select?fl=id,type,product,format&
+sort=popularity asc&
+q=*:*&
+group=true&
+facet=true&
+facet.mincount=1&
+fq=type:Movies&
+facet.field=type&
+group.field=product
+```
+
+返回的查询结果部分如下所示：
+```
+"product":{
+    "matches":11,
+    "groups":[
+        {
+            "groupValue":"The Hunger Games",
+            "doclist":{
+                "numFound":1,
+                "start":0,
+                "maxScore":1.0,
+                "docs":[
+                    {...},
+                    {...},
+                    ......
+                 ]
+             }
+         },
+         ......
+    ]
+    "facet_counts":{
+        "facet_queries":{},
+        "facet_fields":{
+            "type":[
+                "Moves",11
+            ]
+         }
+```
+
+从上面返回的结果集你应该注意到尽管Filter Query type:Movies匹配了11个索引文档，但按照product域分组查询后返回了6个“索引文档”，这是因为这11个索引文档中有些索引文档的product域的域值相同仅仅只是type域的域值不同而已，这里的6个是按照product域分组后有6个分组。另一个你需要注意的是Facet查询统计仍然是基于q和fq参数的，而不是基于group分组查询。此外你还需要注意的是每个分组内的numFound属性值虽然统计是正确的，但是每个分组下返回的索引文档数与numFound值并不一致，这是因为group.limit默认值为1，设置为-1就全部返回了。最后需要注意的是，Group分组查询和Facet查询统计都是基于q和fq参数的，两者没有任何联系。此时可以设置group.facet=true，请看下面的示例：
+```
+http://localhost:8080/solr/ecommerce/select?fl=product&
+sort=popularity asc&
+q=*:*&
+group=true&
+facet=true&
+facet.mincount=1&
+group.format=simple&
+fq=type:Movies&
+facet.field=type&
+facet.field=product&
+group.facet=true
+```
+
+返回的查询结果如下所示：
+```
+"product":{
+    "matchs":11,
+    "doclist":{
+        "numFound":11,
+        "start":0,
+        "docs":[
+            {
+                "product":"The Hunger Games"
+             },
+             {...},
+             ......
+        ],
+        "facet_counts":{
+            "facet_queries":{},
+            "facet_fields":{
+                "type":[
+                    "Movies",6
+                ]
+         }
+```
+
+从上面返回的结果集我们可以发现此时Facet查询统计得到的数字是6，而我们的Group查询返回的分组个数也是6，说明此时我们的Facet查询统计实际是分组总个数了。换句话说，此时Facet是基Group查询后返回的结果集进行统计。类比到关系型数据里SQL Group BY语法，group.facet=true其实就相当于Group by后返回的结果集条数，举个例子，假如我们有一张user表，有id、name、province3个字段，我们执行如下SQL语句：
+```
+select count(id),province from user group by province;
+```
+
+上面的SQL语句其实就是对用户按照省份进行分组，返回的结果如下：
+
+![](https://github.com/yaokun123/images/blob/master/github/solr/group/group-demo-2.png)
+
+正如你所看到的那样，该SQL一共返回了6个分组，第一列为每个分组下的记录总条数，而我们的group.facet=true参数开启之后，统计的其实就相当于分组的总个数，即我们这里GROUP BY SQL语句返回的记录总条数。
+
+默认通过group.facet=true设置是全局生效的，如果不想全局生效，你只想单独对某个域进行设置，那么可以这样指定，语法如下：
+```
+f.<fieldName>.group.facet=true
+```
+
+这也是Solr中很多请求参数所支持的为单独某个域局部设置的语法。这里的<fieldName>表示你想应用group.facet=true的Facet域名称即facet.field的某个域名称。
+
+遗憾的是，的呐喊你按照多个域进行分组时，Facet查询统计并不会统计每个分组域返回的分组总个数，只会统计第一个分组域Group之后返回的分组总个数。具体请执行如下示例：
+```
+http://localhost:8080/solr/ecommerce/select?fl=product&
+sort=popularity asc&
+q=*:*&
+group=true&
+facet=true&
+facet.mincount=1&
+group.format=simple&
+fq=type:Movies&
+facet.field=type&
+facet.field=product&
+facet.field=format&
+group.facet=true
+```
+
