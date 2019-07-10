@@ -49,3 +49,37 @@ solr中的索引更新与提交一般不建议显式的调用commit()进行硬�
 ```
 
 如果索引创建速度你还是觉得很慢，此时可以考虑借助MapReduce分布式处理框架，利用多台机器的资源并行创建Solr索引，从而加快索引创建速度。
+
+## 四、索引合并性能调优
+在索引合并操作中，mergeFactor参数很大程度上决定了索引合并的频率，虽然索引合并之后能加快Solr的查询性能，但是索引合并是一个执行开销很大的操作，因此你需要在保证查询性能的前提下，尽量的降低索引合并的频率。索引中的段文件个数增加和每个段文件的体积增大可能会直接触发段文件合并，导致段文件个数增加或段文件体积增大的主要行为就是索引提交。因为每次索引提交都会重新创建一个新的段文件进行索引写入。索引提交除了用户显式的执行commit之外，ramBufferSizeMB或者maxBUfferedDocs参数达到限定的阀值之后也会自动触发索引提交。因此，为了降低索引合并的频率，应该加大ramBufferSizeMB和maxBUfferedDocs参数值，并且尽量降低显式提交的频率，比如采用批量commit，或者直接在solrconfig.xml中配置自动提交并控制自动提交的频率，避免显式提交。同时，适当加大mergeFactor参数值来降低索引合并频率。加大mergeFactor参数值确实可以加快索引创建速度，降低索引合并频率，但是他同时也会降低你Solr查询响应速度。因此，mergeFactor参数是一把双刃剑，你需要在两者之间做好权衡。
+
+Solr5.5之前的mergeFactor参数配置如下:
+```
+<mergeFactor>12</mergeFactor>
+<maxMergeDocs>345</maxMergeDocs>
+<mergePolicy class="..."/>
+    <str name="abc">def</str>
+</mergePolicy>
+```
+
+而5.5版本之后，你需要这样配置mergeFactor参数
+```
+<mergePolicyFactory class="...Factory">
+    <int name="mergeFactory">12</int>
+    <int name="maxMergeDocs">345</int>
+    <str name="abc">def</str>
+</mergePolicyFactory>
+```
+
+## 五、索引优化的注意事项
+你需要定期优化你的索引，因为Solr的索引提交式每次生成新的索引段文件，段文件数量越多，会严重影响查询性能，但是索引优化操作的执行开销很大，建议你在凌晨1-2点钟再执行此操作。索引优化执行频率与你的索引更新频率相关，如果你的索引数据频繁在更新，那么你需要适当调整索引优化次数。
+
+在Master/Slave主从索引复制架构中，如果你的Master节点上执行索引优化，将段文件合并为一个，此时Slave与Master进行数据同步需要复制一个很大的段文件，这会增大索引同步的时间，从而会影响Slave上的查询响应速度。所以通常一般建议在Slave上进行索引优化，而不是Master上。
+
+## 六、Solr缓存
+Solr缓存在Solr中扮演着重要的角色，它很大程度上决定i的Solr查询性能。Sole内置提供了4种类型的缓存：FilterCache、documentCache、queryResultCache、fieldValueCache。Solr中的缓存都是由SolrIndexSearcher实例来管理，一个SolrIndexSearcher实例对应一套缓存体系，如果你从新new了一个SolrIndexSearcher实例，那么之前的SolrIndexSearcher实例对应的缓存就全部失效。因此此时你需要对新的SolrIndexSearcher实例提前进行缓存自动预热处理，以提升查询性能。
+
+### 1、Solr缓存的常见配置参数
+Solr中的缓存配置是在solrconfig.xml的<query>元素下进行配置，而这些缓存大都拥有相同的配置属性。
+
+## 七、
