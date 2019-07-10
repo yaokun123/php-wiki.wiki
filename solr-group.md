@@ -354,4 +354,39 @@ Solr中提供一种Collapsing Query Parser（对应CollapsingQParserPlugin类）
 
 理论上来讲，Collapsing Query Parser返回的结果集与你使用分组查询(group=true)且指定了group.main=true、group.limit=1、sort=score desc(或者指定按照指定的数字域排序)返回的结果集相似。
 
-但是使用Collapsing Query Parser时又一个限制你需要注意：Group分组查询首先会在文档折叠收缩之前对所有匹配的索引文档进行排序，但是Collapsing Query Parser只考虑单一因素（相关性评分或者min/max值），因此对Collapsing Query Parser设置sort参数无效。此外你还可以对min/max属性应用Function函数，通过Function函数动态计算值来确定min或
+但是使用Collapsing Query Parser时又一个限制你需要注意：Group分组查询首先会在文档折叠收缩之前对所有匹配的索引文档进行排序，但是Collapsing Query Parser只考虑单一因素（相关性评分或者min/max值），因此对Collapsing Query Parser设置sort参数无效。此外你还可以对min/max属性应用Function函数，通过Function函数动态计算值来确定min或max值，从而确定top one索引文档，使用示例如下：
+```
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn max=sum(product(field1,1000000),cscore())}
+```
+
+上面这个示例中，我们先按照field1域降序排，然后按照cscore函数用鱼仔索引文档折叠收缩之前计算索引文档的分数。
+
+## 十二、Solr Group VS SQL Group by
+在本章中，我们以及学习了如何使用Solr中的Result Grouping(结果集分组)和Field Collapsing（域折叠收缩）功能，Result Grouping功能有点类似SQL里的Group by ，但是Solr中的Result Grouping(结果集分组)不仅仅支持对某个域进行分组，还是对任意的Query、任意的Function在查询时动态计算值进行分组。通过将group.limit参数设置为1可以实现Field Collapsing（域折叠收缩）功能，看起来像是将域值重复的索引文档“删除”了。你还可以通过指定多个group.field参数支持在单个查询请求中执行多个域的分组查询，但是注意，这里并没有实现分组嵌套的效果。何为分组嵌套？还记得我们SQL里的Group By吗？在SQL中假如我们按照两个字段进行分组，我们可以这样写：
+```
+select * from table_name group by location,type
+```
+
+在SQL中会首先按照location字段进行分组，然后再每个分组内部再按照type字典进行分组，但会的结果可能是类似下面这样的结构：
+```
+-Location X
+    --Type1
+        ---records
+    --Type2
+        ---records
+
+-Location Y
+    --Type1
+        ---records
+    --Type2
+        ---records
+```
+
+而solr中你指定多个group.field进行分组，并不会嵌套分组查询，而是单独指定的每个域进行分组查询，就好比是SQL里执行2次Group By:
+```
+select * from table_name group by location
+
+select * from table_name group bytype
+```
+
+因此，在Solr中不支持类似SQL中的嵌套分组查询，关于Solr Group的嵌套查询请关注Solr官方JIRA，不过目前仍然没有实现嵌套分组查询，至于后续版本是否会实现，敬请期待。。。
