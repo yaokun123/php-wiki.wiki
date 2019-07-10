@@ -7,4 +7,4 @@
 * [solr的Highlight高亮详解](solr-hl)
 * [solr的Facet详解](solr-facet)
 * [solr的Group分组详解](solr-group)
-* [solr性能优化](solr-optimize)
+* [solr性能优化](solr-optimize-all)
