@@ -28,3 +28,24 @@ Solr性能优化是一个很复杂的任务，也是一个长期与之斗争的�
 > 3.比如手机号码如果使用long域类型，那么你就不能进行NGram处理。
 
 Solr官方提供的schema.xml示例文件中定义了很多<dynamicField>、<copyField>以及<filedType>，这里建议你将它们都清理掉，<filedType>只保留一些基本的string、boolean、int、long、float、double、date即可，其他配置后续按需添加即可。但是需要注意，务必保留内置的_version_域，如果你在solrconfig.xml中开启了Update Log，那么schema.xml中必须定义_version_域名。
+
+## 三、solr索引更新与提交的优化建议
+solr中的索引更新与提交一般不建议显式的调用commit()进行硬提交，请在solrconfig.xml中配置自动硬/软提交。而且在SolrCloud模式下，建议每个Replica的自动硬/软提交的配置保持一致。
+
+此外你应该在solrconfig.xml中适当调大ramBufferSizeMB和maxBufferedDocs参数值，以减缓Solr自动触发提交的频率。客户端在提交索引文档时，建议采用批量软提交方式添加索引文档，比如每1000个索引文档为一个批次，目的是尽量减少commit次数。
+
+在SolrCloud模式下，Shard Leader会将索引更新转发给同Shard下的其他Replica，因此Shard Leader与其他各Replica之间的网络带宽决定了索引更新的效率。如果该Shard下的Replica个数太多，那索引更新的性能瓶颈就落在网络IO上，因此，此时即便是Shard Leader与其他各Replica之间的网络状况很好，由于网络IO消耗过多时间同样会影响索引更新性能，此时如果有可能，可以尝试停掉部分Replica，减少索引更新请求在网络之间进行转发的次数，从而加快索引更细你的速度。停掉部分Replica可能不够优雅，甚至可能会导致部分Replica节点上数据与Shard Leader不一致，此时如果可能的话，你可以尝试再增加几个shard，用多个shard去分摊索引更新请求的转发来缓解网络IO带来的索引更新性能影响。
+
+对于Solr单击模式下，更新或提交索引文档建议你再Solr客户端程序使用Concurrent UpdateSolrClient类，对于在SolrCloud分布式模式下，建议你使用CloudSolrClient类来更新或提交索引文档。
+
+当你进行索引更新或提交时，默认情况下，Solr会将Document的每个域的整个域值进行索引，如果Document中的某个域的域值很长很长，因为创建索引过程中Solr需要将Document缓存在内存中，如果个别域的域值很长，你的内存占用就会很大，内存暂用越大，可能会触发更频率的JVM GC，而JVM GC可能会暂停索引创建线程，从而影响索引更新或提交的性能。因此，此时建议你在schema.xml中对大文本域使用的域类型配置LimitTokenCountFilterFactory来限制实际索引的文本长度，从而减少索引过程中内存占用。
+
+在创建索引时，当需要对文本进行分词处理时，建议你配置停用词来剔除掉无用的噪音Token，这样即能减小索引体积，同时能够避免噪音Token影响最终查询结果。同时，建议你禁用CompoundFile(复合)文件，虽然它能减少段文件个数，但是他会使得你的索引创建时间增加7%-33%，一般建议你禁用它，请在solrconfig.xml中的<indexConfig>元素中间添加如下配置：
+```
+<useCompoundFile>false</useCompoundFile>
+<mergePolicy class="org.apache.lucene.index.TieredMergePolicy">
+    <float name="noCFSRatio">0.0</float>
+</mergePolicy>
+```
+
+如果索引创建速度你还是觉得很慢，此时可以考虑借助MapReduce分布式处理框架，利用多台机器的资源并行创建Solr索引，从而加快索引创建速度。
