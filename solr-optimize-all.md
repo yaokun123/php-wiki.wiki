@@ -27,4 +27,4 @@ Solr性能优化是一个很复杂的任务，也是一个长期与之斗争的�
 
 > 3.比如手机号码如果使用long域类型，那么你就不能进行NGram处理。
 
-Solr官方提供的schema.xml示例文件中定义了很多<dynamicField>、<copyField>以及<filedType>，这里建议你将它们都清理掉，<filedType>只保留一些基本的string、boolean、int、long、float、double、date即可，其他配置后续按需添加即可。但是需要注意
+Solr官方提供的schema.xml示例文件中定义了很多<dynamicField>、<copyField>以及<filedType>，这里建议你将它们都清理掉，<filedType>只保留一些基本的string、boolean、int、long、float、double、date即可，其他配置后续按需添加即可。但是需要注意，务必保留内置的_version_域，如果你在solrconfig.xml中开启了Update Log，那么schema.xml中必须定义_version_域名。
