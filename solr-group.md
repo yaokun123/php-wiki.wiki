@@ -326,3 +326,32 @@ group.facet=true
 ## 十、Group缓存
 尽管Solr Group查询功能很强大，跟Solr标准查询相比，查询速度那是相当的慢。对大数据量的索引文档按照指定域进行分组查询比不分组查询要花费更多的时间。
 
+为了提升Solr Group分组查询的性能，你可以通过指定group.cache.percent参数来为分组查询启用缓存。group.cache.percent参数的默认值为零，取值返回为[1,100]则表示启用Group缓存。Solr内部会分两次查询来执行，group.cache.percent参数表示第一次匹配查询的索引文档应该被缓存的百分比，缓存第一次查询是为了提升第二次查询的性能。group.cache.percent参数设置越大，那么你的Group查询占用的内存将会更多，所以你应该设置不同的百分比来测试出以尽量少的内存占用来获取最快的所以速度。当你的第一次查询是Boolean查询、Wildcard（通配符）查询、或者Fuzzy（模糊）查询，此参数能显著提升查询性能。
+
+如果你只需要返回每个分组，并不需要返回每个分组下包含的所有索引文档，而且你也不需要对分组进行排序，那么你可以采用更高效的方式来实现"Field collapsing"（只返回每个分组即域折叠）。
+
+## 十一、使用Collapsing Query Parser高效的Field Collapsing
+Solr中提供一种Collapsing Query Parser（对应CollapsingQParserPlugin类），它允许你将查询结果集为每个唯一值折叠收缩成一个单一的结果，而且使用起来还不复杂。使用语法如下所示：
+```
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn}
+```
+
+这个查询会为field属性指定的域下每个唯一值只返回一个索引文档，而且返回的那个索引文档是包含该域值的所有索引文档中评分最高的。你还可以通过该设置min/max属性来控制返回的索引文档，比如：
+```
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn min=numericFieldName}
+
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn max=numericFieldName}
+
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn max=sum(field1,field2)}
+```
+
+此外，Collapsing Query Parser通过nullPolicy策略以多种方式支持对域值为空的索引文档的处理，nullPolicy策略用于决定如何处理这些包含了空值的索引文档，默认包含3种策略：ignore、expand、collapse。ignore表示移除所有包含空值的索引文档，ignore也是nullPolicy默认的策略。使用语法如下所示：
+```
+/select?q=*:*&fq={! collapse field=fieldToCollapseOn nullPolicy=ignore}
+```
+
+当nullPolicy=collapse时，那么所有包含空值的索引文档会被分为一组，并最终折叠收缩为一个文档。如果你想要返回所有包含空值的索引文档，那么你可以指定nullPolicy=expand。
+
+理论上来讲，Collapsing Query Parser返回的结果集与你使用分组查询(group=true)且指定了group.main=true、group.limit=1、sort=score desc(或者指定按照指定的数字域排序)返回的结果集相似。
+
+但是使用Collapsing Query Parser时又一个限制你需要注意：Group分组查询首先会在文档折叠收缩之前对所有匹配的索引文档进行排序，但是Collapsing Query Parser只考虑单一因素（相关性评分或者min/max值），因此对Collapsing Query Parser设置sort参数无效。此外你还可以对min/max属性应用Function函数，通过Function函数动态计算值来确定min或
