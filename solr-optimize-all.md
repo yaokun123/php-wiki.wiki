@@ -176,4 +176,44 @@ q=solr&fq=category:books&fq={! cache=false}date[2016-08-01T13:26:09Z+TO+2016-11-
 
 至于什么时候应该禁用FilterQuery的缓存，你应该考虑的是你的Filter Query是否拥有共性，比如fq=category:books就适合使用Filter缓存，因为category域的域值就固定的几个，用户指定的category参数值可能不同，但是毕竟category域值可选值可以预计不会太多，不会达到几百上千个。而且category:books这类查询用户使用频率高，这样缓存命中率就高，查询性能自然得以提升。比如时间区间查询，由于区间范围不确定，无法确定对那个区间的查询进行缓存，即便区间确定了，也很难保证每个用户都会频繁命中这个区间。总之，你要谨记缓存确实可以提升查询性能，但是同时你还要考虑缓存命中率，如果设置一个缓存几天几个月都没有命中几次，那么这是对内存和CPU资源的一种浪费行为。
 
-假如你的Solr查询中有多个FilterQuery，此时你需要考虑每个
+假如你的Solr查询中有多个FilterQuery，此时你需要考虑每个Filter Query的执行顺序，因为Filter Query的执行顺序可能会影响最终的Solr查询性能，考虑下面这样一个查询：
+```
+q=sort&fq=category:book&fq={! frange l=10 u=100} log(sum(sqrt(popularity),100)) &fq{! frange l=0 u=10} if(exists(price_a),sum(0,price_a),sum(0,price))
+```
+
+这里假定第二个FilterQuery相比第1个FilterQuery执行开销更大，且能够过滤的索引文档更少，而我们应该优先让那些能够过滤掉大部分索引文档的Filter Query先执行，而控制Filter Query执行顺序的就是通过设置cost属性值，cost属性值越小表明其执行开销越小，应该越优先执行。因此，这里我们应该对上 main的查询进行如下优化：
+```
+q=sort&fq=category:book&fq={! frange l=10 u=100 cost=10} log(sum(sqrt(popularity),100)) &fq{! frange l=0 u=10 cache=false cost=50} if(exists(price_a),sum(0,price_a),sum(0,price))
+```
+
+当需要对数字域进行范围区间查询时，你还可以通过调整precisionStep属性值来对Solr的Range Query性能进行优化。假如你需要对price（价格）域进行区间范围查找，price域在schema.xml中的定义可能类似下面这样：
+```
+<filed name="price" type="float" indexed="true" stored="true"/>
+<fieldType name="float" class="solr.TrieFloatField" precisionStep="8"/>
+```
+
+此时你可以将float域类型的precisionStep属性值由8改为4，这样能够大幅度提升针对price域的Range Query性能。但是你需要注意precisionStep属性值不是越小越好，因为设置越小，你的索引体积也会越大，你应该在两者之间做好权衡。此外修改了域类型属性，记得重新加载core或者collection，然后重建索引。
+
+如果你的查询需要在3个域上执行查询，比如：title:aa content:bbb tag:ccc，此时你可以考虑使用CopyFiled将title、conten、tag这3个域的域值复制到一个新的域上，然后在新域上执行查询，因为在单个域上执行查询比在N个域上执行查询性能要高。但是这样做有个弊端，在多个域上分别查询你可能单独为每个域设置权重，而采用CopyFiled全部复制到一个域上，你就无法实现权重设置。
+
+关于Solr查询性能的优化还有很多优化点，这里就不再一一展开了，下面就几个我觉得需要提出来的优化点稍做列举：
+
+> 前缀查询使用N-Gram来实现，而不是使用abc*的方式进行查询。
+
+> Phrese Query（短语查询）可以尝试使用ShingleFilterFactory来提升性能。
+
+> 你可以使用游标来提升Solr分页性能
+
+> 查询的时候fl参数尽量不要返回无关的域，尽量少返回stored=true的域
+
+> 尽量减少fq的个数，考虑是否可以将多个fq合并为单个fq查询
+
+> 如果你确定不需要Solr中的NRT近实时查询，那么请注释掉solrconfig.xml中的自动软提交配置。
+
+> 如果你正在使用Filed Facet，那么此时你可以尝试在请求参数中设置facet.threads=1000来提升Field Facet查询的性能，但是此参数只适用于Field Facet查询，并且当你的Solr查询并发量很大时请不要开启此参数，比如在互联网电商项目中请不要使用。
+
+> 在SolrCloud模式下，如果你明确知道你想要的查询的Document在哪些Shard上，那么请显式指定shard参数或者__route__参数。
+
+> 如果有可能，尽量使用最新版本的JDK和Solr
+
+> 如果单机已经无法支撑你的业务需求，此时你可以考虑使用SolrCloud来解决单击性能瓶颈。
