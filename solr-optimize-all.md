@@ -103,6 +103,32 @@ Filter缓存通常还会用于其他Solr查询，比如facet.query、group.query
 ### 3、Document缓存
 documentCache（即索引文档缓存）用于存储已经从硬盘上提取出来的Lucene中的Document对象。Document缓存的size应该大于<max_results>*<max_concurrent_queries>。<max_results>表示查询中返回的结果集数量可能的最大值，<max_concurrent_queries>表示查询的最大并发量，这样做是为了确保Solr查询不需要再从硬盘上提取索引文档。但是你索引文档的域越多，Document缓存暂用的内存也就越大。
 
-Document缓存中的Document对象包含了多个Field的引用。如果你设置了enableLazy FieldLoading=true，并且开启了
+Document缓存中的Document对象包含了多个Field的引用。如果你设置了enableLazy FieldLoading=true，并且开启了Document缓存，那么IndexReader提取的Document对象就仅仅只包含fl参数指定的Field，其他Field会被标记为“延迟加载”。这样能够减缓Document的内存暂用，但是如果延迟加载域后续被请求到，那么IndexEader会临时从硬盘上加载该域。
+
+注意：Document缓存不能用于自动预热，因为Document缓存使用的是Lucene内部的Document ID，而当索引数据变化了，该ID也会发生变化，所以不能用于新的IndexSearch实例中。
+
+### 4、QueryResult缓存
+QueryResultCache（即查询结果集缓存）用于唤春查询的Top N结果集的有序Document ID，按照排序域进行排序。查询结果集缓存的内存占用明显要比Filter缓存小，因为只有q参数、fq参数、sort参数同时一致的查询才会命中缓存，
+
+### 5、FieldValue缓存
+FieldValueCache（即域值缓存）与Lucene中的fieldCache很相似，但是不同的是FieldValueCache支持每个Document对应多个值（多值域的多个域值或者单值域的域值因为分词生成多个Term）。此缓存主要用于Facet查询。此缓存的key为域的名称，value为docId到多个值的映射的数据结构。如果solrconfig.xml中没有定义<fieldValueCache>，那么solr会自动为你生成一个size=10,maxSize=10000，无autowarm的<fieldValueCache>。
+
+### 6、HTTP缓存
+除了可以在后台服务层启用Solr缓存之外，你还可以在前端HTTP协议曾启用HTTP缓存，对于没有更新的资源，可以直接从HTTP缓存中直接返回，避免了同样的查询请求频繁请求服务器，这能在一定程度上减轻Solr Server的负载压力。在Solr中，Http缓存默认并没有开启，如果你想要开启Solr中的HTTP缓存，你需要在solrconfig.xml中进行如下配置：
+```
+<httpCaching never304="false">
+    <cacheControl>max-age=30,public</cacheControl>
+</httpCaching>
+
+或者
+
+<httpCaching lastModifiedFrom="openTime" etagSeed="Solr">
+    <cacheControl>max-age=30,public</cacheControl>
+</httpCaching>
+```
+
+如果两者都有配置，那么以第一种配置为准。never304参数设置为false即表示开启Solr中的HTTP缓存，默认为never304=true即禁用HTTP缓存。Solr中的HTTP缓存只支持GET和HEAD请求，不支持POST请求。Solr HTTP缓存兼容HTTP1.0和HTTP1.1协议头信息。
+
+如果你的Solr索引更新频率仅仅只是偶尔，比如一小时更新一次，一天一次、一周一次...此时你可以为Cache-Control请求头添加max-age，max-age的值为索引更新频率的一半，单位：秒。
 
 ## 七、
