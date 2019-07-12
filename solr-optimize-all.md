@@ -129,6 +129,16 @@ FieldValueCache（即域值缓存）与Lucene中的fieldCache很相似，但是�
 
 如果两者都有配置，那么以第一种配置为准。never304参数设置为false即表示开启Solr中的HTTP缓存，默认为never304=true即禁用HTTP缓存。Solr中的HTTP缓存只支持GET和HEAD请求，不支持POST请求。Solr HTTP缓存兼容HTTP1.0和HTTP1.1协议头信息。
 
-如果你的Solr索引更新频率仅仅只是偶尔，比如一小时更新一次，一天一次、一周一次...此时你可以为Cache-Control请求头添加max-age，max-age的值为索引更新频率的一半，单位：秒。
+如果你的Solr索引更新频率仅仅只是偶尔，比如一小时更新一次，一天一次、一周一次...此时你可以为Cache-Control请求头添加max-age，max-age的值为索引更新频率的一半，单位：秒。如果你仅仅只需要浏览器缓存来缓存Solr的Response信息，那么你可以为Cache-Control添加private设置，示例如下：
+```
+<cacheControl>max-age=30,private</cacheControl>
+```
 
-## 七、
+### 7、缓存相关的其他设置
+你还可以在solrconfig.xml配置firstSearcher和newSearcher事件监听器来自动触发缓存自动预热。newSearcher用于当一个新的IndexSearcher实例被创建时，除了从旧IndexSearcher实例自动预热一部分缓存之外，还可以显式的指定一个查询来对缓存进行预热。当某个查询耗时很长时，你可以提前通过newSearch监听器进行预热，这样后续你再执行该慢查询时会直接命中缓存。
+
+firstSearcher表示当一个新的IndexSearcher实例正在被初始化并且当前没有旧的IndexSearch实例用于新的IndexSearch实例进行缓存自动预热，此时你需要显式指定一个查询来自动预热缓存。这个firstSearcher主要用于配置Solr刚启动时执行设置查询并放入缓存。因为Solr刚启动时，缓存肯定是空的，为了保证刚启动的一段事件内的查询性能高效，因此你需要配置firstSearcher来提取预热。
+
+当使用queryResult缓存时，你还可以额外添加<queryResultWindowSize>配置来对其进行优化。当一个查询被执行，返回的Document ID是[10，19]之间，如果queryWindowSize=50，那么Document ID[0,50]会被收集并缓存，在此范围内的Document将会命中缓存。
+
+## 七、Solr查询性能的优化建议
