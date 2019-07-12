@@ -217,3 +217,66 @@ q=sort&fq=category:book&fq={! frange l=10 u=100 cost=10} log(sum(sqrt(popularity
 > 如果有可能，尽量使用最新版本的JDK和Solr
 
 > 如果单机已经无法支撑你的业务需求，此时你可以考虑使用SolrCloud来解决单击性能瓶颈。
+
+## 八、JVM以及Web容器的优化
+
+## 九、操作系统级别的优化建议
+操作系统和硬件，从根本上决定了系统的性能。Solr使用标准的文件系统来存储索引数据，而且Solr的所有操作都依赖底层的操作系统API。为了使得服务器能够支持更多的TCP/IP连接以及更高的系统吞吐量，你需要对操作系统进行适当的调优。注意：这里只讨论linux系统优化。
+
+Linux系统的/etc/security/limits.conf配置文件中可以被限制的系统资源包括：core(限制内核文件的大小)、data（最大数据大小）、fsize（最大文件大小）、memlock（最大锁定内存地址空间）、nofile（打开文件的最大数目）、rss（最大持久设置大小）、stack（最大栈大小）、cpu（以分钟为单位的最多CPU时间）、noproc（进程的最大数目）、maxlogins（此用户允许邓肯的最大数目）。limit.conf的配置格式如下：
+```
+<domain><type><item><value>
+
+<domain>可以是一个系统用户名称，也可以是一个用户组名称，采用@用户组名称语法格式，可以使星号表示系统所有。
+<type>可选值有soft和hard,soft设置起一个警示作用，hard类型才是硬性限制。
+<item>就是被限制的资源，比如fsize、nofile、cpu、core等
+```
+
+由于Solr中每次索引提交都会重新创建一个段文件用于索引写入，如果你的索引提交频率很频繁，那么你可能会遇到"Too many open files"异常。很多操作系统默认能够打开的文件个数是1024个，因此你需要调大这个限制，此时你可以在/etc/security/limits.conf配置文件中设置nofile限制，配置示例如下：
+```
+root hard nofile 100000
+@solr hard nofile 100000
+```
+
+建议调大Linux系统用户的最大可创建进程数。编辑/etc/security/limit.d/90-nproc.conf配置文件进行调整，配置示例如下：
+```
+* soft nproc 1024
+root soft nproc unlimited
+hadoop soft nproc unlimited
+```
+
+你还应该将TCP缓冲区调达到至少10M，配置示例如下:
+```
+sysctl -w net.core.rmem_max=16777216
+sysctl -w net.core.wmem_max=16777216
+sysctl -w net.ipv4.tcp_rmem="4096 87380 16777216"
+sysctl -w net.ipv4.tcp_wmem="4096 87380 16777216"
+```
+
+默认连接监听队列大小为128，如果你正在运行的服务器负载很高，并且开始出现TCP级别的连接被拒绝问题，那么此时你需要增大此参数值。如果将此参数设置的过大，大量的TCP连接会耗费大量的系统资源，如果这设置的过小，那么会出现TCP连接被拒绝，配置示例如下：
+```
+sysctl -w net.core.somaxconn=4096
+```
+
+net.core.somaxconn用于控制用于上层（java）处理的传入数据包队列大小。默认值是2048，你可以加大此参数值，以及调整相关参数：
+```
+sysctl -w net.core.netdev_max_backlog=16384
+sysctl -w net.ipv4.tcp_max_syn_backlog=8192
+sysctl -w net.ipv4.tcp_syncookies=1
+```
+
+如果你创建了很多连接，比如load generator（负载生成器），此时操作系统在端口号上运行会很慢，因此你最好是增加端口号的范围，并且允许重用TIME_WAIT状态的socket。
+```
+sysctl -w net.ipv4.tcp_local_port_range="1024 65535"
+sysctl -w net.ipv4.tcp_tw_recycle=1
+```
+
+TCP拥塞控制算法对TCP传输速率的影响可很大。丢包使得TCP传输速度大幅下降的主要原因就是丢包重传机制，控制这一机制的就是TCP拥塞控制算法。执行如下命令查看当前系统内核中可用的TCP拥塞控制算法有那些：
+```
+sysctl.net.ipv4.tcp_available_congestion_control
+```
+
+如果cubic或htcp没有列举出来，那么你可以尝试设置cubic，如下所示：
+```
+sysctl -w net.ipv4.tcp_congestion_control=cubic
+```
