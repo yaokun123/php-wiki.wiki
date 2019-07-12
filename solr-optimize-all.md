@@ -142,3 +142,38 @@ firstSearcher表示当一个新的IndexSearcher实例正在被初始化并且当
 当使用queryResult缓存时，你还可以额外添加<queryResultWindowSize>配置来对其进行优化。当一个查询被执行，返回的Document ID是[10，19]之间，如果queryWindowSize=50，那么Document ID[0,50]会被收集并缓存，在此范围内的Document将会命中缓存。
 
 ## 七、Solr查询性能的优化建议
+你的系统可能每天有成千上万的Document被添加进来，每小时有几百几千个查询在执行，此时查询性能至关重要。索引文档不断在增加，你迟早会遇到堆内存不足的问题，因此我强烈建议你首先加大你的JVM堆内存，如果你使用的是Tomcat容器，那么请在catalina.sh脚本中添加如下配置：
+```
+JAVA_OPTS="$JAVA_OPTS-server-Xms2048m -Xmx2048m"
+
+#OS specific support.$var_must_be set to either true or false.
+```
+
+如果你使用的是默认的Jetty容器，那么请在solr.in.sh中进行如下配置：
+```
+SOLR_JAVA_MEM="-server -Xms2048m -Xmx2048m"
+```
+
+当你的索引数据量很庞大时，进行Facet查询或者Sort排序时会需要大量的内存占用。当让你可以通过增加Shard来缓解。然而，Lucene提供一种特殊的结构：DocValues，它使得Lucene的Field Cache能够运行更快速，并且能减少内存占用。因此当你需要对某个域进行排序或者进行Facet查询时，你可以在schema.xml中为域设置DocValues=true，配置示例如下所示：
+```
+<field name="title_sort" type="string" indexed="false" stored="false" docValues="true"/>
+```
+
+在Solr中默认会为每个FilterQuery启用Filter缓存，大部分情况下这能提升查询性能，并没有什么大问题。但是，考虑这样一个查询，比如你想要查询某个价格区间内的书籍，Solr查询如下所示：
+```
+q=solr&fq=category:books&fq=price[50 TO 100]
+```
+
+但是对于每个用户而言，设置的价格区间参数可能是不一致的，有的用户提供的价格区间可能是[20,50]，也有可能是[20,60]、[30,60]，这种价格区间太多太多，如果对每个价格区间的Filter Query都启用Filter缓存需要大量的内存来支持。再比如时间区间查询，如果区间范围精确到了秒，那么此时也不太适合用Filter缓存，比如像下面这个时间区间的查询:
+```
+q=solr&fq=category:books&fq=date[2016-08-01T13:26:09Z+TO+2016-11-11T10:30:59Z]
+```
+
+上面的Filter Query的时间区间都精确到了秒，每个用户的时间区间相同的可能性微乎其微，为每个用户这样的时间区间添加缓存显然不合适也不现实。因此，此时你应该为类似这样的Filter Query禁用Filter缓存，示例如下：
+```
+q=solr&fq=category:books&fq={! cache=false}date[2016-08-01T13:26:09Z+TO+2016-11-11T10:30:59Z]
+```
+
+至于什么时候应该禁用FilterQuery的缓存，你应该考虑的是你的Filter Query是否拥有共性，比如fq=category:books就适合使用Filter缓存，因为category域的域值就固定的几个，用户指定的category参数值可能不同，但是毕竟category域值可选值可以预计不会太多，不会达到几百上千个。而且category:books这类查询用户使用频率高，这样缓存命中率就高，查询性能自然得以提升。比如时间区间查询，由于区间范围不确定，无法确定对那个区间的查询进行缓存，即便区间确定了，也很难保证每个用户都会频繁命中这个区间。总之，你要谨记缓存确实可以提升查询性能，但是同时你还要考虑缓存命中率，如果设置一个缓存几天几个月都没有命中几次，那么这是对内存和CPU资源的一种浪费行为。
+
+假如你的Solr查询中有多个FilterQuery，此时你需要考虑每个
