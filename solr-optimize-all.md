@@ -82,6 +82,27 @@ Solr缓存在Solr中扮演着重要的角色，它很大程度上决定i的Solr�
 ### 1、Solr缓存的常见配置参数
 Solr中的缓存配置是在solrconfig.xml的<query>元素下进行配置，而这些缓存大都拥有相同的配置属性。首先class属性用于配置Solr缓存的实现类，内置提供了3种缓存实现：LRUCache、FastLRUCache、LFUCache。当然你也可以选择继承SolrCacheBase类进行自定义缓存实现。LRUCache表示距离上一次命中间隔时间最长的缓存对象优先被剔除。FastLRUCache比LRUCache的读取速度更快但是插入速度更慢。size表示缓存项的最大数目，这并不是表示内存大小。initialSize表示初始化能够缓存的项的数目，autowarmCount表示自动预热过程中从旧缓存中复制的缓存项的最大数目或者百分比（比如90%），此参数值设置的越大，自动预热的缓存项越多，查询缓存命中率越高，但是同时也会延长自动预热的完成时间，如果自动预热耗时过长可能会造成查询延迟。minSize参数只适用于FastLRUCache，是一个可选参数，他表示当缓存项达到size大小之后，剔除缓存项直到minSize大小，默认值是0.9*size。acceptableSize参数只适用于FastLRUCache，是一个可选参数，他表示当剔除缓存项时首先需要尝试删除到minSize，如果达不到，那么至少尝试删除到acceptableSize，默认值是0.95*size。cleanupThread参数只适用于FastLRUCache，是一个可选参数，他表示是否需要单独启一个线程来剔除缓存项，当你的缓存size非常大时你可能会需要将此参数设置为true，默认值是false。timeDecay参数只适用于LFUCache，是一个可选参数，他表示当缓存满了，是否需要将旧的缓存项的命中次数按照时间衰变进行减小，以保证它们最终能够被剔除。默认值true。showItems参数只适用于FastLRUCache和LFUCache，这是一个用于调试的可选参数，表示缓存项的数目是否需要在统计页面上显示，默认值为true。
 
+### 2、Filter缓存
+FilterCache（即FilterQuery缓存）是Solr中的顶级缓存，它主要用于缓存Filter Query从硬盘上提取出来的Document的无序ID，下次执行同样的Filter Query就直接命中缓存。但是只要SolrIndexSearcher被重新open，那么FilterQuery缓存就立即失效。以下几个场景会用到Filter缓存：
 
+Filter缓存会缓存任何FilterQuery返回的结果集（实际缓存的是Document的ID无序Set集合），Solr会显式的将主查询(q参数)返回的结果集与Filter缓存的无序Document ID Set集合求交集。
+
+尤其是，当facet.method=enum时，Filter缓存会用于Facet查询。
+
+如果Solrconfig.xml中配置了<useFilterForSortedQuery>true</useFilterForSortedQuery>那么对于Solr排序操作也会使用Filter缓存。
+
+Filter缓存通常还会用于其他Solr查询，比如facet.query、group.query。
+
+如果使用了facet.method=enum，建议你将<filterCache>的size属性值设置的大于facet域的唯一值总个数。Filter缓存的一个配置示例如下所示：
+```
+<filterCache class="solr.LRUCache" size="16384" initialSize="4096" autowarmCount="4096"/>
+
+至于上面的参数值设置多大，你需要观察Solr后台管理界面里的缓存监控中统计的缓存命中率，然后不断测试调整达到最优。
+```
+
+### 3、Document缓存
+documentCache（即索引文档缓存）用于存储已经从硬盘上提取出来的Lucene中的Document对象。Document缓存的size应该大于<max_results>*<max_concurrent_queries>。<max_results>表示查询中返回的结果集数量可能的最大值，<max_concurrent_queries>表示查询的最大并发量，这样做是为了确保Solr查询不需要再从硬盘上提取索引文档。但是你索引文档的域越多，Document缓存暂用的内存也就越大。
+
+Document缓存中的Document对象包含了多个Field的引用。如果你设置了enableLazy FieldLoading=true，并且开启了
 
 ## 七、
