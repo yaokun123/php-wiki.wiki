@@ -452,7 +452,7 @@ Solr中提供tag参数，它能够为某些Facet的Filter Query打上标签，�
 
 但是这种查询机制仍然存在问题，比如你想查询统计"California"州下的饭店数量，你可能会应用一个Filter Query：fq=state:California。此时其他州的饭店数量就不会统计了，如果你仍然希望能够统计其他州的数据，以便于继续单击其他州继续你的浏览查询行为，而不是通过浏览器返回到上一级页面，那么你就需要使用Facet Exclusion功能。
 
-Facet Exclusion功能允许你将那些已经被应用在域Facet Query之上的任意Filter Query移除掉的索引文档重新添加到Facet查询统计中。**这样在统计Facet数量的时候完全可以忽略任意Filter Query的影响，而应用于Facet Query之上的Filter Query将只会影响最终返回的索引文档，但并不影响每个Facet统计的文档总个数。**实现这种功能你需要tag和ex这两个本地参数。下面的示例演示如何使用这两个参数：
+Facet Exclusion功能允许你将那些已经被应用在域Facet Query之上的任意Filter Query移除掉的索引文档重新添加到Facet查询统计中。这样在统计Facet数量的时候完全可以忽略任意Filter Query的影响，而应用于Facet Query之上的Filter Query将只会影响最终返回的索引文档，但并不影响每个Facet统计的文档总个数。实现这种功能你需要tag和ex这两个本地参数。下面的示例演示如何使用这两个参数：
 ```
 http://localhost:8080/restaurants/select?q=*:*&facet=true&
 facet.mincount=1&
