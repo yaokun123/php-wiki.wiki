@@ -104,7 +104,12 @@ http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&fq=state:
 上面采用的方式通过4此独立查询虽然也能达到同样的目的，但是这种方式并不可取，下面我们将演示如何使用Query Facet将多个查询合并为一个查询
 
 ```
-http://localhost:8080/solr/restaurants/select?q=*:*&fq=price:[5 TO 25]&facet=true&facet.query=state:("New York" OR "Georgia" OR "South Carolina")&facet.query=state:("Hlinois" OR "Texas")&facet.query=state:("California")
+http://localhost:8080/solr/restaurants/select?q=*:*&
+fq=price:[5 TO 25]&
+facet=true&
+facet.query=state:("New York" OR "Georgia" OR "South Carolina")&
+facet.query=state:("Hlinois" OR "Texas")&
+facet.query=state:("California")
 
 查询结构如下所示：
 "facet_counts""{
