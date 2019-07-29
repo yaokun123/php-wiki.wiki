@@ -84,7 +84,15 @@ kernal准备数据并返回数据的整个过程中，process不能做别的事,
 9、process取数据完成。
 ```
 
-## 五、几种实现多路I/O就绪通知方法的介绍
+## 五、异步IO
+```
+1、process想要kernal返回数据；
+2、kernal开始准备数据 ，process去做别的事情了；
+3、kernal把数据准备好，并送到process手中；
+4、process拿到数据了，开始处理数据
+```
+
+## 六、几种实现多路I/O就绪通知方法的介绍
 
 ### 1.select
 
