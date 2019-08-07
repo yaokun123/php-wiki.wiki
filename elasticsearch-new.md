@@ -1,0 +1,1 @@
+* [文档、类型和索引](elasticsearch-1)
