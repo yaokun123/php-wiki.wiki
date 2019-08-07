@@ -221,3 +221,66 @@ q=elasticsearch　 ←——URL 指出在何处进行查询：在gettogether索�
 
 通常，一个查询在某个指定字段上运行，如q=name：elasticsearch，但是在这个例子中并没有指定任何字段，因为我们想在所有字段中搜索。实际上，Elasticsearch默认使用一个称为_all的字段，其中索引了所有字段的内容。
 
+### 5.1 在哪里搜索
+
+> 为了在多个类型中搜索，使用逗号分隔的列表。例如，为了同时在group和event类型中搜索，运行如下类似的命令：
+```
+％ curl "localhost：9200/get-together/group，event/_search\
+?q=elasticsearch&pretty"
+```
+
+> 通过向索引ULR的_search端点发送请求，可以在某个索引的多个类型中搜索：
+```
+％ curl 'localhost：9200/get-together/_search?q=sample&pretty'
+```
+
+> 和类型类似，为了在多个索引中搜索，用逗号分隔它们：
+```
+％ curl "localhost：9200/get-together，other-index/_search\
+?q=elasticsearch&pretty"
+```
+
+> 如果没有事先创建other-index，这个特定的请求将会失败。为了忽略这种问题，可以像添加pretty旗标那样添加ignore_unavailable旗标。为了在所有的索引中搜索，彻底省略索引的名称：
+```
+％ curl 'localhost：9200/_search?q=elasticsearch&pretty'
+```
+
+### 5.2 回复的内容
+```
+{
+-----------------------------------------时间----------------------------------------------------------
+　"took"：2，            //花了多久处理请求，时间单位是毫秒
+　"timed_out"：false，　 //表示搜索请求是否超时。默认情况下，搜索永远不会超时，但是可以通过timeout参数来设定限制(timeout=3s)
+                        //如果搜索超时了，timed_out的值就是true，而且只能获得超时前所收集的结果。
+
+-----------------------------------------分片----------------------------------------------------------
+　"_shards"：{
+　　"total"：2，　       //查询了多少分片
+　　"successful"：2，    //有多少成功的
+　　"failed"：0         //多少失败的
+　}，
+
+
+-----------------------------------------命中统计数据----------------------------------------------------------
+　"hits"：{
+　　"total"：2，         //匹配文档的总数
+　　"max_score"：0.9066504，　//匹配文档的最高得分
+
+   -----------------------------------------结果文档-------------------------------------------------------
+　　"hits"：［{
+　      "_index"："get-together"，　←——结果数组
+　　　   "_type"："group"，
+　　　   "_id"："3"，
+　　　   "_score"：0.9066504，
+　　　   "fields"：{
+　　　　   "location"：［"San Francisco，California，USA"］，
+　　　　   "name"：［"Elasticsearch San Francisco"］
+　　　   }
+　　  }］
+　}
+}
+```
+
+你可能好奇，当一个节点宕机而且一份分片无法回复搜索请求时，都会发生些什么？请看下图，展示了一个拥有3个节点的集群，每个节点只有一份分片且没有副本分片。如果某个节点宕机了，就会丢失某些数据。在这种情形下，Elasticsearch提供正常分片中的结果，并在failed字段中报告不可搜索的分片数量。
+
+![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/elasticsearch-node-err.png)
