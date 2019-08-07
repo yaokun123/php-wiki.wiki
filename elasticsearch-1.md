@@ -284,3 +284,95 @@ q=elasticsearch　 ←——URL 指出在何处进行查询：在gettogether索�
 你可能好奇，当一个节点宕机而且一份分片无法回复搜索请求时，都会发生些什么？请看下图，展示了一个拥有3个节点的集群，每个节点只有一份分片且没有副本分片。如果某个节点宕机了，就会丢失某些数据。在这种情形下，Elasticsearch提供正常分片中的结果，并在failed字段中报告不可搜索的分片数量。
 
 ![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/elasticsearch-node-err.png)
+
+### 5.3 如何搜索
+目前为止，你已经通过URI请求进行了搜索，之所以这么说是因为所有的搜索选项都是在URI里设置。对于在命令行上运行的简单搜索而言，URI请求非常棒，但是将其认作一种捷径更为妥当。
+
+通常，要将查询放入组成请求的数据中。Elasticsearch允许使用JSON格式指定所有的搜索条件。当搜索变得越来越复杂的时候，JSON更容易读写，并且提供了更多的功能。
+
+为了发送JSON查询来搜索所有关于Elasticsearch的分组（group），可以这样做：
+
+```
+％ curl 'localhost：9200/get-together/group/_search?pretty' -d '{
+　"query"：{　
+　　"query_string"：{
+　　 "query"："elasticsearch"
+　　}
+　} 
+}'
+```
+
+在自然语言中，它可以翻译为“运行一个类型为query_string的查询，字符串内容是elasticsearch”。可能看上去这样输入elasticsearch过于公式化，但这是因为JSON提供更多选项而不仅仅是URI请求。这里来探究一下每个字段。
+
+> 设置查询的字符串选项
+
+如果搜索“elasticsearch san Francisco”，Elasticsearch默认查询_all字段。如果想在分组的名称里查询，需要指定：
+```
+"default_field"："name"
+```
+
+同样，Elasticsearch默认返回匹配了任一指定关键词的文档（默认的操作符是OR）。如果希望匹配所有的关键词，需要指定：
+```
+"default_operator"："AND"
+```
+
+修改后的查询看上去是下面这样的：
+```
+％ curl 'localhost：9200/get-together/group/_search?pretty' -d '{
+　"query"：{
+　　"query_string"：{
+　　　"query"："elasticsearch san francisco"，
+　　　"default_field"："name"，
+　　　"default_operator"："AND"
+　　}
+　} 
+}'
+```
+
+> 选择合适的查询类型
+如果query_string查询类型看上去令人生畏，有个好消息是还有很多其他类型的查询例如，如果在name字段中只查找“elasticsearch”一个词，term查询可能更快捷、更直接。
+```
+％ curl 'localhost：9200/get-together/group/_search?pretty' -d '{
+　"query"：{
+　　"term"：{
+　　　"name"："elasticsearch"
+　　}
+　} 
+}'
+```
+
+> 使用过滤器
+```
+％ curl 'localhost：9200/get-together/group/_search?pretty' -d '{
+　"query"：{
+　　"filtered"：{
+　　　"filter"：{
+　　　　"term"：{
+　　　　　"name"："elasticsearch"
+　　　　}
+　　　}
+　　} 
+　}
+}'
+```
+
+> 应用聚集
+```
+％ curl localhost：9200/get-together/group/_search?pretty -d '{
+　"aggregations"：{
+　　"organizers"：{
+       "terms"：{ "field"："organizer" }
+　　}
+　} 
+}'
+```
+
+> 通过ID获取文档
+```
+％ curl 'localhost：9200/get-together/group/1?pretty'
+```
+
+回复包括所指定的索引、类型和ID。如果文档存在，你会发现found字段的值是true，此外还有其版本和源。如果文档不存在，found字段的值是false：
+```
+％ curl 'localhost：9200/get-together/group/doesnt-exist?pretty'
+```
