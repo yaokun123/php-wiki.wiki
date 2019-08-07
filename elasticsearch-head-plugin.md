@@ -31,7 +31,8 @@ elasticsearch-head插件的默认端口是9100，现在可以去浏览器地址�
 
 ## 四、连接elasticsearch的问题
 ```
-elasticsearch服务与elasticsearch-head之间可能存在跨越，修改elasticsearch配置即可，在elastichsearch.yml中添加如下命名即可：
+elasticsearch服务与elasticsearch-head之间可能存在跨域，修改elasticsearch配置即可，
+在elastichsearch.yml中添加如下命名即可：
 
 #allow origin
 http.cors.enabled: true
