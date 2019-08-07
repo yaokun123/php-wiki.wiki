@@ -20,7 +20,7 @@ node -v
 
 下载之后解压
 
-进入解压之后饿目录，执行npm install命令
+进入解压之后的目录，执行npm install命令
 ```
 
 ## 三、启动elasticsearch-head插件
