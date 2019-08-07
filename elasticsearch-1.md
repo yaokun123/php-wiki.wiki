@@ -158,3 +158,66 @@ Lucene索引中的词条字典和词频词条字典将每个词条和包含该�
 
 ![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/elasticsearch-index-search.png)
 
+## 四、索引新数据
+
+![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/elasticsearch-uri.png)
+
+### 4.1 通过cURL索引一篇文档
+```
+％ curl -XPUT 'localhost：9200/get-together/group/1?pretty' -d '{
+　"name"："Elasticsearch Denver"，
+　"organizer"："Lee"
+}
+```
+
+应该获得如下输出。
+```
+{　
+　"_index"："get-together"，
+　"_type"："group"，
+　"_id"："1"，
+　"_version"：1，
+ "created"：true
+}
+
+//回复中包含索引、类型和索引文档的ID。这种情况指定了ID，也有可能要依靠Elasticsearch来生成ID。
+//这里还获得了文档的版本，它是从1开始并随着每次的更新而增加。
+```
+
+### 4.2 创建索引和映射类型
+如果安装了Elasticsearch，并运行curl命令来索引文档，你可能好奇在这些因素下，为什么上述方法还能生效。
+```
+1、索引之前并不存在。并未发送任何命令来创建一个叫作get-together的索引。
+2、映射之前并未定义。没有定义任何称为group的映射类型来刻画文档中的字段。
+```
+
+这个curl命令之所以可以奏效，是因为Elasticsearch自动地添加了get-together索引，并且为group类型创建了一个新的映射。映射包含字符串字段的定义。默认情况下Elasticsearch处理所有这些，使得你无须任何事先的配置，就可以开始索引。
+
+> 手动创建索引
+```
+//可以使用PUT请求来创建一个索引
+％ curl -XPUT 'localhost：9200/new-index'
+{"acknowledged"：true}
+```
+
+创建索引本身比创建一篇文档要花费更多时间，所以你可能想让索引事先准备就绪。提前创建索引的另一个理由是想指定和Elasticsearch默认不同的设置，例如，你可能想确定分片的数量。
+
+> 获取映射
+之前提到，映射是随着新文档而自动创建的，而且Elasticsearch自动地将name和organizer字段识别为字符串。如果添加新文档的同时添加另一个新的字段，Elasticsearch也会猜测它的类型，并将其附加到映射。
+
+为了查看当前的映射，发送一个HTTP GET``请求到该索引的_mapping端点。这将展示索引内所有类型的映射，但是可以通过在_mapping端点后指定类型的名字来获得某个具体的映射。
+```
+％ curl 'localhost：9200/get-together/_mapping/group?pretty'
+```
+
+## 五、搜索并获取数据
+```
+％ curl "localhost：9200/get-together/group/_search?\
+q=elasticsearch　 ←——URL 指出在何处进行查询：在gettogether索引的group 类型中
+&fields=name，location\ ←——URI 参数给出了搜索的细节：发现包含“elasticsearch”的文档，但是只返回排名靠前结果的name 和location 字段
+&size=1\
+&pretty"←——以可读性更好的格式输出JSON 应答
+```
+
+通常，一个查询在某个指定字段上运行，如q=name：elasticsearch，但是在这个例子中并没有指定任何字段，因为我们想在所有字段中搜索。实际上，Elasticsearch默认使用一个称为_all的字段，其中索引了所有字段的内容。
+
