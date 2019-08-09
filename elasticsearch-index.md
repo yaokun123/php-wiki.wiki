@@ -173,6 +173,52 @@ token filter：分词后每个独立的词都通过标记过滤，标记过期�
 例如，english分析器自带一套英语停用词库，这些词被移除之后，英语单词的主体含义依旧能被理解。
 ```
 
+### 4.1 在索引创建时增加分析器
+```
+PUT http://localhost:9200/shuidi/
+{
+  "settings": {
+    "number_of_shards": 5,
+    "number_of_replicas": 1,
+    "index":{//其他索引级别的设置
+      "analysis":{//索引的分析设置
+-----------------------------定制化分析器------------------------------------------
+        "analyser":{//在分析器对象中设置定制分析器
+          "myCustomAnalyzer":{//定制名为myCustomAnalyzer的分析器
+            "type":"custom",//定制化类型
+            "tokenizer":"myCustomTokenizer",//使用myCustomTokenizer对文本进行分词
+            "filter":["myCustomFilter1","myCustomFilter2"],//指定文本需要经过两个过滤器
+            "char_filter":["myCustomCharFilter"],//设置定制的字符串过滤器myCustomCharFilter，这会在其他分析步骤之前运行
+          }
+        },
+-----------------------------分词器------------------------------------------
+        "tokenizer":{
+          "myCustomTokenizer":{//设置定制分词器的类型为letter
+            "type":"letter"
+          }
+        },
+-----------------------------定制过滤器------------------------------------------
+        "filter":{
+          "myCustomFilter1":{
+            "type":"lowercase"
+          },
+          "myCustomFilter2":{
+            "type":"kstem"
+          }
+        },
+-----------------------------字符过滤器------------------------------------------
+        "char_filter":{
+          "myCustomCharFilter":{//定制的字符过滤器，将字符翻译为其他映射
+            "type":"mapping",
+            "mappings":["ph=>f","u=>you"]
+          }
+        }
+      }
+    },
+    "mappings":{}
+}
+```
+
 ## 五、搜索
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
 搜索使用_search指令。 \
