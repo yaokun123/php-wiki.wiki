@@ -30,3 +30,6 @@ Lucene（以及其扩展Elasticsearch）的打分机制是一个公式，将考�
 一旦词频TF和逆文档频率IDF计算完成，就可以使用TF-IDF公式来计算文档的得分。
 
 ### 1.4 Lucene评分公式
+
+![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/elasticsearch-score-mode.png)
+
