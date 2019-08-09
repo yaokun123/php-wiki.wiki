@@ -266,6 +266,11 @@ index:
         }
 ```
 
+### 4.4 使用API来分析文本
+```
+localhost:9200/_analyze?analyzer=standard
+```
+
 ## 五、搜索
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
 搜索使用_search指令。 \
