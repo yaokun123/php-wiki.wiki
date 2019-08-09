@@ -273,6 +273,12 @@ localhost:9200/_analyze?analyzer=standard
 
 > NOTICE:详情可见分词章节
 
+### 4.5 使用词条向量API来学习索引词条
+当考虑合适的分析器时，前一节的_analyze端点是个很好的方法。但是对于特定文档中的词条，如果想学习更多内容，就存在一个比遍历所有单独字段更有效的方法。可以使用_termvector的端点来获取词条的更多信息。使用这个端点就可以了解词条，了解它们在文档中、索引中出现的频率，以及出现在文档中的位置。
+```
+localhost:9200:/get-together/group/1/_termvector?pretty=true
+```
+
 ## 五、搜索
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
 搜索使用_search指令。 \
