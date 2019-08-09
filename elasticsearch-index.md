@@ -219,6 +219,46 @@ PUT http://localhost:9200/shuidi/
 }
 ```
 
+### 4.2在配置文件中添加分析器(elasticsearch.yml)
+除了在索引创建时设置分析器，另一种设置定制分析器的方法是向Elasticsearch的配置文件中添加分析器。但是使用这种方法的时候需要折中考虑。如果在索引创建的时候设置分析器，那么无须重启Elasticsearch就能修改分析器。可是，如果在Elasticsearch的配置中指定分析器，那么需要重启Elasticsearch才能让分析器的修改生效。从另一方面来看，如果在配置中指定，创建索引时所需要发送的数据会更少。尽管在索引创建时进行设置，通常会获得更大的灵活性，但是如果你从未打算修改分析器，那么可以直接将它们放入配置文件中。
+```
+index:
+    analysis:
+        analyzer:
+            myCustomAnalyzer:
+                type:custom
+                tokenizer:myCustomTokenizer
+                filter:[myCustomFilter1,myCustomFilter2]
+                char_filter:myCustomCharFilter
+        tokenizer:
+            myCustomTokenizer:
+                type:letter
+        filter:
+            myCustomFilter1:
+                type:lowercase
+            myCustomFilter2:
+                type:kstem
+        char_filter:
+            myCustomCharFilter:
+                type:mapping
+                mappings:["ph=>f","u=>you"]
+```
+
+### 4.3在映射中指定某个字段的分析器
+```
+"mappings": {
+    "company": {
+      "properties": {
+        "companyName": {
+          "type": "text",
+          "analyzer": "ik_max_word"
+        },
+        "description":{
+            "type":"string",
+            "analyzer":"myCustomAnalyzer"
+        }
+```
+
 ## 五、搜索
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
 搜索使用_search指令。 \
