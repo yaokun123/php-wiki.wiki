@@ -4,4 +4,3 @@
 * [es的索引](elasticsearch-index)
 * [es的搜索](elasticsearch-search)
 * [es的分词](elasticsearch-participle)
-* [lucene默认评分机制](lucene-score)
