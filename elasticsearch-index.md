@@ -271,6 +271,8 @@ index:
 localhost:9200/_analyze?analyzer=standard
 ```
 
+> NOTICE:详情可见分词章节
+
 ## 五、搜索
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
 搜索使用_search指令。 \
