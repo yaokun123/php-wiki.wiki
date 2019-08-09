@@ -255,7 +255,11 @@ index:
         },
         "description":{
             "type":"string",
-            "analyzer":"myCustomAnalyzer"
+            "analyzer":"myCustomAnalyzer"//为description 字段指定myCustomAnalyzer 的分析器
+        },
+        "name":{
+            "type":"string",
+            "index":"not_analyzed"//指定不要分析name字段
         }
 ```
 
