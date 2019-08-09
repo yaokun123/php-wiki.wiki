@@ -257,6 +257,9 @@ index:
             "type":"string",
             "analyzer":"myCustomAnalyzer"//为description 字段指定myCustomAnalyzer 的分析器
         },
+------------------------------------------------------------------
+//如果想让某个字段完全不被分析处理，需要指定index字段为not_analyzed。
+//这将使得文本作为单个分词来处理，不会受到任何修改（不会转为小写或者进行其他任何改变）。
         "name":{
             "type":"string",
             "index":"not_analyzed"//指定不要分析name字段
