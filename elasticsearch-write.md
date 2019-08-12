@@ -29,5 +29,5 @@ quorum = int((3+1)/2)+1=3
 quorum不齐全时，wait默认1分钟，timeout,100,30 
 ```
 等待期间，希望活跃的shard数量可以增加，最后是在不行，就会timeout
-
+我们其实可以在写操作的时候，加一个timeout参数
 ```
