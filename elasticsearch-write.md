@@ -19,11 +19,12 @@ quorum = int((3+1)/2)+1=3
 如果节点数少于quorum数量，可能导致quorum不齐全，进而导致无法执行任何写操作
 ```
 3个primary shard ,replica=1,至少要求3个shard是active的，3个 shard按照replica机制，
-必须在不同节点上，如果只有两台机器的话，是不是有可能出现3个shard无法分布齐全，此时就可能出现操作无法执行的情况。
+必须在不同节点上（这个说法感觉不正确），
+如果只有两台机器的话，是不是有可能出现3个shard无法分布齐全，此时就可能出现操作无法执行的情况。
 
-但是es提供了一种特殊的处理场景，就是说number_of_replicas>1时才生效，因为假如说你就1个primary shard，replica=1
-此时就2个shard,(1+1/2)+1=2，要求必须有2个shard是活跃的，但是可能就1个node，此时就一个shard是活跃的
-如果你不特殊处理，导致我们但节点集群就无法工作。
+但是es提供了一种特殊的处理场景，就是说number_of_replicas>1时才生效，因为假如说你就1个primary shard，
+replica=1此时就2个shard,(1+1/2)+1=2，要求必须有2个shard是活跃的，但是可能就1个node，
+此时就一个shard是活跃的，如果你不特殊处理，导致我们但节点集群就无法工作。
 ```
 
 quorum不齐全时，wait默认1分钟，timeout,100,30 
