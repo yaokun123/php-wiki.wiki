@@ -42,7 +42,7 @@ analyzer：指定分析器（譬如whitespace，simple，english）。
 ```
 
 ## 二、索引管理
-### 创建索引
+1、### 创建索引
 ```
 PUT http://localhost:9200/shuidi/
 {
@@ -124,7 +124,7 @@ PUT http://localhost:9200/shuidi/
 }
 ```
 
-### root object
+2、### root object
 就是某个type对应的mapping json，包括properties,matadata(_id,_source,_type),setting(analyzer),其他setting
 ```
 1、properties
@@ -163,6 +163,21 @@ PUT http://localhost:9200/shuidi/
 {
     "my_field":{
         "include_in_all":false
+    }
+}
+```
+
+### 3、定制dynamic策略
+true:遇到陌生字段，就进行dynamic mapping\
+false:遇到陌生字段，就忽略\
+strict:遇到陌生字段，就报错\
+```
+{
+    "mappings":{
+        "my_type":{
+            "dynamic":"strict",//遇到陌生字段，就报错
+            "properties:{...}
+        }
     }
 }
 ```
