@@ -124,6 +124,51 @@ PUT http://localhost:9200/shuidi/
 }
 ```
 
+### root object
+就是某个type对应的mapping json，包括properties,matadata(_id,_source,_type),setting(analyzer),其他setting
+```
+1、properties
+
+2、_source
+好处：
+--查询的时候，直接可以拿到完整的document，不需要先拿document id，再发送一次请求拿document；
+--partial update基于_source实现；
+--reindex时，直接基于_source实现，不需要从数据库（或者其他外部存储）查询数据再修改；
+--可以基于_source定制返回field
+--debug query更容易，因为可以直接看到_source
+如果不需要上述好处，可以禁用_source
+{
+    "mappings":{
+        "my_type":{
+            "_source":{
+                "enable":false
+            }
+        }
+    }
+}
+
+3、_all
+将所有field打包在一起，作为一个_all field，建立索引。没有指定任何field进行搜索时，就是使用_all field在搜索。
+如果不需要可以禁用
+{
+    "mappings":{
+        "my_type":{
+            "_all":{
+                "enable":false
+            }
+        }
+    }
+}
+也可以在field级别设置include_in_all filed，设置是否要将field的值包含在_all field中
+{
+    "my_field":{
+        "include_in_all":false
+    }
+}
+
+4、表示性metadata
+```
+
 ## 三、数据相关操作
 数据相关的操作有：
 ```
