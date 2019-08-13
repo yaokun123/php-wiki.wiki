@@ -165,8 +165,6 @@ PUT http://localhost:9200/shuidi/
         "include_in_all":false
     }
 }
-
-4、标识性metadata
 ```
 
 ## 三、数据相关操作
