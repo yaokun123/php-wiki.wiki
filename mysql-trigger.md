@@ -47,6 +47,22 @@ insert
 on order
 for each row
 begin
-update goods xxxxx
+update goods xxxxx(update goods set num=num-2 where gid=1)
 end
+```
+
+## 三、触发器中引入行变量
+insert（被监视的语句），产生的数据，能否在触发器中引用到？
+
+```
+create trigger t2
+after
+insert
+on order
+for each row
+begin
+update goods xxxxx(update goods set num=num-new.much(field) where gid=new.gid(field))
+end
+
+//new表示新行
 ```
