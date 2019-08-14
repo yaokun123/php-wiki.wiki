@@ -13,3 +13,40 @@
 3、触发时间(after/before)
 4、触发事件(insert/update/deleted)
 ```
+
+## 二、创建语法
+```
+create trigger 触发器名称
+after/before(触发时间)
+insert/update/deleted(监视事件)
+on 表名(监视地址)
+for each row
+begin
+sql1;
+...
+sqlN;
+end
+```
+
+举个例子：
+```
+需求：
+商品表：goods
+订单表：order
+当下1个订单时，对应的商品要相应的减少（买几个商品就减少几个库存）
+
+分析：
+监视谁：order
+监视动作：insert
+触发时间：暂选之后吧
+触发事件：update
+
+create trigger t1
+after
+insert
+on order
+for each row
+begin
+update goods xxxxx
+end
+```
