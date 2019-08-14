@@ -539,6 +539,22 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
 ```
 
 二次打分：https://www.cnblogs.com/pzblog/p/9088447.html
+
+### 7、基于dis_max实现best field策略进行多字段搜索
+best field策略，就是说，搜索到的结果，应该是某个field匹配到了尽可能多的关键词，被排在前面，而不是尽可能多的field匹配到了少数关键词排在了前面。dis_max语法直接取query中，分数最高的那一个query的分数即可。
+```
+{
+    "query":{
+        "dis_max":{
+            "queries":{
+                {"match":{"title":"test"}},
+                {"match":{"content":"test"}}
+            }
+        }
+    }
+}
+```
+
 ## 七、过滤
 事实上有两种结构化语句：结构化查询，结构化过滤。二者非常相似，但是它们由于使用目的不同而差异。\
 一条过滤语句会询问每个文档的字段值是否包含特定值；\
