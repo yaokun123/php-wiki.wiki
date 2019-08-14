@@ -15,6 +15,17 @@
 ```
 
 ## 二、创建语法
+在创建之前可以先查看一下已有哪些触发器：
+```
+show triggers
+```
+
+产出已有触发器
+```
+drop trigger triggerName
+```
+
+创建触发器的语法
 ```
 create trigger 触发器名称
 after/before(触发时间)
@@ -64,5 +75,6 @@ begin
 update goods xxxxx(update goods set num=num-new.much(field) where gid=new.gid(field))
 end
 
-//new表示新行
+//new表示对新行的引用
+//old表示对旧行的引用
 ```
