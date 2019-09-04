@@ -30,3 +30,38 @@ a.table_id = b.table_id AND a.space <> 0;
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb_page_number.png)
+
+可以看出数据库dbt3下的customer表、lineitem表主键索引根页的page number均为3，而其他的二级索引page number为4。关于二级索引与主键索引的区别请参考MySQL相关书籍，本文不在此介绍。
+
+下面我们对数据库表空间文件做想相关的解析：
+```
+1、查看mysql的配置文件，找到数据目录位置：(示例：vim /etc/my.cnf)--->datadir=/home/mysql/data
+2、进入数据目录cd /home/mysql/data
+3、切换到对应的数据库目录cd suqian/
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb-ibd.png)
+
+因为主键索引B+树的根页在整个表空间文件中的第3个页开始，所以可以算出它在文件中的偏移量：16384*3=49152（16384为页大小）。
+
+另外根据《InnoDB存储引擎》中描述在根页的64偏移量位置前2个字节，保存了page level的值，因此我们想要的page level的值在整个文件中的偏移量为：16384*3+64=49152+64=49216，前2个字节中。
+
+接下来我们用hexdump工具，查看表空间文件指定偏移量上的数据：
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb-hexdump.png)
+
+linetem表的page level为2，B+树高度为page level+1=3；
+
+region表的page level为0，B+树高度为page level+1=1；
+
+customer表的page level为2，B+树高度为page level+1=3；
+
+这三张表的数据量如下：
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb-demo.png)
+
+总结：
+
+lineitem表的数据行数为600多万，B+树高度为3，customer表数据行数只有15万，B+树高度也为3。可以看出尽管数据量差异较大，这两个表树的高度都是3，换句话说这两个表通过索引查询效率并没有太大差异，因为都只需要做3次IO。那么如果有一张表行数是一千万，那么他的B+树高度依旧是3，查询效率仍然不会相差太大。
+
+region表只有5行数据，当然他的B+树高度为1。
