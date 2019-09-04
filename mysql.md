@@ -3,3 +3,4 @@
 * [Mysql事务](mysql-transaction)
 * [Mysql导出](mysql-export)
 * [Mysql的触发器](mysql-trigger)
+* [Mysql页大小-innodb](mysql-innodb-page-size)
