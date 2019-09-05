@@ -41,3 +41,10 @@ nofile：表示所限制的资源是打开文件的最大数目
 cat /sys/block/sda/queue/scheduler
 noop anticipatory deadline [cfq]
 ```
+
+## 四、文件系统
+EXT3/EXT4系统的挂载参数(/etc/fstab)
+
+```
+data=writeback|ordered|journal|noatime|nodiratime
+```
