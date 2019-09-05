@@ -21,3 +21,23 @@
 kernel.shmmax=4294967295
 vm.swappiness=0
 ```
+
+## 二、增加资源限制(/etc/security/limit.conf)
+```
+* soft nofile 65535
+* hard nofile 65535
+
+*：表示对所有用户有效
+soft：指的是当前系统生效的设置
+hard：表明系统中所能设定的最大值
+nofile：表示所限制的资源是打开文件的最大数目
+65535：就是限制的数量
+
+注意：这个文件的修改需要重启系统才可以生效。
+```
+
+## 三、磁盘调度策略(/sys/block/devname/queue/scheduler)
+```
+cat /sys/block/sda/queue/scheduler
+noop anticipatory deadline [cfq]
+```
