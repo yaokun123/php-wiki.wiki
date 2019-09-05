@@ -79,8 +79,9 @@ SSD && PCI-E SSD
 2、SATA接口的SSD同样支持RAID技术
 ```
 
-> PCI-E SSD
+> PCI-E SSD(Fusion-IO)
 
 ```
-
+1、无法使用SATA接口，需要独特的驱动和配置
+2、价格相对SSD要贵，但性能比SSD要好
 ```
