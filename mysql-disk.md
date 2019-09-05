@@ -53,4 +53,10 @@ RAID5又称之为分布式奇偶校验磁盘阵列。通过分布式奇偶校验
 
 > RAID10(常用的RAID组别)
 
-RAID10
+RAID10又称分片的镜像。他是对磁盘先做RAID1之后对两组RAID1的磁盘在做RAID0，所以对读写都有良好的性能，相对于RAID5重建起来更简单，速度也更快。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/raid10.png)
+
+总结：
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/disk-choose.png)
