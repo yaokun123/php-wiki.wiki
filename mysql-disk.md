@@ -60,3 +60,27 @@ RAID10又称分片的镜像。他是对磁盘先做RAID1之后对两组RAID1的�
 总结：
 
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/disk-choose.png)
+
+## 三、固态存储
+
+固态存储的特点
+```
+1、相比机械磁盘固态磁盘有更好的随机读写性能
+2、相比机械磁盘固态磁盘能更好的支持并发
+3、相比机械磁盘固态磁盘更容易损坏
+```
+
+SSD && PCI-E SSD
+
+> SSD
+
+```
+1、使用SATA接口，可以替换传统磁盘而不需要任何改变
+2、SATA接口的SSD同样支持RAID技术
+```
+
+> PCI-E SSD
+
+```
+
+```
