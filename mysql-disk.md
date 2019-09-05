@@ -85,3 +85,15 @@ SSD && PCI-E SSD
 1、无法使用SATA接口，需要独特的驱动和配置
 2、价格相对SSD要贵，但性能比SSD要好
 ```
+
+## 四、SAN和NAS
+SAN(Storage Area Network)和NAS(Network-Attached Storage)是两种外部储存设备加载到服务器上的方法。
+
+SAN设备通过光纤连接到服务器，设置通过块接口访问，服务器可以将其当作硬盘使用。
+
+NAS设备使用网络连接，通过基于文件的协议如NFS或SMB来访问。
+
+网络存储适用的场景
+```
+数据库备份
+```
