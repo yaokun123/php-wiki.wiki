@@ -40,3 +40,6 @@ InnoDB 中用于存储数据的文件总共有两个部分，一是系统表空�
 其中存储了 InnoDB 系统信息和用户数据库表数据和索引，是所有表公用的。
 当打开 innodb_file_per_table 选项时， .ibd 文件就是每一个表独有的表空间，文件存储了当前表的数据和相关的索引数据。
 ```
+
+## 三、QPS 和 TPS
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-qps-tps.png)
