@@ -4,3 +4,4 @@
 * [Mysql导出](mysql-export)
 * [Mysql的触发器](mysql-trigger)
 * [Mysql页大小-innodb](mysql-innodb-page-size)
+* [Mysql的整体概况](mysql-global)
