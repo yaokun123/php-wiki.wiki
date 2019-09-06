@@ -14,3 +14,12 @@
 3. 三个命令
 4. 运维经验
 
+## 二、pipeline
+
+## 三、发布订阅
+
+## 四、bitmap
+
+## 五、hyperloglog
+
+## 六、geo
