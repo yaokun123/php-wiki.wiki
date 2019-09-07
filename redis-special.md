@@ -68,11 +68,27 @@ pubsub numsub [channel...]#列出给定频道的订阅者数量
 ```
 
 4、发布订阅与消息队列
+
 发布订阅：发布者发布之后订阅者都可以收到。
 消息队列：发布者发布以后订阅者只有一个可以收到（抢占）
 
 ## 四、bitmap
+位图：可以直接次操作位（一个字节8位）
 
-## 五、hyperloglog
+## 五、hyperloglog（统计独立用户）
+基于HypeLogLog算法：极小空间完成独立数量统计
+
+本质还是字符串
+
+三个命令
+```
+1、pfadd key element [element...]：向hyperloglog添加元素
+2、pfcount key [key...]：计算hyperloglog的独立总数
+3、pfmerge destkey sourcekey [sourcekey...]：合并多个hyperloglog
+```
+
+内存消耗：内存消耗较小
+
+使用经验：1、能否容忍错误？（错误率：0.81）。2、是否需要单条数据（没有）
 
 ## 六、geo
