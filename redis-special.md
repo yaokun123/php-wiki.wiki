@@ -35,8 +35,41 @@ slowlog reset      //清空慢查询队列
 ```
 
 ## 二、pipeline
+将多个redis命令打包
+1次pipeline命令=1次网络时间+n次命令时间
+```
+（1）、注意每次pipeline携带数据量
+（2）、pipeline每次只能作用在一个redis节点上
+```
 
 ## 三、发布订阅
+1、角色
+```
+发布者(publisher)
+订阅者(subscriber)
+通道(channel)
+```
+
+2、模型
+![](https://github.com/yaokun123/images/blob/master/github/redis/publisher-model.png)
+
+注意：新订阅者无法收到历史消息。
+
+3、API
+```
+publish：发布->publish channel message(publish sohu:tv "hello world")返回订阅者个数
+subscribe：订阅->subscribe [channel]#一个或多个(subscribe sohu:tv)
+unsubscribe：取消订阅->unsubscribe [channel]#一个或多个(unsubscribe sohu:tv)
+
+psubscribe [pattern...]#订阅模式
+punsubscribe [pattern...]#退订指定的模式
+pubsub channels#列出至少有一个订阅者的频道
+pubsub numsub [channel...]#列出给定频道的订阅者数量
+```
+
+4、发布订阅与消息队列
+发布订阅：发布者发布之后订阅者都可以收到。
+消息队列：发布者发布以后订阅者只有一个可以收到（抢占）
 
 ## 四、bitmap
 
