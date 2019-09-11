@@ -15,13 +15,19 @@ appendfsync everysec #折衷方案，每秒写一次
 appendfsync no #写入工作交给操作系统，由操作系统判断缓冲区大小统一写到aof同步频率低，速度快
 ```
 
+aof重写策略：
+```
+1、bgrewriteaof命令
+2、aof重写配置
+auto-aof-rewrite-percentage 100 #aof文件大小比起上次重写时的大小，增长率100%时重写
+auto-aof-rewrite-min-size 64mb #aof文件，至少超过64M重写
+```
+
 >appendonly yes #是否打开aof日志功能，默认是no，如果需要改为yes即可
 
 >no-appendfsync-on-rewrite yes #正在导出rdb快照的过程中，要不要停止同步aof
 
->auto-aof-rewrite-percentage 100 #aof文件大小比起上次重写时的大小，增长率100%时重写
 
->auto-aof-rewrite-min-size 64mb #aof文件，至少超过64M重写
 
 ## 三、解释
 >在dump rdb过程中，aof如果停止同步，会不会丢失数据
