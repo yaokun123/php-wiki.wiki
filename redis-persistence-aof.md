@@ -7,13 +7,13 @@
 * 2、某个key修改100次，产生100行记录，aof文件会很大，怎么解决？
 
 ## 二、aof的配置
+```
+appendfsync always #每一个命令，都立即同步到aof安全，速度慢
+appendfsync everysec #折衷方案，每秒写一次
+appendfsync no #写入工作交给操作系统，由操作系统判断缓冲区大小统一写到aof同步频率低，速度快
+```
+
 >appendonly yes #是否打开aof日志功能，默认是no，如果需要改为yes即可
-
->appendfsync always #每一个命令，都立即同步到aof安全，速度慢
-
->appendfsync everysec #折衷方案，每秒写一次
-
->appendfsync no #写入工作交给操作系统，由操作系统判断缓冲区大小统一写到aof同步频率低，速度快
 
 >no-appendfsync-on-rewrite yes #正在导出rdb快照的过程中，要不要停止同步aof
 
