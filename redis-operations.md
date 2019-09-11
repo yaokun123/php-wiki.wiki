@@ -37,3 +37,21 @@
 >client setname #为客户端设置名字
 
 >client getname #获取客户端名字
+
+
+## 二、一个监控软件redis-stst的使用
+redis-stat是一个用ruby写成的监控redis的程序，基于info命令获取信息，而不是通过monitor获取信息，因此不会额外消耗性能。
+
+```
+1、安装ruby
+yum install -y ruby ruby-devel rubygems
+
+2、安装redis-stat
+git clone https://github.com/junegunn/redis-stat.git
+
+3、启动
+./redis-stat --verbose --server=8090 5 127.0.0.1:6378 -a 22a66ec8b51b4263daf3f1afd58ba9a7
+
+注意：这里做了一个shh的端口转发，将本地的端口转发到线上的redis进程端口
+ssh -L 6378:线上ip:6378 用户名@ip
+```
