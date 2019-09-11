@@ -1,11 +1,10 @@
 # redis aof日志持久化
 
 ## 一、aof的原理
-![image](http://101.132.120.198:9999/root/first-project/uploads/afb9a5ae4415ad7112ee8ca1ea66745e/image.png)
 
 问题：
 * 1、每个命令重写一次aof?
-* 2、某个key修改100次，产生100行记录，aof文件会很大，怎么解决
+* 2、某个key修改100次，产生100行记录，aof文件会很大，怎么解决？
 
 ## 二、aof的配置
 >appendonly yes #是否打开aof日志功能，默认是no，如果需要改为yes即可
