@@ -48,6 +48,7 @@ redis主进程会fork()一个子进程用来执行dump操作，主进程依然�
 ```
 
 ## 三、rdb快照相关参数
+配置 seconds changes
 >save 900 1 #刷新快照到硬盘中，必须满足两者要求才会触发，即900秒之后至少一个关键字发生变化
 
 >save 300 10 #必须是300秒之后至少10个关键字发生变化
@@ -60,9 +61,9 @@ redis主进程会fork()一个子进程用来执行dump操作，主进程依然�
 
 >rdbchecksum yes #存储和加载rdb文件时校验
 
->dbfilename dump.rdb #设置rdb文件名
+>dbfilename dump.rdb #设置rdb文件名(dump-${port}.rdb)
 
->dir ./ #设置工作目录，rdb文件会写入该目录
+>dir ./ #设置工作目录，rdb文件会写入该目录(bigdiskpath)
 
 ## 四、测试redis性能
 ```
@@ -82,3 +83,10 @@ dump的内存的快照，恢复速度特别快
 
 处于对持久化的更精细要求,redis增添了aof方式append only file
 ```
+
+## 七、容易忽略生成rdb文件的几个命令
+在我们没有执行save、bgsave也没有配置自动dump的策略，那么为什么依然会生成rdb文件呢？
+这时候可以考虑一下几点：
+1、全量复制（比如在主从模式下的复制）
+2、debug reload
+3、shutdown
