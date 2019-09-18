@@ -1,1 +1,1 @@
-* [Nginx常用模块](nginx-common-modle)
+* [Nginx常用模块和内置变量](nginx-common-modle)
