@@ -17,3 +17,23 @@
 
 
 ## 二、内置变量
+
+```
+$uri：当前请求的uri，不带参数
+$request_uri：请求的uri，带完整参数
+$host：http请求报文中host首部，如果没有则以处理此请求的虚拟主机和主机名代替
+$hostname：nginx服务运行在主机的主机名
+$remote_addr：客户端IP
+$remote_port：客户端端口
+$remote_user：使用用户认证时客户端用户输入的用户名
+$request_filename：用户请求中的URI经过本地root或alias转换后映射的本地文件路径
+$request_mothed：请求方法get/post/put
+$server_addr：服务器地址
+$server_name：服务器名称
+$server_port：服务器端口
+$server_protocol：服务器向客户端发送响应时的协议，如http/1.1 http/1.0
+$scheme：在请求中使用scheme，如http://xxx.xom中的http
+$http_HEADER：匹配请求报文中指定的HEADER
+$http_host：匹配请求报文中的host首部
+$document_root：当前请求映射到的root配置
+```
