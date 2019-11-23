@@ -312,3 +312,12 @@ $git clone git://github.com/schacon/myproject.git
 rack目录存在了，但是是空的。你必须运行两个命令：git submodule init来初始化你的本地配置文件，git submodule update来从那个项目拉
 取所有数据并检出你上层项目里所有的合适提交
 ```
+
+## 十四解决error: The following untracked working tree files would be overwritten by checkout
+```
+通过错误提示可知，是由于一些untracked working tree files引起的问题。所以只要解决了这些untracked的文件就能解决这个问题。
+
+git clean -d -fx
+
+删除 一些 没有 git add 的 文件；
+```
