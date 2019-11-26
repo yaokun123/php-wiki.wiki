@@ -1,4 +1,4 @@
-# 索引重命名
+# 索引重命名 和 索引别名
 
 ## 一、概述
 ```
@@ -36,4 +36,13 @@ POST localhost:9200/_reindex
         "index":"newIndexName"
     }
 }
+```
+
+## 四、索引别名
+```
+为test创建索引别名testnew
+PUT /test/_alias/testnew
+
+检测这个别名指向哪个索引
+GET /*/_alias/testnew
 ```
