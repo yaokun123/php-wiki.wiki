@@ -49,3 +49,13 @@ GET /*/_alias/testnew
 删除这个索引别名
 DELETED /test/_alias/testnew
 ```
+
+## 五、删除索引
+```
+DELETED indexName
+```
+
+## 六、关闭索引
+```
+POST indexName/_close
+```
