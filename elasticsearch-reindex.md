@@ -45,4 +45,7 @@ PUT /test/_alias/testnew
 
 检测这个别名指向哪个索引
 GET /*/_alias/testnew
+
+删除这个索引别名
+DELETED /test/_alias/testnew
 ```
