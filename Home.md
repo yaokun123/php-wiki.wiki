@@ -12,7 +12,6 @@
 * [solr 和 es的比较](solr-elasticsearch)
 * [Mysql](mysql)
 * [缓存](http)
-* [IO模型](io)
 * [PHP](php)
 * [Redis](redis)
 * [C](c)
