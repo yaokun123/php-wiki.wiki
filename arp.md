@@ -28,3 +28,29 @@ ARP请求报文中的发送端IP地址和发送端MAC地址为主机A的IP地址
 ## 三、ARP报文格式
 ![](https://github.com/yaokun123/images/blob/master/github/tcpip/ip/ARP2.png)
 
+```
+字段1是ARP请求的目的以太网地址，全1时代表广播地址。
+
+　　字段2是发送ARP请求的以太网地址。
+
+　　字段3以太网帧类型表示的是后面的数据类型，ARP请求和ARP应答这个值为0x0806。
+
+　　字段4表示硬件地址的类型，硬件地址不只以太网一种，是以太网类型时此值为1。
+
+　　字段5表示要映射的协议地址的类型，要对IPv4地址进行映射，此值为0x0800。
+
+　　字段6和7表示硬件地址长度和协议地址长度，MAC地址占6字节，IP地址占4字节。
+
+　　字段8是操作类型字段，值为1，表示进行ARP请求；值为2，表示进行ARP应答；值为3，表示进行RARP请求；值为4，表示进行RARP应答。
+
+　　字段9是发送端ARP请求或应答的硬件地址，这里是以太网地址，和字段2相同。
+
+　　字段10是发送ARP请求或应答的IP地址。
+
+　　字段11和12是目的端的硬件地址和协议地址。
+```
+发送包：
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/ip/ARP-SEND.png)
+
+响应包
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/ip/ARP-RECEIVE.png)
