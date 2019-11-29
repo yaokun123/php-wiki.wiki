@@ -24,3 +24,7 @@ ARP请求报文中的发送端IP地址和发送端MAC地址为主机A的IP地址
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/tcpip/ip/ARP.png)
+
+## 三、ARP报文格式
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/ip/ARP2.png)
+
