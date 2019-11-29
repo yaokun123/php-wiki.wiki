@@ -37,6 +37,7 @@ SYN=1,ACK=1,seq=y,ack=x+1(确认号)
 SYN=0,ACK=1,seq=x+1,ack=y+1
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect.png)
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect-close.png)
 ## 二、UDP(User Data Protocol，用户数据报协议)协议
 一个数据包就能完成数据通信不需要分块，不需要建立会话 不可靠传输 不需要流量控制
 
