@@ -6,3 +6,4 @@
 * [传输层协议TCP&UDP](tcp-udp)
 * [网络安全](network-safe)
 * [OSI七层模型](osi-model)
+* [主机字节序和网络字节序](littleEndian-bigEndian)
