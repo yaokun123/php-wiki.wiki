@@ -18,6 +18,8 @@ mac 物理地址 硬件地址 不能更改(可以通过修改注册表不使用m
 为了优化集线器（集线器相连形成大的冲突域）出现网桥设备
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%9B%86%E7%BA%BF%E5%99%A8.png)
+
 ## 四、网桥
 ```
 根据数据包中的地址自动学习获取mac地址形成mac地址表
