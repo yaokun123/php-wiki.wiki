@@ -6,9 +6,10 @@
 线序 直通线(不同类型设备) 交叉线(同类设备)
 ```
 
-## 二、网卡
+## 二、网卡(Network Interface)
 ```
 mac 物理地址 硬件地址 不能更改(可以通过修改注册表不使用mac地址上网)
+使计算连网的网络设备
 ```
 
 ## 三、集线器HUB（已经被淘汰了）
@@ -22,7 +23,7 @@ mac 物理地址 硬件地址 不能更改(可以通过修改注册表不使用m
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%9B%86%E7%BA%BF%E5%99%A8%E7%9B%B8%E8%BF%9E.png)
 
-## 四、网桥
+## 四、网桥(Bridge)
 ```
 根据数据包中的地址自动学习获取mac地址形成mac地址表
 HUB-----网桥-----HUB
@@ -33,13 +34,13 @@ HUB-----网桥-----HUB
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E6%A1%A5.png)
 
-## 五、交换机
+## 五、交换机(Switch)
 ```
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
 交换机的接口有缓存数据包的能力
 ```
 
-## 六、路由器
+## 六、路由器(Router)
 ```
 负责在不同网段之间转发数据 一般有广域网接口
 隔绝广播（目标mac地址全1）
