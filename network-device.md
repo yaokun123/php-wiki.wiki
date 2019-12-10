@@ -20,6 +20,8 @@ mac 物理地址 硬件地址 不能更改(可以通过修改注册表不使用m
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%9B%86%E7%BA%BF%E5%99%A8.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%9B%86%E7%BA%BF%E5%99%A8%E7%9B%B8%E8%BF%9E.png)
+
 ## 四、网桥
 ```
 根据数据包中的地址自动学习获取mac地址形成mac地址表
