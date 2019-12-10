@@ -31,6 +31,8 @@ HUB-----网桥-----HUB
 交换机就是多口的网桥
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E6%A1%A5.png)
+
 ## 五、交换机
 ```
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
