@@ -82,6 +82,7 @@ ping -i    //更改数据包的TTL时间。能够跟踪数据包途径的路由�
 ttl是生存时间，每过一个路由器ttl都减1，当ttl=0时还没到达目的地，数据包就会被丢弃。
 ttl 128 windows
 ttl 64 linux
+ttl的最大值为255
 ```
 
 ## 四、pathping(windows)
