@@ -82,5 +82,10 @@ ping -i    //更改数据包的TTL时间。能够跟踪数据包途径的路由�
 ## 四、pathping(windows)
 跟踪数据包路径，计算丢包情况
 
-## 五、ICMP典型运用—Tracert
+## 五、ICMP典型运用—tracert(traceroute)
+```
+traceroute也是基于ICMP协议实现的。
+功能：打印出可执行程序主机，一直到目标主机之前经历多少路由器。
+```
+
 在路由器上跟踪数据包路径的命令
