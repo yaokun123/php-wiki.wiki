@@ -18,6 +18,11 @@ ICMP报文就像是IP报文的小弟，总顶着IP报文的名头出来混。因
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ICMP.png)
 
+> 我们需要注意几点
+
+1、ICMP是基于IP协议工作的，但是它并不是传输层的功能，因此仍然把它归结为网络层协议\
+2、ICMP只能搭配IPv4使用，如果是IPv6的情况下, 需要是用ICMPv6
+
 ## 二、ICMP典型运用—ping
 ```
 ping -t    //一直ping下去
