@@ -1,18 +1,22 @@
 # ICMP[INTERNET CONTROL MESSAGE PROTOCOL]
 
 ## 一、简介
+ICMP协议是一个网络层协议。\
+一个新搭建好的网络，往往需要先进行一个简单的测试，来验证网络是否畅通；但是IP协议并不提供可靠传输。\
+如果丢包了，IP协议并不能通知传输层是否丢包以及丢包的原因。所以我们就需要一种协议来完成这样的功能–ICMP协议。
 ```
-ICMP全名为(INTERNET CONTROL MESSAGE PROTOCOL)网络控制消息协议。
+ICMP全名为(internet control message protocol)网络控制消息协议。
 ICMP的协议号为1。
-ICMP报文就像是IP报文的小弟，总顶着IP报文的名头出来混
-因为ICMP报文是在IP报文内部的，如图：
-
+ICMP报文就像是IP报文的小弟，总顶着IP报文的名头出来混。因为ICMP报文是在IP报文内部的，如图：
 |ip首部|ICMP报文|
 ```
 
-> ICMP属于TCP/IP协议族，工作在网络层(第三层)，用于在IP主机、路由器之间传递控制消息。
+> ICMP协议的功能
 
-> 控制消息是指网络通不通、主机是否可达、路由是否可用等网络本身的消息。这些控制消息虽然并不传输用户数据，但是对于用户数据的传递起着重要的作用。
+1、确认IP包是否成功到达目标地址\
+2、通知在发送过程中IP包被丢弃的原因
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ICMP.png)
 
 ## 二、ICMP典型运用—ping
 ```
