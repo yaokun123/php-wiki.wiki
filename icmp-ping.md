@@ -58,7 +58,7 @@ ICMP报文包含在IP数据报中，IP报头在ICMP报文的最前面。\
 
 > ping命令的功能
 
-1、能验证网络的连通性\
+1、能验证网络的连通性（是否畅通）\
 2、会统计响应时间和TTL(IP包中的Time To Live，生存周期)
 
 > 那么如何验证的呢？
@@ -77,6 +77,11 @@ ping baidu.com    //注意, 此处 ping 的是域名，不是url
 ping -t    //一直ping下去
 ping -l    //使用大包ping
 ping -i    //更改数据包的TTL时间。能够跟踪数据包途径的路由器
+
+使用ping命令还可以粗略估计(不精确)一下对方是什么操作系统：
+ttl是生存时间，每过一个路由器ttl都减1，当ttl=0时还没到达目的地，数据包就会被丢弃。
+ttl 128 windows
+ttl 64 linux
 ```
 
 ## 四、pathping(windows)
