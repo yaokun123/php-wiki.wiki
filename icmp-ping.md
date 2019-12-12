@@ -55,7 +55,25 @@ ICMP报文包含在IP数据报中，IP报头在ICMP报文的最前面。\
 | 18 | 地址子网应答  |
 
 ## 三、ICMP典型运用—ping
+
+> ping命令的功能
+
+1、能验证网络的连通性\
+2、会统计响应时间和TTL(IP包中的Time To Live，生存周期)
+
+> 那么如何验证的呢？
+
+1、ping命令会先发送一个 ICMP Echo Request给对端\
+2、对端接收到之后, 会返回一个ICMP Echo Reply\
+3、若没有返回，就是超时了，会认为指定的网络地址不存在。
+
+> 问题：telnet是23端口，ssh是22端口，那么ping是什么端口?
+
+答：ping命令是基于ICMP，是在网络层。而端口号，是传输层的内容。所以在ICMP中根本就不关注端口号这样的信息。
+
 ```
+ping baidu.com    //注意, 此处 ping 的是域名，不是url
+
 ping -t    //一直ping下去
 ping -l    //使用大包ping
 ping -i    //更改数据包的TTL时间。能够跟踪数据包途径的路由器
