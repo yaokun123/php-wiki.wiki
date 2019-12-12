@@ -23,15 +23,24 @@ ICMP报文就像是IP报文的小弟，总顶着IP报文的名头出来混。因
 1、ICMP是基于IP协议工作的，但是它并不是传输层的功能，因此仍然把它归结为网络层协议\
 2、ICMP只能搭配IPv4使用，如果是IPv6的情况下, 需要是用ICMPv6
 
-## 二、ICMP典型运用—ping
+## 二、ICMP的报文格式
+ICMP报文包含在IP数据报中，IP报头在ICMP报文的最前面。\
+一个ICMP报文包括IP报头（至少20字节）、ICMP报头（至少八字节）和ICMP报文（属于ICMP报文的数据部分）。\
+当IP报头中的协议字段值为1时，就说明这是一个ICMP报文。ICMP报头如下图所示。
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ICMP%E6%8A%A5%E6%96%87%E6%A0%BC%E5%BC%8F.png)
+
+
+
+## 三、ICMP典型运用—ping
 ```
 ping -t    //一直ping下去
 ping -l    //使用大包ping
 ping -i    //更改数据包的TTL时间。能够跟踪数据包途径的路由器
 ```
 
-## 二、pathping(windows)
+## 四、pathping(windows)
 跟踪数据包路径，计算丢包情况
 
-## 三、ICMP典型运用—Tracert
+## 五、ICMP典型运用—Tracert
 在路由器上跟踪数据包路径的命令
