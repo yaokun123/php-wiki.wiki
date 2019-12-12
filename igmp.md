@@ -8,3 +8,7 @@ IGMP(Internet Group Management Protocol)互联网组管理协议是TCP/IP 协议
 * IGMPv1(由RFC 1112 定义)
 * IGMPv2(由RFC 2236 定义)
 * IGMPv3(由RFC 3376 定义)
+
+```
+配置在路由器上，周期性的扫描，查看本网段中有没有绑定组播地址
+```
