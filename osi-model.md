@@ -185,3 +185,12 @@
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E5%AD%97%E4%BC%A0%E8%BE%93%E7%B3%BB%E7%BB%9F.png)
 
 ### 7.6、宽带接入技术
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%AE%BD%E5%B8%A6%E6%8E%A5%E5%85%A5%E6%8A%80%E6%9C%AF.png)
+
+> ADSL的特点
+```
+上行和下行带宽做成不对称的
+ADSL在用户线的两端各安装一个ADSL解调器
+我国目前采用的方案是 离散多音调DMT调制技术
+```
