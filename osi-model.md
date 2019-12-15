@@ -165,6 +165,10 @@
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%A2%91%E5%88%86%E5%A4%8D%E7%94%A83.png)
 
 > 时分复用
+```
+时分复用可能会造成线路资源的浪费
+使用时分复用系统传送计算机数据时，由于计算机数据的突发性质，用户对分配到的子信道的利用率一般是不高的。
+```
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%97%B6%E5%88%86%E5%A4%8D%E7%94%A8TMD.png)
 
