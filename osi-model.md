@@ -156,6 +156,14 @@
 ### 7.4、信道复用技术
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BF%A1%E9%81%93%E5%A4%8D%E7%94%A8%E6%8A%80%E6%9C%AF.png)
 
+> 频分复用
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%A2%91%E5%88%86%E5%A4%8D%E7%94%A8FDM.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%A2%91%E5%88%86%E5%A4%8D%E7%94%A82.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%A2%91%E5%88%86%E5%A4%8D%E7%94%A83.png)
+
 ### 7.5、数字传输系统
 
 ### 7.6、宽带接入技术
