@@ -164,6 +164,12 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%A2%91%E5%88%86%E5%A4%8D%E7%94%A83.png)
 
+> 时分复用
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%97%B6%E5%88%86%E5%A4%8D%E7%94%A8TMD.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%97%B6%E5%88%86%E5%A4%8D%E7%94%A82.png)
+
 ### 7.5、数字传输系统
 
 ### 7.6、宽带接入技术
