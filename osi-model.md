@@ -182,5 +182,6 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%B3%A2%E5%88%86%E5%A4%8D%E7%94%A8WDM.png)
 ### 7.5、数字传输系统
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E5%AD%97%E4%BC%A0%E8%BE%93%E7%B3%BB%E7%BB%9F.png)
 
 ### 7.6、宽带接入技术
