@@ -194,3 +194,8 @@
 ADSL在用户线的两端各安装一个ADSL解调器
 我国目前采用的方案是 离散多音调DMT调制技术
 ```
+
+> DMT技术
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/DMT%E6%8A%80%E6%9C%AF.png)
+
