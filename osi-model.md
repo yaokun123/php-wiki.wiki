@@ -200,3 +200,11 @@ ADSL在用户线的两端各安装一个ADSL解调器
 ![](https://github.com/yaokun123/images/blob/master/github/osi/DMT%E6%8A%80%E6%9C%AF.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/DMT%E6%8A%80%E6%9C%AF2.png)
+
+> HFC
+```
+具有很宽的频带
+能够利用已经有相当大的覆盖面的有限电视网
+```
+
+> FTTx(光纤到...)
