@@ -99,6 +99,8 @@
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%B8%B8%E7%94%A8%E7%BC%96%E7%A0%81.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%9B%BC%E5%BD%BB%E6%96%AF%E7%89%B9%E7%BC%96%E7%A0%81.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%B7%AE%E5%88%86%E6%9B%BC%E5%BD%BB%E6%96%AF%E7%89%B9.png)
 ### 7.3、物理层下面的传输介质
 
 ### 7.4、信道复用技术
