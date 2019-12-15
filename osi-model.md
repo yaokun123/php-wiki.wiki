@@ -131,6 +131,8 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%90%84%E7%A7%8D%E7%94%B5%E7%BC%86.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%AE%9E%E9%99%85%E5%9B%BE%E7%89%87.png)
+
 ### 7.4、信道复用技术
 
 ### 7.5、数字传输系统
