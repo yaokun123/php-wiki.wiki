@@ -55,7 +55,15 @@
     只要经过严格的挑选，并使用位数足够多的余数P，那么出现检测不到的差错的概率就很小。
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%B0%81%E8%A3%85%E6%88%90%E5%B8%A7.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%94%A8%E6%8E%A7%E5%88%B6%E5%AD%97%E7%AC%A6%E8%BF%9B%E8%A1%8C%E5%B8%A7%E5%AE%9A%E7%95%8C%E7%9A%84%E6%96%B9%E6%B3%95%E4%B8%BE%E4%BE%8B.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%80%8F%E6%98%8E%E4%BC%A0%E8%BE%93.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%94%A8%E5%AD%97%E8%8A%82%E5%A1%AB%E5%85%85%E6%B3%95%E8%A7%A3%E5%86%B3%E9%80%8F%E6%98%8E%E4%BC%A0%E8%BE%93%E7%9A%84%E9%97%AE%E9%A2%98.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%BE%AA%E7%8E%AF%E5%86%97%E4%BD%99%E6%A3%80%E9%AA%8C%E8%AE%A1%E7%AE%97%E8%BF%87%E7%A8%8B.png)
 
 ### 6.2、两种情况下的数据链路层
 
