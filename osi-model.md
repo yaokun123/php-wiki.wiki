@@ -110,6 +110,11 @@ ppp协议不需要满足的要求
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%9F%A5%E7%9C%8B%E8%B7%AF%E7%94%B1%E5%99%A8%E9%93%BE%E8%B7%AF%E5%B1%82%E5%8D%8F%E8%AE%AE.png)
 
+将HDLC协议改成PPP协议
+```
+encapsulation ppp
+```
+
 > 使用广播信道的数据链路层（集线器/交换机）
 
 ```
