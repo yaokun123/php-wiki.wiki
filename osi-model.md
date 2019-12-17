@@ -71,6 +71,9 @@
 
 ```
 这种信道使用一对一的点对点通信方式
+
+现在全世界使用给最多的数据链路层协议是点对点协议(Point-to-Point-Protocol)
+用户使用拨号电话线接入互联网时，一般都是使用ppp协议。
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E4%BD%BF%E7%94%A8%E5%9C%BA%E5%90%88.png)
