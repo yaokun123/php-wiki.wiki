@@ -120,14 +120,12 @@ encapsulation ppp
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%9F%A5%E7%9C%8B%E8%B7%AF%E7%94%B1%E5%99%A8%E9%93%BE%E8%B7%AF%E5%B1%82%E5%8D%8F%E8%AE%AE2.png)
 
 
-> 使用广播信道的数据链路层（集线器/交换机）
+> 使用广播信道的数据链路层（集线器/总线型----交换机不是这个机制）
 
 ```
 这种信道使用一对多的广播通信方式，因此过程比较复杂。广播信道上连接的主机很多，
 因此必须使用专用的共享信道协议来协调这些主机的数据发送。
 ```
-
-### 6.3、以太局域网（以太网）
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%AE%A4%E8%AF%86%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
 
@@ -156,6 +154,51 @@ CSMA/CD表示Carrier Sense Multiple Access with Collision Detection。
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BC%A0%E6%92%AD%E6%97%B6%E5%BB%B6%E5%AF%B9%E8%BD%BD%E6%B3%A2%E5%B8%A7%E5%90%AC%E7%9A%84%E5%BD%B1%E5%93%8D.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BA%89%E7%94%A8%E6%9C%9F.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%8C%87%E6%95%B0%E7%B1%BB%E5%9E%8B%E9%80%80%E9%81%BF%E7%AE%97%E6%B3%95.png)
+
+### 6.3、以太局域网（以太网）
+
+> 以太网的两个标准
+
+```
+DIX Ethernet V2是世界上第一个局域网产品（以太网）的规约/
+IEEE的802.3标准
+    DIX Ethernet V2标准与IEEE的802.3标准只有很小的差别，因此可以将802.3局域网简称“以太网”
+    严格来说，“以太网”应当是指符合DIX Ethernet V2标准的局域网
+``` 
+
+> 以太网与数据链路层的两个子层
+
+```
+为了使数据链路层更好的适应多种局域网标准，802委员会就将局域网的数据链路层分为两个子层：
+逻辑链路控制LLC(Logical Link Control)子层
+媒体接入控制MAC(Medium Access Control)子层
+
+与接入到传输媒体有关的内容都放在MAC子层，而LLC子层则与传输媒体无关，不管采用何种协议的局域网对LLC子层来说都是透明的。
+由于TCP/IP体系经常使用的局域网是DIX Ethernet V2而不是IEEE的802.3标准中的几种局域网，因此现在802委员会制定了逻辑
+链路控制子层LLC（即802标准）的作用已经不大了。
+很多厂商生产的适配器上就仅装有MAC协议而没有LLC协议
+```
+
+> 以太网提供的服务
+
+```
+以太网提供的是不可靠的交付，即尽最大努力的交付。
+当接收站收到有差错的数据帧时就丢弃此帧，其他什么也不做。差错的纠正由高层来决定。
+如果高层发现丢失了一些数据而进行重传，但以太网并不知道这是一个重传的帧，而是当作一个新的数据帧来发送。
+```
+
+> 拓扑
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BB%A5%E5%A4%AA%E7%BD%91%E7%9A%84%E6%98%9F%E5%9E%8B%E6%8B%93%E6%89%91.png)
+
+
+
+> 信道利用率
+
+> MAC层
 
 ### 6.4、扩展以太网
 
