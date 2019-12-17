@@ -12,8 +12,6 @@
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E7%BB%9C%E5%B1%82.png)
 
 ## 六、数据链路层
-![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82.png)
-
 ### 6.1、数据链路层基本概念及基本问题
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82%E7%9A%84%E7%AE%80%E5%8D%95%E6%A8%A1%E5%9E%8B.png)
@@ -216,6 +214,25 @@ IEEE的注册管理机构RA负责向厂家分配地址字段的前三个字节�
 一个地址可以生成2的24次方个不同的地址，这种48位地址称为MAC-48，它的通用名称是EUI-48。
 MAC地址实际上就是适配器地址或适配器标识符EUI-48
 ```
+
+> 适配器检查MAC地址
+
+```
+适配器从网络中每收到一个MAC帧就首先用硬件检查帧中的MAC地址。
+如果是发往本站的帧则收下，然后再进行其他处理。
+否则就将此帧丢弃，不再进行其他处理。
+
+“发往本站的帧”包括以下三种帧
+单播(unicate)帧（一对一）
+广播(broadcast)帧（一对全体）
+多播(multicast)帧（一对多）
+```
+
+> MAC帧格式
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82.png)
+
+
 
 ### 6.4、扩展以太网
 
