@@ -194,7 +194,7 @@ IEEE的802.3标准
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BB%A5%E5%A4%AA%E7%BD%91%E7%9A%84%E6%98%9F%E5%9E%8B%E6%8B%93%E6%89%91.png)
 
-
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%AE%BD%E5%B8%A6%E6%8E%A5%E5%85%A5%E6%8A%80%E6%9C%AF.png)
 
 > 信道利用率
 
