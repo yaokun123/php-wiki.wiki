@@ -12,6 +12,7 @@
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E7%BB%9C%E5%B1%82.png)
 
 ## 六、数据链路层
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82.png)
 
 ### 6.1、数据链路层基本概念及基本问题
 
@@ -119,8 +120,6 @@ ppp协议不需要满足的要求
 ### 6.4、扩展以太网
 
 ### 6.5、高速以太网
-
-![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82.png)
 
 ## 七、物理层
 
