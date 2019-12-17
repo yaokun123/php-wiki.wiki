@@ -1,7 +1,7 @@
 # Linux查看公网ip地址
 
 ## 一、curl cip.cc
-````
+```
 [root@shuidi-pxy-002 conf.d]# curl cip.cc
 IP	: 47.103.199.97
 地址	: 中国  上海
@@ -15,6 +15,7 @@ URL	: http://www.cip.cc/47.103.199.97
 ```
 
 ## 二、curl  -s  icanhazip.com
+
 ```
 [root@shuidi-pxy-002 conf.d]# curl  -s  icanhazip.com
 47.103.199.97
