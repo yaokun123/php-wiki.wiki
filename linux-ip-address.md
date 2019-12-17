@@ -20,3 +20,17 @@ URL	: http://www.cip.cc/47.103.199.97
 [root@shuidi-pxy-002 conf.d]# curl  -s  icanhazip.com
 47.103.199.97
 ```
+
+## 三、更多方法
+```
+1、curl ifconfig.me
+2、curl cip.cc
+3、curl icanhazip.com
+4、curl ident.me
+5、curl ipecho.net/plain
+6、curl whatismyip.akamai.com
+7、curl tnx.nl/ip
+8、curl myip.dnsomatic.com
+9、curl ip.appspot.com
+10、curl -s checkip.dyndns.org | sed 's/.*IP Address: [0−9\.]∗[0−9\.]∗.*/\1/g
+```
