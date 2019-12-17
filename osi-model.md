@@ -146,6 +146,10 @@ CSMA/CD表示Carrier Sense Multiple Access with Collision Detection。
 检测到碰撞后：
     在发生碰撞时，总线上传输的信号产生严重的失真，无法从中恢复出有用的信息来。
     每一个正在发送数据的站，一旦发现总线上出现了碰撞，就要立即停止发送，免得继续浪费网络资源，然后等待一段时间后再次发送。
+
+使用CSMA/CD协议的以太网不能进行全双工通信而只能进行双向交替通信（半双工通信）
+每个站在发送数据之后的一小段时间内，存在着遭遇碰撞的可能性。
+这种发送的不确定性使整个以太网的平均通信量小于以太网的最高数据率。
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BC%A0%E6%92%AD%E6%97%B6%E5%BB%B6%E5%AF%B9%E8%BD%BD%E6%B3%A2%E5%B8%A7%E5%90%AC%E7%9A%84%E5%BD%B1%E5%93%8D2.png)
