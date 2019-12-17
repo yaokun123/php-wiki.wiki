@@ -108,6 +108,8 @@ ppp协议不需要满足的要求
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E9%9B%B6%E6%AF%94%E7%89%B9%E5%A1%AB%E5%85%85%E6%96%B9%E6%B3%95.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%9F%A5%E7%9C%8B%E8%B7%AF%E7%94%B1%E5%99%A8%E9%93%BE%E8%B7%AF%E5%B1%82%E5%8D%8F%E8%AE%AE.png)
+
 > 使用广播信道的数据链路层（集线器/交换机）
 
 ```
