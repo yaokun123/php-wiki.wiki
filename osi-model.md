@@ -148,6 +148,8 @@ CSMA/CD表示Carrier Sense Multiple Access with Collision Detection。
     每一个正在发送数据的站，一旦发现总线上出现了碰撞，就要立即停止发送，免得继续浪费网络资源，然后等待一段时间后再次发送。
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BC%A0%E6%92%AD%E6%97%B6%E5%BB%B6%E5%AF%B9%E8%BD%BD%E6%B3%A2%E5%B8%A7%E5%90%AC%E7%9A%84%E5%BD%B1%E5%93%8D2.png)
+
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BC%A0%E6%92%AD%E6%97%B6%E5%BB%B6%E5%AF%B9%E8%BD%BD%E6%B3%A2%E5%B8%A7%E5%90%AC%E7%9A%84%E5%BD%B1%E5%93%8D.png)
 
 
