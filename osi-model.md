@@ -65,10 +65,6 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%BE%AA%E7%8E%AF%E5%86%97%E4%BD%99%E6%A3%80%E9%AA%8C%E8%AE%A1%E7%AE%97%E8%BF%87%E7%A8%8B.png)
 
-![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E7%9A%84%E5%AD%97%E8%8A%82%E5%A1%AB%E5%85%85.png)
-
-![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E9%9B%B6%E6%AF%94%E7%89%B9%E5%A1%AB%E5%85%85%E6%96%B9%E6%B3%95.png)
-
 ### 6.2、两种情况下的数据链路层
 
 > 使用点对点信道的数据链路层
@@ -106,6 +102,10 @@ ppp协议不需要满足的要求
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E7%9A%84%E5%B8%A7%E6%A0%BC%E5%BC%8F.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E5%B8%A7%E6%A0%BC%E5%BC%8F2.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E7%9A%84%E5%AD%97%E8%8A%82%E5%A1%AB%E5%85%85.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E9%9B%B6%E6%AF%94%E7%89%B9%E5%A1%AB%E5%85%85%E6%96%B9%E6%B3%95.png)
 
 > 使用广播信道的数据链路层（集线器/交换机）
 
