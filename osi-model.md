@@ -74,9 +74,32 @@
 
 现在全世界使用给最多的数据链路层协议是点对点协议(Point-to-Point-Protocol)
 用户使用拨号电话线接入互联网时，一般都是使用ppp协议。
+
+ppp协议应该满足的要求：
+1、简单-这是首要的要求
+2、封装成帧
+3、透明性
+4、多种网络层协议
+5、多种类型链路
+6、差错检测
+7、检测连接状态
+8、最大传送单元
+9、网络层地址协商
+10、数据压缩协商
+
+ppp协议不需要满足的要求
+1、纠错
+2、流量控制
+3、序号
+4、多点线路
+5、半双工或单工链路
 ```
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E4%BD%BF%E7%94%A8%E5%9C%BA%E5%90%88.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E7%9A%84%E7%BB%84%E6%88%90.png)
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E7%9A%84%E5%B8%A7%E6%A0%BC%E5%BC%8F.png)
 
 > 使用广播信道的数据链路层（集线器/交换机）
 
