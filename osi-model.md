@@ -73,6 +73,8 @@
 这种信道使用一对一的点对点通信方式
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/ppp%E5%8D%8F%E8%AE%AE%E4%BD%BF%E7%94%A8%E5%9C%BA%E5%90%88.png)
+
 > 使用广播信道的数据链路层（集线器/交换机）
 
 ```
