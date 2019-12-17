@@ -131,6 +131,13 @@ encapsulation ppp
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%AE%A4%E8%AF%86%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
 
+```
+载波监听多点接入/碰撞检测 以太网使用CSMA/CD协议
+CSMA/CD表示Carrier Sense Multiple Access with Collision Detection。
+多点接入：表示许多计算机以多点接入的方式连接载一根总线上。
+载波监听：是指每一个站在发送数据之前先要检测一下总线上是否有其他计算机在发送数据，如果有，则暂时不要发送数据
+         以免发生碰撞。载波监听就是用电子技术检测总线上有没有其他计算机发送的数据信号。
+```
 
 
 ### 6.4、扩展以太网
