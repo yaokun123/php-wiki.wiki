@@ -129,6 +129,10 @@ encapsulation ppp
 
 ### 6.3、以太局域网（以太网）
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%AE%A4%E8%AF%86%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
+
+
+
 ### 6.4、扩展以太网
 
 ### 6.5、高速以太网
