@@ -54,6 +54,8 @@
     只要经过严格的挑选，并使用位数足够多的余数P，那么出现检测不到的差错的概率就很小。
 ```
 
+> 封装成帧
+
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%B0%81%E8%A3%85%E6%88%90%E5%B8%A7.png)
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%94%A8%E6%8E%A7%E5%88%B6%E5%AD%97%E7%AC%A6%E8%BF%9B%E8%A1%8C%E5%B8%A7%E5%AE%9A%E7%95%8C%E7%9A%84%E6%96%B9%E6%B3%95%E4%B8%BE%E4%BE%8B.png)
