@@ -267,7 +267,9 @@ MAC地址实际上就是适配器地址或适配器标识符EUI-48
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%B7%9D%E7%A6%BB%E6%89%A9%E5%B1%95%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
 
-> 
+> 数量扩展
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E9%87%8F%E6%89%A9%E5%B1%95%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
 
 ### 6.5、高速以太网
 
