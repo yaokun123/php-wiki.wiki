@@ -192,6 +192,8 @@ IEEE的802.3标准
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BB%A5%E5%A4%AA%E7%BD%91%E7%9A%84%E6%98%9F%E5%9E%8B%E6%8B%93%E6%89%91.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E9%9B%86%E7%BA%BF%E5%99%A8%E7%9A%84%E4%B8%80%E4%BA%9B%E7%89%B9%E7%82%B9.png)
+
 > 以太网的信道利用率
 
 ```
