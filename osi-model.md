@@ -263,6 +263,12 @@ MAC地址实际上就是适配器地址或适配器标识符EUI-48
 
 ### 6.4、扩展以太网
 
+> 距离扩展
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%B7%9D%E7%A6%BB%E6%89%A9%E5%B1%95%E4%BB%A5%E5%A4%AA%E7%BD%91.png)
+
+> 
+
 ### 6.5、高速以太网
 
 ## 七、物理层
