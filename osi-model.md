@@ -68,6 +68,8 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%94%A8%E5%AD%97%E8%8A%82%E5%A1%AB%E5%85%85%E6%B3%95%E8%A7%A3%E5%86%B3%E9%80%8F%E6%98%8E%E4%BC%A0%E8%BE%93%E7%9A%84%E9%97%AE%E9%A2%98.png)
 
+> 循环冗余进行差错检测
+
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%BE%AA%E7%8E%AF%E5%86%97%E4%BD%99%E6%A3%80%E9%AA%8C%E8%AE%A1%E7%AE%97%E8%BF%87%E7%A8%8B.png)
 
 ### 6.2、两种情况下的数据链路层
