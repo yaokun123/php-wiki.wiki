@@ -8,12 +8,19 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%95%B0%E6%8D%AE%E5%8C%85%E5%9C%A8%E7%BD%91%E7%BB%9C%E7%9A%84%E4%BC%A0%E9%80%81.png)
 
+## 5.2网络层如何转发数据包
 
-## 5.2网络层协议
+## 5.3网络设备和OSI参考模型
 
-## 5.3网络层如何转发数据包
+> 通信示意图
 
-## 5.4网络设备
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/%E9%80%9A%E4%BF%A1%E7%A4%BA%E6%84%8F%E5%9B%BE.png)
+
+## 5.4网络层协议
+
+> TCP/IP协议之间的 层次
+
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/iso.png)
 
 ## 5.5IP协议
 
