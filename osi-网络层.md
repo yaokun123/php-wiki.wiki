@@ -35,4 +35,13 @@
 ## 5.7Internet组播管理协议IGMP
 
 ## 5.8IP数据包格式
+
+> ip数据包
+
+```
+一个IP数据包由首部和数据两部分组成。
+    首部的前一部分是固定长度，共20字节，是所有IP数据报必须具有的。
+    在首部的固定部分的后面是一些可选字段，其长度是可变的。
+```
+
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E7%BB%9C%E5%B1%82.png)
