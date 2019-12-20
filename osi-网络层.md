@@ -30,6 +30,8 @@
 
 ## 5.7网络控制报文协议ICMP
 
+[点击查看ICMP](https://github.com/yaokun123/php-wiki/wiki/icmp-ping)
+
 ## 5.7Internet组播管理协议IGMP
 
 ## 5.8IP数据包格式
