@@ -28,6 +28,45 @@ dns = udp + 53
 
 ## 四、TCP可靠传输的实现
 
+> 可靠传输的工作原理---停止等待协议
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E5%8F%AF%E9%9D%A0%E4%BC%A0%E8%BE%93%E7%9A%84%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.png)
+
+> 确认丢失和确认迟到
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%A1%AE%E8%AE%A4%E4%B8%A2%E5%A4%B1%E5%92%8C%E7%A1%AE%E8%AE%A4%E8%BF%9F%E5%88%B0.png)
+
+```
+可靠通信的实现
+使用上述确认和重传极致，我们就可以在不可靠的传输网络上实现可靠的通信。
+在这种可靠传输协议常称为自动重传请求ARQ(Automatic Repeat reQuest)
+ARQ表明重传的请求是自动进行的。接收方不需要请求发送方重传某个出错的分组。
+```
+
+> 信道利用率-停止等待协议
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%BF%A1%E9%81%93%E5%88%A9%E7%94%A8%E7%8E%87-%E5%81%9C%E6%AD%A2%E7%AD%89%E5%BE%85%E5%8D%8F%E8%AE%AE.png)
+
+> 流水线传输
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%BC%A0%E8%BE%93.png)
+
+> 连续ARQ协议
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E8%BF%9E%E7%BB%ADARQ%E5%8D%8F%E8%AE%AE.png)
+
+> 累计确认
+
+```
+接收方一般采用累积确认的方式
+有点是：容易实现，信道利用率高
+缺点是：不能向发送方反映出接收方已经正确收到的所有分组的信息
+```
+
+> TCP报文段的首部格式
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/TCP%E6%8A%A5%E6%96%87%E6%AE%B5%E7%9A%84%E9%A6%96%E9%83%A8%E6%A0%BC%E5%BC%8F.png)
+
 ## 五、TCP的流量控制
 
 ## 六、TCP的拥塞控制
