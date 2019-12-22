@@ -12,8 +12,6 @@
 截获信息的攻击称为“被动攻击”，而更改信息和拒绝用户使用资源的攻击称为“主动攻击”
 ```
 
-![](https://github.com/yaokun123/images/blob/master/github/tcpip/networkSafe/network-safe.png)
-
 ## 二、恶意程序
 ```
 1、计算机病毒--会“传染”其他程序的程序，“传染”是通过修改其他程序来把自身或其变种复制进去完成的。（熊猫烧香）
