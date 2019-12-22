@@ -1,6 +1,9 @@
 # 网络安全
 
 ## 一、计算机网络上的通信面临以下四种威胁
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E4%B8%BB%E5%8A%A8%E6%94%BB%E5%87%BB%E4%B8%8E%E8%A2%AB%E5%8A%A8%E6%94%BB%E5%87%BB.png)
+
 ```
 (1)截获--从网络上窃听他人的通信内容
 (2)中断--有意中断他人在网路上的通信(DOS/DDOS)
