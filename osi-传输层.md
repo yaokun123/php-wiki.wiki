@@ -122,4 +122,18 @@ FIN：1代表是要发送的最后一个数据包
 
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%8B%A5%E5%A1%9E%E6%8E%A7%E5%88%B6%E6%89%80%E8%B5%B7%E7%9A%84%E4%BD%9C%E7%94%A8.png)
 
+> 慢开始和拥塞避免
+
+```
+发送方维持拥塞窗口cwnd(congestion window)
+
+发送方控制拥塞窗口的原则是：
+    只要网络没有出现拥塞，拥塞窗口就再增加一些，以便把更多的分组发送出去。
+    只要网络出现拥塞，拥塞窗口就减小一些，以减少注入到网络中的分组数。
+```
+
+> 慢开始算法的原理
+
+![](https://github.com/yaokun123/images/blob/master/github/osi/%E6%85%A2%E5%BC%80%E5%A7%8B%E7%AE%97%E6%B3%95%E7%9A%84%E5%8E%9F%E7%90%86.png)
+
 ## 七、TCP的运输连接管理
