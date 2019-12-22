@@ -147,3 +147,5 @@ FIN：1代表是要发送的最后一个数据包
 
 
 ## 七、TCP的运输连接管理
+
+[查看](https://github.com/yaokun123/php-wiki/wiki/tcp-udp#tcp%E7%9A%84%E4%BC%A0%E8%BE%93%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86)
