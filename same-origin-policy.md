@@ -114,3 +114,4 @@ document.domain = 'example.com';
 
 Set-Cookie: key=value; domain=.example.com; path=/
 
+https://segmentfault.com/a/1190000015764619
