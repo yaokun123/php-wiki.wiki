@@ -45,5 +45,30 @@ docker-ce-17.06.2.ce-1.el7.centos.x86_64.rpm
 
 ## 四、docker命令
 ```
-1、
+1、docker search（搜索镜像，默认从官方镜像库hub.docker.com搜索）
+[root@localhost ~]# docker search nginx
+
+2、docker pull（将镜像下载到本地）
+[root@localhost software]# docker pull nginx
+
+3、docker images（列出本地镜像）
+[root@localhost software]# docker images
+
+4、docker run（ 启动一个容器）
+docker run -d -p 8080:80 nginx
+//启动一个容器，并把容器中的80端口映射到宿主机的8080端口 -d表示让容器在后台运行
+
+5、docker ps（列出当前正在运行的容器）
+[root@localhost software]# docker ps
+//可以看到上面docker ps的信息没有显示全，有的被截断了 可以在命令加上 --no-trunc 参数强制完全显示
+//-a 参数会列出所有的容器，包括已停止的
+
+6、docker stop（停止容器运行）
+[root@localhost software]# docker stop 9af52c8b4dab
+
+7、docker rm（删除容器）
+[root@localhost ~]# docker rm 724db6813f51
+
+8、docker rmi（删除镜像）
+[root@localhost ~]# docker rmi 036477bc0d5a
 ```
