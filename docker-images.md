@@ -121,13 +121,13 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 [root@localhost software]# docker run -d -p 8080:80 nginx
 //启动一个容器，并把容器中的80端口映射到宿主机的8080端口 -d表示让容器在后台运行
 //docker run命令的执行步骤大致如下：
-//（1）检查本地是否存在指定的镜像，不存在就从公有仓库下载；
-//（2）利用镜像创建一个容器，并启动该容器；
-//（3）分配一个文件系统给容器，并在只读的镜像层外面挂载一层可读写层；
-//（4）从宿主主机配置的网桥接口中桥接一个虚拟接口到容器中；
-//（5）从网桥的地址池配置一个IP地址给容器；
-//（6）执行用户指定的应用程序；
-//（7）执行完毕后容器被自动终止。
+（1）检查本地是否存在指定的镜像，不存在就从公有仓库下载；
+（2）利用镜像创建一个容器，并启动该容器；
+（3）分配一个文件系统给容器，并在只读的镜像层外面挂载一层可读写层；
+（4）从宿主主机配置的网桥接口中桥接一个虚拟接口到容器中；
+（5）从网桥的地址池配置一个IP地址给容器；
+（6）执行用户指定的应用程序；
+（7）执行完毕后容器被自动终止。
 //[root@localhost go]# docker run centos:v7.0 /bin/echo "hello world"
 //上面的命令创建了一个centos容器，启动并执行COMMAND：  /bin/echo "hello world"
 //命令执行完之后结束运行，可以用docker ps -a 命令查看到一个处于停止状态的容器
@@ -150,7 +150,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 [root@localhost software]# docker start 9af52c8b4dab
 [root@localhost software]# docker stop 9af52c8b4dab
 
-6、docker exec
+6、docker exec(docker attach ContainerID)
 //对于容器来说，通常我们都是让其在后台运行，比如对于nginx来说，我们通常这样启动容器
 //[root@localhost ~]# docker run -d -p 8080:80 nginx:latest nginx -g 'daemon off;'
 //b0a3266aaf05a9b7b5a7d910716c37a32330f0a5f9a34481679619c7217b5bb9
