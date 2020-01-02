@@ -49,3 +49,47 @@ root@90fb69fc990a:/# ldconfig -v
 再来尝试使用 /opt/bin/ls 命令,可以看到映射过来的ls命令可以正常使用了。
 ```
 
+## 三、数据卷容器
+如果要在多个容器之间共享数据，最简便的方式就是使用数据卷容器，数据卷容器就是使用一个特定容器来做数据卷，多个其他容器可以同时挂载这个数据卷，从而达到共享数据的目的。
+
+创建数据卷容器也是使用 docker run  跟 -v 参数，这里以 centos:v7.0 镜像创建的容器作为数据卷容器：
+```
+[root@localhost www]# docker run -it -v /data --name datacon centos:v7.0 /bin/bash
+6c28
+```
+
+作为数据卷容器的容器不需要是运行状态，docker run 跟 --volumes-from 参数可以指定某个容器作为数据卷
+```
+[root@localhost www]# docker run -d -p 8080:80 --volumes-from=datacon --name=nginx-1 nginx:latest
+a1369262ba2596d81291fc2b114161bf0cb8dce436bbff0da7484be05f008998
+[root@localhost www]# docker run -d -p 8081:80 --volumes-from=datacon --name=nginx-2 nginx:latest
+98939ee55034233323e89f05254d8cfdef887fcdc2a5793f0bf7efefdd51e7e2
+```
+
+上面创建了两个nginx容器 nginx-1 和 nginx-2，并且都使用了datacon 作为数据卷容器，在其中一个容器的数据卷创建一个文件，再到另一个容器中查看：
+```
+[root@localhost www]# docker exec -it 989 /bin/bash
+root@98939ee55034:/# cd /data/
+root@98939ee55034:/data# touch docker.html
+root@98939ee55034:/data# /bin/echo  'hello docker' > docker.html
+root@98939ee55034:/data# cat docker.html
+root@98939ee55034:/data# exit
+
+[root@localhost www]# docker exec -it a13 /bin/bash
+root@a1369262ba25:/# ls /data
+root@a1369262ba25:/# exit
+
+[root@localhost ~]# docker start -i 6c28
+[root@6c281ef87114 /]# ls /data/
+```
+
+可以看到挂载了相同的数据卷容器的容器之间以及和数据局容器之间数据都是共享的。
+docker rm 跟 -v 参数可以在删除容器的时候同时卸载数据卷。
+```
+[root@localhost ~]# docker rm -v nginx-1
+nginx-1
+[root@localhost ~]# docker rm -v nginx-2
+nginx-2
+[root@localhost ~]# docker rm -v 6c28
+6c28
+```
