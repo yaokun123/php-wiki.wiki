@@ -84,7 +84,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 3、docker images（列出本地镜像）
 [root@localhost software]# docker images
 
-4、docker inspect imageID（列出某个镜像的详细信息，返回的是一个json格式文本）
+4、docker inspect imageID/ContainerID（列出某个镜像/容器的详细信息，返回的是一个json格式文本）
 [root@localhost software]# docker inspect imageID
 
 5、docker history imageID（列出镜像各层的创建过程）
@@ -134,6 +134,8 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 //docker run 命令如果没有指定COMMAND，则会用镜像指定的默认COMMAND，如果镜像也没有指定COMMAND，则会抛出错误。
 //--name指定容器名称，默认是自己生成的，注意--name时不能重复
 //-it 以交互模式运行容器,为容器重新分配一个伪输入终端。
+//-d 后台运行容器，并返回容器ID
+//-p: 指定端口映射，格式为：主机(宿主)端口:容器端口
 
 4、docker logs
 //对于运行在后台的容器（使用 docker run -d），容器的标准输出会被重定向写入相应的日志文件中，
