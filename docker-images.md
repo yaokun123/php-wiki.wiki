@@ -132,7 +132,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 //上面的命令创建了一个centos容器，启动并执行COMMAND：  /bin/echo "hello world"
 //命令执行完之后结束运行，可以用docker ps -a 命令查看到一个处于停止状态的容器
 //docker run 命令如果没有指定COMMAND，则会用镜像指定的默认COMMAND，如果镜像也没有指定COMMAND，则会抛出错误。
-//--name指定容器名称，默认是自己生成的
+//--name指定容器名称，默认是自己生成的，注意--name时不能重复
 
 4、docker logs
 //对于运行在后台的容器（使用 docker run -d），容器的标准输出会被重定向写入相应的日志文件中，
