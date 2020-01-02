@@ -56,6 +56,8 @@ root@90fb69fc990a:/# ldconfig -v
 ```
 [root@localhost www]# docker run -it -v /data --name datacon centos:v7.0 /bin/bash
 6c28
+
+ctrl + p/q让终端退出但容器不退出
 ```
 
 作为数据卷容器的容器不需要是运行状态，docker run 跟 --volumes-from 参数可以指定某个容器作为数据卷
