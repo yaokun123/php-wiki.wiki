@@ -113,6 +113,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 [root@localhost software]# docker ps
 //可以看到上面docker ps的信息没有显示全，有的被截断了 可以在命令加上 --no-trunc 参数强制完全显示
 //-a 参数会列出所有的容器，包括已停止的
+//-q 只列出容器的id
 //从上面的结果也可以看出，docker create 命令只是创建了一个容器并没有启动它
 
 3、docker run（ 创建并启动一个容器）
