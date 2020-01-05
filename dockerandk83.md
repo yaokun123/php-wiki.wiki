@@ -6,3 +6,4 @@
 * [Dockerfile构建私有registry](docker-registry)
 * [Dockerfile网络模型](docker-network)
 * [k8s安装配置](k8s-config)
+* [k8s简介及体系结构介绍](k8s-introduce)
