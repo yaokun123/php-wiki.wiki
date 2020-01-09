@@ -4,3 +4,4 @@
 * [Python安装MYSQL-python](python-mysql-python)
 * [Phpstorm配置xdebug](phpstorm-xdebug)
 * [openvpn](openvpn)
+* [Pycharm的基本使用](pycharm)
