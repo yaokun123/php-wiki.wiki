@@ -1,0 +1,36 @@
+# Webpack
+
+## 一、安装webpack
+安装webpack首先需要安装node.js、node.js自带了软件包管理工具npm
+
+> 1、查看自己的node版本
+
+```
+node -v
+```
+
+> 2、全局安装webpack(这里先指定版本为3.6.0，因为vue cli2依赖该版本)
+
+```
+npm install webpack@3.6.0 -g
+```
+
+> 3、局部安装webpack（后续才需要）
+
+```
+--save-dev是开发时依赖，项目打包后不需要继续使用
+```
+
+> 4、为什么全局安装后，还需要局部安装呢？
+
+```
+在终端直接执行webpack命令，使用的是全局安装的webpack
+当在package.json中定义了scripts时，其中包含了webpack命令，那么使用的是局部webpack
+```
+
+> 5、查看webpack版本
+
+```
+webpack -v
+```
+
