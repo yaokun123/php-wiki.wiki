@@ -34,3 +34,61 @@ npm install webpack@3.6.0 -g
 webpack -v
 ```
 
+## 二、安装vuecli脚手架
+首先需要安装node和webpack
+
+>1、安装
+
+```
+npm install -g @vue/cli
+```
+
+注意：上面安装的是VUE CLI3的版本，如果想按照Vue CLI2的方式初始化项目是不可以的。
+
+> 2、查看版本
+
+```
+vue  --version
+```
+
+> 3、拉取2.x模版
+
+```
+npm install -g @vue/cli-init
+
+//vue init 运行效果与vue-cli@2.x相同
+
+```
+
+> 4、Vue CLI2初始化项目
+
+```
+vue init webpack my-project
+```
+
+## 三、修改npm源
+> 1、临时使用
+
+```
+在 npm install XXX 时加入--registry URL即可，不会影响到本地配置，如：
+npm --registry https://registry.npm.taobao.org install express
+```
+
+> 2、持久使用
+
+```
+永久修改本地npm的配置
+npm config set registry https://registry.npm.taobao.org
+```
+
+> 3、查看npm源地址有没有换成功
+
+```
+npm config get registry
+```
+
+> 4、重置为官方源
+
+```
+npm config set registry https://registry.npmjs.org/
+```
