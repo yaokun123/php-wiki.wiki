@@ -66,6 +66,11 @@ npm install -g @vue/cli-init
 vue init webpack my-project
 ```
 
+> 5、Vue CLI3初始化项目
+
+```
+vue create my-project
+```
 ## 三、修改npm源
 > 1、临时使用
 
