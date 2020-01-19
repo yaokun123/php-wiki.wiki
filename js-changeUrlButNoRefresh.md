@@ -1,6 +1,6 @@
 ## 一、location.hash
 
-## 二、h5的功能
+## 二、h5的history
 ```
 history.pushState({},'','/me')
 history.replaceState({},'','/me')
