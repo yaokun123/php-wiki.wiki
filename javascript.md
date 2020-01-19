@@ -1,3 +1,3 @@
 * [jQuery](jquery)
 * [js的原型链](js-prototype)
-* [vue.js](js-vue)
+* [js的this指向问题](js-this)
