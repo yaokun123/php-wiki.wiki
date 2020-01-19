@@ -97,3 +97,11 @@ npm config get registry
 ```
 npm config set registry https://registry.npmjs.org/
 ```
+
+## 四、vue-cli 3与2版本有很大区别
+```
+vue-cli3是基于webpack4打造，vue-cli2还是webpack3
+vue-cli3设计原则是“0配置”，移除了配置文件根目录下的build和config等目录
+vue-cli3提供了vue-ui命令，提供了可视化配置，加入人性化
+移除了static文件夹，增加了public文件夹，并且index.html移动到public中
+```
