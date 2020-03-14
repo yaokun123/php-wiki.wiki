@@ -2,6 +2,21 @@
 
 ## 一、路由器配置
 ```
+Route>enable    //进入路由器配置的特权模式
+Route#config terminal    //配置终端
+Route(config)#interface fastEthernet 0/0    //配置快速以太网接口0/0
+Route(config-if)#no shutdown    //打开快速以太网接口0/0
+Route(config-if)#ip address 10.0.0.1 255.0.0.0    //为快速以太网接口0/0配置ip地址和子掩网码
+Route(config-if)#exit    //退出快速以太网接口0/0的配置
+Route(config)#interface serial 2/0    //配置广域网接口2/0
+Route(config-if)#no shutdown    //打开广域网接口2/0
+Route(config-if)#clock rate 64000    //为广域网接口2/0配置时钟频率64k
+Route(config-if)#ip address 11.0.0.1 255.0.0.0    //为广域网接口2/0配置ip地址和子掩网码
+```
+
+***
+
+```
 R1#show ip interface brief    //查看路由的IP配置
 
 R1#
