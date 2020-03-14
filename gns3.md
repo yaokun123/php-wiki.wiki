@@ -2,6 +2,9 @@
 
 ## 一、路由器配置
 ```
+//这里是Cisco packet tracer的配置
+
+//为路由器配置ip地址和子掩网码（快速以太网接口 和 广域网接口）
 Route>enable    //进入路由器配置的特权模式
 Route#config terminal    //配置终端
 Route(config)#interface fastEthernet 0/0    //配置快速以太网接口0/0
@@ -12,6 +15,12 @@ Route(config)#interface serial 2/0    //配置广域网接口2/0
 Route(config-if)#no shutdown    //打开广域网接口2/0
 Route(config-if)#clock rate 64000    //为广域网接口2/0配置时钟频率64k，只需要配置一端即可
 Route(config-if)#ip address 11.0.0.1 255.0.0.0    //为广域网接口2/0配置ip地址和子掩网码
+
+//配置路由器的静态路由表，让路由器知道去目标网段怎么走
+Route>enable    //进入路由器配置的特权模式
+Route#show ip route    //查看路由器的路由表
+Route#config terminal    //配置终端
+Route(config)#ip route 12.0.0.0(目标网段) 255.255.0.0(目标网段的子掩网码) 11.0.0.2(去目标网段下一跳给谁)
 ```
 
 ***
