@@ -10,7 +10,7 @@ Route(config-if)#ip address 10.0.0.1 255.0.0.0    //为快速以太网接口0/0�
 Route(config-if)#exit    //退出快速以太网接口0/0的配置
 Route(config)#interface serial 2/0    //配置广域网接口2/0
 Route(config-if)#no shutdown    //打开广域网接口2/0
-Route(config-if)#clock rate 64000    //为广域网接口2/0配置时钟频率64k
+Route(config-if)#clock rate 64000    //为广域网接口2/0配置时钟频率64k，只需要配置一端即可
 Route(config-if)#ip address 11.0.0.1 255.0.0.0    //为广域网接口2/0配置ip地址和子掩网码
 ```
 
