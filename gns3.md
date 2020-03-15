@@ -21,6 +21,7 @@ Route>enable    //进入路由器配置的特权模式
 Route#show ip route    //查看路由器的路由表
 Route#config terminal    //配置终端
 Route(config)#ip route 12.0.0.0(目标网段) 255.255.0.0(目标网段的子掩网码) 11.0.0.2(去目标网段下一跳给谁)
+Route(config)#no ip route 12.0.0.0(目标网段) 255.255.0.0(目标网段的子掩网码)
 ```
 
 ***
