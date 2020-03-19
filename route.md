@@ -7,6 +7,8 @@
 //第一次配置路由器时候使用console线把路由器跟电脑相连接
 1、Hyper Terminal
 2、WEB
+//Route1(config)#ip http server
+//访问http://路由器的ip地址
 3、TELNET
 //第一次是不能使用的，当网络配置好之后，路由器设置允许telnet即可。
 //配置路由器允许telnet
