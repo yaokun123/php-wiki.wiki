@@ -56,6 +56,7 @@
 ```
 
 ## 六、CDP发现邻居
+思科发现协议    使用二层地址通信
 ```
 //Route1#show cdp neighbors
 ```
