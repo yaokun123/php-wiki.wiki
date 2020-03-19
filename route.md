@@ -29,3 +29,13 @@
 ```
 //Route1#copy running-config startup-config    
 ```
+
+## 三、设置enable的密码
+```
+1、不安全的密码（没有加密）
+//Route1(config)#enable password aaa
+2、安全的密码（加密）
+//Route1(config)#enable secret aaa
+
+//Route1#show running-config    //查看内存中的配置
+```
