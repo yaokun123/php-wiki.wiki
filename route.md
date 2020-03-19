@@ -38,4 +38,12 @@
 //Route1(config)#enable secret aaa
 
 //Route1#show running-config    //查看内存中的配置
+//Route1(config)#service password-encryption    //加密显示所有密码
 ```
+
+## 四、路由器上telnet路由器
+```
+//与上面的一样
+```
+
+## 五、
