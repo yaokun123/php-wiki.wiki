@@ -50,4 +50,12 @@
 ```
 //Route1(config)#ip host R2 192.168.0.2
 //以后可以直接ping R2
+
+//Route1(config)#ip domain-lookup
+//Route1(config)#ip name-server 8.8.8.8
+```
+
+## 六、CDP发现邻居
+```
+//Route1#show cdp neighbors
 ```
