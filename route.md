@@ -4,8 +4,26 @@
 主要的几种配置方式
 ```
 0、通过console配置路由器
+//第一次配置路由器时候使用console线把路由器跟电脑相连接
 1、Hyper Terminal
 2、WEB
 3、TELNET
+//第一次是不能使用的，当网络配置好之后，路由器设置允许telnet即可。
+//配置路由器允许telnet
+//Route1(config)#line vty 0 ?
+//Route1(config)#line vty 0 15
+//Route1(config-line)#password aaa    //配置密码
+//Route1(config-line)#login           //telnet的时候必须输入密码
+//telnet 路由器的ip地址    之后输入密码即可登录上
+
+//禁止telnet
+//Route1(config)#line vty 0 15
+//Route1(config-line)#login
+//Route1(config-line)#no password
 4、Dial
+```
+
+## 二、保存配置
+```
+//Route1#copy running-config startup-config    
 ```
