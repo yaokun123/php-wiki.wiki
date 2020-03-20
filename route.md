@@ -74,4 +74,6 @@
 //Route1(config)#router eigrp 10
 //Route1(config-router)#network 192.168.80.0    //配置路由器那个接口参与rip协议
 //Route1(config-router)#network 192.168.90.0
+
+一个路由器可以运行多个路由协议，但是EIGRP协议的优先级更高。
 ```
