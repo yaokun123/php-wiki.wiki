@@ -21,5 +21,21 @@ switch(config-if)#no shutdown
 
 ## 三、交换机端口安全-绑定mac地址
 ```
+switch(config)#interface range fastEthernet 0/1 - 24    //针对交换机的0-24个口
+switch(config-if)#switchport mode access    //access表示是接计算机的
+switch(config-if)#switchport port-security    //添加安全
+switch(config-if)#switchport port-security violation shutdown    //如果违反安全策略就关掉接口
+switch(config-if)#switchport port-security mac-address sticky    //把路由器的mac地址改为静态的，以后不要再学习了
+switch#show mac-address-table
+```
 
+ 
+## 四、生成树协议
+为了高可用，局域网交换机连接有了环路
+为了阻断网络中的广播，有了生成树协议
+交换机默认开启生成树协议
+```
+1、选择根交换机
+2、选择根端口（离根交换机较近的）
+3、选择指定端口
 ```
