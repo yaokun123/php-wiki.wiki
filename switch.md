@@ -56,6 +56,23 @@ switch(config)#interface range fastEthernet 0/13 - 24
 switch(config-if-range)#switchport mode access
 switch(config-if-range)#switchport access vlan 2    //将13-24接口放到vlan2中
 
-switch(config)#interface gigabitEthernet 1/1
+switch(config)#interface gigabitEthernet 0/1
 switch(config-if)#switchport mode trunk    //设置干道链路
+
+
+switch(config)#interface gigabitEthernet 0/1
+switch(config-if)#switchport trunk encapsulation dot1q     //设置干道链路标准
+switch(config-if)#switchport mode trunk    //设置干道链路
+switch(config)#vlan 2    //在路由器上创建vlan2
+switch(config-vlan)#exit
+switch(config)#interface vlan 1
+switch(config-if)#no shutdown
+switch(config-if)#ip address 192.168.0.1 255.255.255.0    //给vlan1配置ip地址
+switch(config-if)#exit
+switch(config)#interface vlan 2
+switch(config-if)#no shutdown
+switch(config-if)#ip address 192.168.1.1 255.255.255.0    //给vlan12配置ip地址
+
+switch#show interface vlan 1
+switch#show interface vlan 2
 ```
