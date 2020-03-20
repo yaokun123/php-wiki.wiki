@@ -77,3 +77,16 @@ switch(config-if)#ip address 192.168.1.1 255.255.255.0    //给vlan12配置ip地
 switch#show interface vlan 1
 switch#show interface vlan 2
 ```
+
+## 六、VLAN间干道协议-VTP协议
+```
+switch>enable
+switch#config t
+switch(config)#vtp domain todd
+switch(config)#vtp password aaa
+switch(config)#vtp mode client
+
+switch(config)#vtp mode server//服务端
+
+之后在一个client上创建vlan，其余的client都能学到
+```
