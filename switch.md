@@ -88,5 +88,5 @@ switch(config)#vtp mode client
 
 switch(config)#vtp mode server//服务端
 
-之后在一个client上创建vlan，其余的client都能学到
+之后在一个client上创建vlan，其余的client都能学到（哪些接口放在vlan里不会学到）
 ```
