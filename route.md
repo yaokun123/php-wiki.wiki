@@ -70,7 +70,7 @@
 
 //Route1#show ip protocols    //查看动态路由配置情况
 
-2、EIGRP协议：
+2、EIGRP协议：用速度判断
 //Route1(config)#router eigrp 10
 //Route1(config-router)#network 192.168.80.0    //配置路由器那个接口参与rip协议
 //Route1(config-router)#network 192.168.90.0
