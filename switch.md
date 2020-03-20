@@ -22,10 +22,10 @@ switch(config-if)#no shutdown
 ## 三、交换机端口安全-绑定mac地址
 ```
 switch(config)#interface range fastEthernet 0/1 - 24    //针对交换机的0-24个口
-switch(config-if)#switchport mode access    //access表示是接计算机的
-switch(config-if)#switchport port-security    //添加安全
-switch(config-if)#switchport port-security violation shutdown    //如果违反安全策略就关掉接口
-switch(config-if)#switchport port-security mac-address sticky    //把路由器的mac地址改为静态的，以后不要再学习了
+switch(config-if-range)#switchport mode access    //access表示是接计算机的
+switch(config-if-range)#switchport port-security    //添加安全
+switch(config-if-range)#switchport port-security violation shutdown    //如果违反安全策略就关掉接口
+switch(config-if-range)#switchport port-security mac-address sticky    //把路由器的mac地址改为静态的，以后不要再学习了
 switch#show mac-address-table
 ```
 
@@ -38,4 +38,24 @@ switch#show mac-address-table
 1、选择根交换机
 2、选择根端口（离根交换机较近的）
 3、选择指定端口
+```
+
+## 五、划分VLAN
+```
+VLAN是交换机组网才有意义
+按照部门或管理的要求来创建局域网，而不是按位置划分网段
+更灵活，安全
+
+一个VLAN = 一个广播域 = 一个网段（子网）
+
+
+switch#show vlan    //查看vlan
+switch#config terminal
+switch(config)#vlan 2    //创建vlan2
+switch(config)#interface range fastEthernet 0/13 - 24
+switch(config-if-range)#switchport mode access
+switch(config-if-range)#switchport access vlan 2    //将13-24接口放到vlan2中
+
+switch(config)#interface gigabitEthernet 1/1
+switch(config-if)#switchport mode trunk    //设置干道链路
 ```
