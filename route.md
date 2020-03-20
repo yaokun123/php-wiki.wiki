@@ -65,4 +65,8 @@
 ```
 1、RIP协议：用跳数判断，周期性的更新路由表（30秒广播路由表），最大跳数16跳
 //Route1(config)#router rip    //配置路由器使用rip协议
+//Route1(config-router)#network 192.168.80.0    //配置路由器那个接口参与rip协议
+//Route1(config-router)#network 192.168.90.0
+
+//Route1#show ip protocols    //查看动态路由配置情况
 ```
