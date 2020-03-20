@@ -81,4 +81,8 @@
 ## 八、虚拟机的网络
 ```
 装完VMware虚拟机之后，在虚拟机种会多出10个交换机（VMnet0-VMnet9）
+
+双击Network Adapter Custom即可选接到哪个交换机上
+
+VMnet0可绑定到物理网卡上
 ```
