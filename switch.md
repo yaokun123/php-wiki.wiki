@@ -59,7 +59,8 @@ switch(config-if-range)#switchport access vlan 2    //将13-24接口放到vlan2�
 switch(config)#interface gigabitEthernet 0/1
 switch(config-if)#switchport mode trunk    //设置干道链路
 
-
+//在三层交换机上的配置
+switch(config)#ip routing    //让三层交换机启动路由功能
 switch(config)#interface gigabitEthernet 0/1
 switch(config-if)#switchport trunk encapsulation dot1q     //设置干道链路标准
 switch(config-if)#switchport mode trunk    //设置干道链路
