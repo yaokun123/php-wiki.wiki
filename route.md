@@ -139,6 +139,7 @@ Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 ```
 
 ### 使用ACL控制列表保护路由器安全
+只允许一个地址telnet路由器
 ```
 //Route1(config)#line vty 0 15
 //Route1(config-line)#password aaa    //配置密码
