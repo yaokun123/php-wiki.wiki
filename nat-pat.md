@@ -69,4 +69,15 @@ Router#config t
 Router(config)#access-list 10 permit 10.0.0.0 0.0.0.255    //定义内网哪些网段将来用于转换
 Router(config)#ip nat pool todd 131.107.0.1 131.107.0.1 netmask 255.255.255.0    //定义公网地址池，todd是一个随便给的一个名字
 Router(config)#ip nat inside source list 10 poll todd overload//将公网地址与内网地址绑定-overload代表pat，如果没有overload就代表是NAT
+
+//设置路由器的端口
+Router(config)#interface serial 1/0
+Router(config-if)#ip nat outside
+
+Router(config-if)#exit
+
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip nat inside
+
+Router#debug ip nat    //
 ```
