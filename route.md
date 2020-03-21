@@ -133,4 +133,6 @@ Router(config)>access-list 100 permit tcp 192.168.2.0 0.0.0.255 10.0.0.0 0.255.2
 
 //允许192.168.0.0网段ping互联网
 Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
+
+//然后将规则绑定到路由器的访问互联网的端口上即可
 ```
