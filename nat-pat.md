@@ -81,3 +81,5 @@ Router(config-if)#ip nat inside
 
 Router#debug ip nat    //
 ```
+
+window上也可以配置地址转换，此时windows相当于软路由
