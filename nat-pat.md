@@ -83,3 +83,12 @@ Router#debug ip nat    //
 ```
 
 window上也可以配置地址转换，此时windows相当于软路由
+
+## 七、端口映射
+端口映射 允许你使用公网地址访问内网服务器
+
+```
+Router>enable
+Router#config t
+Router(config)#ip nat inside source static tcp 10.0.0.6 80 131.107.0.1 80    //将公网的80端口映射到内网的80端口
+```
