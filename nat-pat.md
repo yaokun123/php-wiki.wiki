@@ -99,3 +99,5 @@ Router(config-if)#exit
 Router(config)#interface fastEthernet 0/0
 Router(config)#ip nat inside
 ```
+
+windows上也可以做端口映射
