@@ -91,4 +91,11 @@ window上也可以配置地址转换，此时windows相当于软路由
 Router>enable
 Router#config t
 Router(config)#ip nat inside source static tcp 10.0.0.6 80 131.107.0.1 80    //将公网的80端口映射到内网的80端口
+
+//告诉路由器哪个是内网，哪个是外网
+Router(config)#interface serial 1/0
+Router(config-if)#ip nat outside
+Router(config-if)#exit
+Router(config)#interface fastEthernet 0/0
+Router(config)#ip nat inside
 ```
