@@ -108,8 +108,8 @@ Router(config)>access-list 10 permit 192.168.2.0 0.0.0.255
 Router#config t
 Router(config)#interface serial 3/0    //设置广域网接口3/0
 Router(config-if)#ip access-group 10 ?
-    in inbound packets
-    out outbound packets
+    in inbound packets    //in为入
+    out outbound packets    //out为出
 Router(config-if)#ip access-group 10 out    //不在10中的都不能访问
 Router(config)#access-list 10 deny host 192.168.2.2    //单独拒绝主机ip为192.168.2.2
 //应该把单独的放在最先设置
