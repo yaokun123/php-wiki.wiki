@@ -59,3 +59,14 @@ name | 协议 | 内网地址和端口 | 外网地址和端口 | server地址和�
 访问server | TCP| 10.0.0.5:1723 | 31.107.0.2:4003 | 202.99.160.2:80|
 
 ## 六、在路由器上配置PAT
+```
+Router>enable
+Router#debug ip packet    //开启IP数据包转发显示
+
+
+//配置路由器的地址转换PAT
+Router#config t
+Router(config)#access-list 10 permit 10.0.0.0 0.0.0.255    //定义内网哪些网段将来用于转换
+Router(config)#ip nat pool todd 131.107.0.1 131.107.0.1 netmask 255.255.255.0    //定义公网地址池，todd是一个随便给的一个名字
+Router(config)#ip nat inside source list 10 poll todd overload//将公网地址与内网地址绑定-overload代表pat，如果没有overload就代表是NAT
+```
