@@ -110,6 +110,7 @@ Router(config)#interface serial 3/0    //设置广域网接口3/0
 Router(config-if)#ip access-group 10 ?
     in inbound packets    //in为入
     out outbound packets    //out为出
+//将ACL绑定到物理接口
 Router(config-if)#ip access-group 10 out    //不在10中的都不能访问
 Router(config)#access-list 10 deny host 192.168.2.2    //单独拒绝主机ip为192.168.2.2
 //应该把单独的放在最先设置
@@ -135,4 +136,17 @@ Router(config)>access-list 100 permit tcp 192.168.2.0 0.0.0.255 10.0.0.0 0.255.2
 Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 
 //然后将规则绑定到路由器的访问互联网的端口上即可
+```
+
+### 使用ACL控制列表保护路由器安全
+```
+//Route1(config)#line vty 0 15
+//Route1(config-line)#password aaa    //配置密码
+//Route1(config-line)#login           //telnet的时候必须输入密码
+//Route1(config-line)#exit
+//Route1(config)#access-list 10 permit host 192.168.1.3 
+或
+//Route1(config)#access-list 10 permit 192.168.1.3 0.0.0.0    //配置只允许192.168.1.3主机
+//Route1(config)#line vty 0 15
+//Route1(config)#access-class 10 in    //将ACL绑定到telnet接口
 ```
