@@ -125,5 +125,12 @@ Router(config)#access-list 20 permit any
 
 基于源地址 目标地址 协议 端口号 进行控制
 ```
+//允许192.168.2.0网段访问互联网任意地址
+Router(config)>access-list 100 permit ip 192.168.2.0 0.0.0.255 any
 
+//允许192.168.2.0网段访问互联网的10.0.0.0的80端口
+Router(config)>access-list 100 permit tcp 192.168.2.0 0.0.0.255 10.0.0.0 0.255.255.255 eq 80
+
+//允许192.168.0.0网段ping互联网
+Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 ```
