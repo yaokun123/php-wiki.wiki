@@ -7,3 +7,4 @@ https://www.cs.usfca.edu/~galles/visualization/Algorithms.html
 * [树](tree)
 * [图](map)
 * [查找算法](search)
+* [排序算法](sort)
