@@ -41,4 +41,21 @@
 
 ```
 一遍一遍过滤数组，每次选择出最小（最大）的数
+
+$list = [3,8,5,1,9,4,7];
+
+for ($i=0;$i<count($list)-1;$i++){
+    $index = $i;
+    
+    for($j=$i+1;$j<count($list);$j++){
+        if($list[$index]>$list[$j]){
+            $index = $j;
+        }
+    }
+    $tmp = $list[$i];
+    $list[$i] = $list[$index];
+    $list[$index] = $tmp;
+}
+
+print_r($list);
 ```
