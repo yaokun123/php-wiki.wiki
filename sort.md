@@ -10,7 +10,7 @@
 堆排序 | heap | nlog~2n | nlog~2n | nlog~2n | 1 | 不稳 |
 希尔排序 | Shell | n^1.3 | n^2 | n | 1 | 不稳 |
 归并排序 | Merger | nlog~2n | nlog~2n | nlog~2n | n | 稳 |
-快速排序 | Quick | nlog~2n | n | nlog~2n | nlog~2n | 不稳 |
+快速排序 | Quick | nlog~2n | n | nlog~2n | log~2n | 不稳 |
 桶排序 | Bucket | n+k | n^2 | n | n+k | 稳 |
 计数排序 | Counting | n+k | n+k | n+k | n+k | 稳 |
 基数排序 | Radix | n*k | n*k | n*k | n+k | 稳 |
