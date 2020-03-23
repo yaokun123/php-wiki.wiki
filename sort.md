@@ -67,3 +67,21 @@ for ($i=0;$i<count($list)-1;$i++){
 
 print_r($list);
 ```
+
+## 二、冒泡排序
+```
+$list = [3,8,5,1,9,4,7];
+
+
+for($i=0;$i<count($list)-1;$i++){
+    for($j=0;$j<count($list)-$i-1;$j++){
+        if($list[$j]>$list[$j+1]){
+            $tmp = $list[$j];
+            $list[$j] = $list[$j+1];
+            $list[$j+1] = $tmp;
+        }
+    }
+}
+
+print_r($list);
+```
