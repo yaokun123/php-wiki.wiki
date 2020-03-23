@@ -98,6 +98,7 @@ for ($i=1;$i<count($list);$i++){
             $list[$j-1] = $list[$j];
             $list[$j] = $tmp;
         }else{
+            //确保最好情况下的时间复杂度为O(n)
             break;
         }
     }
