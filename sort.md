@@ -85,3 +85,23 @@ for($i=0;$i<count($list)-1;$i++){
 
 print_r($list);
 ```
+
+## 三、插入排序
+```
+$list = [3,8,5,1,9,4,7];
+
+
+for ($i=1;$i<count($list);$i++){
+    for($j=$i;$j>0;$j--){
+        if($list[$j] < $list[$j-1]){
+            $tmp = $list[$j-1];
+            $list[$j-1] = $list[$j];
+            $list[$j] = $tmp;
+        }else{
+            break;
+        }
+    }
+}
+
+print_r($list);
+```
