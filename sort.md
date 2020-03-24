@@ -126,4 +126,26 @@ for($gap=4;$gap>=1;$gap/=2){
         }
     }
 }
+
+//间隔问题
+//Knuth
+h = 1;
+h = 3*h+1
+
+$h = 1;
+while ($h<=count($list)/3){
+    $h = $h*3+1;
+}
+
+for($gap=$h;$gap>=1;$gap=($gap-1)/3){
+    for($i=$gap;$i<count($list);$i++){
+        for ($j=$i;$j>$gap-1;$j-=$gap){
+            if($list[$j]<$list[$j-$gap]){
+                $tmp = $list[$j];
+                $list[$j] = $list[$j-$gap];
+                $list[$j-$gap] = $tmp;
+            }
+        }
+    }
+}
 ```
