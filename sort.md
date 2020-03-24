@@ -114,3 +114,16 @@ gap
 
 由于是跳着排，所以会不稳定
 
+```
+for($gap=4;$gap>=1;$gap/=2){
+    for($i=$gap;$i<count($list);$i++){
+        for ($j=$i;$j>$gap-1;$j-=$gap){
+            if($list[$j]<$list[$j-$gap]){
+                $tmp = $list[$j];
+                $list[$j] = $list[$j-$gap];
+                $list[$j-$gap] = $tmp;
+            }
+        }
+    }
+}
+```
