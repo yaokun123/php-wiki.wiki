@@ -149,3 +149,48 @@ for($gap=$h;$gap>=1;$gap=($gap-1)/3){
     }
 }
 ```
+
+## 五、归并排序
+```
+$list = [10,4,11,7,1,3,6,2];
+print_r(mergerSort($list));
+function mergerSort($list){
+    if(count($list)>1){
+        $mid = floor((count($list)-1)/2);
+        $left_arr = array_slice($list,0,$mid+1);
+        $right_arr = array_slice($list,$mid+1,count($list)-$mid-1);
+        $left_arr = mergerSort($left_arr);
+        $right_arr = mergerSort($right_arr);
+
+        return merger($left_arr,$right_arr);
+    }else{
+        return $list;
+    }
+}
+
+
+function merger($left_arr,$right_arr){
+    $tmp = [];
+    $i = 0;//左序列指针
+    $j = 0;//有序列指针
+    while($i<count($left_arr) && $j<count($right_arr)){
+        if($left_arr[$i] <= $right_arr[$j]){
+            $tmp[] = $left_arr[$i++];
+        }else{
+            $tmp[] = $right_arr[$j++];
+        }
+    }
+
+    //防止左边还有剩余的
+    while ($i<count($left_arr)){
+        $tmp[] = $left_arr[$i++];
+    }
+
+    //防止右边还有剩余的
+    while ($j<count($right_arr)){
+        $tmp[] = $right_arr[$j++];
+    }
+
+    return $tmp;
+}
+```
