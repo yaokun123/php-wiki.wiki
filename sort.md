@@ -195,3 +195,35 @@ function merger($left_arr,$right_arr){
     return $tmp;
 }
 ```
+
+## 六、快速
+```
+function quickSort($list){
+    if(count($list)<=1){
+        return $list;
+    }
+
+
+    $left = [];
+    $right = [];
+    $mid = floor((count($list)-1)/2);
+    for($i=0;$i<count($list);$i++){
+        if($i==$mid){
+            continue;
+        }
+
+        if($list[$i] <= $list[$mid]){
+            $left[] = $list[$i];
+        }else{
+            $right[] = $list[$i];
+        }
+    }
+
+    $left = quickSort($left);
+    $right = quickSort($right);
+
+    return array_merge($left,[$list[$mid]],$right);
+}
+
+print_r(quickSort($list));
+```
