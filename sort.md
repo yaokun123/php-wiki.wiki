@@ -151,6 +151,7 @@ for($gap=$h;$gap>=1;$gap=($gap-1)/3){
 ```
 
 ## 五、归并排序
+java和python对于对象的排序都是归并。
 ```
 $list = [10,4,11,7,1,3,6,2];
 print_r(mergerSort($list));
