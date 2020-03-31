@@ -7,3 +7,4 @@
 * [redis的过期策略以及内存淘汰机制](redis-expire-and-memory-free)
 * [如何应对缓存穿透和缓存雪崩问题](redis-cache-without)
 * [redis特殊功能](redis-special)
+* [redis分布式锁功能](redis-lock)
