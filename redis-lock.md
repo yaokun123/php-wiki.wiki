@@ -1,3 +1,5 @@
+# 高并发下的分布式锁
+
 ```
 public String deductStrck() throws InterruptedException{
     String lockKey = "product_001";    //用作一把分布式锁
@@ -29,3 +31,5 @@ public String deductStrck() throws InterruptedException{
     }
 }
 ```
+
+redisson提供完善的分布式锁
