@@ -32,4 +32,4 @@ public String deductStrck() throws InterruptedException{
 }
 ```
 
-redisson提供完善的分布式锁
+redisson提供完善的分布式锁：https://redisson.org
