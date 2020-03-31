@@ -1,6 +1,7 @@
 * [Mysql的存储过程](mysql-stored-procedure)
 * [Mysql for update使用说明](mysql-for-update)
 * [Mysql事务](mysql-transaction)
+* [Mysql的锁机制](mysql-lock)
 * [Mysql导出](mysql-export)
 * [Mysql的触发器](mysql-trigger)
 * [Mysql页大小-innodb](mysql-innodb-page-size)
