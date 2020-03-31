@@ -1,5 +1,12 @@
 # mysql事务
 
+```
+mysql底层实现事务是使用MVCC(Multi-Version Concurrency Control)多版本并发控制，维护 版本链 和 readView
+
+版本链：可以让本事务读取到本事务的修改，而其他事务读取稳定的版本链
+readView：维护一张活跃的事务id【200,1,4】
+```
+
 ## 一、事务(Transaction)以及ACID属性
 
 >事务是由一组SQL语句组成的逻辑处理单元，事务具有以下4个属性，通常简称为事务的ACID属性：
