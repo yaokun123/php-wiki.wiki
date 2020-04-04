@@ -27,4 +27,3 @@
 * [网络通信](network)
 * [docker and k8s](dockerandk83)
 * [webpack & vue-cli](webpack)
-* [kafka](kafka)
