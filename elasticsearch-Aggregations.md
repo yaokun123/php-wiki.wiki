@@ -1,1 +1,1 @@
-* [avg aggregation](es-avg-aggregation)
+* [avg aggregation平均聚合](es-avg-aggregation)
