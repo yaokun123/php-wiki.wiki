@@ -23,6 +23,20 @@ GET company_es/_search
       "value" : 454.9986790682733
     }
   }
+
+
+缺少参数定义了应该如何处理缺少值的文档。默认情况下，它们将被忽略，但也可以将它们视为具有值
+GET company_es/_search
+{
+  "aggs": {
+    "avg_capital_number": {
+      "avg": {
+        "field": "capitalNumber"
+        "missing": 10//缺少值处理
+      }
+    }
+  }
+}
 ```
 
 > 基于脚本计算平均分数
@@ -51,5 +65,38 @@ GET company_es/_search
 
 
 这将把脚本参数解释为内联脚本，使用简单的脚本语言，没有脚本参数。要使用存储的脚本，请使用以下语法
+GET company_es/_search
+{
+  "aggs": {
+    "avg_capital_number": {
+      "avg": {
+        "script": {
+          "id":"my_script",//存储的脚本id,
+          "params":{
+            "field": "capitalNumber"
+          }
+        }
+      }
+    }
+  }
+}
 
+对分数进行修正,我们可以使用值脚本来得到新的平均值
+GET company_es/_search
+{
+  "aggs": {
+    "avg_capital_number": {
+      "avg": {
+        "field": "capitalNumber",
+        "script": {
+          "lang": "painless",
+          "source": "_value * params.correction",
+          "params":{
+            "correction" : 1.2
+          }
+        }
+      }
+    }
+  }
+}
 ```
