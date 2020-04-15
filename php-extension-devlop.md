@@ -28,3 +28,30 @@ Zend | 包含Zend引擎的所有文件。在这里你可以找到所有Zzend API
 PHP内核开发人员为编写PHP扩展提供一个很好用的“自动构建系统”工具“ext_skel”。使用ext_skel可以很方便地搭建一个扩展框架。
 
 ext_skel工具在PHP源码目录下的ext目录下。ext目录下有两个文件，ext_skel和ext_skel_win32.php，第一个在linux系统下使用，而ext_skel_win32.php则是在wiundows系统下使用的。
+
+### 2.3Windows平台环境配置
+在Windows平台配置编写PHP扩展的环境比较简单，只需要安装VC++就行了，版本建议使用6.0，因为vc++6.0速度比较快，而且比较轻巧。另外建议安装"Visual Assist X"，这样会使编写PHP扩展变得非常容易。
+  除了安装VC++之外，还需要一样非常重要的东西，那就是PHP源代码。
+> 1、使用ext_skel工具
+使用ext_skel工具创建出一个PHP扩展的框架，首先在命令行下进入到PHP源代码目录的ext目录下，输入以下命令创建扩展框架
+```
+php ext_skel_win32.php --extname = myext
+```
+成功之后会发现ext目录下多了一个myext目录，目录中myext.dsp是VC++的工程文件
+
+> 2、编译安装扩展
+用vc++打开myext.dsp工程文件，按编译按钮开始编译这个扩展。在编译的过程中，会发现编译出错了，错误提示找不到php5ts.lib文件。从PHP的安装目录（注意不是源代码目录）下的dev目录中，把php5ts.lib文件复制到创建的扩展目录（myext）下，然后再次按编译按钮，这次成功安装扩展
+
+编译扩展之后，源代码的根目录下多了一个Release_TS目录，在该目录中有刚刚编译好的动态扩展文件php_myext.dll
+
+注意：如果在源代码根目录下找不到Release_TS目录，而找到Debug_TS目录的话，请把VC++的编译模式改为Release。
+
+至此，已经在Windows环境上创建一个PHP扩展，现在把这个扩展安装到PHP中。
+
+安装也很简单，只要把编译好的dll文件复制到php安装目录下的ext目录下，然后在php.ini配置文件中添加"extension=php_myext.dll"，并重启Web服务器就可以。
+
+可以调用confirm_myext_compiled()函数测试我们的扩展
+```
+<?php
+    confirm_myext_compiled("hello myext");
+```
