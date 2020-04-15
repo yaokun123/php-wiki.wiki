@@ -55,3 +55,37 @@ php ext_skel_win32.php --extname = myext
 <?php
     confirm_myext_compiled("hello myext");
 ```
+
+### 2.4Linux平台环境配置
+> 1、安装php-dev包
+使用php-dev包中的phpize工具可以减少很多繁琐的步骤。如果使用PHP源码编译的话，就不用安装php-dev包，因为PHP源码中已经有phpize工具
+
+> 2、使用ext_skel工具
+
+```
+./ext_skel --extname = myext
+```
+
+生成框架后，需要修改扩展m4文件。打开config.m4文件，去掉以下配置前的dnl:
+```
+dnl PHP_ARG_ENABLE(hello,whether to enable hello support,
+dnl [--enable-hello  Enable hello support]
+
+修改为：
+
+PHP_ARG_ENABLE(hello,whether to enable hello support,
+[--enable-hello  Enable hello support]
+```
+
+> 3、编译安装扩展
+创建好扩展框架后，进入到扩展的目录下，使用phpize命令生成扩展的配置工具，然后编译和安装
+```
+cd myext
+phpsize
+./configure --with-php-config=/usr/local/php5/bin/php -config
+make && make install
+```
+
+编译安装后，可以在/usr/localphp5/lib/extension/no-debug-non-zts-20060613/目录下看到生成的扩展文件myext.so，接着在php.ini文件中添加扩展信息：
+extension=myext.so
+最后使用php -m命令查看扩展是否安装成功。
