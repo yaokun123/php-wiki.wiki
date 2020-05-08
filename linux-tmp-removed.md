@@ -114,6 +114,7 @@ Creates, deletes and cleans up volatile and temporary files and directories.
 # See tmpfiles.d(5) for details
 
 # Clear tmp directories separately, to make them easier to override
+#Type Path        Mode User Group Age Argument
 v /tmp 1777 root root 10d
 v /var/tmp 1777 root root 30d
 
