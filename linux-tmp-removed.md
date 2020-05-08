@@ -135,3 +135,5 @@ X /var/tmp/systemd-private-%b-*/tmp
 ```
 
 参考链接：https://blog.csdn.net/weixin_42372875/article/details/80554115
+
+tmpfiles.d 中文手册：http://www.jinbuguo.com/systemd/tmpfiles.d.html
