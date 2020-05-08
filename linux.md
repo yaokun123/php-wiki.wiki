@@ -9,3 +9,4 @@
 * [Linux防火墙-阿里](linux-firewalld)
 * [Linux抓包工具tcpdump](linux-tcpdump)
 * [Linux查看公网ip地址](linux-ip-address)
+* [Linux自动清除tmp目录下文件](linux-tmp-removed)
