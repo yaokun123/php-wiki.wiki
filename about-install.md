@@ -5,3 +5,4 @@
 * [Phpstorm配置xdebug](phpstorm-xdebug)
 * [openvpn](openvpn)
 * [Pycharm的基本使用](pycharm)
+* [手机调试信任问题](adbkey)
