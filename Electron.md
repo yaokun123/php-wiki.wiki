@@ -13,3 +13,4 @@
 * [十三、Electron 消息对话框](Electron-message-pop)
 * [十四、Electron 断网提醒功能制作](Electron-network)
 * [十五、Electron 底部通知消息的制作](Electron-button)
+* [十六、Electron 注册全局快捷键](Electron-global)
