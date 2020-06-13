@@ -35,3 +35,4 @@ npx electron -v
 ./node_modules/.bin/electron
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/electron/electron-install-success.png?raw=true)
