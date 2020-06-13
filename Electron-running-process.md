@@ -9,6 +9,8 @@
 
 4、使用IPC在主进程执行任务并获取信息
 
+![](https://github.com/yaokun123/images/blob/master/github/electron/electron-running-process.png?raw=true)
+
 ## 二、Electrn的主进程和渲染进程
 
 我们可以理解package.json中定义的入口文件就是主进程,那一般一个程序只有一个主进程,而我们可以利用一个主进程,打开多个子窗口.
@@ -16,6 +18,8 @@
 由于 Electron 使用了 Chromium 来展示 web 页面，所以 Chromium 的多进程架构也被使用到。 每个 Electron 中的 web 页面运行在它自己的渲染进程中,也就是我们说的渲染进程.
 
 也就是说主进程控制渲染进程,一个主进程可以控制多个渲染进程.
+
+![](https://github.com/yaokun123/images/blob/master/github/electron/electron-proceee-control.png?raw=true)
 
 ## 三、简单示例
 现在项目根目录下建立一个test.txt的文件,
