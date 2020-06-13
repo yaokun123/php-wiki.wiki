@@ -37,3 +37,5 @@ mybtn.onclick = function(e){
 ```
 
 这样就完成了子窗口的打开
+
+window.open打开的就是子窗口，而BrowserWindow打开的就是一个窗口而已。
