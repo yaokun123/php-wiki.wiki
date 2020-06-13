@@ -3,3 +3,4 @@
 * [三、Electron第一个Hello world程序](Electron-first-programs)
 * [四、Electron的运行流程](Electron-running-process)
 * [五、Electron中Remote模块使用](Electron-remote)
+* [六、Electron创建菜单和基本使用](Electron-menu)
