@@ -15,6 +15,8 @@ Electron = Chromium + Node.js + Native API
 
 通过三者的巧妙组合，我们开发应用变的十分高效。
 
+![](https://github.com/yaokun123/images/blob/master/github/electron/Electron.png?raw=true)
+
 ## 二、什么时候使用Electron
 1、公司没有专门的桌面应用开发者，而需要前端兼顾来进行开发时，用Electron就是一个不错的选择
 
