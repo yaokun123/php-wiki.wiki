@@ -39,7 +39,7 @@ window.onload = function(){
              height:500,
          })
          newWin.loadFile('yellow.html')
-         newWin.on('close',()=>{win=null})
+         newWin.on('close',()=>{newWin=null})
 
      }
 }
