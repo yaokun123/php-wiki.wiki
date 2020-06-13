@@ -58,3 +58,6 @@ electron-packager <location of project> <name of project> <platform> <architectu
 
 使用npm run-script packager就可以进行打包了，打包的时间会非常长，而且如果你安装了一些安全软件，还要时刻看着安全软件的禁止操作，如果不小心被禁止掉了，可能会造成打包的失败。
 
+
+原文链接：
+https://jspang.com/detailed?id=62#toc337
