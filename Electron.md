@@ -4,3 +4,4 @@
 * [四、Electron的运行流程](Electron-running-process)
 * [五、Electron中Remote模块使用](Electron-remote)
 * [六、Electron创建菜单和基本使用](Electron-menu)
+* [七、Electron制作右键菜单](Electron-menu-right)
