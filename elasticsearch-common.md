@@ -3,3 +3,4 @@
 * [三、索引别名](elasticsearch-index-aliases)
 * [四、段合并](elasticsearch-index-segment)
 * [五、分词](elasticsearch-index-segmentation)
+* [六、设置集群或索引](elasticsearch-index-setting)
