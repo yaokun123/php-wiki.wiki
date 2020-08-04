@@ -2,3 +2,4 @@
 * [二、索引模版](elasticsearch-index-template)
 * [三、索引别名](elasticsearch-index-aliases)
 * [四、段合并](elasticsearch-index-segment)
+* [五、分词](elasticsearch-index-segmentation)
