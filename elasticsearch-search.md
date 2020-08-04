@@ -59,9 +59,9 @@ GET /索引名称/_search
 
 ### 5.1 match_all：查询所有文档，是没有查询条件下的默认语句。
 
-#### 5.2match：
-标准查询，不论需要全文本查询还是精确查询基本上都要用到它。
-如果使用match查询一个全文本字段，它会在真正查询之前用分析器先分析一下match的查询字符。 
+### 5.2 match：标准查询，不论需要全文本查询还是精确查询基本上都要用到它。
+如果使用match查询一个全文本字段，它会在真正查询之前用分析器先分析一下match的查询字符。
+ 
 如果使用match查询确切值（譬如数字、日期、布尔值、not_analyzed字符串），ES将会搜索给定值。
 ```
 {
@@ -78,10 +78,32 @@ GET /索引名称/_search
 注意：操作符可以改为and(改为and后每个分词后的词语都要匹配上才会有结果返回)
 ```
 
-#### multi_match：
-multi_match查询允许做match查询的基础上同时搜索多个字段。
+### 5.3 multi_match：多重匹配查询允许做match查询的基础上同时搜索多个字段。
+```
+{
+  "query": {
+    "multi_match": {
+      "query": "上海凭安征信服务有限公司",    #查询字符串
+      "fields": [                         #要查询的字段
+        "companyName",
+        "legalPerson",
+        "*_name",                         #可以使用通配符指定字段
+        "companyNameStr^3"                #使用插入符号（^）表示法可以提升单个字段
+      ],
+      "type":"best_fields"                #查询类型
+      "minimum_should_match":"30%"
+    }
+  }
+}
+查询类型
+1.best_fields：（默认）主要是说将某一个field匹配尽可能多的关键词的doc优先返回。
+2.most_fields：主要是说尽可能返回更多的field匹配到某个关键词的doc，优先返回。
+3.cross_fields：对待字段与analyzer它们是一个大字段一样。在任何 字段中查找每个单词。
+4.phrase：match_phrase对每个字段 运行查询并组合_score每个字段。
+5.phrase_prefix/match_phrase_prefix：对每个字段 运行查询并组合_score每个字段。
+```
 
-#### bool：
+### 5.4 bool：
 bool查询与bool过滤相似，用于合并多个查询子句。
 不同之处在于：bool过滤可以直接给出是否匹配成功，而bool查询要计算每一个查询子句的_score。
 * must：查询指定文档一定要包含；
