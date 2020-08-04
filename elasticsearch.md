@@ -1,4 +1,4 @@
-* [1、es的安装](elasticsearch-install)
+* [1、es的安装及配置](elasticsearch-install)
 * [2、es的集群](elasticsearch-cluster)
 * [3、elasticsearch-head插件](elasticsearch-head-plugin)
 * [4、es的索引](elasticsearch-index)
