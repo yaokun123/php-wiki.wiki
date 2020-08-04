@@ -34,7 +34,6 @@ type：即指定字段的类型；
 index：控制字符串以何种方式被索引；analyzed表示全文文本形式，not_analyzed表示确切值形式 ，no表示不索引（即不能被搜索到）。string类型字段的默认值是analyzed。
 analyzer：指定分析器（譬如whitespace，simple，english）。
 ```
-[移步](http://git.yaokuntest.cn/root/first-project/wikis/mapping)
 
 ### 文档
 ```
