@@ -6,7 +6,6 @@
 * [移动端开发](mobile-develope)
 * [Http](http-new)
 * [Solr](solr)
-* [Elasticsearch](elasticsearch-new)
 * [Es](elasticsearch)
 * [Logstash](logstash)
 * [solr 和 es的比较](solr-elasticsearch)
