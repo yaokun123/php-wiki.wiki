@@ -1,4 +1,4 @@
-# es的搜索
+# es的搜索与过滤
 
 ## 一、简介
 ElasticSearch不仅会存储文档，还会索引文档内容使之可以被搜索。 \
@@ -155,12 +155,21 @@ GET /索引名称/_search
 slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视为匹配。相隔多远的意思是，你需要移动一个词条多少次来让查询和文档匹配？
 ```
 
-### 5.6 match_phrase_prefix：短语匹配前缀,这种查询的行为与 match_phrase 查询一致，不同的是它将查询字符串的最后一个
-词作为前缀使用
+### 5.6 match_phrase_prefix：短语匹配前缀,这种查询的行为与 match_phrase 查询一致，不同的是它将查询字符串的最后一个词作为前缀使用
+```
+在之前的 前缀查询 中，我们警告过使用前缀的风险，即 prefix 查询存在严重的资源消耗问题，短语查询的这种方式也同样如此。前
+缀 a 可能会匹配成千上万的词，这不仅会消耗很多系统资源，而且结果的用处也不大。
+可以通过设置 max_expansions 参数来限制前缀扩展的影响，一个合理的值是可能是 50 ：
 
-
-
-
+{
+    "match_phrase_prefix" : {
+        "brand" : {
+            "query":          "johnnie walker bl",
+            "max_expansions": 50
+        }
+    }
+}
+```
 
 ## 三、打分问题
 
@@ -344,3 +353,5 @@ boost了。
   }
 }
 ```
+
+二次打分：https://www.cnblogs.com/pzblog/p/9088447.html
