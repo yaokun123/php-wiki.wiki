@@ -293,7 +293,7 @@ GET /_search
 query。主query是query_string的query，对用户的query进行分词，找到匹配项，用Lucene的默认打分算法进行打分。下面我们用一些boost来
 决定是否符合特定的标准。
 
-在早先的原型中，我通过对主query进行custom_score的包裹完成了boost。顾名思义， custom_scorequery允许你使用定制的逻辑来计算每个文
+在早先的原型中，我通过对主query进行custom_score的包裹完成了boost。顾名思义， custom_score query允许你使用定制的逻辑来计算每个文
 档的得分，可以通过script传入参数。默认的，脚本集成的是MVEL，但是也支持其他语言。你可以通过指定的_score变量来操作得分，所以开始的时候
 我是这样做的：
 ```
