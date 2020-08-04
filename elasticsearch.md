@@ -1,7 +1,7 @@
 * [1、es的安装及配置](elasticsearch-install)
 * [2、es的集群](elasticsearch-cluster)
 * [3、elasticsearch-head插件](elasticsearch-head-plugin)
-* [4、es的索引](elasticsearch-index)
+* [4、es的文档、类型和索引](elasticsearch-index)
 * [5、es的搜索](elasticsearch-search)
 * [6、es的分词](elasticsearch-participle)
 * [7、es的写一致性](elasticsearch-write)
