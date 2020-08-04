@@ -45,4 +45,28 @@ cd elasticsearch-6.1.1/bin
 ```
 config/elasticsearch.yml        # es的配置文件
 config/jvm.options              # JVM相关的配置，内存大小等等
+config/logging.yml              # 日志配置新版为：log4j2.properties
 ```
+
+* 1、es的配置文件elasticsearch.yml 
+```
+cluster.name：elasticsearch-in-action    //指定集群的名称
+```
+
+* 2、es的日志配置文件logging.yml  新版为log4j2.properties
+```
+主要日志（cluster-name.log）：在这里将发现Elasticsearch运行时所发生一切的综合信息。
+
+慢搜索日志（cluster-name_index_search_slowlog.log）——当某个查询运行得很慢时，Elasticsearch在这里进行记录。
+默认情况下，如果一个查询花费的时间多于半秒，将在这里写入一条记录。
+
+慢索引日志（cluster-name_index_indexing_slowlog.log）——这和慢搜索日志类似，
+默认情况下，如果一个索引操作花费的时间多于半秒，将在这里写入一条记录。
+```
+
+* 3、调整JVM设置(jvm.options)
+选择正确的内存设置对于Elasticsearch的性能和稳定性而言非常重要。
+
+Elasticsearch使用的大部分内存称为“堆”（heap）。默认的设置让Elasticsearch为堆分配了256 MB初始内存，然后最多扩展到1 GB。如果搜索和索引操作需要多于1 GB的内存，那些操作将会失败，而且在日志中会发现超出内存（out-of-memory）错误。反之，如果在只有256 MB内存的设备上运行Elasticsearch，默认的设置可能就分配了太多的内存。
+
+个一劳永逸的方法来设置堆的大小，就是修改bin/elasticsearch.in.sh（Windows系统上是elasticsearch.bat）脚本。在文件的开始部分，在#！/bin/sh后面加入ES_HEAP_SIZE=500m。
