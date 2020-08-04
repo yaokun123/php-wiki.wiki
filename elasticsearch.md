@@ -8,3 +8,4 @@
 * [es的深度分页性能问题](elasticsearch-deep-paging)
 * [es索引重命名](elasticsearch-reindex)
 * [es聚合](elasticsearch-Aggregations)
+* [es常用的一些查询](elasticsearch-common)
