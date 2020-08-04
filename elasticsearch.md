@@ -12,3 +12,4 @@
 * [10、es索引重命名](elasticsearch-reindex)
 * [11、es聚合](elasticsearch-Aggregations)
 * [12、es常用的一些查询](elasticsearch-common)
+* [solr 和 es的比较](solr-elasticsearch)
