@@ -170,7 +170,7 @@ slop参数告诉match_phrase查询词条能够相隔多远时仍然将文档视�
     }
 }
 ```
-## 三、过滤
+## 六、过滤
 事实上有两种结构化语句：结构化查询，结构化过滤。二者非常相似，但是它们由于使用目的不同而差异。\
 一条过滤语句会询问每个文档的字段值是否包含特定值；\
 一条查询语句则询问每个文档的字段值与特定值得匹配程度如何；查询语句会计算每个文档与查询语句的相关性，给出一个相关性评分_score，并且按照相关性对匹配到的文档进行排序。
@@ -192,7 +192,50 @@ bool：bool过滤用来合并多个过滤条件的布尔逻辑。
 * should：至少有一个查询条件匹配，相当于or；
 ```
 
-## 四、打分问题
+## 七、查询与过滤条件合并
+查询语句和过滤语句可以放在各自的上下文中。\
+在ES API中可以看到许多带有query或者filter的语句，这些语句既可以包含单条query语句，也可以包含一条filter子句；也就是说，这些语句需要首先创建一个query或者filter的上下文关系。\
+通常情况下，一条查询语句需要过滤语句的辅助，全文本搜索除外。\
+search API中仅能包含query语句，所以需要用filtered来同时包含query和filter子句。
+
+> 带过滤的查询语句：
+```
+GET /_search
+{
+    "query": {
+        "filtered": {
+            "query": { "match": { "email": "business opportunity" }},
+            "filter": { "term": { "folder": "inbox" }}
+        }
+    }
+}
+```
+
+> 查询语句中的过滤：
+```
+GET /_search
+{
+    "query": {
+        "filtered": {
+            "filter": {
+                "bool": {
+                    "must": { "term": { "folder": "inbox" }},
+                    "must_not": {
+                        "query": {
+                            "match": { "email": "urgent business proposal" }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+
+
+
+## 八、打分问题
 
 ### Index阶段Boost vs. Query阶段Boost
 ```
