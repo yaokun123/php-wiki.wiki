@@ -7,7 +7,7 @@
 * [Http](http-new)
 * [Solr](solr)
 * [Elasticsearch](elasticsearch-new)
-* [Es(入门级)](elasticsearch)
+* [Es](elasticsearch)
 * [Logstash](logstash)
 * [solr 和 es的比较](solr-elasticsearch)
 * [Mysql](mysql)
