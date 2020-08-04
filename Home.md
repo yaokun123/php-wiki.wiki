@@ -8,7 +8,6 @@
 * [Solr](solr)
 * [Es](elasticsearch)
 * [Logstash](logstash)
-* [solr 和 es的比较](solr-elasticsearch)
 * [Mysql](mysql)
 * [缓存](http)
 * [PHP](php)
