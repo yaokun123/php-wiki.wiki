@@ -1,1 +1,1 @@
-* [索引模版](elasticsearch-index-template)
+* [一、索引模版](elasticsearch-index-template)
