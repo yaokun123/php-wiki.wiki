@@ -3,7 +3,7 @@
 * [3、elasticsearch-head插件](elasticsearch-head-plugin)
 * [4、es的文档、类型和索引](elasticsearch-index)
 * [5、es的分析](elasticsearch-tokenizer)
-* [6、es的搜索](elasticsearch-search)
+* [6、es的搜索和过滤](elasticsearch-search)
 * [7、es的分词](elasticsearch-participle)
 * [8、es的写一致性](elasticsearch-write)
 * [9、es的深度分页性能问题](elasticsearch-deep-paging)
