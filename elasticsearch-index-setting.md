@@ -16,7 +16,7 @@ PUT _settings
 ```
 PUT /_cluster/settings
 {
-    "persistent" : {
+    "persistent" : {//这些变更会永久存在直到被显式修改。即使全集群重启它们也会存活下来并覆盖掉静态配置文件里的选项。
         "indices.store.throttle.max_bytes_per_sec" : "100mb"
     }
 }
@@ -25,7 +25,7 @@ PUT /_cluster/settings
 
 PUT /_cluster/settings
 {
-    "transient" : {
+    "transient" : {//临时这些变更在集群重启之前一直会生效。一旦整个集群重启，这些配置就被清除。
         "indices.store.throttle.type" : "none" 
     }
 }
