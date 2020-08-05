@@ -121,6 +121,19 @@ PUT http://localhost:9200/shuidi/
     }
   }
 }
+
+
+mapping增加字段
+
+PUT /test_index/_mapping/test_type
+{
+  "properties": {
+    "proRemark": {
+      "type": "string",
+      "index": "not_analyzed"
+    }
+  }
+}
 ```
 
 ### 2、root object
