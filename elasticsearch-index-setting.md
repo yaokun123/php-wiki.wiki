@@ -10,7 +10,28 @@ PUT _settings
 }
 ```
 
-* 2、修改某个索引的最大搜索返回条数
+* 2、修改限流阈值
+默认值是 20 MB/s，对机械磁盘应该是个不错的设置。如果你用的是 SSD，可以考虑提高到 100–200 MB/s
+```
+PUT /_cluster/settings
+{
+    "persistent" : {
+        "indices.store.throttle.max_bytes_per_sec" : "100mb"
+    }
+}
+
+如果你在做批量导入，完全不在意搜索，你可以彻底关掉合并限流。这样让你的索引速度跑到你磁盘允许的极限：
+
+PUT /_cluster/settings
+{
+    "transient" : {
+        "indices.store.throttle.type" : "none" 
+    }
+}
+设置限流类型为 none 彻底关闭合并限流。等你完成了导入，记得改回 merge 重新打开限流。
+```
+
+* 3、修改某个索引的最大搜索返回条数
 ```
 PUT company_new_index/_settings
 {
@@ -20,7 +41,7 @@ PUT company_new_index/_settings
 }
 ```
 
-* 3、获取某个索引的设置信息
+* 4、获取某个索引的设置信息
 ```
 GET company_new_index/_settings
 ```
