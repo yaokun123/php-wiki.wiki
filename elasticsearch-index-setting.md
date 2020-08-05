@@ -32,7 +32,17 @@ PUT /_cluster/settings
 设置限流类型为 none 彻底关闭合并限流。等你完成了导入，记得改回 merge 重新打开限流。
 ```
 
-* 3、修改某个索引的最大搜索返回条数
+* 3、数据在节点间传输最大带宽
+```
+PUT /_cluster/settings
+{
+    "transient" : {
+        "indices.recovery.max_bytes_per_sec" : "100mb"
+    }
+}
+```
+
+* 4、修改某个索引的最大搜索返回条数
 ```
 PUT company_new_index/_settings
 {
@@ -42,7 +52,7 @@ PUT company_new_index/_settings
 }
 ```
 
-* 4、获取某个索引的设置信息
+* 5、获取某个索引的设置信息
 ```
 GET company_new_index/_settings
 ```
