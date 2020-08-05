@@ -12,4 +12,5 @@
 * [10、es索引重命名](elasticsearch-reindex)
 * [11、es聚合](elasticsearch-Aggregations)
 * [12、es常用的一些查询](elasticsearch-common)
+* [13、es的refresh 和 flush 的区别](elasticsearch-refresh-flush-diff)
 * [solr 和 es的比较](solr-elasticsearch)
