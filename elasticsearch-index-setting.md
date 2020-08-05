@@ -11,6 +11,7 @@ PUT _settings
 ```
 
 * 2、修改限流阈值
+
 默认值是 20 MB/s，对机械磁盘应该是个不错的设置。如果你用的是 SSD，可以考虑提高到 100–200 MB/s
 ```
 PUT /_cluster/settings
