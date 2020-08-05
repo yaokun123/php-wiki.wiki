@@ -1,0 +1,19 @@
+# es的 refresh 和 flush 的区别
+
+## 一、refresh操作
+当我们向ES发送请求的时候，我们发现es貌似可以在我们发请求的同时进行搜索。而这个实时建索引并可以被搜索的过程实际上是一次es 索引提交（commit）的过程，如果这个提交的过程直接将数据写入磁盘（fsync）必然会影响性能，所以es中设计了一种机制，即：先将index-buffer中文档（document）解析完成的segment写到filesystem cache之中，这样避免了比较损耗性能io操作，又可以使document可以被搜索。以上从index-buffer中取数据到filesystem cache中的过程叫做refresh。
+
+refresh操作可以通过API设置：
+```
+POST /index/_settings
+
+{"refresh_interval" : "10s"}
+
+//es默认的refresh间隔时间是1s，这也是为什么ES可以进行近乎实时的搜索。
+```
+
+当我们进行大规模的创建索引操作的时候，最好将将refresh关闭。
+
+```
+{"refresh_interval" : "-1"}
+```
