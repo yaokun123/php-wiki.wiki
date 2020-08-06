@@ -20,3 +20,6 @@ Elasticsearch 中的 Doc Values 常被应用到以下场景：
 ```
 
 ## 二、fielddata
+
+## 三、doc_values 和 fielddata比较
+![](https://github.com/yaokun123/images/blob/master/github/es/fielddata_%20doc_values.png)
