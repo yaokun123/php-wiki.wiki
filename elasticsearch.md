@@ -14,4 +14,5 @@
 * [12、es常用的一些查询](elasticsearch-common)
 * [13、es的refresh 和 flush 的区别](elasticsearch-refresh-flush-diff)
 * [14、es的doc_values 和 fielddata](elasticsearch-doc_values-fielddata)
+* [15、es的reindex](elasticsearch-reindex)
 * [solr 和 es的比较](solr-elasticsearch)
