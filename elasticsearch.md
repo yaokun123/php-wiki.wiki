@@ -9,7 +9,7 @@
 * [7、es的分词](elasticsearch-participle)
 * [8、es的写一致性](elasticsearch-write)
 * [9、es的深度分页性能问题](elasticsearch-deep-paging)
-* [10、es索引重命名](elasticsearch-reindex)
+* [10、es索引复制-reindex](elasticsearch-reindex)
 * [11、es聚合](elasticsearch-Aggregations)
 * [12、es常用的一些查询](elasticsearch-common)
 * [13、es的refresh 和 flush 的区别](elasticsearch-refresh-flush-diff)
