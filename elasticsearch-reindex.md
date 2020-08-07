@@ -165,3 +165,19 @@ slices大小设置注意事项：
 效果
 
 实践证明，比默认设置reindex速度能提升10倍+。
+
+
+最终版本：
+
+```
+POST _reindex?slices=4&refresh
+{
+  "source": {
+    "index": "source",
+    "size": 5000
+  },
+  "dest": {
+    "index": "dest"
+  }
+}
+```
