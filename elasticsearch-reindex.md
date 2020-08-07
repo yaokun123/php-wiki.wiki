@@ -1,4 +1,4 @@
-# 索引重命名 和 索引别名
+# es索引复制-reindex
 
 ## 一、概述
 ```
@@ -39,27 +39,4 @@ POST localhost:9200/_reindex
 }
 ```
 
-## 四、索引别名
-```
-为test创建索引别名testnew
-PUT /test/_alias/testnew
 
-检测这个别名指向哪个索引
-GET /*/_alias/testnew
-
-检测哪些别名指向这个索引
-GET /test/_alias/*
-
-删除这个索引别名
-DELETED /test/_alias/testnew
-```
-
-## 五、删除索引
-```
-DELETED indexName
-```
-
-## 六、关闭索引
-```
-POST indexName/_close
-```
