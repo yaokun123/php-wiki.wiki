@@ -75,3 +75,35 @@ DELETE /_search/scroll
 }
 ```
 
+有搜索上下文可以通过 _all 参数而清除：
+
+```
+DELETE /_search/scroll/_all
+```
+
+## 五、Sliced Scroll 
+
+对于返回大量文档的滚动查询，可以将滚动分割为多个切片，可以单独使用：
+
+```
+GET /company_new/_search?scroll=1m
+{
+    "slice": {
+        "id": 0, ①
+        "max": 2 ②
+    },
+    "query": {
+        "match_all" : {}
+    }
+}
+GET /company_new/_search?scroll=1m
+{
+    "slice": {
+        "id": 1,
+        "max": 2
+    },
+    "query": {
+        "match_all" : {}
+    }
+}
+```
