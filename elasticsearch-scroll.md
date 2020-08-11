@@ -89,8 +89,8 @@ DELETE /_search/scroll/_all
 GET /company_new/_search?scroll=1m
 {
     "slice": {
-        "id": 0, ①
-        "max": 2 ②
+        "id": 0, ①//切片的id
+        "max": 2 ②//最大切片数
     },
     "query": {
         "match_all" : {}
@@ -107,3 +107,11 @@ GET /company_new/_search?scroll=1m
     }
 }
 ```
+
+每个滚动都是独立的，可以像任何滚动请求一样并行处理。第一个请求的结果返回属于第一个slice（id：0）的文档，第二个请求的结果返回属于第二个slice的文档。由于最大切片数设置为2，因此两个请求的结果的并集等效于没有切片的滚动查询的结果。默认情况下，首先在shard集合上进行分割，然后在每个shard上使用_uid字段在本地进行分割，其公式如下： slice(doc) = floorMod(hashCode(doc._uid), max) 例如，如果shard数等于2且用户请求4个slice，则分配片0和2到第一个shard，切片1和3分配给第二个shard。
+
+如果slice的数量大于shard的数量，则切片过滤器在第一次调用时非常慢，它具有O（N）的复杂度，并且存储器成本等于每个slice的N倍，其中N是在shard中的文档的总数。在几次调用之后，缓存过滤器在后续调用应该更快，但是您应该限制并行执行的切片查询的数量以避免内存溢出。
+
+默认情况下，每个滚动允许的最大切片数限制为1024.您可以更新index.max_slices_per_scroll索引设置以绕过此限制。
+
+建议slice=shard
