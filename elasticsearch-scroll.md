@@ -114,4 +114,4 @@ GET /company_new/_search?scroll=1m
 
 默认情况下，每个滚动允许的最大切片数限制为1024.您可以更新index.max_slices_per_scroll索引设置以绕过此限制。
 
-建议slice=shard
+建议slice=shard(官方文档中建议max的值不要超过shard的数量，否则可能会导致内存爆炸。)
