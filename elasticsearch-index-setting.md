@@ -52,7 +52,17 @@ PUT company_new_index/_settings
 }
 ```
 
-* 5、获取某个索引的设置信息
+* 5、修改最大桶
+```
+PUT _cluster/settings
+{
+  "persistent": {
+    "search.max_buckets": 20000
+  }
+}
+```
+
+* 6、获取某个索引的设置信息
 ```
 GET company_new_index/_settings
 ```
