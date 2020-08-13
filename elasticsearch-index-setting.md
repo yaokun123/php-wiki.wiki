@@ -53,11 +53,13 @@ PUT company_new_index/_settings
 ```
 
 * 5、修改最大桶
+
+这是6.x版本才有的特性，目的：限制大批量聚合操作，规避性能风险。
 ```
 PUT _cluster/settings
 {
   "persistent": {
-    "search.max_buckets": 20000
+    "search.max_buckets": 30000
   }
 }
 ```
