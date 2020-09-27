@@ -12,3 +12,4 @@
 * [Linux自动清除tmp目录下文件](linux-tmp-removed)
 * [Linux-strace跟踪系统调用](linux-strace)
 * [Linux-exec](linux-exec)
+* [Linux-man](linux-man)
