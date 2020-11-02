@@ -15,5 +15,5 @@
 * [13、es常用的一些查询](elasticsearch-common)
 * [14、es的refresh 和 flush 的区别](elasticsearch-refresh-flush-diff)
 * [15、es的doc_values 和 fielddata](elasticsearch-doc_values-fielddata)
-* [16、es的post_filter](elasticsearch-post_filter)
+* [16、es的post_filter后置过滤器](elasticsearch-post_filter)
 * [solr 和 es的比较](solr-elasticsearch)
