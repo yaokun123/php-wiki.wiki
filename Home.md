@@ -1,5 +1,6 @@
 * [安装的那些事](about-install)
 * [前端](front-end-dev)
+* [ELK + solr](elk&solr)
 * [Http](http-new)
 * [Solr](solr)
 * [Es](elasticsearch)
