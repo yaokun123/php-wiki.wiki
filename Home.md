@@ -21,7 +21,6 @@
 * [Lucene](lucene)
 * [Nodejs](nodejs)
 * [Nginx](nginx)
-* [中文分词](chinese-word-segmenttation)
 * [网络通信](network)
 * [docker and k8s](dockerandk83)
 * [webpack & vue-cli](webpack)
