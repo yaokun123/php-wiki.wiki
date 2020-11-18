@@ -9,7 +9,6 @@
 * [数据结构和算法](data-structure-and-algorithms)
 * [git & gitlab](git_and_gitlab)
 * [Lucene](lucene)
-* [Nodejs](nodejs)
 * [Nginx](nginx)
 * [网络通信](network)
 * [docker and k8s](dockerandk83)
