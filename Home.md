@@ -1,6 +1,7 @@
 * [安装的那些事](about-install)
 * [前端](front-end-dev)
 * [ELK + solr](elk&solr)
+* [数据库](databases)
 * [Http](http-new)
 * [Mysql](mysql)
 * [缓存](http)
