@@ -1,4 +1,5 @@
 * [安装的那些事](about-install)
+* [前端](front-end-dev)
 * [HTML](html)
 * [CSS](css)
 * [PhotoShop](photo-shop)
