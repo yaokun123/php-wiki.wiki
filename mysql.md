@@ -7,3 +7,4 @@
 * [Mysql页大小-innodb](mysql-innodb-page-size)
 * [Mysql的整体概况](mysql-global)
 * [Mysql的磁盘选择](mysql-disk)
+* [Mysql5.7之后的ddl不会锁表](mysql-ddl-no-lock)
