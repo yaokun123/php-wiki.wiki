@@ -66,10 +66,40 @@ online ddl主要包括3个阶段，prepare阶段，ddl执行阶段，commit阶�
 (7).处理ddl执行过程中产生的增量(仅rebuild类型需要)
 
 ### commit阶段
-(1).
-(1).
-(1).
-(1).
+(1).升级到EXCLUSIVE-MDL锁，禁止读写
+(2).重做最后row_log中最后一部分增量
+(3).更新innodb的数据字典表
+(4).提交事务(刷事务的redo日志)
+(5).修改统计信息
+(6).rename临时idb文件，frm文件
+(7).变更完成
+
+## 四、常见的ddl操作
+|  类型   | 并发DML  | 算法  | 备注  |
+|  ----  | ----  | ----  | ----  |
+| 添加/删除索引  | Yes | Online(no-rebuild)  | 全文索引不支持  |
+| 修改default值；修改列名；修改自增列值；添加/删除外键约束  | Yes | Nothing  | 仅需要修改元数据  |
+| 添加/删除列；交换列顺序；修改NULL/NOT NULL；修改ROW-FORMAT；添加/修改PK；Optimize table  | Yes | Online(rebuild)  | 由于记录格式改变，需要重建表  |
+| 修改列类型；删除PK；转换字符集；添加全文索引  | No | Copy  | 需要锁表，不支持online  |
+
+
+## 五、若干问题
+
+> 1.如何实现数据完整性
+
+使用online ddl后，用户心中一定有一个疑问，一边做ddl，一边做dml，表中的数据不会乱吗？这里面关键部件是row_log。row_log记录了ddl变更过程中新产生的dml操作，并在ddl执行的最后将其应用到新的表中，保证数据完整性。
+
+> 2.online与数据一致性如何兼得
+
+实际上，online ddl并非整个过程都是online，在prepare阶段和commit阶段都会持有MDL-Exclusive锁，禁止读写；而在整个ddl执行阶段，允许读写。由于prepare和commit阶段相对于ddl执行阶段时间特别短，因此基本可以认为是全程online的。Prepare阶段和commit阶段的禁止读写，主要是为了保证数据一致性。Prepare阶段需要生成row_log对象和修改内存的字典；Commit阶段，禁止读写后，重做最后一部分增量，然后提交，保证数据一致。
+
+> 3.如何实现server层和innodb层一致性
+
+在prepare阶段，server层会生成一个临时的frm文件，里面包含了新表的格式；innodb层生成了临时的ibd文件(rebuild方式)；在ddl执行阶段，将数据从原表拷贝到临时ibd文件，并且将row_log增量应用到临时ibd文件；在commit阶段，innodb层修改表的数据字典，然后提交；最后innodb层和mysql层面分别重命名frm和idb文件。
+
+>  4.对innodb表做ddl过程中异常了，为啥再次做ddl报#sql-xxx already exists
+
+
 
 
 ## 原理
