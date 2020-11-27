@@ -5,6 +5,17 @@ dba的日常工作肯定有一项是ddl变更，ddl变更会锁表，这个可�
 因此mysql 5.6的online ddl特性是dba们最期待的新特性，这个特性解决了执行ddl锁表的问题，保证了在进行表变更时，不会堵塞线上业务读写，保障在变更时，库依然能正常对外提供访问。网上关于online ddl的文章很多，但涉及原理的很少，都是介绍语法之类的，本文将详细介绍online ddl的原理，知其然，更要知其所以然。
 
 ```
+DDL（Data Definition Languages）语句：数据定义语言，这些语句定义了不同的数据段、数据库、表、列、索引等数据库对象的定义。
+常用的语句关键字主要包括 create、drop、alter等。
+
+DML（Data Manipulation Language）语句：数据操纵语句，用于添加、删除、更新和查询数据库记录，并检查数据完整性。
+常用的语句关键字主要包括 insert、delete、udpate 和select 等。(增添改查）
+
+DCL（Data Control Language）语句：数据控制语句，用于控制不同数据段直接的许可和访问级别的语句。这些语句定义了数据库、表、字段、用户的访问权限和安全级别。
+主要的语句关键字包括 grant、revoke 等。
+```
+
+```
 SELECT * FROM information_schema.INNODB_TRX;-- 命令是用来查看当前运行的所有事务：
 select trx_state, trx_started, trx_mysql_thread_id, trx_query from information_schema.innodb_trx
 
