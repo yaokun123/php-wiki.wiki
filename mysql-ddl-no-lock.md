@@ -3,6 +3,7 @@
 ## 一、几个命令
 ```
 SELECT * FROM information_schema.INNODB_TRX;-- 命令是用来查看当前运行的所有事务：
+select trx_state, trx_started, trx_mysql_thread_id, trx_query from information_schema.innodb_trx
 
 SELECT * FROM information_schema.INNODB_LOCKS;-- 命令是用来查看当前出现的锁；
 
