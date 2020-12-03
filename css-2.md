@@ -256,7 +256,7 @@ E::selection//可改变选中文本样式
 ## 九、背景(background)
 css可以添加背景颜色和背景图片，以及来进行图片设置
 * 1、background-color：背景颜色
-* 2、background-image：背景图片（可以设置问多背景，用逗号隔开）
+* 2、background-image：背景图片（可以设置为多背景，用逗号隔开）
 ```
 background-repeat：是否平铺
 background-postion：背景位置
