@@ -330,6 +330,9 @@ margin-bottom：下外边距
 margin-left：左外边距
 1个值（上右下左）2个值（上下、左右）3个值（上、左右、下）4个值（上、右、下、左）
 
+
+水平方向必须满足以下条件：margin-left + border-left + padding-left + width + padding-right + border-right + margin-left = 父元素的宽度
+
 外边距实现盒子居中
 可以让一个盒子实现水平居中，需要满足以下两个条件：
 1、必须是块状元素
