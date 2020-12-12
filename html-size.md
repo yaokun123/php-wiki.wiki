@@ -59,7 +59,9 @@ Element.scrollLeft属性可以获取或设置一个元素的滚动条到元素�
 
 ### 1.clientTop
 ```
-一个元素顶部边框的宽度（以像素表示）。不包括顶部外边距或内边距。clientTop 是只读的。
+只读
+
+一个元素顶部边框的宽度（以像素表示）。
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/html/client_top.png)
 
@@ -72,8 +74,9 @@ Element.scrollLeft属性可以获取或设置一个元素的滚动条到元素�
 
 ### 3.clientLeft
 ```
+只读
+
 表示一个元素的左边框的宽度，以像素表示。
-如果元素的文本方向是从右向左（RTL, right-to-left），并且由于内容溢出导致左边出现了一个垂直滚动条，则该属性包括滚动条的宽度。clientLeft 不包括左外边距和左内边距。clientLeft 是只读的。
 ```
 对比clientTop
 
