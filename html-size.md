@@ -105,6 +105,8 @@ HTMLElement.offsetLeft 是一个只读属性，返回当前元素左上角相对
 ### 4.offsetWidth
 ```
 HTMLElement.offsetWidth 是一个只读属性，返回一个元素的布局宽度。
+
+元素内容 + padding + border
 ```
 对比offsetHeight
 
