@@ -50,7 +50,7 @@ Element.scrollLeft属性可以获取或设置一个元素的滚动条到元素�
 元素的scrollWidth只读属性以px为单位返回元素的内容区域宽度或元素的本身的宽度中更大的那个值。
 若元素的宽度大于其内容的区域（例如，元素存在滚动条时）, scrollWidth的值要大于clientWidth。
 
-元素内容 + padding
+元素内容 + padding + (盒子一侧外边距)
 ```
 对比scrollHeight即可
 
