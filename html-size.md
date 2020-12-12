@@ -93,6 +93,8 @@ Element.clientWidth 属性表示元素的内部宽度，以像素计。该属性
 ### 1.offsetTop
 ```
 HTMLElement.offsetTop 为只读属性，它返回当前元素相对于其 offsetParent 元素的顶部的距离。
+
+离他最近的定位级父元素
 ```
 ![](https://github.com/yaokun123/images/blob/master/github/html/offset_top.png)
 
