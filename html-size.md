@@ -78,6 +78,8 @@ Element.scrollLeft属性可以获取或设置一个元素的滚动条到元素�
 ### 4.clientWidth
 ```
 Element.clientWidth 属性表示元素的内部宽度，以像素计。该属性包括内边距，但不包括垂直滚动条（如果有）、边框和外边距。
+
+元素内容 + padding
 ```
 对比clientHeight
 
