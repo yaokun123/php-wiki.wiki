@@ -13,3 +13,20 @@ npm install vue-router --save
 第二步：配置路由映射：组件和路径映射关系
 第三步：使用路由：通过<router-link>和<router-view>
 ```
+
+## 二、懒加载的方式
+> 方式一、结合vue的异步组件和Webpack的代码分析：
+
+```
+const Home = resolve => {require.ensure(['../components/Home.vue'],{resolve(require('../components/Home.vue'))})}
+```
+
+> 方式二、AMD写法
+```
+const About = resolve => require(['../components/About.vue'],resolve)
+```
+
+> 方式三、在ES6中，我们可以有更加简单的写法来组织Vue异步组件和Webpack的代码分割
+```
+const Home () => import('../components/Home.vue')
+```
