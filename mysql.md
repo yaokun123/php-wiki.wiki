@@ -8,3 +8,4 @@
 * [Mysql的整体概况](mysql-global)
 * [Mysql的磁盘选择](mysql-disk)
 * [Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
+* [Mysql一些命令](mysql-command)
