@@ -327,3 +327,23 @@ END
 tb_company_param(param_name(tb_biz_company.index.id)/param_value)
 tb_biz_company(comapny_id)
 ```
+
+
+
+
+
+
+```
+BEGIN
+	DECLARE i INT DEFAULT 1;
+    START TRANSACTION;
+    WHILE i <= 4000000 DO
+    	INSERT INTO test1 (id,name,sex,email) VALUES (i,concat('javacode',i),if(mod(i,2),1,2),concat('javacode',i,'@163.com'));
+        SET i = i + 1;
+        IF i%10000=0 THEN
+        	COMMIT;
+            START TRANSACTION;
+        END IF;
+    END WHILE;
+   
+```
