@@ -4,3 +4,4 @@
 * [使用PHPExcel导出文件超过26列的问题](phpexcel-outof-26)
 * [php-哪些可以隐式转化为false](php-false)
 * [php扩展开发](php-extension-devlop)
+* [php实现依赖注入](php-ioc)
