@@ -24,7 +24,9 @@ PHP有丰富的函数库，一般情况下已经足够我们使用。为什么�
 除了以上源码目录之外，还需要了解以下几个重要的头文件，因为在编写扩展的过程中，一般要把这些文件包含进来：
 
 > main/php.h：位于main目录下。包含绝大部分PHP宏及PHP API定义
+
 > Zend/zend.h：位于Zend目录下。包含绝大部分Zend宏及Zend API定义
+
 > Zend/zend_API.h：位于Zend目录下。包含Zend API定义
 
 ### 2.2ext_skel工具
