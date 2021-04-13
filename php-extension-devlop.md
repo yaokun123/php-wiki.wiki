@@ -80,6 +80,31 @@ dnl [--enable-hello  Enable hello support]
 
 PHP_ARG_ENABLE(hello,whether to enable hello support,
 [--enable-hello  Enable hello support]
+
+
+vim php_extname.h文件
+
+搜索：extern zend_module_entry 新增一行：
+PHP_FUNCTION(yaok_test);//yaok_test就是新增的函数定义
+
+
+vi extname.c
+搜索：const zend_function_entry extname_functions[] 新增一行：
+PHP_FE(yaok_test, NULL)//yaok_test就是新增的函数定义
+
+
+在 extname.c 底部新增一个方法
+PHP_FUNCTION(yaok_test)
+{
+    char *arg = NULL;
+    int arg_len, len;
+    char *strg;
+    if (zend_parse_parameters(ZEND_NUM_ARGS() TSRMLS_CC, "s", &arg, &arg_len) == FAILURE) {
+        return;
+    }
+    len = spprintf(&strg, 0, "Hello World: %s", arg);
+    RETURN_STRINGL(strg, len, 0);
+}
 ```
 
 > 3、编译安装扩展
@@ -87,7 +112,7 @@ PHP_ARG_ENABLE(hello,whether to enable hello support,
 ```
 cd myext
 phpsize
-./configure --with-php-config=/usr/local/php5/bin/php -config
+./configure --with-php-config=/usr/local/php5/bin/php-config
 make && make install
 ```
 
