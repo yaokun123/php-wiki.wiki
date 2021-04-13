@@ -126,7 +126,7 @@ extension=myext.so
 
 # 几个成熟的扩展
 
-> Yaf-一个PHP扩展实现的PHP框架
+> 1、Yaf-一个PHP扩展实现的PHP框架
 
 [具体的可以参看](https://www.php.net/manual/en/book.yaf)
 
@@ -136,3 +136,5 @@ extension=myext.so
 
 [以及一个中文版的手册](https://www.laruence.com/manual/)
 
+
+> 2、Plua进入Pecl------支持在PHP中调用Lua脚本
