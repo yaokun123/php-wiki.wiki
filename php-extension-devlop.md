@@ -119,3 +119,17 @@ make && make install
 编译安装后，可以在/usr/localphp5/lib/extension/no-debug-non-zts-20060613/目录下看到生成的扩展文件myext.so，接着在php.ini文件中添加扩展信息：
 extension=myext.so
 最后使用php -m命令查看扩展是否安装成功。
+
+
+
+
+
+# 几个成熟的扩展
+
+```
+Yaf-一个PHP扩展实现的PHP框架
+[具体的可以参看](https://www.php.net/manual/en/book.yaf)
+[Github地址](https://github.com/laruence/yaf)
+[PECL地址](http://pecl.php.net/package/yaf)
+[以及一个中文版的手册](https://www.laruence.com/manual/)
+```
