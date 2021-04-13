@@ -126,10 +126,9 @@ extension=myext.so
 
 # 几个成熟的扩展
 
-```
-Yaf-一个PHP扩展实现的PHP框架
+> Yaf-一个PHP扩展实现的PHP框架
+
 [具体的可以参看](https://www.php.net/manual/en/book.yaf)
 [Github地址](https://github.com/laruence/yaf)
 [PECL地址](http://pecl.php.net/package/yaf)
 [以及一个中文版的手册](https://www.laruence.com/manual/)
-```
