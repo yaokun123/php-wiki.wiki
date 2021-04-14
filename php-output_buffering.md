@@ -2,6 +2,8 @@ php 默认是打开output_buffering可以在php.ini文件中找到。
 
 ## 一、ob_flush 与 flush的区别
 
+ob_*系列函数, 是操作PHP本身的输出缓冲区。所以, ob_flush是刷新PHP自身的缓冲区.
+
 ob_flush() : 这个函数将送出缓冲区的内容（如果里边有内容的话）。如果想进一步处理缓冲区中的内容，必须在ob_flush()之前调用ob_get_contents() ，因为在调用ob_flush()之后缓冲区内容将被丢弃。
 
 flush() : 刷新PHP程序的缓冲，而不论PHP执行在何种情况下（CGI ，web服务器等等）。该函数将当前为止程序的所有输出发送到用户的浏览器。
