@@ -1,0 +1,28 @@
+php 默认是打开output_buffering可以在php.ini文件中找到。
+
+## 一、ob_flush 与 flush的区别
+
+ob_flush() : 这个函数将送出缓冲区的内容（如果里边有内容的话）。如果想进一步处理缓冲区中的内容，必须在ob_flush()之前调用ob_get_contents() ，因为在调用ob_flush()之后缓冲区内容将被丢弃。
+
+flush() : 刷新PHP程序的缓冲，而不论PHP执行在何种情况下（CGI ，web服务器等等）。该函数将当前为止程序的所有输出发送到用户的浏览器。
+
+> 但是从实际情况上来说，flush() 是刷新WebServer的缓冲区，而且只有apache的缓冲区会生效，使用nginx作为WebServer是不用生效的。
+
+那么，下面介绍一种通用的写法，代码如下：
+
+```
+<?php
+
+header('X-Accel-Buffering: no');//必须有
+
+ob_start();//有没有都一样
+
+
+for($j = 1; $j <= 6; $j++) {
+    echo $j . '****';
+    echo ob_get_clean();
+    flush();
+    sleep(1);
+
+
+```
