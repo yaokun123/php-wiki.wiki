@@ -7,3 +7,4 @@
 * [php实现依赖注入](php-ioc)
 * [php Serialize/Unserialize破坏单例](php-Serialize-Unserialize)
 * [php 如何设置一个严格30分钟过期的Session](php-Session-expire)
+* [php output_buffering](php-output_buffering)
