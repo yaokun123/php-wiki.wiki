@@ -60,7 +60,7 @@ for($j = 1; $j <= 6; $j++) {
 
 ```
     #gzip  on;
-    proxy_buffering off;//关闭nginx的缓存区
+    proxy_buffering off;//关闭proxy nginx的缓存区
     fastcgi_keep_conn on;
 
 之后就可以直接使用ob_flush();flush();
