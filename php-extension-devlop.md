@@ -138,3 +138,5 @@ extension=myext.so
 
 
 > 2、Plua进入Pecl------支持在PHP中调用Lua脚本
+
+> 3、随着PHP7.4而来的有一个我认为非常有用的一个扩展:PHP FFI(Foreign Function interface)FFI提供了高级语言直接的互相调用，而对于PHP来说，FFI让我们可以方便的调用C语言写的各种库。
