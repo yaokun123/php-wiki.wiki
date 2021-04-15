@@ -36,3 +36,32 @@ ticks语句2
 ticks语句1
 ticks语句2
 ```
+
+
+
+```
+register_tick_function('test');
+declare(ticks=1){
+    while (1){
+        echo '基本语句1'.PHP_EOL;
+        echo '基本语句2'.PHP_EOL;
+        exit();
+    }
+}
+
+
+
+
+function test(){
+    echo 'ticks语句1'.PHP_EOL;
+    echo 'ticks语句2'.PHP_EOL;
+}
+
+输出：
+基本语句1
+ticks语句1
+ticks语句2
+基本语句2
+ticks语句1
+ticks语句2
+```
