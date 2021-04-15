@@ -59,7 +59,7 @@ for($j = 1; $j <= 6; $j++) {
 > 还有一种做法就是修改nginx配，缓存关了。影响较大
 
 ```
-    #gzip  on;
+    gzip off;
     proxy_buffering off;//关闭proxy nginx的缓存区
     fastcgi_keep_conn on;
 
