@@ -22,58 +22,9 @@ PHP提供declare关键字和ticks关键字来声明ticks机制。如：declare(t
 
 > （4）declare本身算一个复合语句
 
+## 三、tick的坑
 
-```
-declare(ticks=1);
-register_tick_function('test');
-
-while (1){
-    echo '基本语句1'.PHP_EOL;//执行之后，就去执行test
-    echo '基本语句2'.PHP_EOL;//执行之后，就去执行test
-    exit();
-}
-
-function test(){
-    echo 'ticks语句1'.PHP_EOL;
-    echo 'ticks语句2'.PHP_EOL;
-}
-
-输出：
-ticks语句1
-ticks语句2
-基本语句1
-ticks语句1
-ticks语句2
-基本语句2
-ticks语句1
-ticks语句2
-```
+一定要注意的一点是：declare()不是一个函数！！。准确的说，他是说一个语言结构。因此可能会有一些你意想不到的行为。比方说，当你在一个文件中多次用到declare()时，其解析的原则是：谁在我前面而且离我近我就用谁，全然无视你的代码逻辑。
 
 
 
-```
-register_tick_function('test');
-declare(ticks=1){
-    while (1){
-        echo '基本语句1'.PHP_EOL;
-        echo '基本语句2'.PHP_EOL;
-        exit();
-    }
-}
-
-
-
-
-function test(){
-    echo 'ticks语句1'.PHP_EOL;
-    echo 'ticks语句2'.PHP_EOL;
-}
-
-输出：
-基本语句1
-ticks语句1
-ticks语句2
-基本语句2
-ticks语句1
-ticks语句2
-```
