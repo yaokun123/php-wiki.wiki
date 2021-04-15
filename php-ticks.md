@@ -9,3 +9,30 @@ PHP提供declare关键字和ticks关键字来声明ticks机制。
 
 Zend引擎每执行1条低级语句就去执行一次 register_tick_function() 注册的函数。
 可以粗略的理解为每执行一句php代码（例如:$num=1;）就去执行下已经注册的tick函数。
+
+
+```
+declare(ticks=1);
+register_tick_function('test');
+
+while (1){
+    echo '基本语句1'.PHP_EOL;//执行之后，就去执行test
+    echo '基本语句2'.PHP_EOL;//执行之后，就去执行test
+    exit();
+}
+
+function test(){
+    echo 'ticks语句1'.PHP_EOL;
+    echo 'ticks语句2'.PHP_EOL;
+}
+
+输出：
+ticks语句1
+ticks语句2
+基本语句1
+ticks语句1
+ticks语句2
+基本语句2
+ticks语句1
+ticks语句2
+```
