@@ -37,7 +37,7 @@ for($j = 1; $j <= 6; $j++) {
 ```
     #gzip  on;
     proxy_buffering off;
-    #fastcgi_keep_conn on;
+    fastcgi_keep_conn on;
 
 之后就可以直接使用ob_flush();flush();
 For($j = 1; $j <= 6; $j++) {
