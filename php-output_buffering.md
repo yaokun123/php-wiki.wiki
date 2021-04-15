@@ -6,7 +6,7 @@ output_buffering = 4096
 
 ## 一、什么时候使用ob_flush?
 
-ob_*系列函数, 是操作PHP本身的输出缓冲区。所以, ob_flush是刷新PHP自身的**缓冲区**。
+ob_*系列函数, 是操作PHP本身的输出缓冲区。所以, ob_flush是刷新PHP自身的 **缓冲区**。
 
 ob_flush() : 这个函数将送出缓冲区的内容（如果里边有内容的话）。如果想进一步处理缓冲区中的内容，必须在ob_flush()之前调用ob_get_contents() ，因为在调用ob_flush()之后缓冲区内容将被丢弃
 
