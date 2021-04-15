@@ -41,7 +41,7 @@ flush(), 严格来讲, 这个只有在PHP做为apache的Module(handler或者filt
 ```
 <?php
 
-header('X-Accel-Buffering: no');//必须有
+header('X-Accel-Buffering: no');//告诉nginx不要缓存，直接输出给浏览器
 
 ob_start();//有没有都一样
 
