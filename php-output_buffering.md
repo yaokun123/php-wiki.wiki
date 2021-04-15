@@ -32,6 +32,23 @@ for($j = 1; $j <= 6; $j++) {
 ```
 
 
+> 还有一种做法就是修改nginx配，缓存关了。影响较大
+
+```
+    #gzip  on;
+    proxy_buffering off;
+    #fastcgi_keep_conn on;
+
+之后就可以直接使用ob_flush();flush();
+For($j = 1; $j <= 6; $j++) {
+    echo $j . '*';
+    ob_flush();
+    flush();
+    sleep(1);
+}
+```
+
+
 https://blog.csdn.net/superhosts/article/details/42292053
 
 https://blog.csdn.net/fengloveyun/article/details/40588381
