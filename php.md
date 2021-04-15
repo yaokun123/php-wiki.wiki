@@ -9,4 +9,4 @@
 * [php 如何设置一个严格30分钟过期的Session](php-Session-expire)
 * [php output_buffering机制](php-output_buffering)
 * [php ticks机制](php-ticks)
-* [php 执行机制](php-exec)
+* [php 执行流程](php-exec)
