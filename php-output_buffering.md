@@ -1,5 +1,7 @@
 php 默认是打开output_buffering可以在php.ini文件中找到。
 
+当执行echo,print的时候，输出并没有立即通过tcp传给客户端浏览器显示, 而是将数据写入php buffer。php output_buffering机制，意味在tcp buffer之前，建立了一新的队列，数据必须经过该队列。当一个php buffer写满的时候，脚本进程会将php buffer中的输出数据交给系统内核交由tcp传给浏览器显示。所以，数据会依次写到这几个地方echo/print -> php buffer -> tcp buffer -> browser buffer
+
 ```
 output_buffering = 4096
 ```
