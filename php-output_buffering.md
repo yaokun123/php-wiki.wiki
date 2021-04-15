@@ -1,5 +1,9 @@
 php 默认是打开output_buffering可以在php.ini文件中找到。
 
+```
+output_buffering = 4096
+```
+
 ## 一、ob_flush 与 flush的区别
 
 ob_*系列函数, 是操作PHP本身的输出缓冲区。所以, ob_flush是刷新PHP自身的缓冲区.
