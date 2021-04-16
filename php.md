@@ -11,3 +11,4 @@
 * [php output_buffering机制](php-output_buffering)
 * [php ticks机制](php-ticks)
 * [php 执行流程](php-exec)
+* [php 数组怪现象](php-array)
