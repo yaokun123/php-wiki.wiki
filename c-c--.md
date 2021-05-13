@@ -1,1 +1,0 @@
-* [1、gcc编译过程](gcc-build-process)
