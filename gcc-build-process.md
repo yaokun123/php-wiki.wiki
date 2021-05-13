@@ -59,3 +59,21 @@ int main(){
 | .i  | 预处理后的c语言文件 |
 | -s  | 编译后的汇编文件 |
 | -o  | 编译后的目标文件 |
+
+
+## 二、system库函数
+
+```
+作用：在程序中启动另一个程序
+参数：要的是待启动程序的路径名
+
+#include<stdio.h>
+#include<stdlib.h>
+
+int main(){
+    //system("pause");//pause程序的作用是等待用户输入任意按键
+    system("ls");
+    printf("hello world");
+    return 0;
+}
+```
