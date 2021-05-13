@@ -23,6 +23,26 @@
     将汇编文件编译生成二进制文件.o
 链接：
     设置运行环境、堆栈、链接其他库
+
+
+#include<stdio.h>
+#define PI 3.14
+
+int main(){
+    printf("hello world %lf\n",PI);
+
+    //这是一个注释
+
+    //条件编译
+    #if 0
+    printf("条件编译false\n");
+    #endif
+
+    #if 1
+    printf("条件编译true\n");
+    #endif
+    return 0;
+}
 ```
 
 |  选项  | 含义 |
