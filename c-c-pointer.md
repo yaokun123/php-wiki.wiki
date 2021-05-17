@@ -95,3 +95,44 @@ int main(){
     return 0;
 }
 ```
+
+## 六、不同类型的指针变量，取指针指向的内容的宽度
+
+指针的宽度 = sizeof(将指针变量与指针变量最近的*拖黑，剩下的类型)
+
+宽度也叫步长：指针+1跨过多少个字节
+
+> char *p1;//1
+
+> short *p2;//2
+
+> int *p3;//4
+
+> int **p4;//8
+
+```
+#include<stdio.h>
+
+int main(){
+    char a = 'A';
+    char *p1 = &a;
+
+    printf("char a address %u\n",p1);
+    printf("char a address + 1 %u\n",p1+1);
+
+    short b = 10;
+    short *p2 = &b;
+    printf("short b addredd %u\n",p2);
+    printf("short b addredd + 1 %u\n",p2+1);
+
+    int c = 10;
+    int *p3 = &c;
+    printf("int c address %u\n",p3);
+    printf("int c address + 1 %u\n",p3+1);
+
+    int **p4 = &p3;
+    printf("**p4 address %u\n",p4);
+    printf("**p4 address + 1 %u\n",p4+1);
+    return 0;
+}
+```
