@@ -134,5 +134,16 @@ int main(){
     printf("**p4 address %u\n",p4);
     printf("**p4 address + 1 %u\n",p4+1);
     return 0;
+
+    /*
+    char a address 3799500779
+    char a address + 1 3799500780
+    short b addredd 3799500766
+    short b addredd + 1 3799500768
+    int c address 3799500748
+    int c address + 1 3799500752
+    **p4 address 3799500736
+    **p4 address + 1 3799500744
+    */
 }
 ```
