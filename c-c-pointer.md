@@ -194,3 +194,23 @@ int main(){
     return 0;
 }
 ```
+
+## 九、数组作为函数的参数
+
+数组作为函数形参时，会默认转化为指针
+
+```
+#include<stdio.h>
+
+void print_arr(int b[10]){
+    //数组作为函数形参时，会默认转化为指针int *b
+    printf("%u\n",b);
+    printf("%u\n",sizeof(b));//8
+    printf("%u\n",sizeof(b[0]));//4 = b[0] = *b = 1 = int;
+}
+int main(){
+    int a[10] = {1,2,3,4,5,6,7,8,9,10};
+    print_arr(a);
+    return 0;
+}
+```
