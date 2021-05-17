@@ -213,4 +213,26 @@ int main(){
     print_arr(a);
     return 0;
 }
+
+
+修改为：
+
+#include<stdio.h>
+
+void print_arr(int b[10],int len){
+    //数组作为函数形参时，会默认转化为指针int *b
+    printf("%u\n",b);
+    printf("%u\n",sizeof(b));//8
+    printf("%u\n",sizeof(b[0]));//4 = b[0] = *b = 1 = int;
+
+    for(int i = 0;i<len;i++){
+        printf("%d ",b[i]);//b[i] = *(b+i)
+    }
+    printf("\n");
+}
+int main(){
+    int a[10] = {1,2,3,4,5,6,7,8,9,10};
+    print_arr(a,sizeof(a)/sizeof(a[0]));
+    return 0;
+}
 ```
