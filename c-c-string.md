@@ -1,0 +1,17 @@
+# 字符串
+
+## 一、字符串常量
+字符串常量存文字常量区，""在使用时，取的是字符串首元素的地址
+
+```
+#include<stdio.h>
+
+int main(){
+    char a[] = "hello world";
+    char *p = a;
+
+    p = "abcdef";//字符串常量存文字常量区
+    printf("%s\n",p);
+    return 0;
+}
+```
