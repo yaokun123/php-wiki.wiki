@@ -19,3 +19,19 @@ int main(){
     return 0;
 }
 ```
+
+## 二、const修饰指针
+
+const修饰指针，不能通过指针修改指针所指向的空间
+```
+#include<stdio.h>
+
+int main(){
+    char a[] = "hello world";
+
+    //const修饰指针，不能通过指针修改指针所指向的空间
+    const char *p = a;
+    //*p = 'm';
+    return 0;
+}
+```
