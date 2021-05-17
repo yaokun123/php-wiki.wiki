@@ -185,6 +185,9 @@ int main(){
     printf("sizeof int *p[10] = %d\n",sizeof(p));//80
 
     printf("%d \n",*p[0]);//访问数组第一个元素地址指向的值
+
+    //定义一个指针用来保存数组p首元素的地址p = &p[0] = &(int *) = int**
+    int ** = p;
     return 0;
 }
 ```
