@@ -130,14 +130,6 @@ int main(){
 int main(){
     int a[2][3] = {{1,2,3},{4,5,6}};
 
-    printf("a[0][0] = %u\n",a[0][0]);
-    printf("&a[0][0] = %u\n",&a[0][0]);
-    printf("a[0] = %u\n",a[0]);
-    printf("&a[0] = %u\n",&a[0]);
-    printf("a = %u\n",a);
-    printf("&a = %u\n",&a);
-
-    printf("==========\n");
     printf("a[0][0]+1 = %u\n",a[0][0]+1);
     printf("&a[0][0]+1 = %u\n",&a[0][0]+1);
     printf("a[0]+1 = %u\n",a[0]+1);
