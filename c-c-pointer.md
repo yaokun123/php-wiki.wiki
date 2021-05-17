@@ -147,3 +147,21 @@ int main(){
     */
 }
 ```
+
+## 七、[]不是数组的专属
+
+[] = *()
+
+p[n] = *(p+n)
+```
+#include<stdio.h>
+
+int main(){
+    int a = 10;
+    int *p = &a;
+    p[0] = 100;//p[0] = *(p+0) = *p
+
+    printf("%d\n",a);
+    return 0;
+}
+```
