@@ -188,6 +188,9 @@ int main(){
 
     //定义一个指针用来保存数组p首元素的地址p = &p[0] = &(int *) = int**
     int ** = p;
+    for(int i = 0;i<sizeof(p)/sizeof(p[0]);i++){
+        printf("%d ",**(k+i));
+    }
     return 0;
 }
 ```
