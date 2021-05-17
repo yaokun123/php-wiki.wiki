@@ -75,3 +75,23 @@ int main(){
 }
 
 ```
+
+## 五、指针变量用来保存什么类型数据的地址的影响
+
+```
+#include<stdio.h>
+
+int main(){
+
+    int num = 0x01020304;
+    char *p1 = (char *)&num;
+    short *p2 = (short *)&num;
+    int *p3 = &num;
+
+    //通过*取指针变量所指向哪块空间内容时，取的内存的宽度和指针变量本身的类型有关
+    printf("%x\n",*p1);//04
+    printf("%x\n",*p2);//0304
+    printf("%x\n",*p3);//01020304
+    return 0;
+}
+```
