@@ -44,3 +44,34 @@ int main(){
     return 0;
 }
 ```
+
+## 三、指针变量的使用
+在使用时，对一个表达式取*，就会对表达式减一级*，如果对表达式取&，就会加一级*
+
+## 四、指针变量的大小
+不管什么类型的指针，大小只和系统编译器有关
+
+```
+#include<stdio.h>
+
+int main(){
+    char *p1;
+    short *p2;
+    int *p3;
+    int **p4;
+
+    printf("%u\n",sizeof(p1));
+    printf("%u\n",sizeof(p2));
+    printf("%u\n",sizeof(p3));
+    printf("%u\n",sizeof(p4));
+    return 0;
+
+    /*
+    8
+    8
+    8
+    8
+    */
+}
+
+```
