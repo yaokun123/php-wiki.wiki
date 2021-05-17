@@ -35,3 +35,18 @@ int main(){
     return 0;
 }
 ```
+
+## 三、const修饰变量
+
+```
+#include<stdio.h>
+
+int main(){
+    char a[] = "hello world";
+
+    char * const p = a;//指针变量p初始化之后不能改变p指针变量本身的指向
+    char b = 'a';
+    p = &b;
+    return 0;
+}
+```
