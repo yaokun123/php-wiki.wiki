@@ -165,3 +165,26 @@ int main(){
     return 0;
 }
 ```
+
+## 八、指针数组
+指针数组是一个数组，数组里面的元素保存的都是地址
+
+```
+#include<stdio.h>
+
+
+int main(){
+
+    int a = 10;
+    int b = 20;
+    int c = 30;
+
+    //定义指针数组
+    int *p[10] = {&a,&b,&c};
+
+    printf("sizeof int *p[10] = %d\n",sizeof(p));//80
+
+    printf("%d \n",*p[0]);//访问数组第一个元素地址指向的值
+    return 0;
+}
+```
