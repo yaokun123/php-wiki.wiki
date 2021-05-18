@@ -143,3 +143,5 @@ int main(){
     return 0;
 }
 ```
+
+> 2、free：释放堆内存地址
