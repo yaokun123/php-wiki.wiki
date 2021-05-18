@@ -73,6 +73,7 @@ int main(){
 将s的内存区域的前n个字节以参数c填入
 ```
 #include<stdio.h>
+#include<string.h>
 
 int main(){
 
@@ -80,6 +81,15 @@ int main(){
     //a = 0;->memset()
     memset(&a,0,sizeof(a));
     printf("%d\n",a);
+
+    char buf[10] = "";
+    strcpy(buf,"hello");
+    printf("%s\n",buf);
+    memset(buf,0,sizeof(buf));
+    printf("%s\n",buf);
+
+    memset(buf,'a',sizeof(buf)-1);
+    printf("%s\n",buf);
     return 0;
 }
 ```
