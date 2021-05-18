@@ -213,3 +213,24 @@ int main(){
     return 0;
 }
 ```
+
+
+> 注意释放：
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+int * fun(){
+    int *p = (int *)malloc(sizeof(int));//malloc申请的堆空间，如果不手动释放，要等到程序结束才会释放
+    return p;
+}
+int main(){
+
+    int *k = fun();
+
+    k = "abc";//指向新地址，堆内存空间没有指向，k指向文字常量区
+    //free(k);//这里不能不释放
+
+    return 0;
+}
+```
