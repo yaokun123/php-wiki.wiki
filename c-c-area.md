@@ -121,3 +121,4 @@ memmove()功能用法和memcpy()一样，区别在于：dest和src所指的内�
 
 > 4、memcmp
 
+比较两个内存前n个字节大小
