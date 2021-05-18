@@ -7,15 +7,23 @@
 
 ```
 #include<stdio.h>
+#include<string.h>
 
 int main(){
     char a[] = "hello world";
-    char *p = a;
+    printf("sizeof = %lu\n",sizeof(a));//12
+    printf("strlen = %lu\n",strlen(a));//11
+    a[0] = 'm';//这里修改的是数组首元素的值
+    printf("%s\n",a);
 
+
+
+    char *p = a;
     p = "abcdef";//字符串常量存文字常量区
     printf("%s\n",p);
 
     //*p = 'm';//文字常量区的内容是不能被修改的
+
     return 0;
 }
 ```
