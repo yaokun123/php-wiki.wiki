@@ -131,3 +131,15 @@ memmove()功能用法和memcpy()一样，区别在于：dest和src所指的内�
 
 在内存的动态存储区（堆区）中分配一块长度为szie字节的连续区域，用来存放类型说明符指定的类型，分配的内存空间内容不确定，一般使用memset初始化
 
+```
+#include<stdio.h>
+#include<stdlib.h>
+
+int main(){
+    int *p = (int *)malloc(sizeof(int));
+
+    *p = 10;
+    printf("%d\n",*p);
+    return 0;
+}
+```
