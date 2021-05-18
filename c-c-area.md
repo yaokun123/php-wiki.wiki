@@ -194,3 +194,22 @@ int main(){
 }
 ```
 
+## 七、返回堆区的地址
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+int * fun(){
+    int *p = (int *)malloc(sizeof(int));//malloc申请的堆空间，如果不手动释放，要等到程序结束才会释放
+    return p;
+}
+int main(){
+
+    int *k = fun();
+
+    *k = 200;
+
+    printf("%d\n",*k);
+    return 0;
+}
+```
