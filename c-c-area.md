@@ -127,5 +127,7 @@ memmove()功能用法和memcpy()一样，区别在于：dest和src所指的内�
 
 ## 四、堆区内存的申请和释放
 
-malloc申请空间
+> 1、malloc：void *malloc(size_t size);
+
+在内存的动态存储区（堆区）中分配一块长度为szie字节的连续区域，用来存放类型说明符指定的类型，分配的内存空间内容不确定，一般使用memset初始化
 
