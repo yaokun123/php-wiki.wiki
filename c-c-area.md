@@ -151,3 +151,23 @@ int main(){
 
 ## 五、内存泄露
 只申请，不释放
+
+## 六、返回变量地址
+
+```
+#include<stdio.h>
+int * fun(){
+    int a = 10;
+    a *= 10;
+    return &a;
+}
+int main(){
+
+    int *p = fun();
+
+    *p = 200;//p所指向的空间已经被释放
+
+    printf("%d\n",*p);
+    return 0;
+}
+```
