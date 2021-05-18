@@ -154,6 +154,8 @@ int main(){
 
 ## 六、返回变量地址
 
+> 局部变量地址不能返回
+
 ```
 #include<stdio.h>
 int * fun(){
@@ -171,3 +173,24 @@ int main(){
     return 0;
 }
 ```
+
+> 静态局部变量地址可以返回
+
+```
+#include<stdio.h>
+int * fun(){
+    static int a = 10;
+    a *= 10;
+    return &a;
+}
+int main(){
+
+    int *p = fun();
+
+    *p = 200;
+
+    printf("%d\n",*p);
+    return 0;
+}
+```
+
