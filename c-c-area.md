@@ -94,4 +94,8 @@ int main(){
 }
 ```
 
-> 2、
+> 2、memcpy：void *memcpy(void *dest,const void *src,size_t n);
+
+拷贝src所指的内存内容前n个字节到dest所指向的内存地址上。
+
+> 3、
