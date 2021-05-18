@@ -117,4 +117,4 @@ int main(){
 
 > 3、memmove
 
-memmove()功能用法和memcpy()一样，区别在于：dest和src所指的内存空间重叠时，memmove仍然能够处理
+memmove()功能用法和memcpy()一样，区别在于：dest和src所指的内存空间重叠时，memmove仍然能够处理，不过指向效率比memcpy低一些
