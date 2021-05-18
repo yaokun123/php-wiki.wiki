@@ -97,5 +97,22 @@ int main(){
 > 2、memcpy：void *memcpy(void *dest,const void *src,size_t n);
 
 拷贝src所指的内存内容前n个字节到dest所指向的内存地址上。
+```
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+
+    int a[10] = {1,2,3,4,5,6,7,8,9,10};
+    int b[10] = {0};
+
+    memcpy(b,a,sizeof(int)*5);//拷贝前5个元素，20个字节
+    for(int i = 0;i<sizeof(b)/sizeof(b[0]);i++){
+        printf("%d ",b[i]);
+    }
+    printf("\n");
+    return 0;
+}
+```
 
 > 3、
