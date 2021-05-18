@@ -65,3 +65,23 @@ int main(){
 
 ![](https://github.com/yaokun123/images/blob/master/github/c/c%E5%86%85%E5%AD%98%E5%88%86%E5%B8%83.png)
 
+
+## 三、内存处理函数
+
+> 1、memset：void *memset(void *s,int c,size_t n);
+
+将s的内存区域的前n个字节以参数c填入
+```
+#include<stdio.h>
+
+int main(){
+
+    int a = 10;
+    //a = 0;->memset()
+    memset(&a,0,sizeof(a));
+    printf("%d\n",a);
+    return 0;
+}
+```
+
+> 2、
