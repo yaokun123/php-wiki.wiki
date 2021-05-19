@@ -53,3 +53,21 @@ int main(){
     return 0;
 }
 ```
+
+## 三、枚举
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+enum ab {
+    ONE,//默认从0开始
+    TWO,
+    THREE
+};
+int main(){
+
+    printf("%d %d %d\n",ONE,TWO,THREE);
+    return 0;
+}
+```
