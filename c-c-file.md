@@ -125,3 +125,11 @@ int remove(const char * pathname);
 重命名文件：
 int rename(const char *oldpath,const char *newpath)
 ```
+
+## 三、文件缓冲区
+
+缓冲区：就是内存中一块临时的空间
+
+```
+fflush：强制刷新缓冲区
+```
