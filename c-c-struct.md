@@ -90,7 +90,7 @@ struct h_stu{
 int main(){
     struct stu a = {1,20,"hello"};
     struct stu b;
-    b = a;//相同类型的变量是可以相互赋值的
+    b = a;//相同类型的变量是可以相互赋值的，其实就是调用memcpy
     printf("%d %d %s",b.id,b.age,b.name);
 
     return 0;
