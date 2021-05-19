@@ -71,7 +71,7 @@ int fputs(const char * str,FILE * stream)
 fgetc(FILE *stream)
 
 
-读取字符串：
+读取字符串：成功返回字符串，失败NULL
 char * fgets(char *str,int size,FILE * stream);
 ```
 
