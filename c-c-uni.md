@@ -83,3 +83,24 @@ int main(){
     return 0;
 }
 ```
+
+> 枚举实现bool类型
+
+```
+#include<stdio.h>
+enum BOOL {false,true};
+typedef enum BOOL bool;
+
+int main(){
+    printf("%d\n",false);//0
+    printf("%d\n",true);//1
+
+    bool a;
+    a = false;
+
+    printf("%d\n",a);
+    return 0;
+}
+```
+
+## 四、给类型取别名typedef
