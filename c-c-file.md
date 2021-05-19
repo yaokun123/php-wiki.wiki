@@ -102,4 +102,26 @@ int fseek(FILE *stream,long offset,int whence);
 
 把文件流（文件光标）的读写位置移动到文件开头
 void rewind(FILE * stream);
+
+
+获取文件流（文件光标）的读写位置
+long ftell(FILE * stream);
+```
+
+> 6、获取文件状态信息
+
+```
+获取文件状态信息
+int stat(const char *path,struct stat * buf)
+```
+
+> 删除文件、重命名文件
+
+```
+删除文件:
+int remove(const char * pathname);
+
+
+重命名文件：
+int rename(const char *oldpath,const char *newpath)
 ```
