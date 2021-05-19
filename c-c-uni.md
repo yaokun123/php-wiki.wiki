@@ -104,3 +104,7 @@ int main(){
 ```
 
 ## 四、给类型取别名typedef
+
+```
+typedef 原类型 别名
+```
