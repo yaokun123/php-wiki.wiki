@@ -151,3 +151,29 @@ int main(){
     return 0;
 }
 ```
+
+## 五、结构体指针
+
+```
+#include<stdio.h>
+#include<string.h>
+
+struct stu{
+    int id;
+    int age;
+    char name[128];
+};
+struct h_stu{
+    struct stu s;
+    char subject[128];
+};
+
+int main(){
+    struct stu a = {1,20,"hello"};
+
+    struct stu *p = &a;//结构体指针
+
+    printf("%d %d %s\n",p->id,p->age,p->name);
+    return 0;
+}
+```
