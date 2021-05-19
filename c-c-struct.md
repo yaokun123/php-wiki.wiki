@@ -177,3 +177,31 @@ int main(){
     return 0;
 }
 ```
+
+## 六、结构体套指针
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+struct tea{
+    int id;
+    char *p;
+};
+int main(){
+    struct tea tmp;
+    printf("%lu\n",sizeof(tmp));//16
+
+    struct tea *p = (struct tea *)malloc(sizeof(struct tea));
+
+    p->id = 1;
+    //p->p = "hello";//或
+    p->p = (char *)malloc(sizeof(char));
+    strcpy(p->p,"hello");
+
+    printf("%d %s\n",p->id,p->p);
+
+    return 0;
+}
+```
