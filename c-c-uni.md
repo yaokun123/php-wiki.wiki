@@ -28,3 +28,25 @@ int main(){
     return 0;
 }
 ```
+
+## 二、共用体判断大小端
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+union mi{
+    short b;
+    char buf[2];
+};
+int main(){
+    union mi tmp;
+    tmp.b = 0x0102;
+    if(tmp.buf[0] == 0x01){
+        printf("big");
+    }else{
+        printf("little");
+    }
+    return 0;
+}
+```
