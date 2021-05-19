@@ -96,6 +96,31 @@ int main(){
 }
 ```
 
+```
+#include<stdio.h>
+#include<stdio.h>
+#include<string.h>
+
+struct stu{
+    int id;
+    int age;
+    char name[128];
+};
+struct h_stu{
+    struct stu s;
+    char subject[128];
+};
+
+int main(){
+    struct stu a = {1,20,"hello"};
+    struct stu b;
+    b = a;//相同类型的变量是可以相互赋值的
+    printf("%d %d %s",b.id,b.age,b.name);
+
+    return 0;
+}
+```
+
 ## 四、结构体嵌套
 
 ```
