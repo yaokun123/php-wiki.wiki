@@ -70,31 +70,7 @@ int main(){
 }
 ```
 
-## 三、结构体数组
-
-是一个数组，数组中的每个元素都是结构体
-
-```
-#include<stdio.h>
-#include<string.h>
-
-struct stu{
-    int id;
-    int age;
-    char name[128];
-};
-
-int main(){
-
-    struct stu num[5] = {{1,18,"test1"},{2,20,"test2"},{3,22,"test3"},{4,24,"test4"},{5,26,"test5"}};
-    printf("%lu %lu\n",sizeof(num),sizeof(num[0]));//680 136这里不是单纯的4+4+128，还涉及到结构体的内存对齐问题
-
-    for(int i = 0; i < sizeof(num)/sizeof(num[0]); i++){
-        printf("%d %d %s\n",num[i].id,num[i].age,num[i].name);
-    }
-    return 0;
-}
-```
+> 相同类型的变量是可以相互赋值的
 
 ```
 #include<stdio.h>
@@ -117,6 +93,32 @@ int main(){
     b = a;//相同类型的变量是可以相互赋值的
     printf("%d %d %s",b.id,b.age,b.name);
 
+    return 0;
+}
+```
+
+## 三、结构体数组
+
+是一个数组，数组中的每个元素都是结构体
+
+```
+#include<stdio.h>
+#include<string.h>
+
+struct stu{
+    int id;
+    int age;
+    char name[128];
+};
+
+int main(){
+
+    struct stu num[5] = {{1,18,"test1"},{2,20,"test2"},{3,22,"test3"},{4,24,"test4"},{5,26,"test5"}};
+    printf("%lu %lu\n",sizeof(num),sizeof(num[0]));//680 136这里不是单纯的4+4+128，还涉及到结构体的内存对齐问题
+
+    for(int i = 0; i < sizeof(num)/sizeof(num[0]); i++){
+        printf("%d %d %s\n",num[i].id,num[i].age,num[i].name);
+    }
     return 0;
 }
 ```
