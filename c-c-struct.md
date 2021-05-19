@@ -204,4 +204,27 @@ int main(){
 
     return 0;
 }
+
+------------------------------------------------------------------------
+
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+struct t{
+    int a;
+};
+struct tea{
+    int id;
+    char *p;
+    struct t *k;
+};
+int main(){
+    struct tea *p = (struct tea *)malloc(sizeof(struct tea));
+    p->p = (char *)malloc(sizeof(char));
+    strcpy(p->p,"hello");
+    p->k = (struct t *)malloc(sizeof(struct t));
+    p->k->a = 100;
+
+    return 0;
+}
 ```
