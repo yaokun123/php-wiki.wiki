@@ -16,12 +16,14 @@ union mi{
 };
 int main(){
     union mi tmp;
+    printf("%lu\n",sizeof(tmp));//4
+
     tmp.a = 0x01;
     tmp.c = 0x01020304;
     tmp.b = 0x0a0b;
-    printf("%x\n",tmp.b);//0a0b
-    printf("%x\n",tmp.a);//0b
-    printf("%x\n",tmp.c);//1020a0b
+    printf("%#x\n",tmp.b);//0a0b
+    printf("%#x\n",tmp.a);//0b
+    printf("%#x\n",tmp.c);//01020a0b
 
     return 0;
 }
