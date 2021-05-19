@@ -62,6 +62,10 @@ fputc(int ch,FILE * stream)
 
 将str所指定的字符串写入到stream指定的文件中，字符串结束符'\0'不写入文件：成功0，失败-1
 int fputs(const char * str,FILE * stream)
+
+
+根据参数format字符串来转换并格式化数据，然后将结果输出到stream指定的文件中，出现字符串结束符'\0'为止
+int fprintf(FILE * stream,const char format,...)
 ```
 
 > 4、读文件：
@@ -73,6 +77,10 @@ fgetc(FILE *stream)
 
 读取字符串：成功返回字符串，失败NULL
 char * fgets(char *str,int size,FILE * stream);
+
+
+从stream指定的文件读取字符串，并根据参数format字符串来转换并格式化数据，成功返回转换个数，失败-1
+int fscanf(FILE * stream, const char * format,...)
 ```
 
 注意：如果读取文件不是存文本，有像-1这种数字，那么就不可以使用EOF(-1)作为文件的结尾。可以使用feof(FILE * stream)
