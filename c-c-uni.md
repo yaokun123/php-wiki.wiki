@@ -58,16 +58,20 @@ int main(){
 
 ```
 #include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
 enum ab {
     ONE,//默认从0开始
     TWO,
     THREE
 };
+enum test {
+    TEST1,
+    TEST2 = 5,//赋值
+    TEST3
+};
 int main(){
 
-    printf("%d %d %d\n",ONE,TWO,THREE);
+    printf("%d %d %d\n",ONE,TWO,THREE);//0 1 2
+    printf("%d %d %d\n",TEST1,TEST2,TEST3);//0 5 6
     return 0;
 }
 ```
