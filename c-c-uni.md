@@ -107,4 +107,15 @@ int main(){
 
 ```
 typedef 原类型 别名
+
+#include<stdio.h>
+typedef int u32;
+
+int main(){
+
+    int a = 10;
+    u32 b = 10;
+    printf("%d %d\n",a,b);//10 10
+    return 0;
+}
 ```
