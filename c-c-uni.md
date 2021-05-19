@@ -21,6 +21,7 @@ int main(){
     tmp.b = 0x0a0b;
     printf("%x\n",tmp.b);//0a0b
     printf("%x\n",tmp.a);//0b
+    printf("%x\n",tmp.c);//1020a0b
 
     return 0;
 }
