@@ -65,13 +65,18 @@ enum ab {
 };
 enum test {
     TEST1,
-    TEST2 = 5,//赋值
+    TEST2 = 5,
     TEST3
 };
 int main(){
 
     printf("%d %d %d\n",ONE,TWO,THREE);//0 1 2
     printf("%d %d %d\n",TEST1,TEST2,TEST3);//0 5 6
+
+    //枚举的赋值
+    enum ab a = TWO;
+    enum test b = TEST3;
+    printf("%d %d\n",a,b);//1 6
     return 0;
 }
 ```
