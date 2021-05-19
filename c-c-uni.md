@@ -1,2 +1,27 @@
 # 共用体/联合体
 
+多个变量共用同一块内存空间，同一时刻只能有一个变量起作用
+
+## 一、共用体定义、赋值
+使用union关键字
+
+```
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+union mi{
+    char a;
+    short b;
+    int c;
+};
+int main(){
+    union mi tmp;
+    tmp.a = 0x01;
+    tmp.c = 0x01020304;
+    tmp.b = 0x0a0b;
+    printf("%x\n",tmp.b);//0a0b
+    printf("%x\n",tmp.a);//0b
+
+    return 0;
+}
+```
