@@ -133,3 +133,7 @@ int rename(const char *oldpath,const char *newpath)
 ```
 fflush：强制刷新缓冲区
 ```
+
+**windows:标准输出stdout文件没有缓冲区**
+
+**linux:标准输出stdout文件有缓冲区，遇到‘\n’才会刷新**
