@@ -92,3 +92,14 @@ size_t fread(void *ptr,size_t size,size_t nmemb,FILE *stream);
 ```
 
 注意：如果读取文件不是存文本，有像-1这种数字，那么就不可以使用EOF(-1)作为文件的结尾。可以使用feof(FILE * stream)
+
+> 5、文件的随机读写
+
+```
+移动文件流（文件光标）的读写位置
+int fseek(FILE *stream,long offset,int whence);
+
+
+把文件流（文件光标）的读写位置移动到文件开头
+void rewind(FILE * stream);
+```
