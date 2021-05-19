@@ -98,3 +98,29 @@ int main(){
 
 ## 四、结构体嵌套
 
+```
+#include<stdio.h>
+#include<string.h>
+
+struct stu{
+    int id;
+    int age;
+    char name[128];
+};
+struct h_stu{
+    struct stu s;
+    char subject[128];
+};
+
+int main(){
+
+    struct h_stu h;
+    h.s.id = 1;
+    h.s.age = 22;
+    strcpy(h.s.name,"helloworld");
+    strcpy(h.subject,"php");
+
+    printf("%d %d %s %s",h.s.id,h.s.age,h.s.name,h.subject);
+    return 0;
+}
+```
