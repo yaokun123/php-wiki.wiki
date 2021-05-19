@@ -60,6 +60,8 @@ int main(){
 fputc(int ch,FILE * stream)
 
 
+将str所指定的字符串写入到stream指定的文件中，字符串结束符'\0'不写入文件：成功0，失败-1
+int fputs(const char * str,FILE * stream)
 ```
 
 > 4、读文件：
@@ -67,6 +69,10 @@ fputc(int ch,FILE * stream)
 ```
 从文件中读取一个字符：成功返回读取到的字符，失败返回-1
 fgetc(FILE *stream)
+
+
+读取字符串：
+char * fgets(char *str,int size,FILE * stream);
 ```
 
 注意：如果读取文件不是存文本，有像-1这种数字，那么就不可以使用EOF(-1)作为文件的结尾。可以使用feof(FILE * stream)
