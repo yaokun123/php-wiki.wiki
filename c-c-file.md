@@ -66,6 +66,10 @@ int fputs(const char * str,FILE * stream)
 
 根据参数format字符串来转换并格式化数据，然后将结果输出到stream指定的文件中，出现字符串结束符'\0'为止
 int fprintf(FILE * stream,const char format,...)
+
+
+以数据块的方式给文件写内容，成功返回写入文件数据的块数目，次值和nmemb相等
+size_t fwrite(const void *ptr,size_t size,size_t nmemb,FILE * stream);
 ```
 
 > 4、读文件：
@@ -81,6 +85,10 @@ char * fgets(char *str,int size,FILE * stream);
 
 从stream指定的文件读取字符串，并根据参数format字符串来转换并格式化数据，成功返回转换个数，失败-1
 int fscanf(FILE * stream, const char * format,...)
+
+
+以数据块的方式从文件中读取内容，成功返回读取到内容的块数，如果此值比nmemb小，但大于0，说明读到了文件的结尾，失败0
+size_t fread(void *ptr,size_t size,size_t nmemb,FILE *stream);
 ```
 
 注意：如果读取文件不是存文本，有像-1这种数字，那么就不可以使用EOF(-1)作为文件的结尾。可以使用feof(FILE * stream)
