@@ -15,18 +15,15 @@
 ```
 
 ## 二、创建语法
+
+```
 在创建之前可以先查看一下已有哪些触发器：
-```
 show triggers
-```
 
-删除已有触发器
-```
+删除已有触发器：
 drop trigger triggerName
-```
 
-创建触发器的语法
-```
+创建触发器的语法：
 create trigger 触发器名称
 after/before(触发时间)
 insert/update/deleted(监视事件)
