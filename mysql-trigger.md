@@ -20,7 +20,7 @@
 show triggers
 ```
 
-产出已有触发器
+删除已有触发器
 ```
 drop trigger triggerName
 ```
