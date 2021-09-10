@@ -16,4 +16,11 @@
 | Extra  | Using where，Using temporary，Using filesort |
 
 
-## 二、trace
+## 二、optimizer trace
+
+```
+SET optimizer_trace="enabled=on";
+SELECT create_time FROM person WHERE NAME >'name84059' AND create_time > '2020-05-23 14:39:18';
+SELECT * FROM information_schema.OPTIMIZER_TRACE;
+SET optimizer_trace="enabled=off";
+```
