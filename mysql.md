@@ -2,7 +2,7 @@
 * [02Mysql事务](mysql-transaction)
 * [03Mysql的锁机制](mysql-lock)
 * [04Mysql的触发器](mysql-trigger)
-* [05Mysql页大小-innodb](mysql-innodb-page-size)
+* [05Mysql-innodb页](mysql-innodb-page-size)
 * [06Mysql的整体概况](mysql-global)
 * [07Mysql的磁盘选择](mysql-disk)
 * [08Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
