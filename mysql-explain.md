@@ -1,3 +1,7 @@
+# Mysql分析
+
+## 一、Explain
+
 |   键  | 值 |
 |  ----  | ----  |
 | id  | 选择标识符，id越大最先执行 |
@@ -10,3 +14,6 @@
 | ref  |  |
 | rows  | 估算出结果集行数 |
 | Extra  | Using where，Using temporary，Using filesort |
+
+
+## 二、trace
