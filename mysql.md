@@ -4,5 +4,6 @@
 * [04Mysql的触发器](mysql-trigger)
 * [05Mysql-innodb页](mysql-innodb-page-size)
 * [06Mysql主从同步原理](mysql-master-slave)
-* [07Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
-* [08Mysql一些命令](mysql-command)
+* [07Mysql-explain分析](mysql-explain)
+* [08Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
+* [09Mysql一些命令](mysql-command)
