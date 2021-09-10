@@ -34,10 +34,8 @@ sql1;
 ...
 sqlN;
 end
-```
 
-举个例子：
-```
+demo:
 需求：
 商品表：goods
 订单表：order
@@ -58,6 +56,7 @@ begin
 update goods xxxxx(update goods set num=num-2 where gid=1)
 end
 ```
+
 
 ## 三、触发器中引入行变量
 insert（被监视的语句），产生的数据，能否在触发器中引用到？
