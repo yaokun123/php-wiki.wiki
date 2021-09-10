@@ -30,3 +30,50 @@
 > DCL（Data Control Language）语句：即数据控制语句，用于授权/撤销数据库及其字段的权限（DCL is short name of Data Control Language which includes commands such as GRANT and mostly concerned with rights, permissions and other controls of the database system.）。常用的语句关键字有：GRANT,REVOKE。
 
 > TCL（Transaction Control Language）语句：事务控制语句，用于控制事务，常用的语句关键字有：COMMIT,ROLLBACK,SAVEPOINT,SET TRANSACTION。
+
+
+## 二、主从复制存在的问题
+
+1. 主库宕机后，数据可能丢失；
+
+2. 主从同步延迟。
+
+## 三、MySQL数据库主从同步延迟产生原因
+
+MySQL的主从复制都是单线程的操作，主库对所有DDL和DML产生的日志写进binlog，由于binlog是顺序写，所以效率很高。Slave的SQL Thread线程将主库的DDL和DML操作事件在slave中重放。DML和DDL的IO操作是随即的，不是顺序的，成本高很多。另一方面，由于SQL Thread也是单线程的，当主库的并发较高时，产生的DML数量超过slave的SQL Thread所能处理的速度，或者当slave中有大型query语句产生了锁等待那么延时就产生了。
+
+常见原因：Master负载过高、Slave负载过高、网络延迟、机器性能太低、MySQL配置不合理。
+
+## 四、主从延时排查方法
+
+通过监控 show slave status 命令输出的Seconds_Behind_Master参数的值来判断：
+
+> NULL，表示io_thread或是sql_thread有任何一个发生故障；
+
+> 0，该值为零，表示主从复制良好；
+
+> 正值，表示主从已经出现延时，数字越大表示从库延迟越严重。
+
+## 五、解决方案
+
+### 1. 半同步复制
+
+从MySQL5.5开始，MySQL已经支持半同步复制了，半同步复制介于异步复制和同步复制之间，主库在执行完事务后不立刻返回结果给客户端，需要等待至少一个从库接收到并写到relay log中才返回结果给客户端。相对于异步复制，半同步复制提高了数据的安全性，同时它也造成了一个TCP/IP往返耗时的延迟。
+
+### 2. 主库配置sync_binlog=1，innodb_flush_log_at_trx_commit=1
+
+sync_binlog的默认值是0，MySQL不会将binlog同步到磁盘，其值表示每写多少binlog同步一次磁盘。
+
+innodb_flush_log_at_trx_commit为1表示每一次事务提交或事务外的指令都需要把日志flush到磁盘。
+
+> 注意:将以上两个值同时设置为1时，写入性能会受到一定限制，只有对数据安全性要求很高的场景才建议使用，比如涉及到钱的订单支付业务，而且系统I/O能力必须可以支撑！
+
+解决从库复制延迟的问题：
+
+> 1. 优化网络
+
+> 2. 升级Slave硬件配置
+
+> 3. Slave调整参数，关闭binlog，修改innodb_flush_log_at_trx_commit参数值
+
+> 4. 升级MySQL版本到5.7，使用并行复制
