@@ -6,6 +6,8 @@ mysql的索引合并并不是什么新特性。早在mysql5.0版本就已经实�
 
 > MySQL 5.1版本开始，引入了Index Merge Optimization技术，使得MySQL支持一个表一次查询同时使用多个索引。
 
+官方文档：https://dev.mysql.com/doc/refman/8.0/en/index-merge-optimization.html
+
 ## 一、什么是索引合并
 下面我们看下mysql文档中对索引合并的说明
 ```
