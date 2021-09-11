@@ -20,6 +20,18 @@ This access method merges index scans from a single table; it does not merge sca
 3、这些需要合并的索引只能是一个表的。不能对多表进行索引合并。
 ```
 
+Index Merge Optimization支持三种合并算法
+
+```
+1、The Index Merge Intersection Access Algorithm
+    对应SQL 中的 AND 场景
+
+2、The Index Merge Union Access Algorithm
+    对应SQL中的 OR 场景（where条件是等值判断）
+
+3、The Index Merge Sort-Union Access Algorithm
+    对应SQL中的 OR 场景（where条件是范围查询）
+```
 ## 二、怎么确定使用了索引合并
 
 在使用explain对sql语句进行操作时，如果使用了索引合并，那么在输出内容的type列会显示 index_merge，key列会显示出所有使用的索引。
