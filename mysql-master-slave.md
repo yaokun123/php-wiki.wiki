@@ -93,7 +93,7 @@ relay log其实和binlog没有太大的区别，在MySQL 4.0 之前是没有Rela
 > relay_log_space_limit 设置中继日志的最大值，防止写满磁盘。但是不建议设置这个值，建议还是给中继日志需要的空间，0就是不限制，0也是默认值
 
 
-### SQL语言共分为以下几大类
+##二、 SQL语言共分为以下几大类
 
 > DQL（Data QUERY Languages）语句：即数据库定义语句，用来查询SELECT子句，FROM子句，WHERE子句组成的查询块，比如：select–from–where–grouop by–having–order by–limit
 
@@ -105,6 +105,15 @@ relay log其实和binlog没有太大的区别，在MySQL 4.0 之前是没有Rela
 
 > TCL（Transaction Control Language）语句：事务控制语句，用于控制事务，常用的语句关键字有：COMMIT,ROLLBACK,SAVEPOINT,SET TRANSACTION。
 
+## 三、复制方式
+
+### 3.1 异步复制
+
+首先就是异步，这也是MySQL默认的方式。在异步复制下，主库不会主动的向从库发送消息，而是等待从库的I/O线程建立连接，然后主库创建binlog dump线程，把binlog event发送给I/O线程，流程如下图。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-copy-1.png)
+
+主库在执行完自己的事务、记录完binlog之后就会直接返回，不会与客户端确认任何结果。然后后续由binlog dump线程异步的读取binlog，然后发送给从库。处理请求和主从复制是两个完全异步化的过程。
 
 ## 二、主从复制存在的问题
 
