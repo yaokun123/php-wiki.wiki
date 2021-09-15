@@ -39,6 +39,11 @@ MySQL什么时候会记录binlog呢？是在事务提交的时候，并不是按
 
 你可以在MySQL中通过命令show binary logs查看所有的binlog文件
 
+知道了有哪些文件之后我们可以来看看binlog文件中的内容，可以在MySQL通过show binlog events命令来查看。
+
+```
+show binglog events 查看第一个binlog文件，我们也可以通过in参数来指定，假设我们想看的文件名是mysql-bin.000001，那么可以使用命令show binlog events in 'mysql-bin.000001'来查看指定的binlog文件
+```
 
 ## 一、MySQL的数据库主从复制原理
 
