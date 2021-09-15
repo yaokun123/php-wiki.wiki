@@ -187,3 +187,6 @@ Log Buffer用来存储那些即将被刷入到磁盘文件中的日志，例如R
 当Log Buffer如果较大，就可以存储更多的Redo Log，这样一来在事务提交之前我们就不需要将Redo Log刷入磁盘，只需要丢到Log Buffer中去即可。因此较大的Log Buffer就可以更好的支持较大的事务运行；同理，如果有事务会大量的更新、插入或者删除行，那么适当的增大Log Buffer的大小，也可以有效的减少部分磁盘I/O操作。
 
 至于Log Buffer中的数据刷入到磁盘的频率，则可以通过参数innodb_flush_log_at_trx_commit来决定。
+
+
+https://mp.weixin.qq.com/s?__biz=MzU5NDk0MTc2OA==&mid=2247484932&idx=1&sn=86ea0d234cfa73ff350ddb67909840cd&chksm=fe78c423c90f4d3561f916bfdebbb96457e440d55aaf87051d5deac5db5361a3379ae8602cab&cur_album_id=1690683025673535494&scene=190#rd
