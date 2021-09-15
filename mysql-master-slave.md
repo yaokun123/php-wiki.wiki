@@ -23,6 +23,22 @@ MySQL中日志分为两个维度，一个是MySQL服务器的，一个是底层�
 
 为什么会有这么多方式呢？因为Statement只会记录SQL语句，但是并不能保证所有情况下这些语句在从库上能够正确的被重放出来。因为可能顺序不对。
 
+MySQL什么时候会记录binlog呢？是在事务提交的时候，并不是按照语句的执行顺序来记录，当记录完binlog之后，就会通知底层的存储引擎提交事务，所以有可能因为语句顺序错误导致语句出错。
+
+### 1.2、查看binlog
+
+这里拿MySQL 5.6举例子，binlog默认是处于关闭状态的。我们可以通过命令show variables like '%log_bin%' 来查看关于binlog的配置。
+
+> log_bin 代表是否开启了binlog，其默认值为OFF
+
+> log_bin_basename binlog存储文件的完整名称，会在默认的文件名后面添加上递增的序号，就例如mysql-bin.000001
+
+> log_bin_index binlog索引文件名称，例如mysql-bin.index
+
+> sql_log_bin 在binlog开启的时候，可以禁用当前session的binlog
+
+你可以在MySQL中通过命令show binary logs查看所有的binlog文件
+
 
 ## 一、MySQL的数据库主从复制原理
 
