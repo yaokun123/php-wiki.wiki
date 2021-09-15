@@ -64,6 +64,34 @@ show binglog events 查看第一个binlog文件，我们也可以通过in参数�
 
 总结来说，主库上只会有一个线程，而从库上则会有两个线程。
 
+### 1.4、Relay Log
+
+relay log其实和binlog没有太大的区别，在MySQL 4.0 之前是没有Relay Log这部分的，整个过程中只有两个线程。但是这样也带来一个问题，那就是复制的过程需要同步的进行，很容易被影响，而且效率不高。例如主库必须要等待从库读取完了才能发送下一个binlog事件。这就有点类似于一个阻塞的信道和非阻塞的信道。
+
+引入了Relay Log之后，让原本同步的获取事件、重放事件解耦了，两个步骤可以异步的进行，Relay Log充当了缓冲区的作用。Relay Log有一个relay-log.info的文件，用于记录当前复制的进度，下一个事件从什么Pos开始写入，该文件由SQL线程负责更新。
+
+### 1.5 Relay Log核心参数
+
+接下来让我们了解一下Relay Log的核心参数。
+
+> max_relay_log_size  中继日志的最大size，默认值0，如果为0就会取默认的size 1G，否则就为设置的值
+
+> relay_log 定义relay的名称，默认为主机名+relay-bin，例如像hostname-relay-bin
+
+> relay_log_basename 中继日志的全路径，即路径 + 文件名，例如/path/to/hostname-relay-bin，最大长度为256
+
+> relay_log_index 定义中继日志的索引文件的全路径，同样其最大的长度为256.  其默认值为hostname + relay-bin.index，例如/path/to/hostname-relay-bin.index
+
+> relay_log_info_file 定义relay-log.info文件的名称
+
+> relay_log_info_repository 存放relay log重放的数据的方式，可以设置为FILE和TABLE。FILE代表将中继日志重放的数据记录在relay-info.log中，TABLE则将其存放在slave_relay_log_info这张表里。
+
+> relay_log_purge 是否自动清空不需要的中继日志，默认值为ON
+
+> relay_log_recovery 当从库宕机后，如果relay log损坏了导致部分的中继日志没有进行同步，则自动放弃所有未进行重放的中继日志，并从主库重新获取，默认值为OFF
+
+> relay_log_space_limit 设置中继日志的最大值，防止写满磁盘。但是不建议设置这个值，建议还是给中继日志需要的空间，0就是不限制，0也是默认值
+
 
 ### SQL语言共分为以下几大类
 
