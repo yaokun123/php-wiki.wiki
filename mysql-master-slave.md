@@ -46,7 +46,7 @@ show binglog events 查看第一个binlog文件，我们也可以通过in参数�
 那么可以使用命令show binlog events in 'mysql-bin.000001'来查看指定的binlog文件
 ```
 
-## 一、MySQL的数据库主从复制原理
+### 1.3、复制的核心步骤
 
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-master-slave.png)
 
