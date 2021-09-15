@@ -75,3 +75,5 @@ Log Buffer用来存储那些即将被刷入到磁盘文件中的日志，例如R
 当然，Change Buffer也不是没有缺点。当 Change Buffer 中有很多的数据时，全部合并到Buffer Pool可能会花上几个小时的时间，并且在合并的期间，磁盘的I/O操作会比较频繁，从而导致部分的CPU资源被占用。
 
 那你可能会问，难道只有被缓存的页加载到了 Buffer Pool 才会触发合并操作吗？那要是它一直没有被加载进来，Change Buffer 不就被撑爆了？很显然，InnoDB在设计的时候考虑到了这个点。除了对应的页加载，提交事务、服务停机、服务重启都会触发合并。
+
+文章来源：https://mp.weixin.qq.com/s/D-4m5RZwOjhJpLytiJ5FdA
