@@ -115,6 +115,12 @@ relay log其实和binlog没有太大的区别，在MySQL 4.0 之前是没有Rela
 
 主库在执行完自己的事务、记录完binlog之后就会直接返回，不会与客户端确认任何结果。然后后续由binlog dump线程异步的读取binlog，然后发送给从库。处理请求和主从复制是两个完全异步化的过程。
 
+### 3.2 同步复制
+
+同步模式则是，主库执行一个事务，那么主库必须等待所有的从库全部执行完事务返回commit之后才能给客户端返回成功，
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-copy-2.png)
+
 ## 二、主从复制存在的问题
 
 1. 主库宕机后，数据可能丢失；
