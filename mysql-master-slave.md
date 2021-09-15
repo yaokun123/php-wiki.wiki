@@ -62,6 +62,8 @@ show binglog events 查看第一个binlog文件，我们也可以通过in参数�
 
 > 4. 从库的SQL Thread会读取relay log文件中的日志解析成具体操作，将主库的DDL和DML操作事件重放。
 
+总结来说，主库上只会有一个线程，而从库上则会有两个线程。
+
 
 ### SQL语言共分为以下几大类
 
