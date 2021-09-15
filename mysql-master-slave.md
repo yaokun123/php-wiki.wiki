@@ -210,3 +210,7 @@ innodb_flush_log_at_trx_commit为1表示每一次事务提交或事务外的指�
 > 3. Slave调整参数，关闭binlog，修改innodb_flush_log_at_trx_commit参数值
 
 > 4. 升级MySQL版本到5.7，使用并行复制
+
+
+
+https://mp.weixin.qq.com/s?__biz=MzU5NDk0MTc2OA==&mid=2247484309&idx=1&sn=bf571241cf2603760eb9f9f18413ca54&chksm=fe78c1b2c90f48a4cdffc14345b24de938eef67ed1a957208a1379b6614559de4fff43b6bc66&cur_album_id=1690683025673535494&scene=190#rd
