@@ -50,6 +50,8 @@ show binglog events 查看第一个binlog文件，我们也可以通过in参数�
 
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-master-slave.png)
 
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-master-clave-2.png)
+
 ### 分为四步走：
 > 1. 主库对所有DDL和DML产生的日志写进binlog；
 
