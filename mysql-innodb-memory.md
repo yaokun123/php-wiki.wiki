@@ -15,3 +15,7 @@ InnoDB内存的两个主要区域分别为Buffer Pool和Log Buffer，此处的Lo
 InnoDB使用了链表来组织页和页中存储的数据，页与页之间形成了双向链表，这样可以方便的从当前页跳到下一页，同时使用LRU（Least Recently Used）算法去淘汰那些不经常使用的数据。
 
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb-buffer-page.png)
+
+同时，每页中的数据也通过单向链表进行链接。因为这些数据是分散到Buffer Pool中的，单向链表将这些分散的内存给连接了起来。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/innodb-buffer-page-inner.png)
