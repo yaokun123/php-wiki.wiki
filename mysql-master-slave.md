@@ -55,9 +55,10 @@ show binglog events 查看第一个binlog文件，我们也可以通过in参数�
 ### 分为四步走：
 > 1. 主库对所有DDL和DML产生的日志写进binlog；
 
-> 2. 主库生成一个 log dump 线程，用来给从库I/O线程读取binlog；
+> 2. 主库生成一个 binlog dump 线程，读取主库上的binlog event发送给从库的I/O线程
 
-> 3. 从库的I/O Thread去请求主库的binlog，并将得到的binlog日志写到relay log文件中；
+
+> 3. 从库的I/O线程获取到binlog event之后将其写入到自己的Relay Log中。
 
 > 4. 从库的SQL Thread会读取relay log文件中的日志解析成具体操作，将主库的DDL和DML操作事件重放。
 
