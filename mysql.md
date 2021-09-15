@@ -7,7 +7,7 @@
 * [07Mysql分析explain+trace](mysql-explain)
 * [08Mysql索引合并](mysql-index-merge)
 * [09Mysql多版本并发控制MVCC](mysql-mvcc)
-* [10Mysql InnoDB内存结构及其原理](mysql-innodb-memory)
+* [10Mysql InnoDB内存结构及其原理-11中已经包含](mysql-innodb-memory)
 * [11Mysql入门指南](mysql-introduction)
 
 
