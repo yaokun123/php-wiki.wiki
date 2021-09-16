@@ -8,6 +8,9 @@
 * [08Mysql索引合并](mysql-index-merge)
 * [09Mysql多版本并发控制MVCC](mysql-mvcc)
 * [10Mysql指南](mysql-introduction)
+* [11Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
+
+
 
 
 
