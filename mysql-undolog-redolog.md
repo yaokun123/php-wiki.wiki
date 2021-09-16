@@ -83,3 +83,6 @@ Commit阶段，向磁盘中的Redo Log写入Commit标识，表示事务提交。
 如果Redo Log刷入成功，而且Binlog也刷入成功了，但是还没有来的及将Redo Log从Prepare改成Commit MySQL就挂了，此时重启会发现虽然Redo Log没有Commit标识，但是通过XID查询到的Binlog却已经成功刷入磁盘了。
 
 此时，虽然Redo Log没有Commit标识，MySQL也要提交这个事务。因为Binlog一旦写入，就可能会被从库或者任何消费Binlog的消费者给消费。如果此时MySQL不提交事务，则可能造成数据不一致。而且目前Redo Log和Binlog从数据层面上，其实已经Ready了，只是差个标志位。
+
+
+https://mp.weixin.qq.com/s?__biz=MzU5NDk0MTc2OA==&mid=2247484320&idx=1&sn=4122faacb06a3a2594943b74fb28d382&chksm=fe78c187c90f48914da1414451757a62b1c3915c4adc117f34165c47192e84c4b1093701197b&cur_album_id=1690683025673535494&scene=190#rd
