@@ -9,6 +9,7 @@
 * [09Mysql多版本并发控制MVCC](mysql-mvcc)
 * [10Mysql指南](mysql-introduction)
 * [11Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
+* [12Mysql空值和NULL区别](mysql-null-diff)
 
 
 
