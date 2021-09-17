@@ -27,7 +27,19 @@
 
 > 表锁
 
-表锁是指对一整张表加锁，一般是 DDL 处理时使用。表锁由 MySQL Server 实现
+表锁由 MySQL Server 实现，一般在执行 DDL 语句时会对整个表进行加锁，比如说 ALTER TABLE 等操作。在执行 SQL 语句时，也可以明确指定对某个表进行加锁。
+
+```
+mysql> lock table user read(write);# 分为读锁和写锁Query OK, 0 rows affected (0.00 sec)
+mysql> select * from user where id = 100; # 成功
+mysql> select * from role where id = 100; # 失败，未提前获取该 role的读表锁(这里只能使用你锁的表)
+mysql> update user  set name = 'Tom' where id = 100; # 失败，未提前获得user的写表锁
+mysql> unlock tables; # 显示释放表锁Query OK, 0 rows affected (0.00 sec)
+```
+
+表锁使用的是一次性锁技术，也就是说，在会话开始的地方使用 lock 命令将后续需要用到的表都加上锁，在表释放前，只能访问这些加锁的表，不能访问其他表，直到最后通过 unlock tables 释放所有表锁。
+
+除了使用 unlock tables 显示释放锁之外，会话持有其他表锁时执行lock table 语句会释放会话之前持有的锁；会话持有其他表锁时执行 start transaction 或者 begin 开启事务时，也会释放之前持有的锁。
 
 > 行锁
 
