@@ -110,6 +110,10 @@ AUTO_INC 锁互不兼容，也就是说同一张表同时只允许有一个自�
 
 显然，AUTOINC 表锁会导致并发插入的效率降低，为了提高插入的并发性，MySQL 从 5.1.22 版本开始，引入了一种可选的轻量级锁（mutex）机制来代替 AUTOINC 锁，可以通过参数 innodbautoinclockmode 来灵活控制分配自增值时的并发策略。具体可以参考 MySQL 的 AUTOINCREMENT Handling in InnoDB 一文，链接在文末。
 
+下图是这几种锁的组合下相互互斥、兼容的情况
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-lock-1.png)
+
 ### 2.3、按照锁的思想
 
 按照加锁的思想可以分为：
@@ -165,9 +169,6 @@ AUTO_INC 锁互不兼容，也就是说同一张表同时只允许有一个自�
 * 一个事务如果想要获取某张表中某行的共享锁，它必须先获取该表的共享意向锁，或者独占意向锁。
 * 同理，如果想获取排他锁，它必须先获取独占意向锁
 
-下图是这几种锁的组合下相互互斥、兼容的情况
-
-![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-lock-1.png)
 
 对照上面的表，在相互兼容的情况下，对应的事务就能获取锁，但是如果不兼容则无法获取锁，直到不兼容的锁释放之后才能获取。
 
