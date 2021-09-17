@@ -248,3 +248,59 @@ https://zhuanlan.zhihu.com/p/149228460
 结论：在MySQL/InnoDB中，所谓的读不加锁，并不适用于所有的情况，而是隔离级别相关的。Serializable隔离级别，读不加锁就不再成立，所有的读操作，都是当前读。
 
 https://zhuanlan.zhihu.com/p/75673270
+
+
+## 五、死锁案例
+
+> 1. 不同表相同记录行锁冲突
+
+这种情况很好理解，事务A和事务B操作两张表，但出现循环等待锁情况。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-lock-die-1.png)
+
+> 2. 相同表记录行锁冲突
+
+这种情况比较常见，之前遇到两个job在执行数据批量更新时，jobA处理的的id列表为[1,2,3,4]，而job处理的id列表为[8,9,10,4,2]，这样就造成了死锁。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-lock-die-2.png)
+
+> 3. 不同索引锁冲突
+
+这种情况比较隐晦，事务A在执行时，除了在二级索引加锁外，还会在聚簇索引上加锁，在聚簇索引上加锁的顺序是[1,4,2,3,5]，而事务B执行时，只在聚簇索引上加锁，加锁顺序是[1,2,3,4,5]，这样就造成了死锁的可能性。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-lock-die-3.png)
+
+> 4. gap锁冲突
+
+innodb在RR级别下，如下的情况也会产生死锁，比较隐晦。不清楚的同学可以自行根据上节的gap锁原理分析下。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-clock-die-4.png)
+
+## 六、如何尽可能避免死锁
+
+* 以固定的顺序访问表和行。比如对第2节两个job批量更新的情形，简单方法是对id列表先排序，后执行，这样就避免了交叉等待锁的情形；又比如对于3.1节的情形，将两个事务的sql顺序调整为一致，也能避免死锁。
+
+*大事务拆小。大事务更倾向于死锁，如果业务允许，将大事务拆小。
+
+*在同一个事务中，尽可能做到一次锁定所需要的所有资源，减少死锁概率。
+
+*降低隔离级别。如果业务允许，将隔离级别调低也是较好的选择，比如将隔离级别从RR调整为RC，可以避免掉很多因为gap锁造成的死锁。
+
+*为表添加合理的索引。可以看到如果不走索引将会为表的每一行记录添加上锁，死锁的概率大大增大。
+
+## 七、如何查看锁
+
+从InnoDB1.0开始，在INFORMATION_SCHEMA架构下添加了表INNODB_TRX、INNODB_LOCKS、INNODB_LOCK_WAITS。（详情见附录）通过这三张表，用户可以更简单地监控当前事务并分析可能存在的锁问题。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-clock-die-5.png)
+
+## 八、mysql是如何预防死锁的？
+
+> 1. innodb_lock_wait_timeout 等待锁超时回滚事务
+
+直观方法是在两个事务相互等待时，当一个等待时间超过设置的某一阀值时，对其中一个事务进行回滚，另一个事务就能继续执行。
+
+> 2. wait-for graph算法来主动进行死锁检测
+
+
+
