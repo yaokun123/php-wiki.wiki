@@ -47,6 +47,17 @@ mysql> unlock tables; # 显示释放表锁Query OK, 0 rows affected (0.00 sec)
 
 在了解 InnoDB 的加锁原理前，需要对其存储结构有一定的了解。InnoDB 是聚簇索引，也就是 B+树的叶节点既存储了主键索引也存储了数据行。而 InnoDB 的二级索引的叶节点存储的则是主键值，所以通过二级索引查询数据时，还需要拿对应的主键去聚簇索引中再次进行查询。
 
+下面以两条 SQL 的执行为例，讲解一下 InnoDB 对于单行数据的加锁原理。
+
+```
+mysql> update user set age = 10 where id = 49;
+mysql> update user set age = 10 where name = 'Tom';
+```
+
+第一条 SQL 使用主键索引来查询，则只需要在 id = 49 这个主键索引上加上写锁；
+
+第二条 SQL 则使用二级索引来查询，则首先在 name = Tom 这个索引上加写锁，然后由于使用 InnoDB 二级索引还需再次根据主键索引查询，所以还需要在 id = 49 这个主键索引上加写锁
+
 
 
 
