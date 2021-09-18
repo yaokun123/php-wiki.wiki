@@ -35,7 +35,7 @@ set autocommit = 0;
 show variables like '%autocommit%';
 ```
 
-环境搭建好后，我们开始重现这个问题：首先我们查询 wy_dict2 这张表，由于我们将当前会话的 autocommit 设置为 false，查询完后我们先不 commit。执行前我们先看看当前系统有没有事务在运行：
+环境搭建好后，我们开始重现这个问题：首先我们查询tb_user 这张表，由于我们将当前会话的 autocommit 设置为 false，查询完后我们先不 commit。执行前我们先看看当前系统有没有事务在运行：
 
 ```
 select * from information_schema.innodb_trx \G;
@@ -44,7 +44,7 @@ Empty set (0.02 sec)
 ```
 
 ```
-select * from wy_dict2;
+select * from tb_;
 
 ......
 ```
