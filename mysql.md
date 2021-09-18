@@ -11,6 +11,6 @@
 * [11Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
 * [12Mysql空值和NULL区别](mysql-null-diff)
 
-
-* [13Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
-* [14Mysql一些命令](mysql-command)
+* [13Mysql Waiting for table metadata lock](mysql-metadata-lock)
+* [14Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
+* [15Mysql一些命令](mysql-command)
