@@ -1,0 +1,92 @@
+# Waiting for table metadata lock
+
+## 一、了解一下 metadata lock
+
+metadata lock 是为了保护 database objects （包括 表结构、存储过程、触发器等）而设计的。那 metadata lock 和事务有什么关系呢？在事务中，当它需要访问一个 database object 时都需要先获得其 metadata lock，在事务结束后才会释放 metadata lock。这样做有几个目的：
+
+> 第一是为了进一步保证事务的一致性。
+
+比如我在事务 A 中对某一行记录进行了更新，我的事务现在还没有提交，但是这个时候另外一个会话2要修改表名，如果事务 A 持有了 metadata lock，那么这时候另一个会话2将无法修改，show processlist 会发现它在 Waiting for table metadata lock 。直到事务 A 提交或回滚后，才能获得 metadata lock 修改成功。如果我们没有 metadata lock 的机制，那么会话2 就可以直接修改表名，这样当事务 A 由于其它原因需要回滚的时候，就回滚不了，因为表名被修改了，这样导致数据不一致。
+
+> 第二是为了解决 binlog 同步的一个 bug，这个和上面的原因一样。
+
+binlog 的操作是基于事务的提交顺序的。事务 A 还未提交，另一个会话删除了相关表，这样 binlog 先记录的是删除表的操作，从库执行的顺序就不对了。
+
+有了这些基础知识后，我们就知道出现 Waiting for table metadata lock 这种情况多半是和事务有关，要么是一个长事务在运行，要么是事务没有提交造成的。下面我们在本地重现一下这个问题：
+
+## 二、实验
+
+MySQL 执行任何 DML 语句都是按事务来执行的，我们之所以不需要显示的提交或回滚是因为 MySQL 设置了默认全局自动提交，通过下面的命令查看 autocommit 的值
+
+```
+show global variables like '%autocommit%';
+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| autocommit    | ON    |
++---------------+-------+
+1 row in set (0.00 sec)
+```
+
+为了测试方便，我们将当前会话的 autocommit 设置为 false；
+```
+set autocommit = 0;
+show variables like '%autocommit%';
+```
+
+环境搭建好后，我们开始重现这个问题：首先我们查询 wy_dict2 这张表，由于我们将当前会话的 autocommit 设置为 false，查询完后我们先不 commit。执行前我们先看看当前系统有没有事务在运行：
+
+```
+select * from information_schema.innodb_trx \G;
+
+Empty set (0.02 sec)
+```
+
+```
+select * from wy_dict2;
+
+......
+```
+
+执行后我们看到我们这个事务正在运行：
+
+```
+select * from information_schema.innodb_trx \G;
+
+*************************** 1. row ***************************
+                    trx_id: 421624796451504
+                 trx_state: RUNNING
+               trx_started: 2021-09-18 16:24:32
+     trx_requested_lock_id: NULL
+          trx_wait_started: NULL
+                trx_weight: 0
+       trx_mysql_thread_id: 692663
+                 trx_query: NULL
+       trx_operation_state: NULL
+         trx_tables_in_use: 0
+         trx_tables_locked: 0
+          trx_lock_structs: 0
+     trx_lock_memory_bytes: 1136
+           trx_rows_locked: 0
+         trx_rows_modified: 0
+   trx_concurrency_tickets: 0
+       trx_isolation_level: REPEATABLE READ
+         trx_unique_checks: 1
+    trx_foreign_key_checks: 1
+trx_last_foreign_key_error: NULL
+ trx_adaptive_hash_latched: 0
+ trx_adaptive_hash_timeout: 0
+          trx_is_read_only: 0
+trx_autocommit_non_locking: 0
+1 row in set (0.00 sec)
+```
+
+现在我们开启另外一个会话，我们尝试修改 wy_dict2 的表名为 wy_dict：
+
+```
+ALTER TABLE `ff`.`wy_dict2` RENAME TO  `ff`.`wy_dict` ;
+
+| 692731 | root | localhost             | ucs            | Query   |    43 | Waiting for table metadata lock | alter table tb_user rename to tb_user_ttt         |
+| 692839 | root | 192.168.108.89:52076  | ucs            | Query   |    27 | Waiting for table metadata lock | select * from `tb_user` where `user_id`='5695437'
+```
