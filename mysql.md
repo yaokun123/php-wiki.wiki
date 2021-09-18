@@ -12,8 +12,5 @@
 * [12Mysql空值和NULL区别](mysql-null-diff)
 
 
-
-
-
-* [08Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
-* [09Mysql一些命令](mysql-command)
+* [13Mysql5.6之后的ddl不会锁表吗](mysql-ddl-no-lock)
+* [14Mysql一些命令](mysql-command)
