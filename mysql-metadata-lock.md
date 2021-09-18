@@ -92,8 +92,11 @@ ALTER TABLE `ff`.`wy_dict2` RENAME TO  `ff`.`wy_dict` ;
 
 
 | 692731 | root | localhost             | ucs            | Query   |    43 | Waiting for table metadata lock | alter table tb_user rename to tb_user_ttt         |
-| 692839 | root | 192.168.108.89:52076  | ucs            | Query   |    27 | Waiting for table metadata lock | select * from `tb_user` where `user_id`='5695437'
 ```
 
 这个时候有非常严重的问题，当我们其它的会话都需要查询这张表时它们都被阻塞了：
 
+
+```
+| 692839 | root | 192.168.108.89:52076  | ucs            | Query   |    27 | Waiting for table metadata lock | select * from `tb_user` where `user_id`='5695437'
+```
