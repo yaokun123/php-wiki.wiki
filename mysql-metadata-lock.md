@@ -33,9 +33,15 @@ show global variables like '%autocommit%';
 ```
 set autocommit = 0;
 show variables like '%autocommit%';
+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| autocommit    | OFF   |
++---------------+-------+
 ```
 
-环境搭建好后，我们开始重现这个问题：首先我们查询tb_user 这张表，由于我们将当前会话的 autocommit 设置为 false，查询完后我们先不 commit。执行前我们先看看当前系统有没有事务在运行：
+环境搭建好后，我们开始重现这个问题：首先我们查询tb_user_tmp这张表，由于我们将当前会话的 autocommit 设置为 false，查询完后我们先不 commit。执行前我们先看看当前系统有没有事务在运行：
 
 ```
 select * from information_schema.innodb_trx \G;
@@ -44,7 +50,7 @@ Empty set (0.02 sec)
 ```
 
 ```
-select * from tb_;
+select * from tb_user_tmp limit 0,1;
 
 ......
 ```
@@ -82,16 +88,16 @@ trx_autocommit_non_locking: 0
 1 row in set (0.00 sec)
 ```
 
-现在我们开启另外一个会话，我们尝试修改 wy_dict2 的表名为 wy_dict：
+现在我们开启另外一个会话，我们尝试修改 tb_user_tmp 的表名为tb_user_tmp_2：
 
 ```
-ALTER TABLE `ff`.`wy_dict2` RENAME TO  `ff`.`wy_dict` ;
+ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` ;
 
 这时我们发现我们一直被阻塞，通过 show processlist 我们发现，我们在等待 metadata locak： waiting for table metadata lock
 
 
 
-| 692731 | root | localhost             | ucs            | Query   |    43 | Waiting for table metadata lock | alter table tb_user rename to tb_user_ttt         |
+| 713819 | root | localhost| NULL| Query|4 | Waiting for table metadata lock | ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` |
 ```
 
 这个时候有非常严重的问题，当我们其它的会话都需要查询这张表时它们都被阻塞了：
