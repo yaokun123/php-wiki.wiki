@@ -11,7 +11,7 @@ MySQL的主从复制支持两种方式：基于行 和 基于语句
 
 ###  1.1、binlog
 
-MySQL中日志分为两个维度，一个是MySQL服务器的，一个是底层存储引擎的。而上文提到的binlog就是属于MySQL服务器的日志，binlog也叫二进制日志，记录了所有对MySQL所做的更改。
+MySQL中日志分为两个维度，**一个是MySQL服务器的**，**一个是底层存储引擎的**。而上文提到的binlog就是属于MySQL服务器的日志，binlog也叫二进制日志，记录了所有对MySQL所做的更改。
 
 基于行、语句的复制方式跟binlog的存储方式有关系。binlog有三种存储格式，分别是Statement、Row和Mixed。
 
