@@ -118,3 +118,42 @@ show processlist;
 
 这里还有一个问题如果我们不做 DDL 操作，那其它的会话会被阻塞吗？测试一下我们修改表名，发现其它的会话不会被阻塞，这是为什么呢？因为多个事务可以同时持有同一个 database object 上的 metadata 锁，DML 语句只是修改表数据而不会修改表结构所以同时持有同一个 database object 上的 metadata 锁并不会有什么问题，还可以提高并发。那问题又来了，为什么在这些 DML 语句之前执行了一个 DDL 操作就会阻塞其后面的 DML 语句呢？网上有同学推测，对 metadata 锁的获取维护了一个先进先出的队列，这样可以避免 DDL 操作一直获取不到 metadata 锁的问题。
 
+到这里我们是不是可以说如果在 information_schema.innodb_trx 中没有看到长时间运行的事务，则我们就可以放心的执行 DDL 操作呢？看下面的例子，我们查询了一个不存在的列
+
+```
+MySQL [ucs]> select test from tb_user_tmp limit 0,1;
+
+ERROR 1054 (42S22): Unknown column 'test' in 'field list'
+```
+
+然后我们再去查看 information_schema.innodb_trx 中没有数据，
+
+```
+MySQL [(none)]> select * from information_schema.innodb_trx \G;
+
+Empty set (0.00 sec)
+```
+
+现在我们去执行重命名操作，发现还是出现 Waiting for table metadata lock 的问题，这是为什么呢？
+
+```
+MySQL [(none)]> show processlist;
+
+
+| 713819 | root | localhost| NULL| Query| 19 | Waiting for table metadata lock | ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` |
+```
+
+因为 information_schema.innodb_trx 中不会记录执行失败的事务，但是在这个执行失败的事务回滚前，它依然持有 metadata lock，所以 DDL 操作依然会被阻塞。这个时候我们可以通过查找 performance_schema.events_statements_current 表来找到相关的语句和会话信息，将其杀死。
+
+```
+MySQL [(none)]> select * from performance_schema.events_statements_current \G;
+
+SQL_TEXT: select test from tb_user_tmp limit 0,1
+DIGEST: 95702e43cf29493b3aa1a091c79bc802
+DIGEST_TEXT: SELECT `test` FROM `tb_user_tmp` LIMIT ?, ...
+
+MYSQL_ERRNO: 1054
+RETURNED_SQLSTATE: 42S22
+MESSAGE_TEXT: Unknown column 'test' in 'field list'
+```
+
