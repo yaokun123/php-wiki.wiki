@@ -19,7 +19,7 @@ SQL语句需要先编译然后执行，而存储过程（Stored Procedure）是�
 * 5.作为一种安全机制来充分利用：通过对执行某一存储过程的权限进行限制，能够实现对相应的数据的访问权限的限制，避免了非授权用户对数据的访问，保证了数据的安全。
 
 ## 三、语法
-CREATE PROCEDURE  过程名([[IN|OUT|INOUT] 参数名 数据类型[,[IN|OUT|INOUT] 参数名 数据类型…]]) [特性 ...] 过程体
+CREATE PROCEDURE  过程名([IN|OUT|INOUT] 参数名 数据类型[,[IN|OUT|INOUT] 参数名 数据类型…]]) [特性 ...] 过程体
 ```
 DELIMITER //
   CREATE PROCEDURE myproc(OUT s int)
