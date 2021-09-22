@@ -27,7 +27,7 @@
 
 > 表锁
 
-表锁由 MySQL Server 实现，一般在执行 DDL 语句时会对整个表进行加锁，比如说 ALTER TABLE 等操作。在执行 SQL 语句时，也可以明确指定对某个表进行加锁。
+**表锁由 MySQL Server 实现**，一般在执行 DDL 语句时会对整个表进行加锁，比如说 ALTER TABLE 等操作。在执行 SQL 语句时，也可以明确指定对某个表进行加锁。
 
 ```
 mysql> lock table user read(write);# 分为读锁和写锁Query OK, 0 rows affected (0.00 sec)
