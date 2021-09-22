@@ -113,3 +113,8 @@ show processlist;
 | 713819 | root | localhost| NULL | Query|311 | Waiting for table metadata lock | ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` |
 | 713864 | root | localhost | ucs | Query|40 | Waiting for table metadata lock | select * from tb_user_tmp limit 0,1|
 ```
+
+到这，我们就把线上的问题重现了。通过 information_schema.innodb_trx 中的 trx_mysql_thread_id 的值知道了正在运行的事务的线程 id，然后在 show processlist 中通过查找对应 id 的 User, Host, db 信息定位到是哪个程序引起的。把这个线程 kill 掉就恢复正常了。最后我们去分析这个程序发现这个程序没有显示的启用事务，都是一些简单的查询语句，进一步分析发现是 pymysql 链接 MySQL 的时候默认 autocommit 设置为 0，而这个程序没有单独设置这个值，所以就出现这样的结果。
+
+这里还有一个问题如果我们不做 DDL 操作，那其它的会话会被阻塞吗？测试一下我们修改表名，发现其它的会话不会被阻塞，这是为什么呢？因为多个事务可以同时持有同一个 database object 上的 metadata 锁，DML 语句只是修改表数据而不会修改表结构所以同时持有同一个 database object 上的 metadata 锁并不会有什么问题，还可以提高并发。那问题又来了，为什么在这些 DML 语句之前执行了一个 DDL 操作就会阻塞其后面的 DML 语句呢？网上有同学推测，对 metadata 锁的获取维护了一个先进先出的队列，这样可以避免 DDL 操作一直获取不到 metadata 锁的问题。
+
