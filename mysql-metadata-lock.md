@@ -164,7 +164,11 @@ MESSAGE_TEXT: Unknown column 'test' in 'field list'
 最后我们简单总结一下：
 
 > 1、长事务很危险，运行需谨慎。
+
 > 2、即使你没有显示的开启事务只是执行简单的查询语句，你也需要关注 autocommit 的值
+
 > 3、使用事务需要小心，记得 commit，捕获异常 rollback
+
 > 4、做 DDL 操作前先检查一遍 innodb_trx，实在不行先把 DDL 操作干掉，再排查问题
+
 > 5、设置合理的 lock_wait_timeout
