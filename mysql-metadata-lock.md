@@ -151,9 +151,20 @@ MySQL [(none)]> select * from performance_schema.events_statements_current \G;
 SQL_TEXT: select test from tb_user_tmp limit 0,1
 DIGEST: 95702e43cf29493b3aa1a091c79bc802
 DIGEST_TEXT: SELECT `test` FROM `tb_user_tmp` LIMIT ?, ...
-
+......
 MYSQL_ERRNO: 1054
 RETURNED_SQLSTATE: 42S22
 MESSAGE_TEXT: Unknown column 'test' in 'field list'
+......
 ```
 
+为了减少 metadata lock 带来的危害，设置一个合理的 lock_wait_timeout 比较重要，这个值默认是 365 天，我们可以根据自身业务来考虑，避免长时间的 metadata lock 等待。
+
+
+最后我们简单总结一下：
+
+> 1、长事务很危险，运行需谨慎。
+> 2、即使你没有显示的开启事务只是执行简单的查询语句，你也需要关注 autocommit 的值
+> 3、使用事务需要小心，记得 commit，捕获异常 rollback
+> 4、做 DDL 操作前先检查一遍 innodb_trx，实在不行先把 DDL 操作干掉，再排查问题
+> 5、设置合理的 lock_wait_timeout
