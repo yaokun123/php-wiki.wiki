@@ -104,5 +104,12 @@ ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` ;
 
 
 ```
-| 692839 | root | 192.168.108.89:52076  | ucs            | Query   |    27 | Waiting for table metadata lock | select * from `tb_user` where `user_id`='5695437'
+select * from tb_user_tmp limit 0,1;
+
+被阻塞
+
+show processlist;
+
+| 713819 | root | localhost| NULL | Query|311 | Waiting for table metadata lock | ALTER TABLE `ucs`.`tb_user_tmp` RENAME TO  `ucs`.`tb_user_tmp_2` |
+| 713864 | root | localhost | ucs | Query|40 | Waiting for table metadata lock | select * from tb_user_tmp limit 0,1|
 ```
