@@ -91,6 +91,11 @@ rdbcompression yes #使用LZF压缩rdb文件
 rdbchecksum yes #存储和加载rdb文件时校验
 dbfilename dump.rdb #设置rdb文件名(dump-${port}.rdb)
 dir ./ #设置工作目录，rdb文件会写入该目录(bigdiskpath)
+
+5、在我们没有执行save、bgsave也没有配置自动dump的策略，那么为什么依然会生成rdb文件呢？ 这时候可以考虑一下几点：
+（1）、全量复制（比如在主从模式下的复制）
+（2）、debug reload
+（3）、shutdown
 ```
 
 但我们知道，Redis 是一个 单线程 的程序，这意味着，我们不仅仅要响应用户的请求，还需要进行内存快照。而后者要求 Redis 必须进行 IO 操作，这会严重拖累服务器的性能。
