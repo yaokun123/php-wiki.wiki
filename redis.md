@@ -1,7 +1,8 @@
-* [01、redis的5种基本数据结构](redis-data-struct)
+* [01、redis的安装与配置](redis-install)
+* [02、redis的5种基本数据结构](redis-data-struct)
 
 
-* [redis的配置详解](redis-install)
+
 * [redis rdb快照持久化](redis-persistence)
 * [redis aof日志持久化](redis-persistence-aof)
 * [redis 主从复制](redis-master-slave)
