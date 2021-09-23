@@ -1,4 +1,4 @@
-* [redis的5种基本数据结构](redis-data-struct)
+* [01、redis的5种基本数据结构](redis-data-struct)
 
 
 * [redis的配置详解](redis-install)
