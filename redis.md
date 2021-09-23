@@ -3,7 +3,6 @@
 * [03、redis持久化](redis-persistent)
 
 
-* [redis aof日志持久化](redis-persistence-aof)
 * [redis 主从复制](redis-master-slave)
 * [redis 运维常用命令](redis-operations)
 * [redis aof恢复与rdb服务器迁移](redis-aof-and-rdb)
