@@ -1,5 +1,6 @@
 * [01、redis的安装与配置](redis-install)
 * [02、redis的5种基本数据结构](redis-data-struct)
+* [03、redis持久化](redis-persistent)
 
 
 
