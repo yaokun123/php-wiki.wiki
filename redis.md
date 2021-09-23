@@ -1,4 +1,4 @@
-* [redis的安装配置](redis-install)
+* [redis的配置详解](redis-install)
 * [redis rdb快照持久化](redis-persistence)
 * [redis aof日志持久化](redis-persistence-aof)
 * [redis 主从复制](redis-master-slave)
