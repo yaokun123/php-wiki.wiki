@@ -130,6 +130,22 @@ if pid < 0:
 
 快照不是很持久。如果运行 Redis 的计算机停止运行，电源线出现故障或者您 kill -9 的实例意外发生，则写入 Redis 的最新数据将丢失。尽管这对于某些应用程序可能不是什么大问题，但有些使用案例具有充分的耐用性，在这些情况下，快照并不是可行的选择。
 
+```
+aof的配置:
+appendfsync always #每一个命令，都立即同步到aof安全，速度慢
+appendfsync everysec #折衷方案，每秒写一次
+appendfsync no #写入工作交给操作系统，由操作系统判断缓冲区大小统一写到aof同步频率低，速度快
+
+aof重写策略：
+1、bgrewriteaof命令
+2、aof重写配置
+auto-aof-rewrite-percentage 100 #aof文件大小比起上次重写时的大小，增长率100%时重写
+auto-aof-rewrite-min-size 64mb #aof文件，至少超过64M重写
+
+appendonly yes #是否打开aof日志功能，默认是no，如果需要改为yes即可
+no-appendfsync-on-rewrite yes #正在导出rdb快照的过程中，要不要停止同步aof
+```
+
 AOF(Append Only File - 仅追加文件) 它的工作方式非常简单：每次执行 修改内存 中数据集的写操作时，都会 记录 该操作。假设 AOF 日志记录了自 Redis 实例创建以来 所有的修改性指令序列，那么就可以通过对一个空的 Redis 实例 顺序执行所有的指令，也就是 「重放」，来恢复 Redis 当前实例的内存数据结构的状态。
 
 为了展示 AOF 在实际中的工作方式，我们来做一个简单的实验：
