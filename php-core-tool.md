@@ -26,11 +26,6 @@ $ make && sudo make install
 ```
 
 ## 三、GDB的安装与调试
-mac下的gdb不好用，用lldb如果在linux下调试代码，请使用gdb。使用教程如下：
-https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
-
-php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。文件是：
-https://github.com/he1016060110/php-src/blob/master/.gdbinit
 
 ### 3.1 安装
 
@@ -82,6 +77,13 @@ Breakpoint 1, main (argc=2, argv=0x7fffffffe2d8) at /root/php-7.0.7/sapi/cli/php
 (gdb)
 ```
 
+关于GDB的具体指令，可以参考官方文档，这里不再一一赘述。
+
+mac下的gdb不好用，用lldb如果在linux下调试代码，请使用gdb。使用教程如下：
+https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
+
+php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。文件是：
+https://github.com/he1016060110/php-src/blob/master/.gdbinit
 
 
 
