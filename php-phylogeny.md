@@ -33,3 +33,6 @@ PHP3.0正式发布后，Zeev Suraski和Andi Gutmans开始改写PHP的内核，�
 在这里值得一提的是，PHP7的核心开发人员，PHP5.4、PHP5.5的主要开发人员“惠新宸”，是PHP开发组核心成员，也是中国最具影响力的PHP技术专家，人送外号“鸟哥”。
 
 ## 八、PHP8
+
+
+出处：https://www.cnblogs.com/pingyeaa/p/9526307.html
