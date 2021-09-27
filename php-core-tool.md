@@ -3,7 +3,7 @@
 ## 一、工具清单
 
 * PHP7.0.12
-* GDB
+* GDB/LLDB
 * CLion
 
 ## 二、源码下载及安装
@@ -24,6 +24,17 @@ $ cd php-7.0.12/
 $ ./configure --prefix=/usr/local/php7 --enable-debug --enable-fpm    # 开启debug、fpm模式
 $ make && sudo make install
 ```
+
+## 三、GDB的安装与调试
+
+mac下的gdb不好用，用lldb
+如果在linux下调试代码，请使用gdb
+
+使用教程如下：
+https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
+
+php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。
+文件是：https://github.com/he1016060110/php-src/blob/master/.gdbinit
 
 
 参考：
