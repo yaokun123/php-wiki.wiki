@@ -114,7 +114,20 @@ add_custom_target(makefile COMMAND make && make install WORKING_DIRECTORY ${PROJ
 或者使用如下整理的CMakeLists.txt：
 https://github.com/he1016060110/php-src/blob/learn/CMakeLists.txt
 
+完成后，打开菜单栏Run -> Edit Configurations...，Target选择makefile、Executable选择PHP的可执行二进制程序、Program arguments填写要执行的脚本名称、Working Directory填写要执行脚本的存放目录
 
+### 4.2 调试
+
+点击完成，我们来验证一下配置是否成功。先在工作目录创建index.php文件，内容随意输入，只要是PHP代码即可。例如：
+```
+<?php
+    echo 'Hello world';
+?>
+```
+
+回到CLion，打开sapi/cli/php_cli.c文件，在main函数进行断点，如下图：略...
+
+加入断点后，点击菜单Run -> Debug 'makefile'，等待IDE编译完成后，若出现下图即大功告成。略...
 
 
 
