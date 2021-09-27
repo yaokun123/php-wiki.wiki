@@ -21,6 +21,8 @@ https://github.com/php/php-src
 brew install libiconv
 #按照提示配置环境变量
 
+./buildconf
+
 
 $ wget http://php.net/distributions/php-7.0.12.tar.gz
 $ tar zxvf php-7.0.12.tar.gz
