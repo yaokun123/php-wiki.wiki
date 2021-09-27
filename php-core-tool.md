@@ -15,3 +15,8 @@ $ cd php-7.0.12/
 $ ./configure --prefix=/usr/local/php7 --enable-debug --enable-fpm
 $ make && sudo make install
 ```
+
+
+参考：
+https://www.cnblogs.com/pingyeaa/p/9547595.html
+https://zhuanlan.zhihu.com/p/78454124
