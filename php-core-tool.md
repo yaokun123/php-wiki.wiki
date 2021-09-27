@@ -21,8 +21,6 @@ https://github.com/php/php-src
 brew install libiconv
 #按照提示配置环境变量
 
-./buildconf --force
-
 
 $ wget http://php.net/distributions/php-7.0.12.tar.gz
 $ tar zxvf php-7.0.12.tar.gz
@@ -33,11 +31,14 @@ $ cd php-7.0.12/
 vim ./main/reentrancy.c
 139行修改为readdir_r(dirp, entry, &entry);
 
+$ ./buildconf --force
+
+$ ./configure --prefix=/Users/yaokun/php-private/php-source-code/php7.0.12 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm --without-pear  --disable-phar   # 开启debug、fpm模式
+
 修改2：
 vim Makefile
 搜索 EXTRA_LIBS = 这里-liconv替换成/usr/local/opt/libiconv/lib/libiconv.dylib
 
-$ ./configure --prefix=/Users/yaokun/php-private/php-source-code/php7.0.12 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm --without-pear  --disable-phar   # 开启debug、fpm模式
 $ make && sudo make install
 ```
 
