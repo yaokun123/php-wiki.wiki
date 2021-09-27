@@ -85,6 +85,41 @@ https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
 php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。文件是：
 https://github.com/he1016060110/php-src/blob/master/.gdbinit
 
+## 四、CLion的配置与调试
+
+### 4.1 配置
+
+CLion的安装就不再赘述了，下面我来讲述一下CLion是如何配置的。打开CLion，选中菜单栏中的File -> Import Project...，选择下载的PHP源码包，如图所示，点击确定。
+
+
+导入之后，打开项目根目录的CMakeLists.txt文件，将该文件替换为以下内容，注意版本、源码目录要根据实际情况做调整
+
+```
+cmake_minimum_required(VERSION 3.13)
+project(makefile)
+
+set(CMAKE_CXX_STANDARD 11)
+
+set(PHP_SOURCE /Users/enoch/Documents/source/php-7.3.4)
+include_directories(${PHP_SOURCE}/main)
+include_directories(${PHP_SOURCE}/Zend)
+include_directories(${PHP_SOURCE}/sapi)
+include_directories(${PHP_SOURCE}/pear)
+include_directories(${PHP_SOURCE}/TSRM)
+include_directories(${PHP_SOURCE})
+
+add_custom_target(makefile COMMAND make && make install WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
+```
+
+或者使用如下整理的CMakeLists.txt：
+https://github.com/he1016060110/php-src/blob/learn/CMakeLists.txt
+
+
+
+
+
+
+
 
 
 
