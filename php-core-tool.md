@@ -26,6 +26,11 @@ $ make && sudo make install
 ```
 
 ## 三、GDB的安装与调试
+本文介绍两款调试工具，分别是GDB和CLion，前者为命令行调试工具，后者为图形界面调试工具，后者依赖前者。两者的安装都很简单，Clion到官网下载即可，GDB也只需一行命令就可搞定。
+
+```
+yum install gdb
+```
 
 mac下的gdb不好用，用lldb
 如果在linux下调试代码，请使用gdb
