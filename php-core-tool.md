@@ -18,10 +18,13 @@ https://github.com/php/php-src
 编译的时候请添加–debug=1的参数，这样才能更好的调试代码，不加的话，很多地方打断点无效，应该是被编译器优化掉了。
 
 ```
+brew install libiconv
+
+
 $ wget http://php.net/distributions/php-7.0.12.tar.gz
 $ tar zxvf php-7.0.12.tar.gz
 $ cd php-7.0.12/
-$ ./configure --prefix=/usr/local/php7 --enable-debug --enable-fpm    # 开启debug、fpm模式
+$ ./configure --prefix=/usr/local/php7 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm    # 开启debug、fpm模式
 $ make && sudo make install
 ```
 
