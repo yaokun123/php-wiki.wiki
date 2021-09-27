@@ -35,7 +35,7 @@ vim ./main/reentrancy.c
 vim Makefile
 搜索 EXTRA_LIBS = 这里-liconv替换成/usr/local/opt/libiconv/lib/libiconv.dylib
 
-$ ./configure --prefix=/usr/local/php7 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm    # 开启debug、fpm模式
+$ ./configure --prefix=/usr/local/php7 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm --without-pear  --disable-phar   # 开启debug、fpm模式
 $ make && sudo make install
 ```
 
