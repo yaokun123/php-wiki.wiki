@@ -257,6 +257,197 @@ int php_module_startup(sapi_module_struct *sf, zend_module_entry *additional_mod
 > 注意：我们可以看出来，在PHP五大生命周期开始之前一直都是在sapi目录中执行的，而从php_module_struct也就是模块初始化阶段开始，才执行到了main目录，这意味着PHP的生命周期的第一个阶段是从main目录下开始的。
 
 
+### 三、模块初始化阶段
+
+我们先来看一下该阶段的每个函数的作用。
+
+### 3.1、sapi_initialize_request_empty函数
+
+```
+// main/SAPI.c
+
+SAPI_API void sapi_initialize_empty_request(void)
+{
+	SG(server_context) = NULL;
+	SG(request_info).request_method = NULL;
+	SG(request_info).auth_digest = SG(request_info).auth_user = SG(request_info).auth_password = NULL;
+	SG(request_info).content_type_dup = NULL;
+}
+```
+这个函数主要为前面定义的SG宏中的成员变量进行初始化。
+
+### 3.2、sapi_activate函数
+
+```
+// main/SAPI.c
+
+SAPI_API void sapi_activate(void)
+{
+	zend_llist_init(&SG(sapi_headers).headers, sizeof(sapi_header_struct), (void (*)(void *)) sapi_free_header, 0);
+	SG(sapi_headers).send_default_content_type = 1;
+
+	/*
+	SG(sapi_headers).http_response_code = 200;
+	*/
+	SG(sapi_headers).http_status_line = NULL;
+	SG(sapi_headers).mimetype = NULL;
+	SG(headers_sent) = 0;
+	ZVAL_UNDEF(&SG(callback_func));
+	SG(read_post_bytes) = 0;
+	SG(request_info).request_body = NULL;
+	SG(request_info).current_user = NULL;
+	SG(request_info).current_user_length = 0;
+	SG(request_info).no_headers = 0;
+	SG(request_info).post_entry = NULL;
+	SG(request_info).proto_num = 1000; /* Default to HTTP 1.0 */
+	SG(global_request_time) = 0;
+	SG(post_read) = 0;
+	/* It's possible to override this general case in the activate() callback, if necessary. */
+	if (SG(request_info).request_method && !strcmp(SG(request_info).request_method, "HEAD")) {
+		SG(request_info).headers_only = 1;
+	} else {
+		SG(request_info).headers_only = 0;
+	}
+	SG(rfc1867_uploaded_files) = NULL;
+
+	/* Handle request method */
+	if (SG(server_context)) {
+		if (PG(enable_post_data_reading)
+		&& 	SG(request_info).content_type
+		&&  SG(request_info).request_method
+		&& !strcmp(SG(request_info).request_method, "POST")) {
+			/* HTTP POST may contain form data to be processed into variables
+			 * depending on given content type */
+			sapi_read_post_data();
+		} else {
+			SG(request_info).content_type_dup = NULL;
+		}
+
+		/* Cookies */
+		SG(request_info).cookie_data = sapi_module.read_cookies();
+
+		if (sapi_module.activate) {
+			sapi_module.activate();
+		}
+	}
+	if (sapi_module.input_filter_init) {
+		sapi_module.input_filter_init();
+	}
+}
+```
+
+函数的前半部分主要还是对SG宏的成员变量进行初始化。后半部分先是调用了sapi_module_struct内部实现的activate函数，又调用了input_filter_init函数，但是在CLI模式并没有实现这两个函数，只是返回了NULL。
+
+### 3.3、php_output_startup函数
+
+```
+//main/output.c
+
+PHPAPI void php_output_startup(void)
+{
+	ZEND_INIT_MODULE_GLOBALS(output, php_output_init_globals, NULL);
+	zend_hash_init(&php_output_handler_aliases, 8, NULL, NULL, 1);
+	zend_hash_init(&php_output_handler_conflicts, 8, NULL, NULL, 1);
+	zend_hash_init(&php_output_handler_reverse_conflicts, 8, NULL, reverse_conflict_dtor, 1);
+	php_output_direct = php_output_stdout;
+}
+```
+
+> 我们先来看ZEND_INIT_MODULE_GLOBALS宏做了什么事情：
+
+```
+Zend/zend_API.h
+
+#define ZEND_INIT_MODULE_GLOBALS(module_name, globals_ctor, globals_dtor)	\
+	globals_ctor(&module_name##_globals);
+```
+
+由代码得知，该宏只是做了一层替换，替换后的内容为：
+
+```
+php_output_init_globals(&output_globals);
+```
+
+> 那php_output_init_globals函数又做了什么呢？
+
+```
+//main/output.c
+
+static inline void php_output_init_globals(zend_output_globals *G)
+{
+	ZEND_TSRMLS_CACHE_UPDATE();
+	memset(G, 0, sizeof(*G));
+}
+```
+
+该函数通过memset函数对output_globals进行了内存相关的初始化，我们可以在main/php_output.h中的155行找到它的宏定义OG。
+
+```
+//main/php_output.h
+
+# define OG(v) (output_globals.v)
+```
+
+OG对应的结构体是php_output_init_globals的入参zend_output_globals，在这里花了些时间，因为没找到定义在哪里，最后发现它也是通过宏定义替换得来的，代码如下：
+
+```
+//main/php_output.h
+
+ZEND_BEGIN_MODULE_GLOBALS(output)
+	zend_stack handlers;
+	php_output_handler *active;
+	php_output_handler *running;
+	const char *output_start_filename;
+	int output_start_lineno;
+	int flags;
+ZEND_END_MODULE_GLOBALS(output)
+```
+
+看似是定义了一个结构体，但是代码中又出现了两个宏，我们再来瞅瞅这两个宏是干嘛的：
+
+```
+//Zend/zend_API.h
+
+#define ZEND_BEGIN_MODULE_GLOBALS(module_name)		\
+	typedef struct _zend_##module_name##_globals {
+#define ZEND_END_MODULE_GLOBALS(module_name)		\
+	} zend_##module_name##_globals;
+```
+
+原来只是做了个替换而已，替换后的代码如下：
+
+```
+//这个是意淫出来的代码
+typedef struct _zend_output_globals {
+    zend_stack handlers;
+    php_output_handler *active;
+    php_output_handler *running;
+    const char *output_start_filename;
+    int output_start_lineno;
+    int flags;
+} zend_output_globals
+```
+
+这才是zend_output_globals最纯粹的定义，写的很是骚气，差点看断片。这样看来我们的OG宏对应的就是这个结构体了，姑且认为它是PHP输出相关的结构体。我们继续往下看：
+
+```
+zend_hash_init(&php_output_handler_aliases, 8, NULL, NULL, 1);
+zend_hash_init(&php_output_handler_conflicts, 8, NULL, NULL, 1);
+zend_hash_init(&php_output_handler_reverse_conflicts, 8, NULL, reverse_conflict_dtor, 1);
+php_output_direct = php_output_stdout;
+```
+
+接下来又对三个HashTable进行了初始化，初始化完成后，将php_output_direct指针指向了php_output_stdout函数。php_output_stdout函数的作用是调用fwrite函数，输出字符串到stdout中。代码如下：
+
+```
+//main/output.c
+static size_t php_output_stdout(const char *str, size_t str_len)
+{
+	fwrite(str, 1, str_len, stdout);
+	return str_len;
+}
+```
+
 
 
 出处：https://www.cnblogs.com/pingyeaa/p/9567318.html
