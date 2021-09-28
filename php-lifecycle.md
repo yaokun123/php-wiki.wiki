@@ -237,3 +237,22 @@ static int php_cli_startup(sapi_module_struct *sapi_module) /* {{{ */
 ```
 
 ### 2.4、php_module_startup
+
+是不是很眼熟，这不就是模块初始化阶段的函数嘛！原来执行了这么久才到我们的关键点，模块初始化阶段内容比较多，我们通过下一章进行详细剖析。
+
+```
+//main/main.c
+
+int php_module_startup(sapi_module_struct *sf, zend_module_entry *additional_modules, uint num_additional_modules)
+{
+	zend_utility_functions zuf;
+	zend_utility_values zuv;
+	int retval = SUCCESS, module_number=0;	/* for REGISTER_INI_ENTRIES() */
+	char *php_os;
+	zend_module_entry *module;
+......
+}
+```
+
+> 注意：我们可以看出来，在PHP五大生命周期开始之前一直都是在sapi目录中执行的，而从php_module_struct也就是模块初始化阶段开始，才执行到了main目录，这意味着PHP的生命周期的第一个阶段是从main目录下开始的。
+
