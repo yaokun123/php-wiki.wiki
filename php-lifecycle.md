@@ -428,7 +428,7 @@ typedef struct _zend_output_globals {
 } zend_output_globals
 ```
 
-这才是zend_output_globals最纯粹的定义，写的很是骚气，差点看断片。这样看来我们的OG宏对应的就是这个结构体了，姑且认为它是PHP输出相关的结构体。我们继续往下看：
+这才是zend_output_globals最纯粹的定义，写的很是骚气，差点看断片。这样看来我们的OG宏对应的就是这个结构体了，姑且认为它是PHP输出相关的结构体。我们继续往下看(php_output_startup)：
 
 ```
 zend_hash_init(&php_output_handler_aliases, 8, NULL, NULL, 1);
