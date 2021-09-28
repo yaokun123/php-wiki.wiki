@@ -3,3 +3,4 @@
 * [03、php内核分析-源码目录结构](php-core-dir)
 
 * [04、php内核分析-生命周期](php-lifecycle)
+* [05、php内核分析-生命周期2](php-lifecycle-2)
