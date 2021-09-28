@@ -82,7 +82,7 @@ struct _sapi_module_struct {
 ```
 
 
-SAPI下的每一个模式都实现了该结构体，比如在CLI中：
+> SAPI下的每一个模式都实现了该结构体，比如在CLI中：
 
 ```
 //sapi/cli/php_cli.c
@@ -120,3 +120,120 @@ static sapi_module_struct cli_sapi_module = {
 	STANDARD_SAPI_MODULE_PROPERTIES
 };
 ```
+
+> FPM中：
+
+```
+//sapi/fpm/fpm/fpm_main.c
+
+static sapi_module_struct cgi_sapi_module = {
+	"fpm-fcgi",					/* name */
+	"FPM/FastCGI",					/* pretty name */
+
+	php_cgi_startup,				/* startup */
+	php_module_shutdown_wrapper,	                /* shutdown */
+
+	sapi_cgi_activate,				/* activate */
+	sapi_cgi_deactivate,			        /* deactivate */
+
+	sapi_cgibin_ub_write,			        /* unbuffered write */
+	sapi_cgibin_flush,				/* flush */
+	NULL,						/* get uid */
+	sapi_cgibin_getenv,				/* getenv */
+
+	php_error,					/* error handler */
+
+	NULL,						/* header handler */
+	sapi_cgi_send_headers,			        /* send headers handler */
+	NULL,						/* send header handler */
+
+	sapi_cgi_read_post,				/* read POST data */
+	sapi_cgi_read_cookies,			        /* read Cookies */
+
+	sapi_cgi_register_variables,	                /* register server variables */
+	sapi_cgi_log_message,			        /* Log message */
+	NULL,						/* Get request time */
+	NULL,						/* Child terminate */
+
+	STANDARD_SAPI_MODULE_PROPERTIES
+};
+```
+
+> 在litespeed中也有相同定义：
+
+```
+//sapi/litespeed/lsapi_main.c
+static sapi_module_struct lsapi_sapi_module =
+{
+    "litespeed",
+    "LiteSpeed V6.10",
+    ......
+}
+```
+
+### 2.2、sapi_startup
+
+我们继续往下看，在经过一系列变量的初始化后，于1302行又调用了sapi_startup函数。
+
+```
+//sapi/cli/php_cli.c
+
+sapi_startup(sapi_module);
+```
+
+该函数定义了sapi_globals_struct，也就是我们常说的SG宏，它的主要作用是保存请求的基本信息，比如服务器信息、header、编码等。
+
+```
+//main/SAPI.h
+
+typedef struct _sapi_globals_struct {
+	void *server_context;
+	sapi_request_info request_info;
+	sapi_headers_struct sapi_headers;
+	int64_t read_post_bytes;
+	unsigned char post_read;
+	unsigned char headers_sent;
+	zend_stat_t global_stat;
+	char *default_mimetype;
+	char *default_charset;
+	HashTable *rfc1867_uploaded_files;
+	zend_long post_max_size;
+	int options;
+	zend_bool sapi_started;
+	double global_request_time;
+	HashTable known_post_content_types;
+	zval callback_func;
+	zend_fcall_info_cache fci_cache;
+} sapi_globals_struct;
+```
+
+2.3、sapi_module->startup
+
+们继续往下看，sapi_module调用了startup函数：
+
+```
+//sapi/cli/php_cli.c
+
+if (sapi_module->startup(sapi_module) == FAILURE) {
+	exit_status = 1;
+	goto out;
+}
+```
+
+然后又调用了CLI在sapi_module_struct中定义的startup对应的钩子函数php_cli_startup：
+
+继续跟进，php_cli_startup函数中又调用了php_module_startup函数：
+
+```
+//sapi/cli/php_cli.c
+
+static int php_cli_startup(sapi_module_struct *sapi_module) /* {{{ */
+{
+	if (php_module_startup(sapi_module, NULL, 0)==FAILURE) {
+		return FAILURE;
+	}
+	return SUCCESS;
+}
+```
+
+### 2.4、php_module_startup
