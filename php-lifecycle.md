@@ -207,7 +207,7 @@ typedef struct _sapi_globals_struct {
 } sapi_globals_struct;
 ```
 
-2.3、sapi_module->startup
+### 2.3、sapi_module->startup
 
 们继续往下看，sapi_module调用了startup函数：
 
