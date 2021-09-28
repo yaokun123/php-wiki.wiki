@@ -10,7 +10,7 @@ PHP生命周期有五个阶段，分别为模块初始化阶段、请求初始�
 
 ## 二、源码分析
 
-2.1、sapi_module_struct
+### 2.1、sapi_module_struct
 
 cli模式下的入口文件是sapi/cli/php_cli.c，打开该文件，定位到主函数main，有没有觉得1180行出现的结构体sapi_module_struct很眼熟？这就是上篇文章SAPI的介绍中提到到结构体，它是扩展PHP对外服务的关键。
 
@@ -78,5 +78,45 @@ struct _sapi_module_struct {
 	char *ini_entries;                                           //执行时附带的ini配置，可以使php -d设置
 	const zend_function_entry *additional_functions;             //每个SAPI模块特有的一些函数注册，比如cli的cli_get_process_title
 	unsigned int (*input_filter_init)(void);                     
+};
+```
+
+
+SAPI下的每一个模式都实现了该结构体，比如在CLI中：
+
+```
+//sapi/cli/php_cli.c
+
+
+static sapi_module_struct cli_sapi_module = {
+	"cli",				/* name */
+	"Command Line Interface",    	/* pretty name */
+
+	php_cli_startup,		/* startup */
+	php_module_shutdown_wrapper,	/* shutdown */
+
+	NULL,				/* activate */
+	sapi_cli_deactivate,		/* deactivate */
+
+	sapi_cli_ub_write,		/* unbuffered write */
+	sapi_cli_flush,			/* flush */
+	NULL,				/* get uid */
+	NULL,				/* getenv */
+
+	php_error,			/* error handler */
+
+	sapi_cli_header_handler,	/* header handler */
+	sapi_cli_send_headers,		/* send headers handler */
+	sapi_cli_send_header,		/* send header handler */
+
+	NULL,				/* read POST data */
+	sapi_cli_read_cookies,          /* read Cookies */
+
+	sapi_cli_register_variables,	/* register server variables */
+	sapi_cli_log_message,		/* Log message */
+	NULL,				/* Get request time */
+	NULL,				/* Child terminate */
+
+	STANDARD_SAPI_MODULE_PROPERTIES
 };
 ```
