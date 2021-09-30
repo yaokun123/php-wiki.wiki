@@ -360,11 +360,9 @@ Zend/zend_API.h
 
 #define ZEND_INIT_MODULE_GLOBALS(module_name, globals_ctor, globals_dtor)	\
 	globals_ctor(&module_name##_globals);
-```
+
 
 由代码得知，该宏只是做了一层替换，替换后的内容为：
-
-```
 php_output_init_globals(&output_globals);
 ```
 
