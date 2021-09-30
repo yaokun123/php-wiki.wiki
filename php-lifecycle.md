@@ -446,6 +446,48 @@ static size_t php_output_stdout(const char *str, size_t str_len)
 }
 ```
 
+### 3.4、php_startup_ticks函数
+
+
+```
+int php_startup_ticks(void)
+{
+	zend_llist_init(&PG(tick_functions), sizeof(struct st_tick_function), NULL, 1);
+	return SUCCESS;
+}
+
+这里又出现了一个PG宏，来看下它的定义
+# define PG(v) (core_globals.v)
+
+PG对应的结构体是core_globals，core_globals又对应_php_core_globals，代码如下
+
+extern ZEND_API struct _php_core_globals core_globals;
+```
+
+php_core_globals顾名思义，就是php核心的全局变量，定义很多PHP相关的参数，比如内存上限、是否显示错误信息、上传文件大小限制、输入输出编码、禁用的函数等等，这里不再赘述，感兴趣的同学可以去看一下源码。
+
+```
+//main/php_globals.h
+struct _php_core_globals {
+	zend_bool implicit_flush;
+
+	zend_long output_buffering;
+
+	zend_bool sql_safe_mode;
+	zend_bool enable_dl;
+    ......
+};
+```
+
+而php_startup_ticks函数就是对PG宏的成员变量tick_functions进行初始化。
+
+
+
+
+
+
+
+
 
 
 出处：https://www.cnblogs.com/pingyeaa/p/9567318.html
