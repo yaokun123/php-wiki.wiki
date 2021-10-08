@@ -77,9 +77,61 @@ struct _zend_string {
 * len：字符串的长度。
 * val：字符串的内容，val[1]并不表示只能存储1个字节，在字符串分配时实际上是操作了malloc(sizeof(zend_string)+字符串你长度)，也就是会多分配一些内存，而多出来的内存起始位置就是val，这样就可以将字符串直接存储到val，并通过val进行读取，这种采用了柔性数组的方式，读写效率更高。 
 
-#### 2.1.2、
+#### 2.1.2、数组
+成员变量arr对应的结构体是zend_array，它就是你可能有所耳闻的HashTable，zend_array结构体定义如下。
+```
+struct _zend_array {
+	zend_refcounted_h gc;
+	union {
+		struct {
+			ZEND_ENDIAN_LOHI_4(
+				zend_uchar    flags,
+				zend_uchar    nApplyCount,
+				zend_uchar    nIteratorsCount,
+				zend_uchar    reserve)
+		} v;
+		uint32_t flags;
+	} u;
+	uint32_t          nTableMask;
+	Bucket           *arData;
+	uint32_t          nNumUsed;
+	uint32_t          nNumOfElements;
+	uint32_t          nTableSize;
+	uint32_t          nInternalPointer;
+	zend_long         nNextFreeElement;
+	dtor_func_t       pDestructor;
+};
+```
 
-#### 2.1.3、
+* gc：变量的引用计数信息，用于内存管理。
+* nTableMask：根据key的hash code映射元素存储位置时有用到，它的值是nTableSize的负数，nTableMask=-nTableSize。
+* arData：数组的每一个元素都保存在这里，默认指向第一个元素。
+* nNumUsed：当前使用的Bucket数，但不都是有效的，因为有的Bucket虽然被unset了但是没有马上被删除，而是做了IS_UNDEF标记。
+* nNumOfElements：有效的Bucket数，这个就与上面不同了，这里记录的是真实有效的Bucket数量。
+* nTableSize：数组的总容量。
+* nIternalPointer：当前遍历的指针。
+* nNextFreeElement：下一个索引的值，比如每次给数组新增数据时，该值就会加一，$a[] = 1。
+* pDestructor：析构函数，在删除或覆盖某个元素时，调用该函数，可以对旧元素进行清理。
+* u：这里的u主要还是起到辅助作用，比如flags用来设置散列表的一些属性是否持久化、是否已经初始化等。
+
+#### 2.1.3、对象
+```
+struct _zend_object {
+	zend_refcounted_h gc;
+	uint32_t          handle;
+	zend_class_entry *ce;
+	const zend_object_handlers *handlers;
+	HashTable        *properties;
+	zval              properties_table[1];
+};
+```
+
+* gc：引用计数。
+* handle：一次请求期间对象的编号，每一个对象都有一个唯一的编号，与创建的先后顺序有关，主要是在垃圾回收的时候使用。
+* ce：该对象所属的类。
+* handlers：对象操作的处理函数，比如成员属性的读写、成员方法的获取、对象的销毁克隆等。
+* properties：普通成员属性的哈希表，初始化对象时该值为NULL。
+* properties_table：用来存储普通成员的属性值，对象对非静态成员属性的操作就是通过这个数组。
 
 ### 2.2、u1
 
