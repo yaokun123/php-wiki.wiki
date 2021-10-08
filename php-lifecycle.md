@@ -254,7 +254,7 @@ int php_module_startup(sapi_module_struct *sf, zend_module_entry *additional_mod
 }
 ```
 
-> 注意：我们可以看出来，在PHP五大生命周期开始之前一直都是在sapi目录中执行的，而从php_module_struct也就是模块初始化阶段开始，才执行到了main目录，这意味着PHP的生命周期的第一个阶段是从main目录下开始的。
+> 注意：我们可以看出来，在PHP五大生命周期开始之前一直都是在sapi目录中执行的，而从php_module_startup也就是模块初始化阶段开始，才执行到了main目录，这意味着PHP的生命周期的第一个阶段是从main目录下开始的。
 
 
 ### 三、模块初始化阶段
