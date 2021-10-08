@@ -9,4 +9,4 @@
 * [08、php内核分析-生命周期-请求关闭 和 模块关闭（三）](php-lifecycle-4)
 
 * [09、php内核分析-变量zval](php-zval)
-* [10、php内核分析-深入理解字符串的实现](php-string)
+* [10、php内核分析-深入理解字符串的实现](php-string-deep)
