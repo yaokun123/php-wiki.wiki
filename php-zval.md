@@ -78,34 +78,40 @@ union {
 
 #### 2.2.1、type
 
-type是指变量的类型，刚在2.1中讲到了zend_value是用来存储变量的值，所以也应该有地方存储变量的类型，而这就是type的职责。以下是PHP定义的所有变量类型，有我们熟知的布尔、NULL、浮点、数组、字符串等类型。也有陌生的undef、indirect、ptr类型，变量类型在下一章中详解，这里不再赘述。
+type是指变量的类型，刚在2.1中讲到了zend_value是用来存储变量的值，所以也应该有地方存储变量的类型，而这就是type的职责。以下是PHP定义的所有变量类型，有我们熟知的布尔、NULL、浮点、数组、字符串等类型。也有陌生的undef、indirect、ptr类型。
 
 ```
 /* regular data types */
-#define IS_UNDEF					0
-#define IS_NULL						1
-#define IS_FALSE					2
-#define IS_TRUE						3
-#define IS_LONG						4
-#define IS_DOUBLE					5
-#define IS_STRING					6
-#define IS_ARRAY					7
-#define IS_OBJECT					8
-#define IS_RESOURCE					9
-#define IS_REFERENCE				        10
+#define IS_UNDEF					0    /* 标记未使用类型 */
+#define IS_NULL						1    /* NULL */
+#define IS_FALSE					2    /* 布尔类型false */
+#define IS_TRUE						3    /* 布尔类型true */
+#define IS_LONG						4    /* 长整型 */
+#define IS_DOUBLE					5    /* 浮点型 */
+#define IS_STRING					6    /* 字符串 */
+#define IS_ARRAY					7    /* 数组 */
+#define IS_OBJECT					8    /* 对象 */
+#define IS_RESOURCE					9    /* 资源 */
+#define IS_REFERENCE				        10   /* 引用 */
 
-/* constant expressions */
-#define IS_CONSTANT					11
-#define IS_CONSTANT_AST				        12
+/* 常量相关类型 */
+#define IS_CONSTANT					11   /* 常量 */
+#define IS_CONSTANT_AST				        12   /* 常量抽象语法树 */
 
-/* fake types */
-#define _IS_BOOL					13
+/* 伪类型 */
+#define _IS_BOOL					13   
 #define IS_CALLABLE					14
 
-/* internal types */
-#define IS_INDIRECT             	                15
-#define IS_PTR						17
+/* 内部类型  */
+#define IS_INDIRECT             	                15   /* 间接类型 */
+#define IS_PTR						17   /* 指针类型 */
 ```
+
+* IS_UNDEF：标记未定义，表示数据可以被覆盖或删除。
+* IS_TRUE/IS_FALSE：本来在PHP5中统一用IS_BOOL来代替，这里分成两个可以避免一次类型的检查。
+* IS_REFERRENCE：引用类型，用于处理PHP脚本中的符号&。
+* IS_PTR：用来解析value.ptr，通常用在函数类型上，比如声明一个函数或方法。
+* IS_INDIRECT：用于解决在全局符号表访问CV变量的问题。
 
 #### 2.2.2、type_flags
 
