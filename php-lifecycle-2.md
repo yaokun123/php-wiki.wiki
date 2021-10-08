@@ -30,3 +30,54 @@ PHPAPI int php_output_activate(void)
 }
 ```
 
+### 2、zend_activate
+
+zend引擎的初始化，主要作用为重置垃圾回收、初始化编译器、初始化执行器、初始化扫描器。
+
+|  函数   | 说明  |
+|  ----  | ----  |
+| gc_reset()  | 重置垃圾回收 |
+| init_compiler()  | 初始化编译器 |
+| init_executor()  | 初始化执行器|
+| startup_scanner()  | 初始化扫描器 |
+
+### 3、sapi_activate
+
+对SG宏内的一些变量进行初始化，并调用当前sapi_module_struct中定义的钩子函数activate()以及input_filter_init()，但是在cli模式下，这两个钩子函数都没有实现，返回了null。
+
+### 4、php_hash_environment
+
+为http_globals分配内存，初始化auto_globals，解析请求参数并存放到全局变量中。
+
+```
+PHPAPI int php_hash_environment(void)
+{
+	memset(PG(http_globals), 0, sizeof(PG(http_globals)));
+	zend_activate_auto_globals();
+	if (PG(register_argc_argv)) {
+		php_build_argv(SG(request_info).query_string, &PG(http_globals)[TRACK_VARS_SERVER]);
+	}
+	return SUCCESS;
+}
+```
+
+### 5、zend_activate_modules
+
+该函数通过遍历注册在module_registry的所有模块，调用每个模块的钩子函数request_startup()进行初始化。
+
+```
+ZEND_API void zend_activate_modules(void) /* {{{ */
+{
+	zend_module_entry **p = module_request_startup_handlers;
+
+	while (*p) {
+		zend_module_entry *module = *p;
+
+		if (module->request_startup_func(module->type, module->module_number)==FAILURE) {
+			zend_error(E_WARNING, "request_startup() for %s module failed", module->name);
+			exit(1);
+		}
+		p++;
+	}
+}
+```
