@@ -1,85 +1,16 @@
-### 三、模块初始化阶段
+### 模块初始化阶段
 
 我们先来看一下该阶段的每个函数的作用。
 
-### 3.1、sapi_initialize_request_empty函数
+### 1、sapi_initialize_request_empty函数
 
-```
-// main/SAPI.c
-
-SAPI_API void sapi_initialize_empty_request(void)
-{
-	SG(server_context) = NULL;
-	SG(request_info).request_method = NULL;
-	SG(request_info).auth_digest = SG(request_info).auth_user = SG(request_info).auth_password = NULL;
-	SG(request_info).content_type_dup = NULL;
-}
-```
 这个函数主要为前面定义的SG宏中的成员变量进行初始化。
 
-### 3.2、sapi_activate函数
-
-```
-// main/SAPI.c
-
-SAPI_API void sapi_activate(void)
-{
-	zend_llist_init(&SG(sapi_headers).headers, sizeof(sapi_header_struct), (void (*)(void *)) sapi_free_header, 0);
-	SG(sapi_headers).send_default_content_type = 1;
-
-	/*
-	SG(sapi_headers).http_response_code = 200;
-	*/
-	SG(sapi_headers).http_status_line = NULL;
-	SG(sapi_headers).mimetype = NULL;
-	SG(headers_sent) = 0;
-	ZVAL_UNDEF(&SG(callback_func));
-	SG(read_post_bytes) = 0;
-	SG(request_info).request_body = NULL;
-	SG(request_info).current_user = NULL;
-	SG(request_info).current_user_length = 0;
-	SG(request_info).no_headers = 0;
-	SG(request_info).post_entry = NULL;
-	SG(request_info).proto_num = 1000; /* Default to HTTP 1.0 */
-	SG(global_request_time) = 0;
-	SG(post_read) = 0;
-	/* It's possible to override this general case in the activate() callback, if necessary. */
-	if (SG(request_info).request_method && !strcmp(SG(request_info).request_method, "HEAD")) {
-		SG(request_info).headers_only = 1;
-	} else {
-		SG(request_info).headers_only = 0;
-	}
-	SG(rfc1867_uploaded_files) = NULL;
-
-	/* Handle request method */
-	if (SG(server_context)) {
-		if (PG(enable_post_data_reading)
-		&& 	SG(request_info).content_type
-		&&  SG(request_info).request_method
-		&& !strcmp(SG(request_info).request_method, "POST")) {
-			/* HTTP POST may contain form data to be processed into variables
-			 * depending on given content type */
-			sapi_read_post_data();
-		} else {
-			SG(request_info).content_type_dup = NULL;
-		}
-
-		/* Cookies */
-		SG(request_info).cookie_data = sapi_module.read_cookies();
-
-		if (sapi_module.activate) {
-			sapi_module.activate();
-		}
-	}
-	if (sapi_module.input_filter_init) {
-		sapi_module.input_filter_init();
-	}
-}
-```
+### 2、sapi_activate函数
 
 函数的前半部分主要还是对SG宏的成员变量进行初始化。后半部分先是调用了sapi_module_struct内部实现的activate函数，又调用了input_filter_init函数，但是在CLI模式并没有实现这两个函数，只是返回了NULL。
 
-### 3.3、php_output_startup函数
+### 3、php_output_startup函数
 
 ```
 //main/output.c
@@ -187,7 +118,7 @@ static size_t php_output_stdout(const char *str, size_t str_len)
 }
 ```
 
-### 3.4、php_startup_ticks函数
+### 4、php_startup_ticks函数
 
 
 ```
@@ -222,7 +153,7 @@ struct _php_core_globals {
 
 而php_startup_ticks函数就是对PG宏的成员变量tick_functions进行初始化。
 
-### 3.5、gc_globals_ctor函数
+### 5、gc_globals_ctor函数
 
 ```
 ZEND_API void gc_globals_ctor(void)
@@ -232,20 +163,6 @@ ZEND_API void gc_globals_ctor(void)
 ```
 
 这里又出现了一个gc_globals，它是与垃圾回收相关的结构体，这段代码是对gc_globals进行初始化。
-
-```
-//Zend/zend_gc.c
-
-typedef struct _zend_gc_globals {
-	zend_bool         gc_enabled;
-	zend_bool         gc_active;
-	zend_bool         gc_full;
-
-	gc_root_buffer   *buf;				/* preallocated arrays of buffers   */
-    ......
-
-} zend_gc_globals;
-```
 
 ### 3.6、zend_startup函数
 
