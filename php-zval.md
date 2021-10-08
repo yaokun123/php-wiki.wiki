@@ -59,6 +59,28 @@ typedef union _zend_value {
 } zend_value;
 ```
 
+我们抽取几个常用的类型讲述一下
+
+#### 2.1.1、字符串
+字符串str对应的结构体是zend_string，它有四个成员，定义如下。
+```
+struct _zend_string {
+	zend_refcounted_h gc;
+	zend_ulong        h;                /* hash value */
+	size_t            len;
+	char              val[1];
+};
+````
+
+* gc：变量的引用计数信息，用于内存管理。
+* h：字符串通过Time33算法计算的到的Hash值，避免了在数组操作中hash值的重复计算，据说提高了PHP7百分之5的性能。
+* len：字符串的长度。
+* val：字符串的内容，val[1]并不表示只能存储1个字节，在字符串分配时实际上是操作了malloc(sizeof(zend_string)+字符串你长度)，也就是会多分配一些内存，而多出来的内存起始位置就是val，这样就可以将字符串直接存储到val，并通过val进行读取，这种采用了柔性数组的方式，读写效率更高。 
+
+#### 2.1.2、
+
+#### 2.1.3、
+
 ### 2.2、u1
 
 u1是一个联合体，它联合了结构体v和整型type_info。下面我们先来看一下结构体v的构成。
