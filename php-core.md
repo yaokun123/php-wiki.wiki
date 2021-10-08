@@ -7,3 +7,5 @@
 * [06、php内核分析-生命周期-请求初始化（二）](php-lifecycle-2)
 * [07、php内核分析-生命周期-执行脚本（三）](php-lifecycle-3)
 * [08、php内核分析-生命周期-请求关闭 和 模块关闭（三）](php-lifecycle-4)
+
+* [09、php内核分析-变量zval](php-zval)
