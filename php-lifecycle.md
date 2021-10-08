@@ -579,6 +579,35 @@ GLOBAL_CONSTANTS_TABLE = (HashTable *) malloc(sizeof(HashTable));
 * ++zend_ini_startup++。初始化与php.ini解析相关的变量。
 
 
+### 3.7、zend_register_list_destructors_ex函数
+
+初始化析构函数
+
+### 3.8、php_binary_init函数
+
+获取PHP执行的二进制路径
+
+### 3.9、php_output_register_constants函数
+初始化输出相关的预定义常量
+
+### 3.10、php_rfc1867_register_constants函数
+注册文件上传相关的预定义常量
+
+### 3.11、php_init_config函数
+初始化配置文件php.ini，并通过zend_parse_ini_file解析
+
+### 3.12、zend_register_standard_ini_entries函数
+初始化ini相关的变量
+
+### 3.13、php_startup_auto_globals函数
+注册我们熟知的全局变量$_GET、$_POST、$_COOKIE等等
+
+### 3.14、php_startup_sapi_content_types函数
+初始化针对不同内容类型的处理函数
+
+## 四、请求初始化阶段
+
+
 
 
 
