@@ -3,4 +3,5 @@
 * [03、php内核分析-源码目录结构](php-core-dir)
 
 * [04、php内核分析-生命周期-前言](php-lifecycle)
-* [04、php内核分析-生命周期-模块初始化（一）](php-lifecycle-1)
+* [05、php内核分析-生命周期-模块初始化（一）](php-lifecycle-1)
+* [06、php内核分析-生命周期-请求初始化（二）](php-lifecycle-2)
