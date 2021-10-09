@@ -73,3 +73,34 @@ printf("union test sizeof = %d\n",sizeof(union test));        //union test sizeo
 示意图如下:
 
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-stack-heap.png)
+
+## 五、变量类型与实现
+PHP中的变量是弱类型的，也实现了如int，float，string，array和object等类型。PHP中的变量都是使用结构体zval表示的。下面我们先来了解下PHP5中的zval。
+> PHP5的zval(PHP5zval结构体 PHP-5.6.31/Zend/zend.h)
+```
+typedef union _zvalue_value {
+	long lval;					/* long value 8字节*/
+	double dval;				/* double value 8字节*/
+	struct {
+		char *val;    //8字节
+		int len;      //4字节
+	} str;                //12字节
+	HashTable *ht;				/* hash table value 8字节*/
+	zend_object_value obj;    //12字节
+	zend_ast *ast;            //8字节
+} zvalue_value;                   //16字节
+
+struct _zval_struct {
+	/* Variable information */
+	zvalue_value value;		/* value 16字节*/
+	zend_uint refcount__gc;         //4字节，垃圾回收
+	zend_uchar type;	/* active type 1字节*/
+	zend_uchar is_ref__gc;  //1字节
+};//24字节内存对齐
+```
+
+从上面来看，PHP5时代 对zval的优化都是通过结构映射的方式做的。
+
+> PHP7的zval
+
+将下文分析
