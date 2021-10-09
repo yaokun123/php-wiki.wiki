@@ -18,11 +18,11 @@ SAPI_API void sapi_initialize_empty_request(void)
 
 这个函数主要为前面定义的SG宏中的成员变量进行初始化。
 
-### 2、sapi_activate函数
+## 二、sapi_activate函数
 
 函数的前半部分主要还是对SG宏的成员变量进行初始化。后半部分先是调用了sapi_module_struct内部实现的activate函数，又调用了input_filter_init函数，但是在CLI模式并没有实现这两个函数，只是返回了NULL。
 
-### 3、php_output_startup函数
+### 三、php_output_startup函数
 
 ```
 //main/output.c
@@ -130,7 +130,7 @@ static size_t php_output_stdout(const char *str, size_t str_len)
 }
 ```
 
-### 4、php_startup_ticks函数
+## 四、php_startup_ticks函数
 
 
 ```
