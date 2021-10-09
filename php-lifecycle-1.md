@@ -6,6 +6,15 @@ php_cli_startup中又调用了main/main.c中的php_module_startup函数。
 我们先来看一下该阶段的每个函数的作用。
 
 ## 一、sapi_initialize_request_empty函数
+```
+SAPI_API void sapi_initialize_empty_request(void)
+{
+	SG(server_context) = NULL;
+	SG(request_info).request_method = NULL;
+	SG(request_info).auth_digest = SG(request_info).auth_user = SG(request_info).auth_password = NULL;
+	SG(request_info).content_type_dup = NULL;
+}
+```
 
 这个函数主要为前面定义的SG宏中的成员变量进行初始化。
 
