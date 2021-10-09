@@ -114,7 +114,9 @@ struct _zend_array {
 * pDestructor：析构函数，在删除或覆盖某个元素时，调用该函数，可以对旧元素进行清理。
 * u：这里的u主要还是起到辅助作用，比如flags用来设置散列表的一些属性是否持久化、是否已经初始化等。
 
-#### 2.1.3、对象
+#### 2.1.3、对象/资源
+对象比较常见，资源指的是tcp连接、文件句柄等等类型，这种类型比较灵活，可以随意定义struct，通过ptr指向
+
 ```
 struct _zend_object {
 	zend_refcounted_h gc;
@@ -132,6 +134,41 @@ struct _zend_object {
 * handlers：对象操作的处理函数，比如成员属性的读写、成员方法的获取、对象的销毁克隆等。
 * properties：普通成员属性的哈希表，初始化对象时该值为NULL。
 * properties_table：用来存储普通成员的属性值，对象对非静态成员属性的操作就是通过这个数组。
+
+#### 2.1.4、引用
+引用是PHP中比较特殊的一种类型，它实际是指向另外一个PHP变量，对它的修改会直接改动实际指向的zval，可以简单的理解为C中的指针，在PHP中通过&操作符产生一个引用变量，也就是说不管以前的类型是什么，&首先会创建一个zend_reference结构，其内嵌了一个zval，这个zval的value指向原来zval的value(如果是布尔、整形、浮点则直接复制原来的值)，然后将原zval的类型修改为IS_REFERENCE，原zval的value指向新创建的zend_reference结构。
+```
+struct _zend_reference {
+	zend_refcounted_h gc;
+	zval              val;
+};
+```
+
+结构非常简单，除了公共部分zend_refcounted_h外只有一个val，举个示例看下具体的结构关系：
+```
+$a = "time:" . time();      //$a    -> zend_string_1(refcount=1)
+$b = &$a;                   //$a,$b -> zend_reference_1(refcount=2) -> zend_string_1(refcount=1)
+```
+
+最终的结果如图：
+![](https://github.com/yaokun123/images/blob/master/github/php/php-zval-ref.png)
+
+注意：引用只能通过&产生，无法通过赋值传递，比如：
+```
+$a = "time:" . time();      //$a    -> zend_string_1(refcount=1)
+$b = &$a;                   //$a,$b -> zend_reference_1(refcount=2) -> zend_string_1(refcount=1)
+$c = $b;                    //$a,$b -> zend_reference_1(refcount=2) -> zend_string_1(refcount=2)
+                            //$c    ->                                 --- 
+```
+
+$b = &$a这时候$a、$b的类型是引用，但是$c = $b并不会直接将$b赋值给$c，而是把$b实际指向的zval赋值给$c，如果想要$c也是一个引用则需要这么操作：
+```
+$a = "time:" . time();      //$a       -> zend_string_1(refcount=1)
+$b = &$a;                   //$a,$b    -> zend_reference_1(refcount=2) -> zend_string_1(refcount=1)
+$c = &$b;/*或$c = &$a*/     //$a,$b,$c -> zend_reference_1(refcount=3) -> zend_string_1(refcount=1) 
+```
+
+这个也表示PHP中的 **引用只可能有一层 ，不会出现一个引用指向另外一个引用的情况** ，也就是没有C语言中指针的指针的概念。
 
 ### 2.2、u1
 
