@@ -151,6 +151,7 @@ $b = &$a;                   //$a,$b -> zend_reference_1(refcount=2) -> zend_stri
 ```
 
 最终的结果如图：
+
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-zval-ref.png)
 
 注意：引用只能通过&产生，无法通过赋值传递，比如：
