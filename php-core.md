@@ -10,3 +10,4 @@
 
 * [09、php内核分析-变量zval](php-zval)
 * [10、php内核分析-深入理解字符串的实现](php-string-deep)
+* [10、php内核分析-内存管理](php-memory)
