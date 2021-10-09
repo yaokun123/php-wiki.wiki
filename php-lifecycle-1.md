@@ -165,7 +165,7 @@ struct _php_core_globals {
 
 而php_startup_ticks函数就是对PG宏的成员变量tick_functions进行初始化。
 
-### 5、gc_globals_ctor函数
+### 五、gc_globals_ctor函数
 
 ```
 ZEND_API void gc_globals_ctor(void)
