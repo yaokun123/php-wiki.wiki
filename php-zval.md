@@ -104,12 +104,12 @@ struct _zend_array {
 ```
 
 * gc：变量的引用计数信息，用于内存管理。
-* nTableMask：根据key的hash code映射元素存储位置时有用到，它的值是nTableSize的负数，nTableMask=-nTableSize。
-* arData：数组的每一个元素都保存在这里，默认指向第一个元素。
-* nNumUsed：当前使用的Bucket数，但不都是有效的，因为有的Bucket虽然被unset了但是没有马上被删除，而是做了IS_UNDEF标记。
-* nNumOfElements：有效的Bucket数，这个就与上面不同了，这里记录的是真实有效的Bucket数量。
-* nTableSize：数组的总容量。
-* nIternalPointer：当前遍历的指针。
+* nTableMask：计算bucket索引时的掩码。//它的值是nTableSize的负数，nTableMask=-nTableSize。
+* arData：bucket数组。//数组的每一个元素都保存在这里，默认指向第一个元素。
+* nNumUsed：已用bucket数。//当前使用的Bucket数，但不都是有效的，因为有的Bucket虽然被unset了但是没有马上被删除，而是做了IS_UNDEF标记。
+* nNumOfElements：已有元素数，nNumOfElements <= nNumUsed，因为删除的并不是直接从arData中移除。//有效的Bucket数，这个就与上面不同了，这里记录的是真实有效的Bucket数量。
+* nTableSize：数组的大小，为2^n。//数组的总容量。
+* nIternalPointer：数值索引。//当前遍历的指针。
 * nNextFreeElement：下一个索引的值，比如每次给数组新增数据时，该值就会加一，$a[] = 1。
 * pDestructor：析构函数，在删除或覆盖某个元素时，调用该函数，可以对旧元素进行清理。
 * u：这里的u主要还是起到辅助作用，比如flags用来设置散列表的一些属性是否持久化、是否已经初始化等。
