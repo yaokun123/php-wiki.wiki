@@ -1,4 +1,7 @@
-### 模块初始化阶段
+# 模块初始化阶段
+模块初始化入口在sapi/cli/php_cli.c中的1324行sapi_module->startup(sapi_module)，调用的其实是cli_sapi_module中的模块初始化函数php_cli_startup。
+
+php_cli_startup中又调用了main/main.c中的php_module_startup函数。
 
 我们先来看一下该阶段的每个函数的作用。
 
