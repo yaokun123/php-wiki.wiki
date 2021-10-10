@@ -182,18 +182,6 @@ ZEND_API void gc_globals_ctor(void)
 
 * virtual_cwd_startup()：初始化了cwd_globals，根据源码可以看出成员变量都与realpath_cache有关，realpath_cache是什么呢？我们平时在写代码的时候，经常会使用include、include_once、require、require_once等语句导入文件，如果每次使用这些语句都要去对应的目录中寻找目标文件，势必会降低性能，所以官方加入了缓存，以便PHP再次使用时不必到include_path中查找，加快PHP的执行速度。
 
-```
-//Zend/zend_virtual_cwd.c
-
-typedef struct _virtual_cwd_globals {
-	cwd_state cwd;
-	zend_long                   realpath_cache_size;
-	zend_long                   realpath_cache_size_limit;
-	zend_long                   realpath_cache_ttl;
-	realpath_cache_bucket *realpath_cache[1024];
-} virtual_cwd_globals;
-```
-
 * ++zend_startup_extensions_mechanism++。启动扩展机制，初始化zend_extensions结构体。
 
 ```
