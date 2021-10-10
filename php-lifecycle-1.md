@@ -182,28 +182,18 @@ ZEND_API void gc_globals_ctor(void)
 
 * virtual_cwd_startup()：初始化了cwd_globals，根据源码可以看出成员变量都与realpath_cache有关，realpath_cache是什么呢？我们平时在写代码的时候，经常会使用include、include_once、require、require_once等语句导入文件，如果每次使用这些语句都要去对应的目录中寻找目标文件，势必会降低性能，所以官方加入了缓存，以便PHP再次使用时不必到include_path中查找，加快PHP的执行速度。
 
-* ++zend_startup_extensions_mechanism++。启动扩展机制，初始化zend_extensions结构体。
+* zend_startup_extensions_mechanism()。启动扩展机制，初始化zend_extensions结构体。
 
-```
-int zend_startup_extensions_mechanism()
-{
-	/* Startup extensions mechanism */
-	zend_llist_init(&zend_extensions, sizeof(zend_extension), (void (*)(void *)) zend_extension_dtor, 1);
-	last_resource_number = 0;
-	return SUCCESS;
-}
-```
-
-* ++提供编译与执行入口++。
+* 提供编译与执行入口
 
 ```
 zend_compile_file = compile_file;
 zend_execute_ex = execute_ex;
 ```
 
-* ++zend_init_opcodes_handlers++。初始化Zend虚拟机的handler
+* zend_init_opcodes_handlers()。初始化Zend虚拟机的handler
 
-* ++初始化CG、EG++。初始化CG(function_table)、CG(class_table)、CG(auto_globals)、EG(zend_constants)。
+* 初始化CG、EG。初始化CG(function_table)、CG(class_table)、CG(auto_globals)、EG(zend_constants)。
 
 ```
 GLOBAL_FUNCTION_TABLE = (HashTable *) malloc(sizeof(HashTable));
@@ -212,29 +202,29 @@ GLOBAL_AUTO_GLOBALS_TABLE = (HashTable *) malloc(sizeof(HashTable));
 GLOBAL_CONSTANTS_TABLE = (HashTable *) malloc(sizeof(HashTable));
 ```
 
-* ++ini_scanner_globals_ctor++。初始化ini_scanner_globals。
+* ini_scanner_globals_ctor()。初始化ini_scanner_globals。
 
-* ++php_scanner_globals_ctor++。初始化language_scanner_globals。
+* php_scanner_globals_ctor()。初始化language_scanner_globals。
 
-* ++zend_set_default_compile_time_values++。设置了编译相关的配置。
+* zend_set_default_compile_time_values()。设置了编译相关的配置。
 
-* ++EG(error_reporting)++。EG宏就是executor_globals，Zend执行器相关的全局变量，在这里对我们熟知的error_reporting进行配置。
+* EG(error_reporting)++。EG宏就是executor_globals，Zend执行器相关的全局变量，在这里对我们熟知的error_reporting进行配置。
 
-* ++zend_interned_strings_init++。初始化内部字符串。
+* zend_interned_strings_init()。初始化内部字符串。
 
-* ++zend_startup_builtin_functions++。初始化内部函数。
+* zend_startup_builtin_functions()。初始化内部函数。
 
-* ++zend_register_standard_constants++。注册常量，比如E_ERROR、E_WARNING、E_NOTICE、E_CORE_ERROR等。
+* zend_register_standard_constants。注册常量，比如E_ERROR、E_WARNING、E_NOTICE、E_CORE_ERROR等。
 
-* ++zend_register_auto_global++。将GLOBALS加入CG(auto_globals)。
+* zend_register_auto_global()。将GLOBALS加入CG(auto_globals)。
 
-* ++zend_init_rsrc_plist++。初始化持久化符号表。
+* zend_init_rsrc_plist。初始化持久化符号表。
 
-* ++zend_init_exception_op++。初始化EG(exception_op)。
+* zend_init_exception_op。初始化EG(exception_op)。
 
-* ++zend_init_call_trampoline_op++。初始化EG(call_trampoline_op)。
+* zend_init_call_trampoline_op。初始化EG(call_trampoline_op)。
 
-* ++zend_ini_startup++。初始化与php.ini解析相关的变量。
+* zend_ini_startup。初始化与php.ini解析相关的变量。
 
 
 ### 7、zend_register_list_destructors_ex函数
