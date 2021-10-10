@@ -176,7 +176,7 @@ ZEND_API void gc_globals_ctor(void)
 
 这里又出现了一个gc_globals，它是与垃圾回收相关的结构体，这段代码是对gc_globals进行初始化。
 
-### 6、zend_startup函数
+### 六、zend_startup函数
 
 * ++start_memory_manager++：初始化内存管理器，对结构体alloc_globals进行初始化。
 
