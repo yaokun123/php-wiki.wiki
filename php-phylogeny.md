@@ -86,6 +86,39 @@ undefindfunc();
 //php5无法捕获错误、PHP7可以捕获
 ```
 
+> 7、Closure::call()
+
+```
+class Test{
+    private $num = 1;
+}
+$f = function(){
+    return $this->num+1;
+}
+echo $f->call(new Test);
+```
+
+> 8、intdiv函数
+
+```
+echo intdiv(10,3);//3
+```
+
+> 9、list的方括号写法
+
+```
+$arr = [1,2,3];
+list($a,$b,$c) = $arr;
+等价于：
+[$a,$b,$c] = $arr;
+```
+
+> 10、抽象语法树（AST）
+
+```
+($a)['b'] = 1;
+```
+
 ## 八、PHP8
 
 
