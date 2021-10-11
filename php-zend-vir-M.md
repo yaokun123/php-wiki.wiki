@@ -226,7 +226,7 @@ echo $a,$b;
 
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-zend-compile-opcode-3.png)
 
-## 1.2、
+## 1.2、抽象语法树编译流程
 
 ## 二、函数实现
 
