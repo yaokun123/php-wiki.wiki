@@ -94,6 +94,16 @@ Breakpoint 1, main (argc=2, argv=0x7fffffffe2d8) at /root/php-7.0.7/sapi/cli/php
 (gdb)
 ```
 
+> 调试变量技巧
+
+```
+//使用echo
+$a = 1;
+echo $a;
+
+//gdb中在ZEND_ECHO_SPEC_CV_HANDLER处打断点
+```
+
 关于GDB的具体指令，可以参考官方文档，这里不再一一赘述。
 
 mac下的gdb不好用，用lldb如果在linux下调试代码，请使用gdb。使用教程如下：
