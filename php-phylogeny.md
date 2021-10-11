@@ -32,6 +32,60 @@ PHP3.0正式发布后，Zeev Suraski和Andi Gutmans开始改写PHP的内核，�
 
 在这里值得一提的是，PHP7的核心开发人员，PHP5.4、PHP5.5的主要开发人员“惠新宸”，是PHP开发组核心成员，也是中国最具影响力的PHP技术专家，人送外号“鸟哥”。
 
+### php7的新特性
+
+> 1、太空船操作符：<=>
+
+```
+太空船操作符永于比较两个表达式
+例如，当$a小于、等于、大于$b时它分别返回-1、0、1
+
+echo 1 <=> 1;//0
+echo 1 <=> 2;//-1
+```
+
+> 2、类型声明
+
+```
+declare(strict_types=1);//strict_types=1表示开启严格模式
+```
+
+> 3、null合并操作符??
+
+```
+$page = isset($_GET['page']) ? $_GET['page'] : 0
+等价于：
+$page = $_GET['page'] ?? 0
+```
+
+> 4、常量数组
+
+```
+define("ANIMALS",["dog","cat","brid"])
+```
+
+> 5、NameSpace批量导入
+
+```
+use Space\{ClassA,ClassB,ClassC as C}; 
+```
+
+> 6、throwable接口
+
+```
+try{
+    undefindfunc();
+}catch(Error $e){
+    var_dump($e);
+}
+或
+set_exception_handler(function($e){
+    var_dump($e);
+});
+undefindfunc();
+//php5无法捕获错误、PHP7可以捕获
+```
+
 ## 八、PHP8
 
 
