@@ -117,16 +117,16 @@ PHP代码：
     $c = "hello world";
     echo $c;//refcount=0;常量字符串refcount为0；7.3版本改掉了
 
-    $a = time()."string";
+    $a = time()."string";//refcount=1;变量字符串
     echo $a;
 
     //copy on write
     $b = $a;
-    echo $a;
+    echo $a;//refcount=2
     echo $b;
     $b = "hello";
-    echo $a;
-    echo $b;
+    echo $a;//refcount=1
+    echo $b;//refcount=0
 ```
 
 #### 2.1.2、数组
