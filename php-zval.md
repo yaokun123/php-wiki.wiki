@@ -99,6 +99,28 @@ PHP代码：
 
 但是PHP不是C语言写的吗？为什么PHP不会报错？我们再来回顾一下zend_string结构体，还记得成员变量len吗？它是实现二进制安全的关键，我们不需要像C一样通过\0来判定字符串是否被读取完成，而是通过长度len来判断，这样就保证了字符串的二进制安全。
 
+> 写时复制
+
+```
+//b ZEND_ECHO_SPEC_CV_HANDLER
+<?php
+
+    //const string
+    $c = "hello world";
+    echo $c;
+
+    $a = time()."string";
+    echo $a;
+
+    //copy on write
+    $b = $a;
+    echo $a;
+    echo $b;
+    $b = "hello";
+    echo $a;
+    echo $b;
+```
+
 #### 2.1.2、数组
 数组是PHP中非常强大、灵活的一种数据类型，它的底层实现为散列表(HashTable，也称作：哈希表)，除了我们熟悉的PHP用户空间的Array类型之外，内核中也随处用到散列表，比如函数、类、常量、已include文件的索引表、全局符号表等都用的HashTable存储。
 
