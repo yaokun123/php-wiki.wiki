@@ -374,7 +374,7 @@ $b = &$a;                   //$a,$b -> zend_reference_1(refcount=2) -> zend_stri
 $a = "time:" . time();      //$a    -> zend_string_1(refcount=1)
 $b = &$a;                   //$a,$b -> zend_reference_1(refcount=2) -> zend_string_1(refcount=1)
 $c = $b;                    //$a,$b -> zend_reference_1(refcount=2) -> zend_string_1(refcount=2)
-                            //$c    ->                                 --- 
+                            //$c    -> zend_string_1(refcount=2)
 ```
 
 $b = &$a这时候$a、$b的类型是引用，但是$c = $b并不会直接将$b赋值给$c，而是把$b实际指向的zval赋值给$c，如果想要$c也是一个引用则需要这么操作：
