@@ -103,11 +103,19 @@ PHP代码：
 
 ```
 //b ZEND_ECHO_SPEC_CV_HANDLER
+//r test.php
+//n
+//p z
+//p *z
+//p $2.value.str
+//p *$2.value.str
+//p *$2.value.str.val@12
+//c
 <?php
 
     //const string
     $c = "hello world";
-    echo $c;
+    echo $c;//refcount=0;常量字符串refcount为0；7.3版本改掉了
 
     $a = time()."string";
     echo $a;
