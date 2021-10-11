@@ -75,7 +75,18 @@ expr:
 
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-zend-bison.png)
 
+接下来我们看下PHP具体的解析过程，PHP编译阶段流程：
 
+![](https://github.com/yaokun123/images/blob/master/github/php/php-zend-compile-opcode.png)
+
+其中 zendparse() 就是词法、语法解析过程，这个函数实际就是bison中提供的语法解析函数 yyparse() ：
+```
+#define yyparse         zendparse
+```
+
+yyparse() 不断调用 yylex() 得到token，然后根据token匹配语法规则：
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-zend-compile-opcode-2.png)
 
 ## 1.2、
 
