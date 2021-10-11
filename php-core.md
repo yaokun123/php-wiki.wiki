@@ -10,4 +10,5 @@
 * [08、php内核分析-生命周期-请求关闭 和 模块关闭（三）](php-lifecycle-4)
 
 * [09、php内核分析-变量zval](php-zval)
+* [10、php内核分析-Zend虚拟机](php-zend-vir-M)
 * [10、php内核分析-内存管理](php-memory)
