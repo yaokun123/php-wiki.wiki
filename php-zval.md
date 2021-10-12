@@ -359,6 +359,45 @@ ZEND_API int ZEND_FASTCALL zend_hash_rehash(HashTable *ht)
 }
 ```
 
+> 数组的调试技巧
+
+```
+//b zend_compile    PHP中许多地方会初始化数组，所以不能直接在_zend_hash_init上打断点，代码中的数组初始化会在词法语法分析阶段，所以先在zend_compile上打断点
+//c
+//b _zend_hash_init
+//c
+//bt    查看一下调用堆栈，确认是在代码中的数组初始化
+//n
+//p ht
+//p *ht
+//n
+//
+//
+//p nSize
+//p ht->nTableSize
+//n
+//n
+//p *ht   arData有地址了
+.......
+
+<?php
+
+    $a = [];
+
+    $a[1] = "a";
+
+    $a[] = "b";
+
+    $a["k1"] = "v1";
+    $a["k2"] = "v2";
+
+    echo $a["k1"];
+
+    $a["k1"] = "c";
+
+    unset($a["k2"]);
+```
+
 #### 2.1.3、对象/资源
 对象比较常见，资源指的是tcp连接、文件句柄等等类型，这种类型比较灵活，可以随意定义struct，通过ptr指向
 
