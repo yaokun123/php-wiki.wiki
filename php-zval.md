@@ -380,6 +380,22 @@ ZEND_API int ZEND_FASTCALL zend_hash_rehash(HashTable *ht)
 //p *ht   arData有地址了
 .......
 
+//b zend_execute    调试数组赋值
+//c
+//p *op_array      last=15说明有15条指令。指令集在opcodes中
+//p $10.opcodes[0]   查看第一条指令，可以看到数组handler的操作
+//n 
+//n.....             直到发现zend_execute_ex函数，单步跟踪进去
+//s
+//n.....             直到发现ZEND_OPCODE_HANDLER_ARGS_PASSTHRU handler ，单步跟踪进去
+//s
+//n n 
+//p value
+//p *value
+//p $13.value.arr
+//p *$13.value.arr
+//n
+//p variable_ptr
 <?php
 
     $a = [];
