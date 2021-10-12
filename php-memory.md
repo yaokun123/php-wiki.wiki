@@ -64,5 +64,73 @@ struct _zend_mm_free_slot {
 };
 ```
 
+chunk、page、slot三者的关系：
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-1.png)
+
+接下来看下内存池的初始化以及三种内存分配的过程。
+
+### 1.2、内存池初始化
+内存池在php_module_startup阶段初始化，zend_startup()->start_memory_manager()：
+```
+Zend/zend_alloc.c
+
+ZEND_API void start_memory_manager(void)
+{
+#ifdef ZTS
+    ts_allocate_id(&alloc_globals_id, sizeof(zend_alloc_globals), (ts_allocate_ctor) alloc_globals_ctor, (ts_allocate_dtor) alloc_globals_dtor);
+#else
+    alloc_globals_ctor(&alloc_globals);
+#endif
+}
+
+
+static void alloc_globals_ctor(zend_alloc_globals *alloc_globals)
+{
+#ifdef MAP_HUGETLB
+    tmp = getenv("USE_ZEND_ALLOC_HUGE_PAGES");
+    if (tmp && zend_atoi(tmp, 0)) {
+        zend_mm_use_huge_pages = 1;
+    }
+#endif
+    ZEND_TSRMLS_CACHE_UPDATE();
+    alloc_globals->mm_heap = zend_mm_init();
+}
+```
+
+alloc_globals 是一个全局变量，即 AG宏 ，它只有一个成员:mm_heap，保存着整个内存池的信息，所有内存的分配都是基于这个值，多线程模式下(ZTS)会有多个heap，也就是说每个线程都有一个独立的内存池，看下它的初始化：
+```
+static zend_mm_heap *zend_mm_init(void)
+{
+    //向系统申请2M大小的chunk
+    zend_mm_chunk *chunk = (zend_mm_chunk*)zend_mm_chunk_alloc_int(ZEND_MM_CHUNK_SIZE, ZEND_MM_CHUNK_SIZE);
+    zend_mm_heap *heap;
+
+    heap = &chunk->heap_slot; //heap结构实际是主chunk嵌入的一个结构，后面再分配chunk的heap_slot不再使用
+    chunk->heap = heap;
+    chunk->next = chunk;
+    chunk->prev = chunk;
+    chunk->free_pages = ZEND_MM_PAGES - ZEND_MM_FIRST_PAGE; //剩余可用page数
+    chunk->free_tail = ZEND_MM_FIRST_PAGE;
+    chunk->num = 0;
+    chunk->free_map[0] = (Z_L(1) << ZEND_MM_FIRST_PAGE) - 1; //将第一个page的bit分配标识位设置为1
+    chunk->map[0] = ZEND_MM_LRUN(ZEND_MM_FIRST_PAGE); //第一个page的类型为ZEND_MM_IS_LRUN，即large内存
+    heap->main_chunk = chunk; //指向主chunk
+    heap->cached_chunks = NULL; //缓存chunk链表
+    heap->chunks_count = 1; //已分配chunk数
+    heap->peak_chunks_count = 1;
+    heap->cached_chunks_count = 0;
+    heap->avg_chunks_count = 1.0;
+    ...
+    heap->huge_list = NULL; //huge内存链表
+    return heap;
+}
+```
+
+这里分配了主chunk，只有第一个chunk的heap会用到，后面分配的chunk不再用到heap，初始化完的结构如下图：
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-2.png)
+
+
 ## 二、垃圾回收
 
