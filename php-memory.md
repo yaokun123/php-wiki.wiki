@@ -9,9 +9,9 @@ zend针对内存的操作封装了一层，用于替换直接的内存操作：m
 
 * Huge(chunk): 申请内存大于2M，直接调用系统分配，分配若干个chunk
 
-* Large(page): 申请内存大于3092B(3/4 page_size)，小于2044KB(511 page_size)，分配若干个page
+* Large(page): 申请内存大于3072B(3/4 page_size)，小于2044KB(511 page_size)，分配若干个page
 
-* Small(slot): 申请内存小于等于3092B(3/4 page_size)，内存池提前定义好了30种同等大小的内存(8,16,24,32，...3072)，他们分配在不同的page上(不同大小的内存可能会分配在多个连续的page)，申请内存时直接在对应page上查找可用位置
+* Small(slot): 申请内存小于等于3072B(3/4 page_size)，内存池提前定义好了30种同等大小的内存(8,16,24,32，...3072)，他们分配在不同的page上(不同大小的内存可能会分配在多个连续的page)，申请内存时直接在对应page上查找可用位置
 
 ### 1.1、基本数据结构
 
@@ -130,6 +130,34 @@ static zend_mm_heap *zend_mm_init(void)
 这里分配了主chunk，只有第一个chunk的heap会用到，后面分配的chunk不再用到heap，初始化完的结构如下图：
 
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-2.png)
+
+初始化的过程实际只是分配了一个主chunk，这里并没有看到开始提到的小内存slot切割，下一节我们来详细看下各种内存的分配过程。
+
+### 1.3、内存分配
+
+文章开头已经简单提过Zend内存分配器按照申请内存的大小有三种不同的实现：
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-3.png)
+
+> 1、Huge分配
+
+> 2、Large分配
+
+> 3、Small分配
+
+
+### 1.4、系统内存分配
+
+
+### 1.5、内存释放
+
+
+
+
+
+
+
+
 
 
 ## 二、垃圾回收
