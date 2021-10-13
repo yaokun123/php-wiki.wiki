@@ -141,6 +141,91 @@ static zend_mm_heap *zend_mm_init(void)
 
 > 1、Huge分配
 
+```
+static void *zend_mm_alloc_huge(zend_mm_heap *heap, size_t size ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
+{
+    size_t new_size = ZEND_MM_ALIGNED_SIZE_EX(size, REAL_PAGE_SIZE); //按页大小重置实际要分配的内存
+
+#if ZEND_MM_LIMIT
+    //如果有内存使用限制则check是否已达上限，达到的话进行zend_mm_gc清理后再检查
+    //此过程不再展开分析
+#endif
+
+    //分配chunk
+    ptr = zend_mm_chunk_alloc(heap, new_size, ZEND_MM_CHUNK_SIZE);
+    if (UNEXPECTED(ptr == NULL)) {
+        //清理后再尝试分配一次
+        if (zend_mm_gc(heap) &&
+            (ptr = zend_mm_chunk_alloc(heap, new_size, ZEND_MM_CHUNK_SIZE)) != NULL) {
+            /* pass */
+        } else {
+            //申请失败
+            zend_mm_safe_error(heap, "Out of memory");
+            return NULL;
+        }
+    }
+    
+    //将申请的内存通过zend_mm_huge_list插入到链表中,heap->huge_list指向的实际是zend_mm_huge_list
+    zend_mm_add_huge_block(heap, ptr, new_size, ...);
+    ...
+
+    return ptr;
+}
+```
+
+huge的分配实际就是分配多个chunk，chunk的分配也是large、small内存分配的基础，它是ZendMM向系统申请内存的唯一粒度。在申请chunk内存时有一个关键操作，那就是将内存地址对齐到ZEND_MM_CHUNK_SIZE，也就是说申请的chunk地址都是ZEND_MM_CHUNK_SIZE的整数倍，注意：这里说的内存对齐值并不是系统的字节对齐值，所以需要在申请后自己调整下。ZendMM的处理方法是：先按实际要申请的内存大小申请一次，如果系统分配的地址恰好是ZEND_MM_CHUNK_SIZE的整数倍那么就不需要调整了，直接返回使用；如果不是ZEND_MM_CHUNK_SIZE的整数倍，ZendMM会把这块内存释放掉，然后按照"实际要申请的内存大小+ZEND_MM_CHUNK_SIZE"的大小重新申请一块内存，多申请的ZEND_MM_CHUNK_SIZE大小的内存是用来调整的，ZendMM会从系统分配的地址向后偏移到ZEND_MM_CHUNK_SIZE的整数倍位置，调整完以后会把多余的内存再释放掉，如下图所示,虚线部分为alignment大小的内容，灰色部分为申请的内容大小，系统返回的地址为ptr1，而实际使用的内存是从ptr2开始的。
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-4.png)
+
+下面看下chunk的具体分配过程：
+```
+//size为申请内存的大小，alignment为内存对齐值，一般为ZEND_MM_CHUNK_SIZE
+static void *zend_mm_chunk_alloc_int(size_t size, size_t alignment)
+{
+    //向系统申请size大小的内存
+    void *ptr = zend_mm_mmap(size);
+    if (ptr == NULL) {
+        return NULL;
+    } else if (ZEND_MM_ALIGNED_OFFSET(ptr, alignment) == 0) {//判断申请的内存是否为alignment的整数倍
+        //是的话直接返回
+        return ptr;
+    }else{
+        //申请的内存不是按照alignment对齐的，注意这里的alignment并不是系统的字节对齐值
+        size_t offset;
+
+        //将申请的内存释放掉重新申请
+        zend_mm_munmap(ptr, size);
+        //重新申请一块内存，这里会多申请一块内存，用于截取到alignment的整数倍，可以忽略REAL_PAGE_SIZE
+        ptr = zend_mm_mmap(size + alignment - REAL_PAGE_SIZE);
+        //offset为ptr距离上一个alignment对齐内存位置的大小，注意不能往前移，因为前面的内存都是分配了的
+        offset = ZEND_MM_ALIGNED_OFFSET(ptr, alignment);
+        if (offset != 0) {
+            offset = alignment - offset;
+            zend_mm_munmap(ptr, offset);
+            //偏移ptr，对齐到alignment
+            ptr = (char*)ptr + offset;
+            alignment -= offset;
+        }
+        if (alignment > REAL_PAGE_SIZE) {
+            zend_mm_munmap((char*)ptr + size, alignment - REAL_PAGE_SIZE);
+        }
+        return ptr;
+    }
+}
+```
+
+这个过程中用到了一个宏：
+```
+#define ZEND_MM_ALIGNED_OFFSET(size, alignment) \
+    (((size_t)(size)) & ((alignment) - 1))
+```
+
+这个宏的作用是计算按alignment对齐的内存地址距离上一个alignment整数倍内存地址的大小，alignment必须为2的n次方，比如一段n*alignment大小的内存，ptr为其中一个位置，那么就可以通过位运算计算得到ptr所属内存块的offset：
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-5.png)
+
+这个位运算是因为alignment为2^n，所以可以通过alignment取到最低位的位置，也就是相对上一个整数倍alignment的offset，实际如果不用运算的话可以通过：offset = (ptr/alignment取整)*alignment - ptr得到，这个更容易理解些。
+
 > 2、Large分配
 
 > 3、Small分配
