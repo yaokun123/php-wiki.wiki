@@ -15,7 +15,7 @@ zend针对内存的操作封装了一层，用于替换直接的内存操作：m
 
 ### 1.1、基本数据结构
 
-chunk由512个page组成，其中第一个page用于保存chunk结构，剩下的511个page用于内存分配，page主要用于Large、Small两种内存的分配；heap是表示内存池的一个结构，它是最主要的一个结构，用于管理上面三种内存的分配，Zend中只有一个heap结构(准确来说是一个进程只有一个heap结构)。
+chunk由512个page组成，其中第一个page用于保存chunk结构，剩下的511个page用于内存分配，page主要用于Large、Small两种内存的分配；heap是表示内存池的一个结构，它是最主要的一个结构，用于管理上面三种内存的分配，Zend中只有一个heap结构。
 
 ```
 Zend/zend_alloc.c
