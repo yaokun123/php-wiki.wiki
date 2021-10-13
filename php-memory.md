@@ -228,6 +228,48 @@ static void *zend_mm_chunk_alloc_int(size_t size, size_t alignment)
 
 > 2、Large分配
 
+大于3/4的page_size(4KB)且小于等于511个page_size的内存申请，也就是一个chunk的大小够用(之所以是511个page而不是512个是因为第一个page始终被chunk结构占用)，如果申请多个page的话 分配的时候这些page都是连续的 。
+
+```
+static zend_always_inline void *zend_mm_alloc_large(zend_mm_heap *heap, size_t size ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
+{
+    //根据size大小计算需要分配多少个page
+    int pages_count = (int)ZEND_MM_SIZE_TO_NUM(size, ZEND_MM_PAGE_SIZE);
+
+    //分配pages_count个page
+    void *ptr = zend_mm_alloc_pages(heap, pages_count, ...);
+    
+    ...
+
+    return ptr;
+}
+```
+
+进一步看下zend_mm_alloc_pages，这个过程比较复杂，简单描述的话就是从第一个chunk开始查找当前chunk下是否有pages_count个连续可用的page，有的话就停止查找，没有的话则接着查找下一个chunk，如果直到最后一个chunk也没找到则重新分配一个新的chunk并插入chunk链表，这个过程中最不好理解的一点在于如何查找pages_count个连续可用的page，这个主要根据 chunk->free_map 实现的，在看具体执行过程之前我们先解释下 free_map 的作用:
+
+我们已经知道每个chunk由512个page组成，而不管是large分配还是small分配，其分配的最小粒子都是page(small也是先分配1个或多个page然后再进行的切割)，所以需要有一个数组来记录每个page是否已经分配，free_map的作用就是标识当前chunk下各page的分配与否，比较特别的是free_map并不是512大小的数组，因为需要记录的信息非常简单，只需要一个bit位就够了，所以free_map就用长整形的各bit位来记录的（实际就是bitmap），不同位数的机器长整形大小不同，因此在32、64位下16或8个长整形就够512bit了(每个byte等于8bit，长整形为4byte或8byte)，当然这么做并仅仅是节省空间，更重要的作用是可以提高查询效率 。
+
+```
+typedef zend_ulong zend_mm_bitset;    /* 4-byte or 8-byte integer */
+#define ZEND_MM_BITSET_LEN      (sizeof(zend_mm_bitset) * 8)       /* 32 or 64 */
+#define ZEND_MM_PAGE_MAP_LEN    (ZEND_MM_PAGES / ZEND_MM_BITSET_LEN) /* 16 or 8 */
+
+typedef zend_mm_bitset zend_mm_page_map[ZEND_MM_PAGE_MAP_LEN];     /* 64B */
+```
+
+heap->free_map实际就是：zend_ulong free_map[16 or 8]，以 free_map[8] 为例，数组中的8个数字分别表示：0-63、64-127、128-191、192-255、256-319、320-383、384-447、448-511 page的分配与否，比如当前chunk的page 0、page 2已经分配，则:free_map[0] = 5:
+```
+//5:
+00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000101
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-6.png)
+
+接下来看下zend_mm_alloc_pages的操作：
+```
+
+```
+
 > 3、Small分配
 
 
