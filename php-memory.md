@@ -347,6 +347,60 @@ page分配完成后会将free_map对应整数的bit位从page_num至(page_num+pa
 
 > 3、Small分配
 
+small内存指的是小于(3/4 page_size)的内存，这些内存首先也是申请了1个或多个page，然后再将这些page按固定大小切割了，所以第一步与上一节Large分配完全相同。
+
+small内存总共有30种固定大小的规格：8,16,24,32,40,48,56,64,80,96,112,128 ... 1792,2048,2560,3072 Byte，我们把这称之为slot，这些slot的大小是有规律的:最小的slot大小为8byte，前8个slot__依次递增8byte__，后面每隔4个递增值乘以2，即
+
+slot 0-7递增8byte、8-11递增16byte、12-15递增32byte、16-19递增32byte、20-23递增128byte、24-27递增256byte、28-29递增512byte，每种大小的slot占用的page数分别是：slot 0-15各占1个page、slot 16-29依次占5, 3, 1, 1, 5, 3, 2, 2, 5, 3, 7, 4, 5, 3个page，这些值定义在zend_alloc_sizes.h中：
+
+```
+Zend/zend_alloc_sizes.h
+
+
+/* num, size, count, pages */
+#define ZEND_MM_BINS_INFO(_, x, y) \
+    _( 0,    8,  512, 1, x, y) \ //四个值的含义依次是：slot编号、slot大小、slot数量、占用page数
+    _( 1,   16,  256, 1, x, y) \
+    _( 2,   24,  170, 1, x, y) \
+    _( 3,   32,  128, 1, x, y) \
+    _( 4,   40,  102, 1, x, y) \
+    _( 5,   48,   85, 1, x, y) \
+    _( 6,   56,   73, 1, x, y) \
+    _( 7,   64,   64, 1, x, y) \
+    _( 8,   80,   51, 1, x, y) \
+    _( 9,   96,   42, 1, x, y) \
+    _(10,  112,   36, 1, x, y) \
+    _(11,  128,   32, 1, x, y) \
+    _(12,  160,   25, 1, x, y) \
+    _(13,  192,   21, 1, x, y) \
+    _(14,  224,   18, 1, x, y) \
+    _(15,  256,   16, 1, x, y) \
+    _(16,  320,   64, 5, x, y) \
+    _(17,  384,   32, 3, x, y) \
+    _(18,  448,    9, 1, x, y) \
+    _(19,  512,    8, 1, x, y) \
+    _(20,  640,   32, 5, x, y) \
+    _(21,  768,   16, 3, x, y) \
+    _(22,  896,    9, 2, x, y) \
+    _(23, 1024,    8, 2, x, y) \
+    _(24, 1280,   16, 5, x, y) \
+    _(25, 1536,    8, 3, x, y) \
+    _(26, 1792,   16, 7, x, y) \
+    _(27, 2048,    8, 4, x, y) \
+    _(28, 2560,    8, 5, x, y) \
+    _(29, 3072,    4, 3, x, y)
+```
+
+small内存的分配过程：
+
+* step1: 首先根据申请内存的大小在heap->free_slot中找到对应的slot规格bin_num，如果当前slot为空则首先分配对应的page，然后将这些page内存按slot大小切割为zend_mm_free_slot单向链表，free_slot[bin_num]始终指向第一个可用的slot
+
+* 如果申请内存大小对应的的slot链表不为空则直接返回free_slot[bin_num]，然后将free_slot[bin_num]指向下一个空闲位置free_slot[bin_num]->next_free_slot
+
+* step3: 释放内存时先将此内存的next_free_slot指向free_slot[bin_num]，然后将free_slot[bin_num]指向释放的内存，也就是将释放的内存插到链表头部
+
+![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-8.png)
+
 
 ### 1.4、系统内存分配
 
