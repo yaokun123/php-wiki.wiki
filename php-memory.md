@@ -267,8 +267,50 @@ heap->free_map实际就是：zend_ulong free_map[16 or 8]，以 free_map[8] 为�
 
 接下来看下zend_mm_alloc_pages的操作：
 ```
+static void *zend_mm_alloc_pages(zend_mm_heap *heap, int pages_count ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
+{
+    zend_mm_chunk *chunk = heap->main_chunk;
+    int page_num, len;
 
+    //从第一个chunk开始查找可用page
+    while (1) {
+        //当前chunk剩余page总数已不够
+        if (UNEXPECTED(chunk->free_pages < pages_count)) {
+            goto not_found;
+        }else{ //查找当前chunk是否有pages_count个连续可用的page
+            int best = -1; //已找到可用page起始页
+            int best_len = ZEND_MM_PAGES; //已找到chunk的page间隙大小，这个值尽可能接近page_count
+            int free_tail = chunk->free_tail;
+            zend_mm_bitset *bitset = chunk->free_map;
+            zend_mm_bitset tmp = *(bitset++); // zend_mm_bitset tmp = *bitset;  bitset++ 这里是复制出的，不会影响free_map
+            int i = 0; 
+
+            //下面就是查找最优page的过程,稍后详细分析
+            //find best page
+        }
+
+not_found:
+        if (chunk->next == heap->main_chunk) { //是否已到最后一个chunk
+get_chunk:
+            ...
+        }else{
+            chunk = chunk->next;
+        }
+    }
+
+found: //找到可用page，page编号为page_num至(page_num + pages_count)
+    /* mark run as allocated */
+    chunk->free_pages -= pages_count;
+    zend_mm_bitset_set_range(chunk->free_map, page_num, pages_count); //将page_num至(page_num + pages_count)page的bit标识位设置为已分配
+    chunk->map[page_num] = ZEND_MM_LRUN(pages_count); //map为两个值的组合值，首先表示当前page属于哪种类型，其次表示包含的page页数
+    if (page_num == chunk->free_tail) {
+        chunk->free_tail = page_num + pages_count;
+    }
+    return ZEND_MM_PAGE_ADDR(chunk, page_num);
+}
 ```
+
+查找过程就是从第一个chunk开始搜索，如果当前chunk没有合适的则进入下一chunk，如果直到最后都没有找到则新创建一个chunk。
 
 > 3、Small分配
 
