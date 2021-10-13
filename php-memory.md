@@ -404,16 +404,91 @@ small内存的分配过程：
 
 ### 1.4、系统内存分配
 
+上面介绍了三种内存分配的过程，内存池实际只是在系统内存上面做了一些工作，尽可能减少系统内存的分配次数，接下来简单看下系统内存的分配。
+
+chunk、page、slot三种内存粒度中chunk的分配是直接向系统申请的，这里调用的并不是malloc（这只是glibc实现的内存操作，并不是操作系统的，zend的内存池实际跟malloc的角色相同），而是mmap：
+
+```
+static void *zend_mm_mmap(size_t size)
+{
+    ...
+
+//hugepage支持
+#ifdef MAP_HUGETLB
+        if (zend_mm_use_huge_pages && size == ZEND_MM_CHUNK_SIZE) {
+            ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON | MAP_HUGETLB, -1, 0);
+            if (ptr != MAP_FAILED) {
+                return ptr;
+            }
+        }
+#endif
+
+    ptr = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANON, -1, 0);
+
+    if (ptr == MAP_FAILED) {
+#if ZEND_MM_ERROR
+        fprintf(stderr, "\nmmap() failed: [%d] %s\n", errno, strerror(errno));
+#endif  
+        return NULL;
+    }
+    return ptr;
+}
+```
+
+HugePage的支持就是在这个地方体现的，详细的可以看下鸟哥的这篇文章：http://www.laruence.com/2015/10/02/3069.html。
+
+『关于Hugepage是啥，简单的说下就是默认的内存是以4KB分页的，而虚拟地址和内存地址是需要转换的， 而这个转换是要查表的，CPU为了加速这个查表过程都会内建TLB（Translation Lookaside Buffer）， 显而易见如果虚拟页越小，表里的条目数也就越多，而TLB大小是有限的，条目数越多TLB的Cache Miss也就会越高， 所以如果我们能启用大内存页就能间接降低这个TLB Cache Miss』
 
 ### 1.5、内存释放
 
+内存的释放主要是efree操作，与三种分配一一对应，过程也比较简单：
 
+```
+#define efree(ptr)                          _efree((ptr) ZEND_FILE_LINE_CC ZEND_FILE_LINE_EMPTY_CC)
+#define efree_large(ptr)                    _efree_large((ptr) ZEND_FILE_LINE_CC ZEND_FILE_LINE_EMPTY_CC)
+#define efree_huge(ptr)                     _efree_huge((ptr) ZEND_FILE_LINE_CC ZEND_FILE_LINE_EMPTY_CC)
 
+ZEND_API void ZEND_FASTCALL _efree(void *ptr ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
+{
+    zend_mm_free_heap(AG(mm_heap), ptr ZEND_FILE_LINE_RELAY_CC ZEND_FILE_LINE_ORIG_RELAY_CC);
+}
 
+static zend_always_inline void zend_mm_free_heap(zend_mm_heap *heap, void *ptr ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
+{
+    //根据内存地址及对齐值判断内存地址偏移量是否为0，是的话只有huge情况符合，page、slot分配出的内存地>址偏移量一定是>=ZEND_MM_CHUNK_SIZE的，因为第一页始终被chunk自身结构占用，不可能分配出去
+    //offset就是ptr距离当前chunk起始位置的偏移量
+    size_t page_offset = ZEND_MM_ALIGNED_OFFSET(ptr, ZEND_MM_CHUNK_SIZE);
 
+    if (UNEXPECTED(page_offset == 0)) {
+        if (ptr != NULL) {
+            //释放huge内存，从huge_list中删除
+            zend_mm_free_huge(heap, ptr ZEND_FILE_LINE_RELAY_CC ZEND_FILE_LINE_ORIG_RELAY_CC);
+        }
+    } else { //page或slot，根据chunk->map[]值判断当前page的分配类型
+        //根据ptr获取chunk的起始位置
+        zend_mm_chunk *chunk = (zend_mm_chunk*)ZEND_MM_ALIGNED_BASE(ptr, ZEND_MM_CHUNK_SIZE);
+        int page_num = (int)(page_offset / ZEND_MM_PAGE_SIZE);
+        zend_mm_page_info info = chunk->map[page_num];
 
+        ZEND_MM_CHECK(chunk->heap == heap, "zend_mm_heap corrupted");
+        if (EXPECTED(info & ZEND_MM_IS_SRUN)) {
+            zend_mm_free_small(heap, ptr, ZEND_MM_SRUN_BIN_NUM(info)); //slot的释放上一节已经介绍过，就是个普通的链表插入操作
+        } else /* if (info & ZEND_MM_IS_LRUN) */ {
+            int pages_count = ZEND_MM_LRUN_PAGES(info);
 
+            ZEND_MM_CHECK(ZEND_MM_ALIGNED_OFFSET(page_offset, ZEND_MM_PAGE_SIZE) == 0, "zend_mm_heap corrupted");
+            //释放page，将free_map中的标识位设置为未分配
+            zend_mm_free_large(heap, chunk, page_num, pages_count);
+        }
+    }
+}
+```
 
+释放的内存地址可能是chunk中间的任意位置，因为chunk分配时是按照ZEND_MM_CHUNK_SIZE对齐的，也就是chunk的起始内存地址一定是ZEND_MM_CHUNK_SIZE的整数倍，所以可以根据chunk上的任意位置知道chunk的起始位置。
+
+释放page的过程有一个地方值得注意，如果释放后发现当前chunk所有page都已经被释放则可能会释放所在chunk，还记得heap->cached_chunks吗？内存池会维持一定的chunk数，每次释放并不会直接销毁而是加入到cached_chunks中，这样下次申请chunk时直接就用了，同时为了防止占用过多内存，cached_chunks会根据每次request请求计算的chunk使用均值保证其维持在一定范围内。
+
+每次request请求结束会对内存池进行一次清理，检查cache的chunk数是否超过均值，超过的话就进行清理，具体的操作：zend_mm_shutdown，这里不再展开。
 
 
 ## 二、垃圾回收
