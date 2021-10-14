@@ -130,5 +130,83 @@ children="children"
 Yaconf::get("test.children.children"); //test是配置文件名字
 ```
 
+## 五、DEMO
+
+首先, 假设我们的所有的配置文件都放置在/tmp/yaconf中, 那么我们就需要在php.ini中增加如下配置:
+```
+yaconf.directory=/tmp/yaconf
+```
+
+这样yaconf在PHP启动的时候, 就会在这个目录下找所有的*.ini文件, 然后尝试处理他们. 这里要注意的是不支持多级目录, 也就是说, yaconf只会处理yaconf.directory内的*.ini文件, 不会处理子目录里面的(这主要是为了简单考虑, 因为有分节, 你就可以一个项目定义一个ini文件).
+
+假设/tmp/yaconf下有俩个ini文件, 分别是:
+
+foo.ini
+```
+name="yaconf"
+year=2015
+features[]="fast"
+features.1="light"
+features.plus="zero-copy"
+features.constant=PHP_VERSION
+```
+
+bar.ini
+```
+[base]
+parent="yaconf"
+children="NULL"
+[children:base]
+children="set"
+```
+
+然后对于foo的内容:
+```
+php7 -r 'var_dump(Yaconf::get("foo"));'
+/*
+array(3) {
+  ["name"]=>
+  string(6) "yaconf"
+  ["year"]=>
+  string(4) "2015"
+  ["features"]=>
+  array(4) {
+    [0]=>
+    string(4) "fast"
+    [1]=>
+    string(5) "light"
+    ["plus"]=>
+    string(9) "zero-copy"
+    ["constant"]=>
+    string(9) "7.0.0-dev"
+  }
+}
+*/
+```
+
+对于bar的内容:
+```
+php7 -r 'var_dump(Yaconf::get("bar"));'
+/*
+array(2) {
+  ["base"]=>
+  array(2) {
+    ["parent"]=>
+    string(6) "yaconf"
+    ["children"]=>
+    string(4) "NULL"
+  }
+  ["children"]=>
+  array(2) {
+    ["parent"]=>
+    string(6) "yaconf"
+    ["children"]=>
+    string(3) "set"
+  }
+}
+*/
+```
+
+当然你可以用 (.)链接语法精确访问任何一个特定的值.
 
 摘自：https://www.laruence.com/2015/06/12/3051.html
