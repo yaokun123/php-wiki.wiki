@@ -5,4 +5,5 @@
 * [03、不要使用(include/require)_once](php-not-use-include_once)
 
 * [04、在PHP中使用协程实现多任务调度](php-coroutine)
+* [05、Yaconf - 一个高性能的配置管理扩展](php-yaconf)
 
