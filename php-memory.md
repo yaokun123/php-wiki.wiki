@@ -265,6 +265,20 @@ heap->free_map实际就是：zend_ulong free_map[16 or 8]，以 free_map[8] 为�
 
 ![](https://github.com/yaokun123/images/blob/master/github/php/php-memory-manage-6.png)
 
+heap->map：内存标记
+```
+Zend/zend_alloc.c
+
+
+#define ZEND_MM_IS_LRUN                  0x40000000//large内存
+#define ZEND_MM_IS_SRUN                  0x80000000//small内存
+//ZEND_MM_IS_LRUN｜ZEND_MM_IS_SRUN        0xc0000000//比较大的small内存
+//0-4bit表示bin_num,16-25表示偏移量
+
+#define ZEND_MM_LRUN_PAGES_MASK          0x000003ff//对于large内存，0-9bit一共10bit位表示分配的页数
+#define ZEND_MM_SRUN_BIN_NUM_MASK        0x0000001f//对于small内存，0-4bit一共5个bit位代表bin_num（0-29）
+```
+
 接下来看下zend_mm_alloc_pages的操作：
 ```
 static void *zend_mm_alloc_pages(zend_mm_heap *heap, int pages_count ZEND_FILE_LINE_DC ZEND_FILE_LINE_ORIG_DC)
