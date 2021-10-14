@@ -115,6 +115,20 @@ map2.foo.year=2015
 Yaconf::get("test.map2.foo.name"); //test是配置文件名字
 ```
 
+并且, 配置文件还可以分节, 和分节继承:
+```
+[parent]
+parent="base"
+children="NULL"
+[children : parent]
+children="children"
+```
+
+请注意配置的分节继承的语法 children:(冒号)parent, 这的意思是children节继承全部base的配置项. 然后你在children节里面定义的和parent节中同名的配置, 会覆盖掉parent中定义的内容.
+对于chidlren节的children配置的值可以通过如下形式访问:
+```
+Yaconf::get("test.children.children"); //test是配置文件名字
+```
 
 
 摘自：https://www.laruence.com/2015/06/12/3051.html
