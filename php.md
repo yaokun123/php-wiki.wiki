@@ -1,4 +1,5 @@
 * [php内核分析](php-core)
+* [php开发手册](php-manual)
 
 * [php整型最值问题](php-int-max-min)
 * [php变量作用域](php-var)
