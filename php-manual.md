@@ -3,3 +3,6 @@
 * [02、如何设置一个严格30分钟过期的Session](php-session-expire-2)
 * [03、请手动释放你的资源](php-please-release-resources-manually)
 * [03、不要使用(include/require)_once](php-not-use-include_once)
+
+* [04、在PHP中使用协程实现多任务调度](php-coroutine)
+
