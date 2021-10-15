@@ -12,3 +12,5 @@
 * [09、php内核分析-变量zval](php-zval)
 * [10、php内核分析-Zend虚拟机](php-zend-vir-M)
 * [11、php内核分析-内存管理](php-memory)
+
+* [12、php扩展开发](php-extension-devlop)
