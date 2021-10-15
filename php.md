@@ -3,5 +3,4 @@
 
 * [php扩展开发](php-extension-devlop)
 * [php实现依赖注入](php-ioc)
-* [php output_buffering机制](php-output_buffering)
 * [php ticks机制](php-ticks)
