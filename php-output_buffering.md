@@ -18,10 +18,6 @@ php output_buffering机制，意味在tcp buffer之前，建立了一新的队�
 因为ob_start()将php buffer空间设置到了足够大 \
 。只有直到脚本结束，或者调用ob_end_flush函数，才会把数据发送给客户端浏览器。
 
-```
-output_buffering = 4096
-```
-
 ## 一、什么时候使用ob_flush?
 
 ob_*系列函数, 是操作PHP本身的输出缓存区。所以, ob_flush是刷新PHP自身的 **缓存区**。
