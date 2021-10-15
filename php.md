@@ -1,7 +1,6 @@
 * [php内核分析](php-core)
 * [php开发手册](php-manual)
 
-* [php-fpm配置](php-fpm)
 * [php-哪些可以隐式转化为false](php-false)
 * [php扩展开发](php-extension-devlop)
 * [php实现依赖注入](php-ioc)
