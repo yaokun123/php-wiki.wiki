@@ -13,5 +13,6 @@
 * [09、php-fpm配置](php-fpm)
 * [10、php Serialize/Unserialize破坏单例](php-Serialize-Unserialize)
 * [11、php-哪些可以隐式转化为false](php-false)
+* [12、php output_buffering机制](php-output_buffering)
 
 
