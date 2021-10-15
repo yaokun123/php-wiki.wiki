@@ -306,15 +306,175 @@ typedef union _znode_op {
 } znode_op;
 ```
 
+opcode各字段含义下面展开说明。
+
+* handler
+
+handler为每条opcode对应的C语言编写的 处理过程 ，所有opcode对应的处理过程定义在zend_vm_def.h中，值得注意的是这个文件并不是编译时用到的，因为opcode的 处理过程 有三种不同的提供形式：CALL、SWITCH、GOTO，默认方式为CALL，这个是什么意思呢？
+
+每个opcode都代表了一些特定的处理操作，这个东西怎么提供呢？一种是把每种opcode负责的工作封装成一个function，然后执行器循环执行即可，这就是CALL模式的工作方式；另外一种是把所有opcode的处理方式通过C语言里面的label标签区分开，然后执行器执行的时候goto到相应的位置处理，这就是GOTO模式的工作方式；最后还有一种方式是把所有的处理方式写到一个switch下，然后通过case不同的opcode执行具体的操作，这就是SWITCH模式的工作方式。
+
+假设opcode数组是这个样子
+```
+int op_array[] = {
+    opcode_1,
+    opcode_2,
+    opcode_3,
+    ...
+};
+```
+
+各模式下的工作过程类似这样：
+```
+//CALL模式
+void opcode_1_handler() {...}
+
+void opcode_2_handler() {...}
+...
+
+void execute(int []op_array)
+{
+    void *opcode_handler_list[] = {&opcode_1_handler, &opcode_2_handler, ...};
+
+    while(1){
+        void handler = opcode_handler_list[op_array[i]];
+        handler(); //call handler
+        i++;
+    }
+}
+
+//GOTO模式
+void execute(int []op_array)
+{
+    while(1){
+        goto opcode_xx_handler_label;
+    }
+
+opcode_1_handler_label:
+    ...
+
+opcode_2_handler_label:
+    ...
+...
+}
+
+//SWITCH模式
+void execute(int []op_array)
+{
+    while(1){
+        switch(op_array[i]){
+            case opcode_1:
+                ...
+            case opcode_2:
+                ...
+            ...
+        }
+
+        i++;
+    }
+}
+```
+
+三种模式效率是不同的，GOTO最快，怎么选择其它模式呢？下载PHP源码后不要直接编译，Zend目录下有个文件：zend_vm_gen.php，在编译PHP前执行：php zend_vm_gen.php --with-vm-kind=CALL|SWITCH|GOTO，这个脚本将重新生成:zend_vm_opcodes.h、zend_vm_opcodes.c、zend_vm_execute.h三个文件覆盖原来的，然后再编译PHP即可。
+
+后面分析的过程使用的都是默认模式CALL，也就是opcode对应的handler为一个函数指针，编译时opcode对应的handler是如何根据opcode索引到的呢？
+
+opcode的数值各不相同，同时可以根据两个zend_op的类型设置不同的处理handler，因此每个opcode指令最多有20个（25去掉重复的5个）对应的处理handler，所有的handler按照opcode数值的顺序定义在一个大数组中:zend_opcode_handlers，每25个为同一个opcode，如果对应的op_type类型handler则可以设置为空：
+```
+//Zend/zend_vm_execute.h
+
+void zend_init_opcodes_handlers(void)
+{
+    static const void *labels[] = {
+        ZEND_NOP_SPEC_HANDLER,
+        ZEND_NOP_SPEC_HANDLER,
+        ...
+    }；
+    zend_opcode_handlers = labels;
+}
+
+
+索引的算法：
+static const void *zend_vm_get_opcode_handler(zend_uchar opcode, const zend_op* op)
+{
+        //因为op_type为2的倍数，所以这里做了下转化，转成了0-4
+        static const int zend_vm_decode[] = {
+            _UNUSED_CODE, /* 0              */
+            _CONST_CODE,  /* 1 = IS_CONST   */
+            _TMP_CODE,    /* 2 = IS_TMP_VAR */
+            _UNUSED_CODE, /* 3              */
+            _VAR_CODE,    /* 4 = IS_VAR     */
+            _UNUSED_CODE, /* 5              */
+            _UNUSED_CODE, /* 6              */
+            _UNUSED_CODE, /* 7              */
+            _UNUSED_CODE, /* 8 = IS_UNUSED  */
+            _UNUSED_CODE, /* 9              */
+            _UNUSED_CODE, /* 10             */
+            _UNUSED_CODE, /* 11             */
+            _UNUSED_CODE, /* 12             */
+            _UNUSED_CODE, /* 13             */
+            _UNUSED_CODE, /* 14             */
+            _UNUSED_CODE, /* 15             */
+            _CV_CODE      /* 16 = IS_CV     */
+        };
+        //根据op1_type、op2_type、opcode得到对应的handler
+        return zend_opcode_handlers[opcode * 25 + zend_vm_decode[op->op1_type] * 5 + zend_vm_decode[op->op2_type]];
+}
+
+ZEND_API void zend_vm_set_opcode_handler(zend_op* op)
+{
+    //设置zend_op的handler，这个操作是在编译期间完成的
+    op->handler = zend_vm_get_opcode_handler(zend_user_opcodes[op->opcode], op);
+}
+
+#define _CONST_CODE  0
+#define _TMP_CODE    1
+#define _VAR_CODE    2
+#define _UNUSED_CODE 3
+#define _CV_CODE     4
+```
+
+* 操作数(znode_op)
+
+操作数类型实际就是个32位整形，它主要用于存储一些变量的索引位置、数值记录等等。
+```
+typedef union _znode_op {
+    uint32_t      constant;
+    uint32_t      var;
+    uint32_t      num;
+    uint32_t      opline_num; /*  Needs to be signed */
+    uint32_t      jmp_offset;
+} znode_op;
+```
+
+每条opcode都有两个操作数(不一定都用到)，操作数记录着当前指令的关键信息，可以用于变量的存储、访问，比如赋值语句："$a = 45;",两个操作数分别记录"$a"、"45"的存储位置，执行时根据op2取到值"45"，然后赋值给"$a"，而"$a"的位置通过op1获取到。当然操作数并不是全部这么用的，上面只是赋值时候的情况，其它操作会有不同的用法，如函数调用时的传参，op1记录的就是传递的参数是第几个，op2记录的是参数的存储位置，result记录的是函数接收参数的存储位置。
+
+* 操作数类型(op_type)
+
+每个操作都有5种不同的类型：
+```
+#define IS_CONST    (1<<0)  //1
+#define IS_TMP_VAR  (1<<1)  //2
+#define IS_VAR      (1<<2)  //4
+#define IS_UNUSED   (1<<3)  //8
+#define IS_CV       (1<<4)  //16
+
+IS_CONST：字面量，编译时就可确定且不会改变的值，比如:$a = "hello~"，其中字符串"hello~"就是常量
+
+IS_TMP_VAR：临时变量，比如：$a = "hello~" . time()，其中"hello~" . time()的值类型就是IS_TMP_VAR，
+再比如:$a = "123" + $b，"123" + $b的结果类型也是IS_TMP_VAR，从这两个例子可以猜测，
+临时变量多是执行期间其它类型组合现生成的一个中间值，由于它是现生成的，所以把IS_TMP_VAR赋值给IS_CV变量时不会增加其引用计数
+
+IS_VAR：PHP变量，这个很容易认为是PHP脚本里的变量，其实不是，这里PHP变量的含义可以这样理解：
+PHP变量是没有显式的在PHP脚本中定义的，不是直接在代码通过$var_name定义的。
+这个类型最常见的例子是PHP函数的返回值，再如$a[0]数组这种，它取出的值也是IS_VAR，再比如$$a这种
+
+IS_UNUSED：表示操作数没有用
+
+IS_CV：PHP脚本变量，即脚本里通过$var_name定义的变量，这些变量是编译阶段确定的，所以是compile variable
+```
 
 
 
-## 二、函数实现
 
-## 三、Zend引擎执行过程
-
-## 四、面向对象实现
-
-## 五、运行时缓存
-
-## 六、Opcache
+摘自：https://static.kancloud.cn/nickbai/php7/363275
