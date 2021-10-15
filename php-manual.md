@@ -11,5 +11,6 @@
 
 * [08、phpExcel相关问题](php-excel-q)
 * [09、php-fpm配置](php-fpm)
+* [10、php Serialize/Unserialize破坏单例](php-Serialize-Unserialize)
 
 
