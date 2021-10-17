@@ -4,7 +4,7 @@ server.h
 
 ```
 typedef struct redisDb {
-    dict *dict;                 /* The keyspace for this DB 数据库的键空间*/
+    dict *dict;                 /* The keyspace for this DB 数据库的键空间，键值对都存放在这里。*/
     dict *expires;              /* Timeout of keys with a timeout set 设置了过期时间的key集合*/
     dict *blocking_keys;        /* Keys with clients waiting for data (BLPOP) 客户端阻塞等待的key集合(BLPOP)*/
     dict *ready_keys;           /* Blocked keys that received a PUSH 已就绪的阻塞key集合（PUSH）*/
