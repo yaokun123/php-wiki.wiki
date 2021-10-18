@@ -93,6 +93,8 @@ list-compress-depth 1             //0代表所有节点，都不进行压缩，1
 
 如果直接使用双向链表则需要使用两个指针prev,next占用16byte。如果元素比较多，这样的开销还是比较大的。
 
+![](https://github.com/yaokun123/images/blob/master/github/redis/redis-ziplist-1.png)
+
 ## 三、字典 hash
 
 Redis 中的字典相当于 Java 中的 HashMap，内部实现也差不多类似，都是通过 "数组 + 链表" 的链地址法来解决部分 哈希冲突，同时这样的结构也吸收了两种不同数据结构的优点。源码定义如 dict.h/dictht 定义：
