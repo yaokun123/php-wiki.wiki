@@ -79,6 +79,16 @@ raw：大于44个字节的字符串。
 
 ## 二、列表 list
 
+redis采用quicklist（双端链表）和ziplist作为list的底层实现。
+
+可以通过设置每个ziplist的最大容量，quicklist的数据压缩范围，提升数据存取效率
+
+```
+list-max-ziplist-size -2          //单个ziplist节点最大能存储8kb，超过则进行分裂，将数据存储在新的ziplist节点上
+
+list-compress-depth 1             //0代表所有节点，都不进行压缩，1代表从头节点往后走一个，尾节点往前走一个不用压缩，
+                                  //其他全部压缩，2，3，4，...以此类推
+```
 
 
 ## 三、字典 hash
