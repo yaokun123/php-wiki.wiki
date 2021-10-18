@@ -57,7 +57,7 @@ Redis 为了对内存做极致的优化，不同长度的字符串使用不同�
 ```
 字符串类型的内部编码有3种：
 int：8个字节的长整型。//节省内存，减少一次内存io
-embstr：小于等于44个字节的字符串。
+embstr：小于等于44个字节的字符串。cache line 64byte - redisObject:16byte = 48byte(sdshdr8(4bit) + data(44byte))
 raw：大于44个字节的字符串。
 ```
 
