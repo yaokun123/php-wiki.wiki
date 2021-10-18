@@ -37,6 +37,18 @@ struct __attribute__ ((__packed__)) sdshdr64 {
     unsigned char flags; /* 3 lsb of type, 5 unused bits */
     char buf[];
 };
+
+
+
+typedef struct redisObject {
+    unsigned type:4;        //4 bit string,list,set,zset,hash
+    unsigned encoding:4;
+    unsigned lru:LRU_BITS; /* LRU time (relative to global lru_clock) or
+                            * LFU data (least significant 8 bits frequency
+                            * and most significant 16 bits decreas time). */
+    int refcount;
+    void *ptr;//真实值的指针，当范围可用long long表示时候，就是真实的数据int
+} robj
 ```
 
 Redis 为了对内存做极致的优化，不同长度的字符串使用不同的结构体来表示。
