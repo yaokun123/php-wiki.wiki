@@ -79,41 +79,7 @@ raw：大于44个字节的字符串。
 
 ## 二、列表 list
 
-Redis 的列表相当于 Java 语言中的 LinkedList，注意它是链表而不是数组。这意味着 list 的插入和删除操作非常快，时间复杂度为 O(1)，但是索引定位很慢，时间复杂度为 O(n)。
 
-我们可以从源码的 adlist.h/listNode 来看到对其的定义：
-
-```
-/* Node, List, and Iterator are the only data structures used currently. */
-
-typedef struct listNode {
-    struct listNode *prev;
-    struct listNode *next;
-    void *value;
-} listNode;
-
-typedef struct listIter {
-    listNode *next;
-    int direction;
-} listIter;
-
-typedef struct list {
-    listNode *head;
-    listNode *tail;
-    void *(*dup)(void *ptr);
-    void (*free)(void *ptr);
-    int (*match)(void *ptr, void *key);
-    unsigned long len;
-} list;
-```
-
-可以看到，多个 listNode 可以通过 prev 和 next 指针组成双向链表：
-
-![](https://github.com/yaokun123/images/blob/master/github/redis/redis-data-struct-2.png)
-
-虽然仅仅使用多个 listNode 结构就可以组成链表，但是使用 adlist.h/list 结构来持有链表的话，操作起来会更加方便：
-
-![](https://github.com/yaokun123/images/blob/master/github/redis/redis-data-struct-3.png)
 
 ## 三、字典 hash
 
