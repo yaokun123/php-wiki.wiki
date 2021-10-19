@@ -156,7 +156,12 @@ intset能存储的最大元素个数，超过则用hashtableb编码
 > 注意：intset是有序的，是整形数组。判断是否存在时候使用二分查找。
 ## 五、有序列表 zset
 
+zset为有序的，自动去重的集合数据类型，zset数据结构底层实现为字典(dict)+跳表(skiplist)，当数据比较少时，用ziplist编码结构存储。
 
+```
+zset-max-ziplist-entries     128          //元素个数超过128，将用skiplist编码
+zset-max-ziplist-value        64          //单个元素大小超过64byte，将用skiplist
+```
 
 
 
