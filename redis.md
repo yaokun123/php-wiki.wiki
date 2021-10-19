@@ -9,5 +9,4 @@
 
 * [08、redis 运维常用命令](redis-operations)
 * [09、如何应对缓存穿透和缓存雪崩问题](redis-cache-without)
-* [redis特殊功能](redis-special)
-* [redis分布式锁功能](redis-lock)
+* [10、redis分布式锁功能](redis-lock)
