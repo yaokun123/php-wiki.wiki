@@ -2,6 +2,8 @@
 
 Redis 有 5 种基础数据结构，它们分别是：string(字符串)、list(列表)、hash(字典)、set(集合) 和 zset(有序集合)。这 5 种是 Redis 相关知识中最基础、最重要的部分，下面我们结合源码以及一些实践来给大家分别讲解一下。
 
+![](https://github.com/yaokun123/images/blob/master/github/redis/redis-data-type-1.png)
+
 > redis中所有的key最终都会被redis转换为string。
 
 ## 一、字符串 string
