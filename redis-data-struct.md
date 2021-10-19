@@ -134,64 +134,12 @@ list-compress-depth 1             //0代表所有节点，都不进行压缩，1
 
 ## 三、字典 hash
 
-Redis 中的字典相当于 Java 中的 HashMap，内部实现也差不多类似，都是通过 "数组 + 链表" 的链地址法来解决部分 哈希冲突，同时这样的结构也吸收了两种不同数据结构的优点。源码定义如 dict.h/dictht 定义：
-
+Hash数据结构的底层实现为一个字典(dict)，也是redisDb用来存储K-V的数据结构，当数据结构比较小，或者单个元素比较小时，底层用ziplist存储，数据大小和元素数量阀值可以通过如下参数设置
 ```
-typedef struct dictht {
-    // 哈希表数组
-    dictEntry **table;
-    // 哈希表大小
-    unsigned long size;
-    // 哈希表大小掩码，用于计算索引值，总是等于 size - 1
-    unsigned long sizemask;
-    // 该哈希表已有节点的数量
-    unsigned long used;
-} dictht;
-
-typedef struct dict {
-    dictType *type;
-    void *privdata;
-    // 内部有两个 dictht 结构
-    dictht ht[2];
-    long rehashidx; /* rehashing not in progress if rehashidx == -1 */
-    unsigned long iterators; /* number of iterators currently running */
-} dict;
-
+hash-max-ziplist-entries   512            //ziplist元素个数超过512，将改为hashtable编码
+hash-max-ziplist-value     64             //单个元素大小超过64byte，将改为hashtable编码
 ```
 
-table 属性是一个数组，数组中的每个元素都是一个指向 dict.h/dictEntry 结构的指针，而每个 dictEntry 结构保存着一个键值对：
-
-```
-typedef struct dictEntry {
-    // 键
-    void *key;
-    // 值
-    union {
-        void *val;
-        uint64_t u64;
-        int64_t s64;
-        double d;
-    } v;
-    // 指向下个哈希表节点，形成链表
-    struct dictEntry *next;
-} dictEntry;
-```
-
-可以从上面的源码中看到，实际上字典结构的内部包含两个 hashtable，通常情况下只有一个 hashtable 是有值的，但是在字典扩容缩容时，需要分配新的 hashtable，然后进行 渐进式搬迁 (下面说原因)。
-
-> 渐进式 rehash
-
-大字典的扩容是比较耗时间的，需要重新申请新的数组，然后将旧字典所有链表中的元素重新挂接到新的数组下面，这是一个 O(n) 级别的操作，作为单线程的 Redis 很难承受这样耗时的过程，所以 Redis 使用 渐进式 rehash 小步搬迁：
-
-![](https://github.com/yaokun123/images/blob/master/github/redis/redis-data-struct-4.png)
-
-渐进式 rehash 会在 rehash 的同时，保留新旧两个 hash 结构，如上图所示，查询时会同时查询两个 hash 结构，然后在后续的定时任务以及 hash 操作指令中，循序渐进的把旧字典的内容迁移到新字典中。当搬迁完成了，就会使用新的 hash 结构取而代之。
-
-> 扩缩容的条件
-
-正常情况下，当 hash 表中 元素的个数等于第一维数组的长度时，就会开始扩容，扩容的新数组是 原数组大小的 2 倍。不过如果 Redis 正在做 bgsave(持久化命令)，为了减少内存也得过多分离，Redis 尽量不去扩容，但是如果 hash 表非常满了，达到了第一维数组长度的 5 倍了，这个时候就会 强制扩容。
-
-当 hash 表因为元素逐渐被删除变得越来越稀疏时，Redis 会对 hash 表进行缩容来减少 hash 表的第一维数组空间占用。所用的条件是 元素个数低于数组长度的 10%，缩容不会考虑 Redis 是否在做 bgsave。
 
 ## 四、集合 set
 
