@@ -195,7 +195,15 @@ typedef struct dictEntry {
 
 ## 四、集合 set
 
-Redis 的集合相当于 Java 语言中的 HashSet，它内部的键值对是无序、唯一的。它的内部实现相当于一个特殊的字典，字典中所有的 value 都是一个值 NULL。
+Set为无序的，自动去重的集合数据类型，Set数据结构的底层实现为一个value为null的字典(dict)，当数据可以用整型表示时，Set集合将被编码为intset数据结构，以下两个条件任意一个满足时Set将用hashtable存储数据
+```
+1、元素的个数大于set-max-intset-entries    512
+2、元素无法用整形表示
+```
+
+> set-max-intset-entries    512
+
+intset能存储的最大元素个数，超过则用hashtableb编码
 
 ## 五、有序列表 zset
 
