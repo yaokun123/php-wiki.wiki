@@ -11,13 +11,13 @@ sds.h
 /* Note: sdshdr5 is never used, we just access the flags byte directly.
  * However is here to document the layout of type 5 SDS strings. */
 struct __attribute__ ((__packed__)) sdshdr5 {   //0 -   2^5 - 1
-    unsigned char flags; /* 3 lsb of type, and 5 msb of string length */
+    unsigned char flags; /* 3 lsb of type, and 5 msb of string length 前三个bit保存类型，后5个bit保存长度*/
     char buf[];
 };
 struct __attribute__ ((__packed__)) sdshdr8 {    // 2^5  -   2^8 - 1
-    uint8_t len; /* used */
-    uint8_t alloc; /* excluding the header and null terminator */
-    unsigned char flags; /* 3 lsb of type, 5 unused bits */
+    uint8_t len; /* used 用于记录 buf 中已使用空间的长度*/
+    uint8_t alloc; /* excluding the header and null terminator buf 中空闲空间的长度*/
+    unsigned char flags; /* 3 lsb of type, 5 unused bits 存储实际内容*/
     char buf[];
 };
 struct __attribute__ ((__packed__)) sdshdr16 {
@@ -40,7 +40,7 @@ struct __attribute__ ((__packed__)) sdshdr64 {
 };
 
 
-
+//redis的value被封装如下
 typedef struct redisObject {
     unsigned type:4;        //4 bit string,list,set,zset,hash
     unsigned encoding:4;
@@ -61,20 +61,6 @@ int：8个字节的长整型。//节省内存，减少一次内存io
 embstr：小于等于44个字节的字符串。cache line 64byte - redisObject:16byte = 48byte(sdshdr8(4bit) + data(44byte))
 raw：大于44个字节的字符串。
 ```
-
-* 1、sdshdr5
-
-![](https://github.com/yaokun123/images/blob/master/github/redis/redis-sdshdr5.png)
-
-前3个bit表示type，type的定义如下：
-```
-#define SDS_TYPE_5  0
-#define SDS_TYPE_8  1
-#define SDS_TYPE_16 2
-#define SDS_TYPE_32 3
-#define SDS_TYPE_64 4
-```
-
 
 注：Redis 规定了字符串的长度不得超过 512 MB。
 
