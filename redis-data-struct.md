@@ -205,7 +205,7 @@ Set为无序的，自动去重的集合数据类型，Set数据结构的底层�
 
 intset能存储的最大元素个数，超过则用hashtableb编码
 
-> 注意：intset是有序的，是整形数组。
+> 注意：intset是有序的，是整形数组。判断是否存在时候使用二分查找。
 ## 五、有序列表 zset
 
 这可能使 Redis 最具特色的一个数据结构了，它类似于 Java 中 SortedSet 和 HashMap 的结合体，一方面它是一个 set，保证了内部 value 的唯一性，另一方面它可以为每个 value 赋予一个 score 值，用来代表排序的权重。
