@@ -18,7 +18,7 @@
 
 >shutdown[""|save|nosave] #断开连接，关闭服务器
 
->slowlog #显示慢查询
+>slowlog #显示慢查询（slowlog get 5）
 
 >info #显示服务器信息
 
