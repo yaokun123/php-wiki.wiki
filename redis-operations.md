@@ -55,3 +55,55 @@ git clone https://github.com/junegunn/redis-stat.git
 注意：这里做了一个shh的端口转发，将本地的端口转发到线上的redis进程端口
 ssh -L 6378:线上ip:6378 用户名@ip
 ```
+
+## 三、基准性能测试，了解你的 Redis 在生产环境服务器上的基准性能。
+
+> 什么是基准性能？
+
+简单来讲，基准性能就是指 Redis 在一台负载正常的机器上，其最大的响应延迟和平均响应延迟分别是怎样的？
+
+为什么要测试基准性能？我参考别人提供的响应延迟，判断自己的 Redis 是否变慢不行吗？
+
+答案是否定的。
+
+因为 Redis 在不同的软硬件环境下，它的性能是各不相同的。
+
+为了避免业务服务器到 Redis 服务器之间的网络延迟，你需要直接在 Redis 服务器上测试实例的响应延迟情况。执行以下命令，就可以测试出这个实例 60 秒内的最大响应延迟：
+```
+$ redis-cli -h 127.0.0.1 -p 6379 --intrinsic-latency 60
+
+Max latency so far: 1 microseconds.
+Max latency so far: 15 microseconds.
+Max latency so far: 17 microseconds.
+Max latency so far: 18 microseconds.
+Max latency so far: 31 microseconds.
+Max latency so far: 32 microseconds.
+Max latency so far: 59 microseconds.
+Max latency so far: 72 microseconds.
+
+1428669267 total runs (avg latency: 0.0420 microseconds / 42.00 nanoseconds per run).
+Worst run took 1429x longer than the average latency.
+```
+
+从输出结果可以看到，这 60 秒内的最大响应延迟为 72 微秒（0.072毫秒）。
+
+你还可以使用以下命令，查看一段时间内 Redis 的最小、最大、平均访问延迟：
+```
+$ redis-cli -h 127.0.0.1 -p 6379 --latency-history -i 1
+min: 0, max: 1, avg: 0.13 (100 samples) -- 1.01 seconds range
+min: 0, max: 1, avg: 0.12 (99 samples) -- 1.01 seconds range
+min: 0, max: 1, avg: 0.13 (99 samples) -- 1.01 seconds range
+min: 0, max: 1, avg: 0.10 (99 samples) -- 1.01 seconds range
+min: 0, max: 1, avg: 0.13 (98 samples) -- 1.00 seconds range
+min: 0, max: 1, avg: 0.08 (99 samples) -- 1.01 seconds range
+...
+```
+
+以上输出结果是，每间隔 1 秒，采样 Redis 的平均操作耗时，其结果分布在 0.08 ~ 0.13 毫秒之间。
+
+了解了基准性能测试方法，那么你就可以按照以下几步，来判断你的 Redis 是否真的变慢了：
+```
+1、在相同配置的服务器上，测试一个正常 Redis 实例的基准性能
+2、找到你认为可能变慢的 Redis 实例，测试这个实例的基准性能
+3、如果你观察到，这个实例的运行延迟是正常 Redis 基准性能的 2 倍以上，即可认为这个 Redis 实例确实变慢了
+```
