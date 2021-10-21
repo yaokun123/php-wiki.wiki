@@ -38,6 +38,7 @@
 
 >client getname #获取客户端名字
 
+> 禁用/重命名危险命令（KEYS/FLUSHALL/FLUSHDB/CONFIG/EVAL）
 
 ## 二、一个监控软件redis-stst的使用
 redis-stat是一个用ruby写成的监控redis的程序，基于info命令获取信息，而不是通过monitor获取信息，因此不会额外消耗性能。
