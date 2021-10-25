@@ -7,9 +7,10 @@
 
 * [07Mysql索引合并](mysql-index-merge)
 * [08Mysql多版本并发控制MVCC](mysql-mvcc)
-* [09Mysql的锁机制](mysql-lock)
-* [10Mysql指南](mysql-introduction)
-* [11Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
+
+* [09Mysql指南](mysql-introduction)
+* [10Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
+* [11Mysql的锁机制](mysql-lock)
 * [12Mysql空值和NULL区别](mysql-null-diff)
 
 * [13Mysql Waiting for table metadata lock](mysql-metadata-lock)
