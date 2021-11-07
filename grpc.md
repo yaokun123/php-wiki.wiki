@@ -111,5 +111,40 @@ go run main.go
 ## 四、客户端
 我们在client目录下面创建一个main.go文件。
 ```
+package main
 
+import (
+	"fmt"
+	"golang.org/x/net/context"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/grpclog"
+	"grpc-demo/hello"
+)
+
+const Address = "127.0.0.1:50052"
+func main() {
+	// 连接
+	conn, err := grpc.Dial(Address, grpc.WithInsecure())
+	if err != nil {
+		grpclog.Fatalln(err)
+	}
+	defer conn.Close()
+
+	// 初始化客户端
+	c := hello.NewHelloClient(conn)
+
+	// 调用方法
+	req := &hello.HelloRequest{Name: "gRPC"}
+	res, err := c.SayHello(context.Background(), req)
+
+	if err != nil {
+		grpclog.Fatalln(err)
+	}
+
+	grpclog.Infoln(res.Message)
+	fmt.Println(res.Message)
+}
+
+//运行
+go run main.go
 ```
