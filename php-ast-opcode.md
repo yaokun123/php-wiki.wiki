@@ -77,7 +77,7 @@ vim index.php
 $a = 1;
 ```
 
-> 2、gdb调试
+> 2、gdb调试(重点词法解析)
 ```
 > gdb php
 
@@ -157,4 +157,39 @@ $a = 1;
 ...相同步骤再解析出1(RETURN_TOKEN(T_LNUMBER);)
 ...相同步骤再解析出;(RETURN_TOKEN(yytext[0]);)
 ...相同步骤再解析出\n(RETURN_TOKEN(T_WHITESPACE);)
+```
+
+> 3、调试语法解析（重点语法解析）
+```
+> gdb php
+
+> b zendparse               //语法分析的入口
+
+> b zendlex                 //词法分析的入口（语法分析时会调用词法分析）
+
+> run index.php             //开始调试源文件
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef4000 "<?php\n$a = 1;\n
+
+//Zend/zend_language_parser.c     4749行创建ast的过程
+
+> b 4749                    //如果不需要查看详细过程，只要ast结果，可以不要这个断点
+
+> c                          //进入4749断点
+
+> p yyn                      //(int) $1 = 80
+
+> n
+
+> c
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef4000 "<?php\n$a = 1;\n"
+
+> c
+
+> p yyn                     //(int) $3 = 439
+.........
+
+//这个ast存在了CG(ast)下/compiler_globals
+p compiler_globals.ast
 ```
