@@ -66,3 +66,95 @@ typedef struct _zend_ast_decl {
 	zend_ast *child[4];
 } zend_ast_decl;
 ```
+
+## 三、调试
+
+> 1、编辑源文件
+```
+vim index.php
+
+<?php
+$a = 1;
+```
+
+> 2、gdb调试
+```
+> gdb php
+
+> b php_execute_script       //词法和语法分析发生在生命周期中的执行阶段
+
+> b open_file_for_scanning   //第一步先要读取要解析的php文件
+
+> b zendparse               //语法分析的入口
+
+> b zendlex                 //词法分析的入口（语法分析时会调用词法分析）
+
+> run index.php             //开始调试源文件
+
+> bt                        //查看一下堆栈
+
+> p *primary_file           //查看php_execute_script函数传入的文件指针
+
+> c                         //进入下一个断点open_file_for_scanning
+
+> bt                        //查看一下堆栈
+
+> n                         //下一步
+
+> p *file_handle            //打印文件
+
+> c                         //进入下一个断点zendparse
+
+> p language_scanner_globals//在open_file_for_scanning阶段会设置全局变量language_scanner_globals
+                            //yy_cursor = 0x0000000100ef7000 "<?php\n$a = 1;\n"
+                            //光标指向文件的头部，下面可以通过这个yy_cursor来查看解析过程
+> c                         //进入下一个断点zendlex，进行词法分析
+
+> n                         //下一步，ZVAL_UNDEF(&zv)，词法分析部分要先创建一个undefine zval
+> n                         //下一步，retval = lex_scan(&zv);
+
+> b lex_scan                //在词法分析的入口打个断点
+
+> s                         //进入lex_scan函数
+
+> p language_scanner_globals//全局变量language_scanner_globals
+
+> n......                   //使用n可以查看词法解析过程，注意观察yy_cursor
+                            //匹配顺序：< ? p h p \n
+                            //RETURN_TOKEN(T_OPEN_TAG);返回一个tag的token
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef7006 "$a = 1;\n"
+                            //此时已经解析了<?php
+
+> c                         //继续lex_scan函数
+
+> n......                   //使用n可以查看词法解析过程，注意观察yy_cursor
+                            //匹配顺序：$ a
+                            //RETURN_TOKEN(T_VARIABLE);返回一个tag的token
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef7008 " = 1;\n"
+                            //此时已经解析了$a
+
+> c                         //继续lex_scan函数
+
+> n......                   //使用n可以查看词法解析过程，注意观察yy_cursor
+                            //匹配顺序：' '
+                            //RETURN_TOKEN(T_WHITESPACE);返回一个tag的token
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef7009 "= 1;\n"
+                            //此时已经解析了' '
+
+> c                         //继续lex_scan函数
+
+> n......                   //使用n可以查看词法解析过程，注意观察yy_cursor
+                            //匹配顺序：=
+                            //RETURN_TOKEN(yytext[0]);返回一个tag的token 
+
+> p language_scanner_globals//yy_cursor = 0x0000000100ef700a " 1;\n"
+                            //此时已经解析了=
+
+...相同步骤再解析出' '(RETURN_TOKEN(T_WHITESPACE);)
+...相同步骤再解析出1(RETURN_TOKEN(T_LNUMBER);)
+...相同步骤再解析出;(RETURN_TOKEN(yytext[0]);)
+...相同步骤再解析出\n(RETURN_TOKEN(T_WHITESPACE);)
+```
