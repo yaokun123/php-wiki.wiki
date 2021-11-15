@@ -193,3 +193,149 @@ $a = 1;
 //这个ast存在了CG(ast)下/compiler_globals
 p compiler_globals.ast
 ```
+
+## 四、Opcode相关数据结构
+
+1、_zend_op：相当于指令
+
+2、_zend_op_array：相当于指令集
+
+3、_zend_execute_data：要在zend虚拟机上运行的
+
+4、_zend_vm_stack：虚拟机的堆栈
+
+> _zend_op
+```
+struct _zend_op {
+	const void *handler;//指令执行handler
+	znode_op op1;//操作数1
+	znode_op op2;//操作数2
+	znode_op result;//返回值
+	uint32_t extended_value;
+	uint32_t lineno;
+	zend_uchar opcode;//opcode指令
+	zend_uchar op1_type;//操作数1类型
+	zend_uchar op2_type;//操作数2类型
+	zend_uchar result_type;//返回值类型
+};
+
+typedef union _znode_op {
+	uint32_t      constant;
+	uint32_t      var;
+	uint32_t      num;
+	uint32_t      opline_num; /*  Needs to be signed */
+} znode_op;
+```
+
+> _zend_op_array
+
+```
+struct _zend_op_array {
+	/* Common elements common是普通函数或类成员方法对应的opcodes快速访问时使用的字段*/
+	zend_uchar type;
+	zend_uchar arg_flags[3]; /* bitset of arg_info.pass_by_reference */
+	uint32_t fn_flags;
+	zend_string *function_name;
+	zend_class_entry *scope;
+	zend_function *prototype;
+	uint32_t num_args;
+	uint32_t required_num_args;
+	zend_arg_info *arg_info;
+	/* END of common elements */
+
+	uint32_t *refcount;
+
+	uint32_t this_var;
+
+	uint32_t last;                 //指令的数量
+	zend_op *opcodes;              //opcode指令数组
+
+	int last_var; //PHP代码里定义的变量数：op_type为IS_CV的变量，不含IS_TMP_VAR、IS_VAR的//编译前此值为0，然后发现一个新变量这个值就加1
+	uint32_t T;//临时变量数:op_type为IS_TMP_VAR、IS_VAR的变量
+	zend_string **vars;//PHP变量名数组  //这个数组在ast编译期间配合last_var用来确定各个变量的编号，非常重要的一步操作
+
+	int last_brk_cont;
+	int last_try_catch;
+	zend_brk_cont_element *brk_cont_array;
+	zend_try_catch_element *try_catch_array;
+
+	/* static variables support */
+	HashTable *static_variables;//静态变量符号表:通过static声明的
+
+	zend_string *filename;
+	uint32_t line_start;
+	uint32_t line_end;
+	zend_string *doc_comment;
+	uint32_t early_binding; /* the linked list of delayed declarations */
+
+	int last_literal;//字面量数量
+	zval *literals;//字面量(常量)数组，这些都是在PHP代码定义的一些值
+
+	int  cache_size;//运行时缓存数组大小
+	void **run_time_cache;//运行时缓存，主要用于缓存一些znode_op以便于快速获取数据
+
+	void *reserved[ZEND_MAX_RESERVED_RESOURCES];
+};
+```
+
+> _zend_execute_data
+```
+struct _zend_execute_data {
+	const zend_op       *opline;           //executed opline          
+	zend_execute_data   *call;             //current call             
+	zval                *return_value;
+	zend_function       *func;             
+	zval                 This;             
+	zend_class_entry    *called_scope;
+	zend_execute_data   *prev_execute_data;
+	zend_array          *symbol_table;    //符号表
+#if ZEND_EX_USE_RUN_TIME_CACHE
+	void               **run_time_cache;   
+#endif
+#if ZEND_EX_USE_LITERALS
+	zval                *literals;      
+#endif
+}
+```
+
+> _zend_vm_stack
+```
+struct _zend_vm_stack {
+	zval *top;
+	zval *end;
+	zend_vm_stack prev;
+};
+```
+
+## 五、AST编译成opcode的过程
+```
+> gdb php
+
+> b zendparse
+
+> run index.php
+
+//> b zend_compile_top_stmt
+//> c
+//> p *ast
+//> b zend_compile_stmt
+//> c
+
+> finish
+
+> n...              //CG(active_op_array) = op_array;
+
+> p compiler_globals.active_op_array
+
+> n...              //pass_two(op_array);会进行handler的赋值操作
+
+> p *op_array       //last = 2,opcodes = 0x0000000101a5c400
+
+> p $4.opcodes[0]   //handler = 0x0000000000000000,op1= 96,op2=0,result=0,opcode=&(38)代表assign操作
+
+> p $4.opcodes[1]   //handler = 0x0000000000000000,op1= 1,op2=0,result=0,opcode=>(62)代表return操作
+
+> n                 //执行pass_two，进行handler的赋值操作
+
+> p....             //此时的handler已经被赋值了
+```
