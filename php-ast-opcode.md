@@ -339,3 +339,36 @@ struct _zend_vm_stack {
 
 > p....             //此时的handler已经被赋值了
 ```
+
+## 六、Zend VM
+
+```
+> b zend_execute
+
+> bt
+
+> p *op_array        //last = 2
+
+> p $1.opcodes[0]    //handler=ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER,op1=80,op2=0,result=0
+                     //op1=80,80就涉及到堆栈的信息
+
+> p sizeof(zend_execute_data)        //80,zend_execute_data结构体的大小就是80
+                                     //对于一个虚拟机来说，最顶部放的就是当前执行的execute_data
+                                     //op1占用了一个zval大小（16k），起始位置就是80，这就是80的来历
+                                     //op1要进行压栈操作
+
+> n n                                //execute_data = zend_vm_stack_push_call_frame(...将execute_data压栈
+
+> n ...n                             //zend_execute_ex(execute_data);
+
+> s
+
+> n                                  //((opcode_handler_t)OPLINE->handler)(..调用handler
+
+> s                                  //ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER
+
+> n                                  //value = EX_CONSTANT(opline->op2);取出op2
+
+> n
+
+> p *value                          //1
