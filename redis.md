@@ -10,3 +10,5 @@
 * [08、redis 运维常用命令](redis-operations)
 * [09、如何应对缓存穿透和缓存雪崩问题](redis-cache-without)
 * [10、redis分布式锁功能](redis-lock)
+
+* [11、redis scan会导致数据重复原因分析](redis-scan-source)
