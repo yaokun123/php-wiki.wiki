@@ -33,7 +33,15 @@ vim ./main/reentrancy.c
 
 $ ./buildconf --force
 
-$ ./configure --prefix=/Users/yaokun/php-private/php-source-code/php7.0.12 --with-iconv=/usr/local/opt/libiconv/ --enable-debug --enable-fpm --without-pear  --disable-phar   # 开启debug、fpm模式
+$ ./configure --prefix=/Users/yaokun/php-private/php-source-code/php7.0.12
+ --with-iconv=/usr/local/opt/libiconv/
+ --enable-debug
+ --enable-fpm
+ --without-pear
+ --disable-phar
+ --enable-pdo
+ --with-pdo-mysql
+ --enable-mysqlnd
 
 修改2：
 vim Makefile
