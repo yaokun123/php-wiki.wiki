@@ -6,6 +6,22 @@ token 在 Zend/zend_language_parser.c中定义
 
 php使用的bison在：Zend/zend_language_parser.y
 
+入口函数：
+```
+main->php_module_startup->zend_startup函数中设置了编译与执行入口
+zend_compile_file = compile_file;
+zend_execute_ex = execute_ex;
+
+
+php_execute_script->zend_execute_scripts->zend_compile_file(compile_file)
+compile_file->zendparse();                             // 进行词法语法解析生成AST
+                                                       // yyparse() 不断调用 yylex() 得到token，然后根据token匹配语法规则
+compile_file->zend_compile_top_stmt(CG(ast));          // 解析AST生成opcode
+compile_file->pass_two(op_array);                      // 为opcade设置handler
+
+php_execute_script->zend_execute_scripts->zend_execute(op_array, retval);
+```
+
 ## 二、AST相关数据结构
 1、_zend_ast
 
