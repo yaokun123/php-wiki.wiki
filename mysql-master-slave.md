@@ -1,4 +1,17 @@
 # mysql主从同步原理
+```
+1、查看binlog
+show variables like '%log_bin%'
+
+2、查看所有的binlog文件
+show binary logs
+
+3、查看binlog文件中的内容
+show BINLOG EVENTS in 'mysql-bin.010716';(谨慎使用)
+
+4、查看默认事务是否开启
+show variables like '%AUTOCOMMIT%'
+```
 
 其中Master负责写操作的负载，也就是说一切写的操作都在Master上进行，而读的操作则分摊到Slave上进行。这样一来的可以大大提高读取的效率。在一般的互联网应用中，经过一些数据调查得出结论，读/写的比例大概在 10：1左右 ，也就是说大量的数据操作是集中在读的操作，这也就是为什么我们会有多个Slave的原因。
 
