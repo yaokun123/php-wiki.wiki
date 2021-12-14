@@ -15,7 +15,7 @@ clion -> Preferences -> Build,Execution,Deployment -> CMake options配置如下�
 ```
 --basedir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/mysql
 --datadir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/data
---initialize-insecure
+--initialize-insecure       # 5.6版本不支持这个参数，先去掉
 ```
 
 ## 三、运行mysqld
@@ -28,6 +28,11 @@ clion -> Preferences -> Build,Execution,Deployment -> CMake options配置如下�
 ```
 
 点击debug按钮，控制台输出如下，表示mysql服务端启动成功
+```
+运行之前先debug
+mysqlcheck
+mysql_upgrade
+```
 
 
 # 连接MySQL服务端
@@ -88,3 +93,4 @@ IF(NOT ${var})
 参考：
 
 https://lequ7.com/guan-yu-shu-ju-ku-mysql-yuan-ma-yue-du-wen-ti-expandedfrommacromysqlversionmajor.html
+
