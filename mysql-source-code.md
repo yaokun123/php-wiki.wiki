@@ -60,3 +60,9 @@ bin/mysql -u root
 ```
 
 然后：执行插入语句，即可跳入断点
+
+
+
+
+> version问题解决
+https://lequ7.com/guan-yu-shu-ju-ku-mysql-yuan-ma-yue-du-wen-ti-expandedfrommacromysqlversionmajor.html
