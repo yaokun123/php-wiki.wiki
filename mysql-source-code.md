@@ -17,3 +17,12 @@ clion -> Preferences -> Build,Execution,Deployment -> CMake options配置如下�
 --datadir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/data
 --initialize-insecure
 ```
+
+## 三、运行mysqld
+修改mysqld的Program arguments配置
+
+删除最后一行，保留之前的配置即可
+```
+--basedir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/mysql
+--datadir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/data
+```
