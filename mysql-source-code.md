@@ -1,4 +1,4 @@
-## 一、如何使用clion 调试 mysql源码
+## 一、如何使用clion 调试 mysql5.7源码
 
 https://www.jianshu.com/p/fd9beb91ad66
 
@@ -25,13 +25,6 @@ clion -> Preferences -> Build,Execution,Deployment -> CMake options配置如下�
 ```
 --basedir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/mysql
 --datadir=/Users/yaokun/mysql-private/mysql_output/mysql5.7/data
-```
-
-点击debug按钮，控制台输出如下，表示mysql服务端启动成功
-```
-运行之前先debug
-mysqlcheck
-mysql_upgrade
 ```
 
 
