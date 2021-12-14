@@ -64,5 +64,27 @@ bin/mysql -u root
 
 
 
-> version问题解决
+# version问题解决
+在执行 cmake 前，先批改个地方
+* 1、文件 VERSION 重命名为 MYSQL_VERSION
+
+* 2、文件 cmake/mysql_version.cmake 中 2 处代码，VERSION 替换为 MYSQL_VERSION
+```
+ CONFIGURE_FILE(
+-  ${CMAKE_SOURCE_DIR}/VERSION
++  ${CMAKE_SOURCE_DIR}/MYSQL_VERSION
+   ${CMAKE_BINARY_DIR}/VERSION.dep
+ )
+
+
+IF(NOT ${var})
+-   FILE (STRINGS ${CMAKE_SOURCE_DIR}/VERSION str REGEX "^[ ]*${keyword}=")
++   FILE (STRINGS ${CMAKE_SOURCE_DIR}/MYSQL_VERSION str REGEX "^[ ]*${keyword}=")
+    IF(str)
+      STRING(REPLACE "${keyword}=" "" str ${str})
+      STRING(REGEX REPLACE  "[ ].*" ""  str "${str}")
+```
+
+参考：
+
 https://lequ7.com/guan-yu-shu-ju-ku-mysql-yuan-ma-yue-du-wen-ti-expandedfrommacromysqlversionmajor.html
