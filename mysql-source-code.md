@@ -94,3 +94,15 @@ IF(NOT ${var})
 
 https://lequ7.com/guan-yu-shu-ju-ku-mysql-yuan-ma-yue-du-wen-ti-expandedfrommacromysqlversionmajor.html
 
+
+```
+cmake -DCMAKE_INSTALL_PREFIX=/Users/yaokun/mysql-private/mysql_output/mysql5.6/mysql\
+-DMYSQL_DATADIR=/Users/yaokun/mysql-private/mysql_output/mysql5.6/data\
+-DSYSCONFDIR=/Users/yaokun/mysql-private/mysql_output/mysql5.6/mysql\
+-DMYSQL_UNIX_ADDR=/Users/yaokun/mysql-private/mysql_output/mysql5.6/mysql/mysql.sock\
+-DWITH_SSL=/usr/local/opt/openssl@1.1\
+-DWITH_DEBUG=1\
+-DDOWNLOAD_BOOST=1\
+-DWITH_BOOST=/Users/yaokun/mysql-private/mysql_output/mysql5.6/mysql-server\
+-DDOWNLOAD_BOOST_TIMEOUT=60000
+```
