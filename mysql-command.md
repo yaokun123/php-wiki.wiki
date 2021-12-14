@@ -17,7 +17,12 @@ show variables like ‘%xxxx%’;
 show status like ‘%xxxx%’;
 ```
 
-> 4、文件分类
+> 4、查看支持的存储引擎
+```
+show ENGINES;
+```
+
+> 5、文件分类
 ```
 配置文件:/etc/my.cnf 该文件配置了mysql 的全局配置 修改后需要重启mysql才会生效
 
