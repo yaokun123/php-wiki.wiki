@@ -11,4 +11,4 @@
 * [网络通信](network)
 * [docker and k8s](dockerandk83)
 * [vue](vue)
-* [Nginx](nginx)
+* [Nginx](nginx-nginx)
