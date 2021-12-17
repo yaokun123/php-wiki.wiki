@@ -49,6 +49,8 @@ Program arguments：设置 -c /Users/yaokun/nginx-private/nginx-1.21.4/conf/ngin
 点击debug即可
 
 ## 四、关于调试
+可以参考：https://blog.csdn.net/liaomin416100569/article/details/105127557/
+
 经过上述转换过程基本可以启动nginx了，并且可通过命令查看到nginx进程了，但是进程在clion中一启用就自动结束了，但是系统中有进程，细心的就知道了，这是因为daemon引起的。
 nginx.conf中取消daemon:
 
