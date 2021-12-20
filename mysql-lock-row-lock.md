@@ -49,3 +49,9 @@ insert into t values(0,0,0),(5,5,5),
 | begin;<br>select id from t where c=5 lock in share mode;  |  |  |
 |   | update t set d=d+1 where id=5;<br>(Query OK) |  |
 |   |  | insert into t values(7,7,7);<br>(blocked) |
+
+加锁规则判断：
+> 根据原则1，加锁单位是next-key lock,因此会给(0,5]加上next-key lock;
+> c是普通索引，向右遍历查到c=10才放弃，根据原则2，访问到的都要加锁，索引(5,10]加next-key lock;
+> 符合优化2，等值判断，向右遍历，最后一个值不满徐足c=5这个等值条件，退化成间隙锁(5,10);
+> 根据原则2，只有访问到的才加锁，查询采用的覆盖索引，并不需要访问主键索引，主键索引上没有任何锁，所以sessionB的update语句可以执行；
