@@ -104,3 +104,21 @@ select id from t where c=5 for update;
 > 实现上，InnoDB会往前扫描到第一个不满足条件为止，所以索引id上(15,20]这个next-key lock也会被锁上；
 
 所以sessionB和sessionC的操作都会被锁住；
+
+## 六、案例六：非唯一索引上存在“等值”的例子
+
+```
+insert into t values(30,10,20);
+```
+
+新插入的这一行c=10,现在表中存在两个c=10的行
+![](https://github.com/yaokun123/images/blob/master/github/mysql/row-lock-10.png)
+
+虽然有两个c=10,但是主键值id是不同的(分别是10和30)，因此两个10之间也是有间隙的
+采用delete语句来验证：
+
+|  sessionA  | sessionB  | sessionC  |
+|  ----  | ----  | ----  |
+| begin;<br> delete from t where c=10;  |  |  |
+|   | insert into t value(12,12,12);<br>(blocked) |  |
+|   |  | update t set d=d+1 where c=15;<br>(Query OK) |
