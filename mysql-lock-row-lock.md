@@ -30,5 +30,5 @@ CREATE TABLE `t` (
 |  sessionA  | sessionB  | sessionC  |
 |  ----  | ----  | ----  |
 | begin;<br>update t set d=d+1 where id=7;  |  |  |
-|   | insert into t values(8,8,8);<br>(<span style="color:red;">blocked</span>) |  |
-| 单元格  | 单元格 | 单元格 |
+|   | insert into t values(8,8,8);<br>(blocked) |  |
+|   |  | update t set d=d+1 where id=10;<br>(Query OK) |
