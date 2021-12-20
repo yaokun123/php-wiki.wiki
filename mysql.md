@@ -11,6 +11,7 @@
 * [09Mysql指南](mysql-introduction)
 * [10Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
 * [11Mysql的锁机制](mysql-lock)
+* [11Mysql的行锁案例分析](mysql-lock-row-lock)
 * [12Mysql空值和NULL区别](mysql-null-diff)
 
 * [13Mysql Waiting for table metadata lock](mysql-metadata-lock)
