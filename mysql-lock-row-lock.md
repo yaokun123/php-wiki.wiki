@@ -80,3 +80,27 @@ select id from t where c=5 for update;
 > 范围查找向后继续查找，找到id=15这一行停下来，需要加next-key lock(10,15]。
 
 所以sessionB和sessionC都被阻塞。
+
+## 四、案例四：非唯一索引范围锁
+|  sessionA  | sessionB  | sessionC  |
+|  ----  | ----  | ----  |
+| begin;<br> select * from t where c>=10 and c<11 for update;  |  |  |
+|   | insert into t values(8,8,8);<br>(blocked) |  |
+|   |  | update t set d=d+1 where c=15;<br>(blocked) |
+
+> sessionA的加锁场景，索引c添加了(5,10]和(10,15]这两个next-key lock
+
+所以sessionB和sessionC的操作都被阻塞；
+
+## 五、案例五：唯一索引范围锁bug
+|  sessionA  | sessionB  | sessionC  |
+|  ----  | ----  | ----  |
+| begin;<br> select * from t where id>10 and id<=15 for update;  |  |  |
+|   | update t set d=d+1 where id=20;<br>(blocked) |  |
+|   |  | insert into t values(16,16,16);<br>(blocked) |
+
+> sessionA是一个范围查询，根据原则1，在索引d上只加了(10,15]这个next-key lock,id是唯一键，循环判断到id=15这一行停止；
+
+> 实现上，InnoDB会往前扫描到第一个不满足条件为止，所以索引id上(15,20]这个next-key lock也会被锁上；
+
+所以sessionB和sessionC的操作都会被锁住；
