@@ -122,3 +122,41 @@ insert into t values(30,10,20);
 | begin;<br> delete from t where c=10;  |  |  |
 |   | insert into t value(12,12,12);<br>(blocked) |  |
 |   |  | update t set d=d+1 where c=15;<br>(Query OK) |
+
+sessionA遍历的时候是（c=5,id=5) 到 (c=10,id=10) 这个 next-key lock，session A 向右查找，直到碰到 (c=15,id=15) 这一行，循环才结束；
+
+根据优化2，等值查询，向右查找到了不满足条件的行，所以会退化成(c=10,id=10) 到
+(c=15,id=15) 的间隙锁；
+
+也就是说，这个 delete 语句在索引 c 上的加锁范围，就是下图中蓝色区域覆盖的部分
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/row-lock-11.png)
+
+蓝色区域是虚线，表示开区间，即(c=5,id=5) 和 (c=15,id=15) 这两行上都没有锁;
+
+## 六、案例七：limit加锁
+|  sessionA  | sessionB  |
+|  ----  | ----  | 
+| begin;<br> delete from t where c=10 limit 2;  |  |
+|   | insert into t value(12,12,12);<br>(Query OK) |
+
+和案例六相比加锁的效果不同，可以看到，session B 的 insert 语句执行通过了，跟案例六的结果不同。
+
+案例七里的 delete 语句明确加了 limit 2 的限制，因此在遍历到 (c=10,id=30) 这一行之后，满足条件的语句已经有两条，循环就结束了。
+
+因此索引 c 上的加锁范围就变成了从（c=5,id=5) 到（c=10,id=30) 这个前开后闭区间。
+
+![](https://github.com/yaokun123/images/blob/master/github/mysql/row-lock-12.png)
+
+可以看到，(c=10,id=30）之后的这个间隙并没有在加锁范围里，因此 insert 语句插入
+c=12 是可以执行成功的。
+
+在删除数据的时候尽量加limit,不仅可以控制删除数据的条数，还可以让数据更加安全，减少加锁的范围。
+
+
+
+# 总结
+
+> 可重复读隔离级别遵守两阶段锁协议，所有加锁的资源，都是在事务提交或者回滚的时候才释放的；
+
+> next-key lock 实际上是由间隙锁加行锁实现的。如果切换到读提交隔离级别 (read-committed) 的话，就好理解了，过程中去掉间隙锁的部分，也就是只剩下行锁的部分
