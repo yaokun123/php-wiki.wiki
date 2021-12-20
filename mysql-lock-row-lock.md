@@ -29,5 +29,6 @@ CREATE TABLE `t` (
 
 |  sessionA  | sessionB  | sessionC  |
 |  ----  | ----  | ----  |
-| 单元格  | 单元格 | 单元格 |
+| begin;<br>update t set d=d+1 where id=7;  |  |  |
+|   | insert into t values(8,8,8);<br>(blocked) |  |
 | 单元格  | 单元格 | 单元格 |
