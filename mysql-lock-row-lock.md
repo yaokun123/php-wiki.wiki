@@ -74,3 +74,7 @@ select id from t where c=5 for update;
 | begin;<br> select * from t where id>=10 and id<11 for update;  |  |  |
 |   | insert into t values(8,8,8);<br>(Query OK)<br>insert into t values(13,13,13);(blocked) |  |
 |   |  | update t set d=d+1 where id=15;<br>(blocked) |
+
+> 开始执行的时候找到第一个id=10的行，根据原则1，next-key lock(5,10]退化成行锁，只加了id=10这一行的行锁；
+
+> 范围查找向后继续查找，找到id=15这一行停下来，需要加next-key lock(10,15]。
