@@ -60,3 +60,17 @@ insert into t values(0,0,0),(5,5,5),
 > 根据原则2，只有访问到的才加锁，查询采用的覆盖索引，并不需要访问主键索引，主键索引上没有任何锁，所以sessionB的update语句可以执行；
 
 sessionC要插入(7,7,7)就会被sessionA的间隙锁(5,10)挡住
+
+```
+注意：
+如果将select id from t where c=5 lock in share mode;换成
+select id from t where c=5 for update;
+则会强制将主键索引也给锁上，此时sessionB就会变为阻塞
+```
+
+## 三、案例三：主键索引范围锁
+|  sessionA  | sessionB  | sessionC  |
+|  ----  | ----  | ----  |
+| begin;<br> select * from t where id>=10 and id<11 for update;  |  |  |
+|   | insert into t values(8,8,8);<br>(Query OK)<br>insert into t values(13,13,13);(blocked) |  |
+|   |  | update t set d=d+1 where id=15;<br>(blocked) |
