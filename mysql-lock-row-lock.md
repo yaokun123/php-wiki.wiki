@@ -1,6 +1,6 @@
 # 间隙锁在可重复读隔离级别下才有效
 
-## 一、加锁规则
+## 加锁规则
 
 总结为两个“原则”、两个“优化”和一个“bug”
 
@@ -23,12 +23,29 @@ CREATE TABLE `t` (
  PRIMARY KEY (`id`),
  KEY `c` (`c`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8
+
+insert into t values(0,0,0),(5,5,5),
+(10,10,10),(15,15,15),(20,20,20),(25,25,25);
 ```
 
-## 二、案例一：等值查询间隙锁
+## 一、案例一：等值查询间隙锁
 
 |  sessionA  | sessionB  | sessionC  |
 |  ----  | ----  | ----  |
 | begin;<br>update t set d=d+1 where id=7;  |  |  |
 |   | insert into t values(8,8,8);<br>(blocked) |  |
 |   |  | update t set d=d+1 where id=10;<br>(Query OK) |
+
+加锁规则判断：
+
+> 表中没有id=7记录，根据原则1，加锁的单位是next-key lock,sessionA的加锁范围是(5,10]；
+
+> 根据优化2，这是一个等值查询(id=7),id=10不满足查询条件，next-key Lock退化成间隙锁，最终加锁的范围就是(5,10);
+
+
+## 二、非唯一索引等值锁
+|  sessionA  | sessionB  | sessionC  |
+|  ----  | ----  | ----  |
+| begin;<br>select id from t where c=5 lock in share mode;  |  |  |
+|   | update t set d=d+1 where id=5;<br>(Query OK) |  |
+|   |  | insert into t values(7,7,7);<br>(blocked) |
