@@ -43,3 +43,12 @@ show ENGINES;
 ib_logfile0、ib_logfile1
 ```
 
+> 6、锁信息
+
+```
+//这个命令会打印出 InnoDb 的所有锁信息，包括锁 ID、事务 ID、以及每个锁的类型和模式等其他信息。
+select * from information_schema.innodb_locks;
+
+//这个命令并不是专门用来查看锁信息的，而是用于输出当前 InnoDb 引擎的状态信息
+show engine innodb status\G
+```
