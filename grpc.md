@@ -56,10 +56,10 @@ protoc-gen-go-grpc
 
 ## 二、proto文件创建
 ```
-syntax = "proto3"; // 指定proto版本
+syntax = "proto3"; // 指定proto版本，这是在说明我们使用的是proto3语法
 package hello; // 指定默认包名
 
-option go_package = "hello";// 指定golang包名
+option go_package = "hello";// 这部分的内容是关于最后生成的go文件是处在哪个目录哪个包中，.代表在当前目录生成，message代表了生成的go文件的包名是message。
 
 // 定义Hello服务
 service Hello {
@@ -79,7 +79,8 @@ message HelloResponse {
 }
 ```
 
-执行命令
+### 执行命令
+在编写完上面的内容后，在proto文件所在目录下执行如下命令：
 ```
 protoc xxx.proto --go_out=. 
 protoc xxx.proto --go-grpc_out=. 
@@ -91,6 +92,17 @@ xxx_grpc.pb.go
 在这两个文件中，包含了我们定义方法的go语言实现，也包含了我们定义的请求与相应的go语言实现。
 简单来讲，就是protoc-gen-go已经把你定义的语言无关的message.proto转换为了go语言的代码，以便server和client直接使用。
 ```
+
+### notice:
+
+到了这一部分你可能会有一些疑惑，在网上的一些教程中，有这样的生成方式：
+```
+protoc --go_out=plugins=grpc:. helloworld.proto
+```
+
+这种生成方式，使用的就是github版本的protoc-gen-go，而目前这个项目已经由Google接管了。
+
+并且，如果使用这种生成方式的话，并不会生成上图中的xxx_grpc.pb.go与xxx.pb.go两个文件，只会生成xxx.pb.go这种文件。
 
 ## 三、服务端
 我们在server目录下面创建一个server.go文件。
@@ -181,3 +193,6 @@ func main() {
 //运行
 go run main.go
 ```
+
+
+参考:https://www.cnblogs.com/hongjijun/p/13724738.html
