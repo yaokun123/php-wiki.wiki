@@ -23,6 +23,8 @@ gRPC是一个高性能的、开源的通用的RPC框架。
 
 > 1.1、gRPC
 
+这一步安装的是gRPC的核心库
+
 ```
 go get google.golang.org/grpc
 ```
@@ -33,7 +35,17 @@ brew info protobuf
 ```
 
 > 1.3、protoc-gen-go
+
+上一步安装的是protocol编译器。而上文中我们提到了可以生成各种不同语言的代码。因此，除了这个编译器，我们还需要配合各个语言的代码生成工具。
+
+对于Golang来说，称为protoc-gen-go
+
+### notice:
+> 不过在这儿有个小小的坑，github.com/golang/protobuf/protoc-gen-go和google.golang.org/protobuf/cmd/protoc-gen-go是不同的。
+> 区别在于前者是旧版本，后者是google接管后的新版本，他们之间的API是不同的，也就是说用于生成的命令，以及生成的文件都是不一样的。
+
 ```
+因为这些文件在安装grpc的时候，已经下载下来了，因此使用install命令就可以了，而不需要使用get命令
 go install google.golang.org/protobuf/cmd/protoc-gen-go
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc
 
