@@ -27,3 +27,8 @@ build:
 执行make build之后发现目录proto/consignment下多了consignment.pb.go和consignment.pb.micro.go两个文件
 
 ## 三、服务端使用 go-micro
+
+修改服务端代码 main.go 使用 go-micro
+```
+
+```
