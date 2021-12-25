@@ -20,7 +20,9 @@ go get github.com/micro/protoc-gen-micro
 使用 go-micro 自己的编译器插件，在 Makefile 中修改 protoc 命令：
 ```
 build:
-	protoc --micro_out=$(GOPATH)/src/shippy/micro-service/proto/consignment --go_out=$(GOPATH)/src/shippy/micro-service/proto/consignment proto/consignment/consignment.proto
+	protoc --micro_out=$(GOPATH)/src/shippy/micro-service --go_out=$(GOPATH)/src/shippy/micro-service/proto/consignment proto/consignment/consignment.proto
+
+//注意--micro_out的路径
 ```
 
 ## 三、服务端使用 go-micro
