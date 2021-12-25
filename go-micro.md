@@ -14,13 +14,10 @@
 
 ## 二、安装
 ```
-go get github.com/micro/go-micro
+go get -u -v github.com/micro/micro
+go get -u -v github.com/micro/go-micro
 
-go get github.com/micro/protoc-gen-micro
-
-
-//go get -u github.com/micro/protobuf/proto
-// go get -u github.com/micro/protobuf/protoc-gen-go
+go get -u -v github.com/micro/protoc-gen-micro
 ```
 
 使用 go-micro 自己的编译器插件，在 Makefile 中修改 protoc 命令：
