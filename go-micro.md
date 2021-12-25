@@ -24,5 +24,6 @@ build:
 
 //注意--micro_out的路径
 ```
+执行make build之后发现目录proto/consignment下多了consignment.pb.go和consignment.pb.micro.go两个文件
 
 ## 三、服务端使用 go-micro
