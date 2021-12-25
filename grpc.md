@@ -31,7 +31,7 @@ go get google.golang.org/grpc
 
 > 1.2、protocol buffers
 ```
-brew info protobuf
+brew install protobuf
 ```
 
 > 1.3、protoc-gen-go
