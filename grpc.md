@@ -26,9 +26,7 @@ gRPC是一个高性能的、开源的通用的RPC框架。
 这一步安装的是gRPC的核心库
 
 ```
-# go get google.golang.org/grpc
 go get -u google.golang.org/grpc        # 安装 gRPC 框架
-go get -u google.golang.org/protobuf    # 安装 Go 版本的 protobuf 编译器
 ```
 
 > 1.2、protocol buffers
