@@ -36,5 +36,114 @@ build:
 
 修改服务端代码 main.go 使用 go-micro
 ```
+package main
+
+import (
+	pb "shippy/micro-service/proto/consignment"
+	"context"
+	"log"
+	"github.com/micro/go-micro"
+	)
+
+//
+// 仓库接口
+//
+type IRepository interface {
+	Create(consignment *pb.Consignment) (*pb.Consignment, error) // 存放新货物
+	GetAll() []*pb.Consignment                                   // 获取仓库中所有的货物
+}
+
+
+//
+// 我们存放多批货物的仓库，实现了 IRepository 接口
+//
+type Repository struct {
+	consignments []*pb.Consignment
+}
+func (repo *Repository) Create(consignment *pb.Consignment) (*pb.Consignment, error) {
+	repo.consignments = append(repo.consignments, consignment)
+	return consignment, nil
+}
+
+func (repo *Repository) GetAll() []*pb.Consignment {
+	return repo.consignments
+}
+
+
+
+//
+// 定义微服务
+//
+type service struct {
+	// *pb.UnimplementedShippingServiceServer
+	repo Repository
+}
+//
+// service 实现 consignment.pb.go 中的 ShippingServiceHandler 接口
+// 使 service 作为 gRPC 的服务端
+//
+// 托运新的货物
+//func (s *service) CreateConsignment(ctx context.Context, req *pb.Consignment) (*pb.Response, error) {
+func (s *service) CreateConsignment(ctx context.Context, req *pb.Consignment, resp *pb.Response) error {
+	// 接收承运的货物
+	consignment, err := s.repo.Create(req)
+	if err != nil {
+		return err
+	}
+	resp := &pb.Response{Created: true, Consignment: consignment}
+	return nil
+}
+
+// 获取目前所有托运的货物
+//func (s *service) GetConsignments(ctx context.Context, req *pb.GetRequest) (*pb.Response, error) {
+func (s *service) GetConsignments(ctx context.Context, req *pb.GetRequest, resp *pb.Response)  error {
+	allConsignments := s.repo.GetAll()
+	resp := &pb.Response{Consignments: allConsignments}
+	return nil
+}
+
+
+func main() {
+	server := micro.NewService(
+		// 必须和 consignment.proto 中的 package 一致
+		micro.Name("__"),
+		micro.Version("latest"),
+	)
+
+	// 解析命令行参数
+	server.Init()
+	repo := Repository{}
+	pb.RegisterShippingServiceHandler(server.Server(), &service{repo})
+
+	if err := server.Run(); err != nil {
+		log.Fatalf("failed to serve: %v", err)
+	}
+}
+```
+
+go-micro 的实现相比 gRPC 有 3 个主要的变化：
+
+> 1、创建 RPC 服务器的流程
+
+micro.NewService(...Option) 简化了微服务的注册流程， micro.Run() 也简化了 gRPCServer.Serve()，不再需要手动创建 TCP 连接并监听。
+
+> 2、微服务的 interface
+
+注意看代码发现 go-micro 将响应参数 Response 提到了入参，只返回 error，整合了 gRPC 的 [四种运行模式]()
+
+> 3、运行地址的管理
+
+服务的监听端口没有在代码中写死，go-mirco 会自动使用系统或命令行中变量 MICRO_SERVER_ADDRESS 的地址
+
+## 四、对应更新一下 Makefile
 
 ```
+run:
+    docker run -p 50051:50051 \
+     -e MICRO_SERVER_ADDRESS=:50051 \
+     -e MICRO_REGISTRY=mdns \
+     consignment-service
+```
+-e 选项用于设置镜像中的环境变量，其中 MICRO_REGISTRY=mdns 会使 go-micro 在本地使用 mdns 多播作为服务发现的中间层。在生产环境一般会使用 Consul 或 Etcd 代替 mdns 做服务发现，在本地开发先一切从简。
+
+现在执行 make build && make run，你的 consignment-service 就有服务发现的功能了。
