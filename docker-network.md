@@ -11,6 +11,7 @@
 容器和容器之间也是可以ping通的。
 ```
 
+![](https://github.com/yaokun123/images/blob/master/github/docker/docker-birger.png)
 
 
 
