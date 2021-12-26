@@ -55,6 +55,12 @@ docker nerwork create --driver bridge --subnet 172.18.0.0/16 --gateway 172.18.0.
 docker run xxx --net=mynet
 ```
 
+## 自定义网络连通
+打通docker0和mynet
+
+```
+docker network connect mynet tomcat01(docker0的)
+```
 
 
 ## 二、Docker跨主机网络类型
