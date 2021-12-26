@@ -14,6 +14,10 @@
 ![](https://github.com/yaokun123/images/blob/master/github/docker/docker-birger.png)
 
 
+> 思考一个场景：每次docker容器启动的时候ip都会变化，我们编写一个微服务，database url=ip，项目不重启，数据库IP换掉了，我们希望可以处理这个问题。可以使用名字来进行服务访问。
+
+
+
 
 ## 一、Docker本地网络类型
 ### 1、查看支持网络类型
