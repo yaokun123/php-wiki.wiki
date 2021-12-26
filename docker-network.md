@@ -22,7 +22,7 @@ docker run xxx --name tomcat03 --link tomcat02
 此时tomcat03容器就能ping通tomcat02了
 但是tomcat02却不能ping通tomcat03
 
-其实是修改了hosts文件，不建议使用。
+其实是修改了hosts文件，不建议使用。真实情况都是自定义网络，不使用官方的docker0（不支持使用容器名连接访问）
 ```
 
 
