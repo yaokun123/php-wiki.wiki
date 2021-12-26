@@ -39,28 +39,21 @@ NETWORK ID          NAME                DRIVER              SCOPE
 
 
 
-bridge（常用）:默认模式相当于NAT
+bridge（常用）:默认模式docker0，自定义网络也使用的是这种模式
 host:公用宿主机Network NameSapce(网络层不隔离)
-none:无网络模式
-container(k8s中)：与其他容器公用Network NameSapce
+none:无网络模式，不配置网络
+container(k8s中)：与其他容器公用Network NameSapce，用的少，局限很大
 ```
 
-### 2、使用--network指定网络类型
+> 2、创建自定义网络
 ```
-docker run --network=xxx
+docker nerwork create --driver bridge --subnet 172.18.0.0/16 --gateway 172.18.0.1 mynet
 ```
 
-
-
-
-
-
-
-
-
-
-
-
+> 3、使用--net指定网络类型
+```
+docker run xxx --net=mynet
+```
 
 
 
