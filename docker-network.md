@@ -60,6 +60,8 @@ docker run xxx --net=mynet
 
 ```
 docker network connect mynet tomcat01(docker0的)
+
+此时tomcat01这个容器就拥有了两个ip
 ```
 
 
