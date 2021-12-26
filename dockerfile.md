@@ -19,7 +19,7 @@ CMD ["/usr/sbin/sshd","-D"]
 docker build -t "centos6.9-sshd:v1.0" ./ 
 ```
 
-> FROM：基础镜像
+> 1、FROM：基础镜像，一切从这里开始构建
 
 语法有两种语法
 ```
@@ -27,7 +27,10 @@ docker build -t "centos6.9-sshd:v1.0" ./
 方法二(更安全)：FROM centos@imageID
 ```
 
-> RUN：构建镜像过程中运行的命令
+> 2、MAINTAINER，镜像是谁写的，姓名+邮箱
+
+
+> 3、RUN：构建镜像过程中运行的命令
 
 ```
 dockerfile每执行一条语句就会创建一个临时容器，这些临时容器后期可以用以调试。
@@ -39,13 +42,14 @@ RUN也有两种语法：
 第二种：[命令,第一个参数,第二个参数,......]
 ```
 
+> 4、ADD：将宿主机dockerfile目录下的文件拷贝到容器内，如果是压缩文件会自动解压( .tar.gz/.tar.bz2/.tar.xz/.tar )，可以指定源为url
+
 > EXPOSE：向外暴露的端口
 
 > CMD(最后出现)：使用镜像启动容器时默认运行的命令
 
 > COPY：将宿主机dockerfile所在目录下的文件拷贝到容器的知道目录下（支持通配符）。如果拷贝的是目录，只拷贝目录下的子文件
 
-> ADD：将宿主机dockerfile目录下的文件拷贝到容器内，如果是压缩文件会自动解压( .tar.gz/.tar.bz2/.tar.xz/.tar )，可以指定源为url
 
 > VOLUME：制作容器时候设置好数据卷，启动容器的时候就不需要-v配置数据卷了
 
