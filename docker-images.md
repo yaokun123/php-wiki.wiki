@@ -98,6 +98,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 
 7、docker rmi（删除镜像）
 [root@localhost ~]# docker rmi 036477bc0d5a
+// docker rmi -f $(docker images -aq)
 ##############################################################################
 
 
