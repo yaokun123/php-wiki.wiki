@@ -16,6 +16,12 @@
 
 > 思考一个场景：每次docker容器启动的时候ip都会变化，我们编写一个微服务，database url=ip，项目不重启，数据库IP换掉了，我们希望可以处理这个问题。可以使用名字来进行访问容器。启动时候加上 --link
 
+```
+docker run xxx --name tomcat03 --link tomcat02
+
+此时tomcat03容器就能ping通tomcat02了
+但是tomcat02却不能ping通tomcat03
+```
 
 
 
