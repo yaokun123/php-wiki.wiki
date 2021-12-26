@@ -25,11 +25,9 @@ docker run xxx --name tomcat03 --link tomcat02
 其实是修改了hosts文件，不建议使用。真实情况都是自定义网络，不使用官方的docker0（不支持使用容器名连接访问）
 ```
 
+## 自定义网络
 
-
-
-## 一、Docker本地网络类型
-### 1、查看支持网络类型
+>  1、查看支持网络类型
 ```
 docker network ls
 
@@ -38,17 +36,33 @@ NETWORK ID          NAME                DRIVER              SCOPE
 252de78eda8f        bridge              bridge              local
 06862bdd614e        host                host                local
 51ca07926a04        none                null                local
-```
 
-### 2、测试使用各类网络类型
-```
-docker run network=xxx
+
 
 bridge（常用）:默认模式相当于NAT
 host:公用宿主机Network NameSapce(网络层不隔离)
 none:无网络模式
 container(k8s中)：与其他容器公用Network NameSapce
 ```
+
+### 2、使用--network指定网络类型
+```
+docker run --network=xxx
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 二、Docker跨主机网络类型
 ### 1、macvlan实现
