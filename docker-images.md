@@ -167,6 +167,7 @@ docker对镜像的管理灵感很大程度来源于git，比如镜像也有pull�
 7、docker rm（删除容器）
 [root@localhost ~]# docker rm 724db6813f51
 // 可以加 -f 参数,这样docker会先尝试终止容器运行，然后再删除容器
+// docker rm -f $(docker ps -aq)
 
 8、docker commit
 //当我们在一个容器中做了一些更改之后，想要保存这些更改方便以后使用，我们可以使用 docker commit 提交更改，
