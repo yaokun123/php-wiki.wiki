@@ -1,6 +1,6 @@
 # Dockerfile网络模型
 
-我们只要安装了docker，就会有一个网卡docker0（默认网卡）。
+我们只要安装了docker，就会有一个网卡docker0（默认网卡），相当于一个路由器。
 
 我们每启动一个docker容器，docker就会给docker容器分配一个ip，宿主机的网卡也会多一个，成对出现。
 
