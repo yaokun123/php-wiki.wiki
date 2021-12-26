@@ -21,6 +21,8 @@ docker run xxx --name tomcat03 --link tomcat02
 
 此时tomcat03容器就能ping通tomcat02了
 但是tomcat02却不能ping通tomcat03
+
+其实是修改了hosts文件，不建议使用。
 ```
 
 
