@@ -5,4 +5,6 @@
 * [Dockerfile的使用](dockerfile)
 * [Docker构建私有registry](docker-registry)
 * [Docker网络模型](docker-network)
+
+* [docker-compose](docker-compose)
 * [k8s安装配置](k8s-config)
