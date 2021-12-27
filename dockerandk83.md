@@ -6,5 +6,6 @@
 * [Docker构建私有registry](docker-registry)
 * [Docker网络模型](docker-network)
 
-* [docker-compose](docker-compose)
+* [1、docker-compose](docker-compose)
+* [2、docker-machine](docker-machine)
 * [k8s安装配置](k8s-config)
