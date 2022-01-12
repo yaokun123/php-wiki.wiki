@@ -66,3 +66,11 @@ master_process off;
 此时就可以愉快的在clion中断点任意调试，方便代码阅读和确认。
 
 比如在nginx-1.21.4/src/http/ngx_http_request.c方法ngx_http_process_request中下断点，所有请求都被被这个函数处理，通过浏览器访问即可锁定断点处
+
+## 五、多进程的调试
+
+### linux - gdb
+```
+set follow-fork-mode child
+set detach-on-fork off
+```
