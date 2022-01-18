@@ -69,3 +69,6 @@ sudo sysctl -w net.ipv4.ip_local_port_range="1025 61000"
 * 当我们完全占用偶数组的端口后，所有后续的connect调用，所需的源端口应该位于奇数组中，然而该函数依旧会尝试完整遍历偶数组资源。
 
 > 3、自kernel 4.2开始，端口资源的分配策略改了
+
+https://blog.lucode.net/network-stack/problem-of-performance-degrading-in-linux-src-port-selecting.html
+
