@@ -10,3 +10,5 @@
 * [GNS3的一些配置命令](gns3)
 * [主机字节序和网络字节序](littleEndian-bigEndian)
 * [CCNA](ccna)
+
+* [如何做到单机百万长连接](keep-live-c100w)
