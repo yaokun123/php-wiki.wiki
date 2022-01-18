@@ -74,3 +74,6 @@ sudo sysctl -w net.ipv4.ip_local_port_range="1025 61000"
 
 https://blog.lucode.net/network-stack/problem-of-performance-degrading-in-linux-src-port-selecting.html
 
+> 4、解决方式
+由于是linux内核随机选择端口的问题，无法有效解决这个问题，临时解决方式就是人为指定端口。
+
