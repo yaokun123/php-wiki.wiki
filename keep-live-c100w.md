@@ -40,3 +40,24 @@ cat /proc/sys/fs/file-nr
 ```
 
 ## 二、Cannot assign requested address问题解决
+
+```
+端口号限制
+sysctl -a|grep net.ipv4.ip_local_port_range
+
+net.ipv4.ip_local_port_range = 32768	61000
+
+端口范围：61000 - 32768 = 28232
+
+sudo sysctl -w net.ipv4.ip_local_port_range="1025 61000"
+```
+
+## 三、Connect耗时越来越大，怎么解决？
+
+> 1、临时端口分配策略
+
+/proc/sys/net/ipv4/ip_local_port_range文件指定了临时端口号的下界low和上界high，默认情况下，low是偶数，在我的电脑上low和hight的值分别是32768和61000
+
+* 优先给bind(分配随机的与low奇偶性不同的端口，也就是奇数端口。如果奇数端口号分配完了，才会尝试分配偶数端口。
+
+* 优先给connect分配与low奇偶性相同的临时端口，也就是偶数端口。如果偶数端口号分配完了，才去尝试分配奇数端口。
