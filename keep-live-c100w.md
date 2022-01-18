@@ -77,3 +77,34 @@ https://blog.lucode.net/network-stack/problem-of-performance-degrading-in-linux-
 > 4、解决方式
 由于是linux内核随机选择端口的问题，无法有效解决这个问题，临时解决方式就是人为指定端口。
 
+
+## 四、虚拟IP
+
+每台机器的临时端口数量会有限制，那么单台机器怎么能发送百万长连接呢？可以使用多台机器、虚拟机、虚拟IP等方式来解决。
+```
+ifconfig enp0s31f6:0 192.168.31.10 netmask255.255.224.0 up
+
+enp0s31f6:0：表示这个VIP绑定的多目标网卡
+192.168.31.10：这个虚拟IP
+up：表示启用这个VIP
+```
+
+> 创建多个虚拟IP的脚本
+```
+#!/bin/bash
+NETMASK="255.255.224.0"
+IFS=$'\n' IPS=($(cat ip.txt))
+
+for i in "${!IPS[@]}";do
+    echo ifconfig enp0s31f6:$i ${IPS[$i]} netmask $NETMASK up
+    ifconfig enp0s31f6:$i ${IPS[$i]} netmask $NETMASK up
+done
+```
+
+> ip.txt
+```
+192.168.31.10
+192.168.31.11
+192.168.31.12
+......
+```
