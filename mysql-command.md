@@ -52,3 +52,16 @@ select * from information_schema.innodb_locks;
 //这个命令并不是专门用来查看锁信息的，而是用于输出当前 InnoDb 引擎的状态信息
 show engine innodb status\G
 ```
+
+> 7、mysql连接地址在哪看_如何查看连接mysql的ip地址
+```
+1、查看系统设置的连接数上限：
+show variables like "%connect%";        // max_connections/max_user_connections
+
+2、查看目前已经有多少个连接：
+show status like "%Threads%";          // Threads_connected
+
+3、查看每个ip有多少个连接：
+select SUBSTRING_INDEX(host,':',1) as ip , count(*) from information_schema.processlist group by ip;
+
+```
