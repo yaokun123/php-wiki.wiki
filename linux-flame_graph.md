@@ -84,3 +84,13 @@ perf script -i perf.data &> perf.unfold
 # 生成火焰图
 ./stackcollapse-perf.pl perf.unfold &> perf.folded
 ```
+
+最后生成 svg 图
+```
+./flamegraph.pl perf.folded > perf.svg
+```
+
+们可以使用管道将上面的流程简化为一条命令
+```
+perf script | FlameGraph/stackcollapse-perf.pl | FlameGraph/flamegraph.pl > process.svg
+```
