@@ -11,3 +11,7 @@ systemtap 相对更强大, 不过缺点是你需要先学会它本身的编程�
 早期火焰图在 Nginx 和 社区比较活跃, 如果你是一个 Nginx 开发或者优化人员, 那么我强烈推荐你使用 [春哥](https://weibo.com/agentzh) 的 [nginx-systemtap-toolkit](https://github.com/openresty/nginx-systemtap-toolkit), 乍一看名字你可能会误以为这个工具包是 nginx 专用的, 实际上这里面很多工具适用于任何 C/CPP 语言编写的程序：
 
 
+|  程序   | 功能  |
+|  ----  | ----  |
+| sample-bt  | 用来生成 On-CPU 火焰图的采样数据 |
+| sample-bt-off-cpu  | 用来生成 Off-CPU 火焰图的采样数据 |
