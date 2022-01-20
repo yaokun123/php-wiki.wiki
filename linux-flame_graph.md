@@ -28,3 +28,23 @@ systemtap 相对更强大, 不过缺点是你需要先学会它本身的编程�
 如果还是确认不了, 那么不妨 On-CPU 火焰图和 Off-CPU 火焰图都搞搞, 正常情况下它们的差异会比较大, 如果两张火焰图长得差不多, 那么通常认为 CPU 被其它进程抢占了。
 
 在采样数据的时候, 最好通过压测工具对程序持续施压, 以便采集到足够的样本. 关于压测工具的选择, 如果选择 ab 的话, 那么务必记得开启 -k 选项, 以避免耗尽系统的可用端口. 此外, 我建议尝试使用诸如[wrk](https://github.com/wg/wrk) 之类更现代的压测工具
+
+## 二、火焰图可视化生成器
+
+Brendan D. Gregg 的 Flame Graph 工程实现了一套生成火焰图的脚本。
+
+Flame Graph 项目位于 GitHub上
+```
+https://github.com/brendangregg/FlameGraph
+
+用 git 将其 clone下来:
+git clone https://github.com/brendangregg/FlameGraph.git
+```
+
+生成和创建火焰图需要如下几个步骤
+
+|  流程   | 描述  | 脚本  |
+|  ----  | ----  | ----  |
+| 捕获堆栈  | 使用 perf/systemtap/dtrace 等工具抓取程序的运行堆栈 | perf/systemtap/dtrace ｜
+| 折叠堆栈  | trace 工具抓取的系统和程序运行每一时刻的堆栈信息, 需要对他们进行分析组合, 将重复的堆栈累计在一起, 从而体现出负载和关键路径 | FlameGraph 中的 stackcollapse 程序 |
+| 生成火焰图  | 分析 stackcollapse 输出的堆栈信息生成火焰图 | flamegraph.pl ｜
