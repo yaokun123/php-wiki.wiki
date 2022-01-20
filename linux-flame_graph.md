@@ -48,3 +48,19 @@ git clone https://github.com/brendangregg/FlameGraph.git
 | 捕获堆栈  | 使用 perf/systemtap/dtrace 等工具抓取程序的运行堆栈 | perf/systemtap/dtrace |
 | 折叠堆栈  | trace 工具抓取的系统和程序运行每一时刻的堆栈信息, 需要对他们进行分析组合, 将重复的堆栈累计在一起, 从而体现出负载和关键路径 | FlameGraph 中的 stackcollapse 程序 |
 | 生成火焰图  | 分析 stackcollapse 输出的堆栈信息生成火焰图 | flamegraph.pl |
+
+## 三、用 perf 生成火焰图
+
+> 3.1、perf 采集数据
+让我们从 perf 命令(performance 的缩写)讲起, 它是 Linux 系统原生提供的性能分析工具, 会返回 CPU 正在执行的函数名以及调用栈(stack)
+```
+sudo perf record -F 99 -p 3887 -g -- sleep 30
+
+
+perf record 表示采集系统事件, 没有使用 -e 指定采集事件, 则默认采集 cycles(即 CPU clock 周期),
+-F 99 表示每秒 99 次
+-p 13204 是进程号, 即对哪个进程进行分析
+-g 表示记录调用栈
+sleep 30 则是持续 30 秒
+```
+
