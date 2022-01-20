@@ -47,4 +47,4 @@ git clone https://github.com/brendangregg/FlameGraph.git
 |  ----  | ----  | ----  |
 | 捕获堆栈  | 使用 perf/systemtap/dtrace 等工具抓取程序的运行堆栈 | perf/systemtap/dtrace |
 | 折叠堆栈  | trace 工具抓取的系统和程序运行每一时刻的堆栈信息, 需要对他们进行分析组合, 将重复的堆栈累计在一起, 从而体现出负载和关键路径 | FlameGraph 中的 stackcollapse 程序 |
-| 生成火焰图  | 分析 stackcollapse 输出的堆栈信息生成火焰图 | flamegraph.pl ｜
+| 生成火焰图  | 分析 stackcollapse 输出的堆栈信息生成火焰图 | flamegraph.pl |
