@@ -64,3 +64,23 @@ perf record 表示采集系统事件, 没有使用 -e 指定采集事件, 则默
 sleep 30 则是持续 30 秒
 ```
 
+运行后会产生一个庞大的文本文件. 如果一台服务器有 16 个 CPU, 每秒抽样 99 次, 持续 30 秒, 就得到 47,520 个调用栈, 长达几十万甚至上百万行。
+
+为了便于阅读, perf record 命令可以统计每个调用栈出现的百分比, 然后从高到低排列
+```
+sudo perf report -n --stdio
+```
+
+> 3.2、生成火焰图
+
+首先用 perf script 工具对 perf.data 进行解析
+```
+# 生成折叠后的调用栈
+perf script -i perf.data &> perf.unfold
+```
+
+将解析出来的信息存下来, 供生成火焰图。首先用 stackcollapse-perf.pl 将 perf 解析出的内容 perf.unfold 中的符号进行折叠
+```
+# 生成火焰图
+./stackcollapse-perf.pl perf.unfold &> perf.folded
+```
