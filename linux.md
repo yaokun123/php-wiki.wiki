@@ -14,5 +14,5 @@
 * [Linux-exec](linux-exec)
 
 * [Linux-man](linux-man)
-
 * [Linux-gdb相关](linux-abort-gdb)
+* [Linux-火焰图](linux-flame_graph)
