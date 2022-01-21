@@ -28,6 +28,15 @@ lsof（list open files）是一个列出当前系统打开文件的工具。在l
 ```
 
 ## 三、镜像下载
+直接下载文件或者网页
+```
+wget url
+
+常用选项:
+–limit-rate :下载限速
+-o：指定日志文件；输出都写入日志；
+-c：断点续传
+```
 
 ## 四、ftp、sftp、lftp、ssh
 
