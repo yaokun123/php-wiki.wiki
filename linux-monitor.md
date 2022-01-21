@@ -1,4 +1,5 @@
 # 性能监控
+当系统中sar不可用时，可以使用以下工具替代：linux下有 vmstat、Unix系统有prstat
 
 ## 一、监控cpu
 > 1.1、查看CPU使用率 -u
