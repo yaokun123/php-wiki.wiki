@@ -4,3 +4,4 @@
 * [04、Linux-性能监控](linux-monitor)
 * [05、Linux-网络工具](linux-network-tools)
 * [05、Linux-用户管理](linux-user-manager)
+* [06、Linux-系统管理及IPC资源管理](linux-system-manager)
