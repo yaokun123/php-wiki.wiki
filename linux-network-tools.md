@@ -41,5 +41,10 @@ wget url
 ## 四、ftp、sftp、lftp、ssh
 
 ## 五、网络复制
+```
+将本地localpath指向的文件上传到远程主机的path路径:
+scp localpath ID@host:path
 
-## 六、总结
+以ssh协议，遍历下载path路径下的整个文件系统，到本地的localpath:
+scp -r ID@site:path localpath
+```
