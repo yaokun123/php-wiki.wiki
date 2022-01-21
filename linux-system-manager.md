@@ -15,7 +15,7 @@ CentOS Linux release 7.2.1511 (Core)
 
 > 1.2、查询硬件信息
 ```
-1、查看cpu的使用情况：     sar -u 5 10
+1、查看cpu的使用情况：     sar -u 5 10      // 5为每隔多少秒采样一次，10为一共采样多少次
 2、查询cpu信息：          cat /proc/cpuinfo
 3、查看cpu核的个数：       cat /proc/cpuinfo |grep processor |wc -l
 
