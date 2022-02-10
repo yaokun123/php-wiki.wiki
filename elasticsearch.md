@@ -17,4 +17,7 @@
 * [15、es的doc_values 和 fielddata](elasticsearch-doc_values-fielddata)
 * [16、es的post_filter后置过滤器](elasticsearch-post_filter)
 * [17、es如何指定查询分片](elasticsearch-fixed-shard)
+
+
 * [solr 和 es的比较](solr-elasticsearch)
+* [Elasticsearch 7.0 版本新特性](elasticsearch-7.0-new)
