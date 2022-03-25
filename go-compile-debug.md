@@ -28,6 +28,47 @@ export GO_GCFLAGS="-N -l"
 // go在编译目标程序的时候会嵌入运行时(runtime)的二进制,禁止优化和内联可以让运行时(runtime)中的函数变得更容易调试
 ```
 
-
-
 都准备好以后就可以进入go的源代码文件夹执行all.bash编译了
+```
+> cd ~/git_go/go_src/src
+> ./all.bash
+
+// 编译的结果在~/git_go/go_src/bin下:
+```
+
+## 二、调试golang源代码
+```
+go build -gcflags "-Nl" xx.go
+
+go build 可以用-gcflags给go编译器传入参数，也就是传给go tool compile的参数，因此可以用go tool compile --help查看所有可用的参数。
+go build 可以用-ldflags给go链接器传入参数，实际是给go tool link的参数，可以用go tool link --help查看可用的参数。
+
+其中-m可以检查代码的编译优化情况，包括逃逸情况和函数是否内联。
+
+```
+
+以源代码(hello.go)为例:
+```
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func printNumber(from, to int, c chan int) {
+	for x := from; x <= to; x++ {
+		fmt.Printf("%d\n", x)
+		time.Sleep(1 * time.Millisecond)
+	}
+	c <- 0
+}
+
+func main() {
+	c := make(chan int, 3)
+	go printNumber(1, 3, c)
+	go printNumber(4, 6, c)
+	_, _ = <- c, <- c
+}
+```
+
