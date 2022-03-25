@@ -72,3 +72,21 @@ func main() {
 }
 ```
 
+编译源代码使用以下命令, 这里的-l参数的意思和上面一样, 如果有需要还可以加-N参数:
+```
+~/git_go/go_src/bin/go build -gcflags "-l" hello.go
+```
+
+编译后使用lldb运行:
+```
+lldb ./hello
+```
+
+go里面的函数符号名称的命名规则是包名称.函数名称, 例如主函数的符号名称是main.main, 运行时中的newobject的符号名称是runtime.newobject.
+首先给主函数下一个断点然后运行
+```
+(lldb) b main.main
+
+查看函数的汇编代码：
+(lld) di --frame
+```
