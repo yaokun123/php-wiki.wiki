@@ -18,6 +18,8 @@
 * [16、es的post_filter后置过滤器](elasticsearch-post_filter)
 * [17、es如何指定查询分片](elasticsearch-fixed-shard)
 
+* [18、es索引生命周期ILM](elasticsearch-ilm)
+
 
 * [solr 和 es的比较](solr-elasticsearch)
 * [Elasticsearch 7.0 版本新特性](elasticsearch-7.0-new)
