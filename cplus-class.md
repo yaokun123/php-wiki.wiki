@@ -214,3 +214,24 @@ ns2::Person person2;
 using namespace ns1;    // 说明之后的代码使用ns1的命名空间内容
 Person person3;
 ```
+
+## 十、继承
+
+> 继承可以让子类拥有父类的所有成员（变量/函数）
+
+> 
+
+```
+class Person{
+public:
+    int m_age;
+    void run(){
+        cout << "Person" << endl;
+    }
+};
+
+class Student : Person{ // 继承
+public:
+    int m_class;
+};
+```
