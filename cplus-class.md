@@ -137,3 +137,52 @@ struct Person{
 > 通过malloc分配的对象free时候不会调用析构函数
 
 > 析构函数要声明为public才能够被外界正常使用
+
+## 八、声明和实现分离
+
+```
+class Person{
+private:
+    int m_age;
+public:
+    void setAge(int age){
+        m_age = age;
+    }
+    int getAge(){
+        return m_age;
+    }
+    Person(){
+        m_age = 0;
+    }
+    ~Person(){
+        
+    }
+};
+
+-----------------------------------------------------------------
+
+// 声明
+class Person{
+private:
+    int m_age;
+public:
+    void setAge(int age);
+    int getAge();
+    Person();
+    ~Person();
+};
+
+// 实现
+void Person::setAge(int age) {
+    m_age = age;
+}
+int Person::getAge() {
+    return m_age;
+}
+Person::Person() {
+    m_age = 0;
+}
+Person::~Person() {
+
+}
+```
