@@ -31,6 +31,19 @@ public:
     }
 };
 
+Person person;
+// 访问Person对象的成员变量
+person.m_age = 10;
+
+// 用Person对象调用成员函数
+person.run();
+
+// 通过指针间接访问person对象
+Person *p = &person;
+p->m_age = 30;
+p->run();
+
+
 // 变量名命名参考
 全局变量：g_
 成员变量：m_
