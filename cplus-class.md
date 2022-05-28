@@ -186,3 +186,25 @@ Person::~Person() {
 
 }
 ```
+
+## 九、命名空间
+
+```
+// 命名空间的声明
+namespace ns1{
+    class Person{
+    public:
+        int m_age;
+    };
+}
+namespace ns2{
+    class Person{
+    public:
+        int m_weight;
+    };
+}
+
+// 命名空间的使用
+ns1::Person person1;
+ns2::Person person2;
+```
