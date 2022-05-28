@@ -277,7 +277,7 @@ public:
     int m_height;
     // 构造函数调用构造函数不能这样调用
     /*Person(){
-        Person(0,0);
+        Person(0,0);  // 实际上是在创建一个新的Person对象
     }*/
     // 只能放到初始化列表中
     Person() : Person(0,0){
