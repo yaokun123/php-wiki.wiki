@@ -207,4 +207,7 @@ namespace ns2{
 // 命名空间的使用
 ns1::Person person1;
 ns2::Person person2;
+
+using namespace ns1;    // 说明之后的代码使用ns1的命名空间内容
+Person person3;
 ```
