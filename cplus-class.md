@@ -267,3 +267,25 @@ public:
     }
 };
 ```
+
+> 构造函数的相会调用
+
+```
+class Person{
+public:
+    int m_age;
+    int m_height;
+    // 构造函数调用构造函数不能这样调用
+    /*Person(){
+        Person(0,0);
+    }*/
+    // 只能放到初始化列表中
+    Person() : Person(0,0){
+        
+    }
+    Person(int age, int height){
+        m_age = age;
+        m_height = height;
+    };
+};
+```
