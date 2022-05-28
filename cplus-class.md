@@ -79,3 +79,24 @@ Person person;
 person.setAge(20);
 cout << person.getAge() << endl;
 ```
+
+## 三、内存空间的布局
+1. 每个应用都有自己独立的内存空间，其内存空间一般都哟哟以下几大区域。
+* 代码段
+* 数据段
+* 栈空间
+* 堆空间
+
+2. 堆空间
+申请和释放
+```
+1、malloc/free
+2、new/delete
+
+int *p = new int;
+*p = 10;
+delete p;
+3、new[]/delete[]
+```
+## 四、构造方法
+
