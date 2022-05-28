@@ -8,4 +8,4 @@
 * [8、共用体/联合体、枚举](c-c-uni)
 * [9、文件操作](c-c-file)
 
-[01、面向对象](cplus-class)
+* [01、面向对象](cplus-class)
