@@ -1,1 +1,34 @@
-* [01、类和对象](cplus-class-object)
+## 一、类和对象
+
+### 1.1、类
+
+1. c++中可以使用struct、class来定义一个类
+```
+struct和class的区别：
+struct的默认权限是public
+class的默认权限是private
+
+// 类的定义
+struct Person{
+    // 成员变量
+    int m_age;
+    
+    // 成员函数
+    void run(){
+        cout << m_age << " run() " << endl;
+    }
+};
+
+// 类的定义
+class Person{
+public:
+    // 成员变量
+    int m_age;
+
+    // 成员函数
+    void run(){
+        cout << m_age << " run() " << endl;
+    }
+};
+``` 
+
