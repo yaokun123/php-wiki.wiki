@@ -54,6 +54,28 @@ p->run();
 常量：c_
 ``` 
 
-### 2、this
+### 1.2、this
 对象中只保存普通成员变量，成员方法保存在代码区（只有一份）对象调用成员方法时会自动将对象地址（this）传递给函数。
 
+## 二、封装
+1. 成员变量私有化，提供公共的getter和setter给外界去访问成员变量。
+```
+class Person{
+private:
+    int m_age;
+public:
+    void setAge(int age){
+        m_age = age;
+        //this->m_age = age;
+    }
+    int getAge(){
+        return m_age;
+        //return this->m_age;
+    }
+};
+
+// 调用
+Person person;
+person.setAge(20);
+cout << person.getAge() << endl;
+```
