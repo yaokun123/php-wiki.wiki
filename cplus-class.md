@@ -248,3 +248,22 @@ public:
 1、成员本身的访问权限
 2、上一级父类的继承方式
 ```
+
+## 十二、初始化列表
+
+> 是一种便捷的初始化成员变量的方式
+
+```
+class Person{
+public:
+    int m_age;
+    int m_height;
+    /*Person(int age, int height){
+        m_age = age;
+        m_height = height;
+    };*/
+    Person(int age, int height) : m_age(age),m_height(height){ // 初始化列表
+        
+    }
+};
+```
