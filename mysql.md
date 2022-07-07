@@ -20,4 +20,4 @@
 
 * [Mysql源码](mysql-source-code)
 
-* [Mysql总结](mysql-total)
+* [Mysql高阶](mysql-total)
