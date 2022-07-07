@@ -28,6 +28,13 @@ Redo Log就像你在命令行敲了很长的命令，敲回车执行，结果报
 
 Undo Log就像你刚刚在Git中Commit了一下，然后再做一个较为复杂的改动，但是改着改着你的心态崩了，不想要刚刚的改动了，于是直接git reset --hard $lastCommitId回到了上一个版本。
 
+### 2.1、Redo Log
+重做日志 ib_logfile0 ib_logfile1 采用循环写的模式。使用这一组文件
+```
+innodb_log_file_size 4294967296
+innodb_log_files_in_group 2
+```
+
 ## 三、实现日志后的更新流程
 
 有了Redo Log和Undo Log，我们再将上面的那张图给完善一下。
