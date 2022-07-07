@@ -31,8 +31,10 @@ Undo Log就像你刚刚在Git中Commit了一下，然后再做一个较为复杂
 ### 2.1、Redo Log
 重做日志 ib_logfile0 ib_logfile1 采用循环写的模式。使用这一组文件
 ```
-innodb_log_file_size 4294967296
-innodb_log_files_in_group 2
+innodb_log_file_size 4294967296        // redo log 每个文件的大小
+innodb_log_files_in_group 2            // redo log一共使用几个文件
+
+将这俩参数相乘即可得到总的可用Redo log 空间
 ```
 
 ## 三、实现日志后的更新流程
