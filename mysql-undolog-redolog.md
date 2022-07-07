@@ -53,7 +53,7 @@ log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢�
 
 * 1、查看要更新的数据也是否存在buffer pool中
 * 2、如果不存在就从磁盘读取放到buffer pool
-* 3、如果存在就直接修改对应的数据页(内存)---- 修改后的也叫做脏页
+* 3、如果存在就直接修改对应的数据页(内存)---- 修改后的页叫做脏页
 * 4、在修改数据页之前，应先生成redo log，把redo log写入缓冲区log buffer
 * 5、当用户commit时，需要把log buffer中的redo log写入到redo log文件中（这一步是需要配置innodb_flush_log_at_trx_commit=1）
 * 6、如果redo log写入成功代表commit成功
