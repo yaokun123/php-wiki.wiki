@@ -9,7 +9,7 @@
 * [08Mysql多版本并发控制MVCC](mysql-mvcc)
 
 * [09Mysql指南](mysql-introduction)
-* [10Mysql基于Redo Log和Undo Log的MySQL崩溃恢复流程](mysql-undolog-redolog)
+* [10、Mysql基于Redo Log和Undo Log的崩溃恢复流程](mysql-undolog-redolog)
 * [11-1、Mysql的锁机制](mysql-lock)
 * [11-2、Mysql的行锁案例分析](mysql-lock-row-lock)
 * [12Mysql空值和NULL区别](mysql-null-diff)
