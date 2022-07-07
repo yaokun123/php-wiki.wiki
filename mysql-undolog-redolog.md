@@ -80,7 +80,13 @@ log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢�
 sharp checkpoint：强制落盘。把内存中所有的脏页都执行落盘操作。只有当关闭数据库之前才会执行。
 
 fuzzy checkpoint：没落落盘。把一部分脏页执行落盘操作
-	 主线程定时将脏页写入磁盘 每秒或每
+	1.Master Thrad Checkpoint 主线程定时将脏页写入磁盘 每秒或每10s执行一次脏页。
+	2.FLUSH_LRU_LIST buffer pool有脏页换出，执行落盘
+	3.Async/Sync Flush checkpoint 当redo log快写满的时候执行落盘
+		a.当redo log超过75%小于90%会执行异步落盘
+		b.当redo log超过90%，会执行同步落盘操作。会阻塞写操作。
+	4.Dirty Page too much checkpoint 如果buffer pool中脏页太多，脏页率超过75%执行落盘
+
 ```
 
 ## 四、实现日志后的更新流程
