@@ -29,7 +29,7 @@ Redo Log就像你在命令行敲了很长的命令，敲回车执行，结果报
 Undo Log就像你刚刚在Git中Commit了一下，然后再做一个较为复杂的改动，但是改着改着你的心态崩了，不想要刚刚的改动了，于是直接git reset --hard $lastCommitId回到了上一个版本。
 
 ### 2.1、Redo Log
-重做日志 ib_logfile0 ib_logfile1 采用循环写的模式。使用这一组文件
+重做日志 ib_logfile0 ib_logfile1 采用循环写的模式。redo log中记录的是对哪一页，哪一条数据做了什么修改。
 ```
 innodb_log_file_size 4294967296        // redo log 每个文件的大小
 innodb_log_files_in_group 2            // redo log一共使用几个文件
@@ -43,6 +43,16 @@ innodb_log_buffer_size 8388608        // log buffer的大小
 ```
 log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢慢处理，log buffer也是buffer poll中的一部分，可以配置。
 当innodb在缓冲池变更数据时,首先先把相关的变更写入重做日志缓冲中redo log buffer中。然后再按时或者提交事务时写入磁盘，完成真正的磁盘修改
+
+> 加上redo log后的更新流程
+
+* 1、查看要更新的数据也是否存在buffer pool中
+* 2、如果不存在就从磁盘读取放到buffer pool
+* 3、如果存在就直接修改对应的数据页(内存)---- 修改后的也叫做脏页
+* 4、在修改数据页之前，应先生成redo log，把redo log写入缓冲区log buffer
+* 5、当用户commit时，需要把log buffer中的redo log写入到redo log文件中（这一步是需要配置innodb_flush_log_at_trx_commit=1）
+* 6、如果redo log写入成功代表commit成功
+* 7、如果redo log写入失败否则rollback回滚
 
 ## 三、实现日志后的更新流程
 
