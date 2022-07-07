@@ -37,9 +37,11 @@ innodb_log_files_in_group 2            // redo log一共使用几个文件
 将这俩参数相乘即可得到总的可用Redo log 空间
 ```
 
-> log buffer：
-
-log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢慢处理。
+> log buffer
+```
+innodb_log_buffer_size 8388608        // log buffer的大小
+```
+log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢慢处理，log buffer也是buffer poll中的一部分，可以配置。
 当innodb在缓冲池变更数据时,首先先把相关的变更写入重做日志缓冲中redo log buffer中。然后再按时或者提交事务时写入磁盘，完成真正的磁盘修改
 
 ## 三、实现日志后的更新流程
