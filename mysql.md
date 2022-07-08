@@ -19,5 +19,3 @@
 * [15Mysql一些命令](mysql-command)
 
 * [Mysql源码](mysql-source-code)
-
-* [Mysql高阶](mysql-total)
