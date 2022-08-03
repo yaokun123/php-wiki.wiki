@@ -23,3 +23,51 @@ hystrix.CommandConfig{
   SleepWindow :5000,     
 }
 ```
+
+> 4、使用
+```
+// 使用composer https://github.com/dcarbone/php-consul-api
+        /*$config = \DCarbone\PHPConsulAPI\Config::newDefaultConfig();
+        $consul = new \DCarbone\PHPConsulAPI\Consul($config);
+        $resp = $consul->Health()->service("es");
+        $servers = $resp[0];
+        if (empty($servers)){
+            $this->log("服务不存在");
+            exit();
+        }
+        $addr_list = [];
+        foreach($servers as $server){
+            $addr_list[] = sprintf("%s:%d",$server->Service->Address,$server->Service->Port);
+        }
+        $key = array_rand($addr_list,1); // 哈哈哈一个简单的负载均衡
+        $hostname = $addr_list[$key];*/
+
+        // 用于连接 服务端
+        $hostname = '127.0.0.1:61000';
+        $client = new Es\EsClient($hostname,[
+            'credentials'=>Grpc\ChannelCredentials::createInsecure(),
+        ]);
+
+        //实例化 请求类
+        $request = new Es\Request();
+        $params = [
+            "query_string" => "凭安征信"
+        ];
+        $params_str = json_encode($params,JSON_UNESCAPED_UNICODE);
+        //$request->setName("demo");
+        $request->setName($params_str);
+
+        //调用远程服务
+        list($reply, $status) = $client->Call($request,[],[
+            'timeout'=> 1 * 1000 * 1000,
+        ])->wait();
+
+        // 响应处理
+        if($status->code != Grpc\STATUS_OK){
+            echo "ERROR:".$status->code. ',' . $status->details. PHP_EOL;
+            exit();
+        }
+
+        $result = $reply->getMsg();
+        $this->log($result);
+```
