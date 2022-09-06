@@ -87,6 +87,39 @@ Switch(config-if-range)#switchport port-security violation shutdown    // 如果
 Switch(config-if-range)#switchport port-security mac-address sticky    // 把路由器的mac地址改为静态的，以后不要再学习了
 ```
 
+> 划分VLAN
+
+VLAN是交换机组网才有意义。按照部门或管理的要求来创建局域网，而不是按位置划分网段。更灵活，安全。一个VLAN = 一个广播域 = 一个网段（子网）。
+```
+Switch#show vlan                                             // 查看vlan
+Switch#config terminal
+Switch(config)#vlan 2                                        // 创建vlan2
+Switch(config)#interface range fastEthernet 0/13 - 24
+Switch(config-if-range)#switchport mode access
+Switch(config-if-range)#switchport access vlan 2             // 将13-24接口放到vlan2中
+
+Switch(config)#interface gigabitEthernet 0/1
+Switch(config-if)#switchport mode trunk                      // 设置干道链路
+
+//在三层交换机上的配置
+Switch(config)#ip routing                                    // 让三层交换机启动路由功能
+Switch(config)#interface gigabitEthernet 0/1
+Switch(config-if)#switchport trunk encapsulation dot1q       // 设置干道链路标准
+Switch(config-if)#switchport mode trunk                      // 设置干道链路
+Switch(config)#vlan 2                                        // 在路由器上创建vlan2
+Switch(config-vlan)#exit
+Switch(config)#interface vlan 1
+Switch(config-if)#no shutdown
+Switch(config-if)#ip address 192.168.0.1 255.255.255.0       // 给vlan1配置ip地址
+Switch(config-if)#exit
+Switch(config)#interface vlan 2
+Switch(config-if)#no shutdown
+Switch(config-if)#ip address 192.168.1.1 255.255.255.0       // 给vlan12配置ip地址
+
+Switch#show interface vlan 1
+Switch#show interface vlan 2
+```
+
 
 ## 六、路由器(Router)
 ```
