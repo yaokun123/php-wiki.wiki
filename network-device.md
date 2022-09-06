@@ -65,6 +65,8 @@ G 1000M
 T 10000M
 Switch(config)#interface fastEthernet 0/1                         // 设置0/1接口
 Switch(config-if)#
+
+交换机端口安全-控制连接计算机数量
 Switch(config-if)#switchport mode access                         // access表示是接计算机的
 Switch(config-if)#switchport port-security                       // 添加安全
 Switch(config-if)#switchport port-security violation shutdown    // 如果违反安全策略就关掉接口
