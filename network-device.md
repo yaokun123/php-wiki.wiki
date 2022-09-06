@@ -55,7 +55,12 @@ Switch#configure terminal
 Switch(config)#
 
 4、接口模式
-作用于具体某一子接口，需要配置具体的内容就需要进入相应的子配置模式。如需要配置g0/1的端口，则输入在全局配置模式下输入interface g0/1，进入(config-if)#。
+作用于具体某一子接口，需要配置具体的内容就需要进入相应的子配置模式。
+如需要配置g0/1的端口，则输入在全局配置模式下输入interface g0/1，进入(config-if)#。
+E 10M
+F 100M
+G 1000M
+T 10000M
 Switch(config)#interface fastEthernet 0/1
 Switch(config-if)#
 
