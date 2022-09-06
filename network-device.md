@@ -120,6 +120,18 @@ Switch#show interface vlan 1
 Switch#show interface vlan 2
 ```
 
+> VLAN间干道协议-VTP协议
+
+```
+switch>enable
+switch#config t
+switch(config)#vtp domain todd
+switch(config)#vtp password aaa
+switch(config)#vtp mode client
+
+switch(config)#vtp mode server//服务端
+```
+
 
 ## 六、路由器(Router)
 ```
