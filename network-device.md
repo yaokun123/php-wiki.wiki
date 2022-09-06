@@ -35,10 +35,36 @@ HUB-----网桥-----HUB
 ![](https://github.com/yaokun123/images/blob/master/github/osi/%E7%BD%91%E6%A1%A5.png)
 
 ## 五、交换机(Switch)
-```
+
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
 交换机的接口有缓存数据包的能力
+
 ```
+1、用户模式
+默认情况下，第一次访问交换机用户进入的就是用户模式，在此模式下只能进行很有限的操作，如只能用来查看一些统计信息。
+Switch>
+
+2、特权模式
+在特权模式下，有检查、配置、调试等所有权限，除了具体到端口的配置，其他的基本都可以在此模式下完成。使用enable命令进入特权模式
+Switch>enable
+Switch#
+
+3、全局配置模式
+该配置模式下配置的内容都将作用于全局。使用configure terminal 命令进入全局配置模式
+Switch#configure terminal 
+Switch(config)#
+
+4、接口模式
+作用于具体某一子接口，需要配置具体的内容就需要进入相应的子配置模式。如需要配置g0/1的端口，则输入在全局配置模式下输入interface g0/1，进入(config-if)#。
+Switch(config)#interface fastEthernet 0/1
+Switch(config-if)#
+
+
+exit：可以返回上一层的模式
+end：快速回到特权模式
+hostname：在全局模式下可以修改主机名称
+```
+
 
 ## 六、路由器(Router)
 ```
