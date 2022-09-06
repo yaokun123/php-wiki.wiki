@@ -69,10 +69,20 @@ Switch(config-if)#switchport mode access                         // access表示
 Switch(config-if)#switchport port-security                       // 添加安全
 Switch(config-if)#switchport port-security violation shutdown    // 如果违反安全策略就关掉接口
 Switch(config-if)#switchport port-security maximum 2             // 设置最多连接数量
+//交换机打开违反安全策略的接口先shutdown再no shutdown
+Switch(config-if)#shutdown
+Switch(config-if)#no shutdown
 
 
 exit：可以返回上一层的模式
 end：快速回到特权模式
+
+交换机端口安全-绑定mac地址
+Switch(config)#interface range fastEthernet 0/1 - 24            // 针对交换机的0-24个口
+Switch(config-if-range)#switchport mode access                  // access表示是接计算机的
+Switch(config-if-range)#switchport port-security                // 添加安全
+Switch(config-if-range)#switchport port-security violation shutdown    // 如果违反安全策略就关掉接口
+Switch(config-if-range)#switchport port-security mac-address sticky    // 把路由器的mac地址改为静态的，以后不要再学习了
 ```
 
 
