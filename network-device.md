@@ -157,16 +157,33 @@ switch(config)#vtp mode server//服务端
 ## 六、路由器(Router)
 负责在不同网段之间转发数据。一般有广域网接口，隔绝广播（目标mac地址全1）。接口不多，每个口对应一个网段
 
+> 1、连接到路由器的方法
 ```
-路由器开启telnet
-line vty 0 4
-transport input telnet
-password 123456
-login
+1、通过console配置路由器
+//第一次配置路由器时候使用console线把路由器跟电脑相连接
+
+2、Hyper Terminal
+
+3、WEB
+//Route1(config)#ip http server
+//访问http://路由器的ip地址
+
+4、TELNET
+//第一次是不能使用的，当网络配置好之后，路由器设置允许telnet即可。
+//配置路由器允许telnet
+Route1(config)#line vty 0 ?
+Route1(config)#line vty 0 15
+Route1(config-line)#password aaa               // 配置密码
+Route1(config-line)#transport input telnet     // 默认就是telnet，写不写都行
+Route1(config-line)#login                      // telnet的时候必须输入密码
+// telnet 路由器的ip地址    之后输入密码即可登录上
 
 或
-login local
-username xxx password xxx
+Route1(config)#line vty 0 ?
+Route1(config)#line vty 0 15
+Route1(config-line)#login local
+Route1(config-line)#exit
+Route1(config)#username xxx password xxx      // 配置账号密码
 ```
 
 
