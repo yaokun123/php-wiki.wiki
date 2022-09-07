@@ -38,25 +38,37 @@ Switch>
 在特权模式下，有检查、配置、调试等所有权限，除了具体到端口的配置，其他的基本都可以在此模式下完成。使用enable命令进入特权模式
 Switch>enable
 Switch#
-Switch# show mac-address-table                                    // 特权模式下查看mac地址表
 
 3、全局配置模式
 该配置模式下配置的内容都将作用于全局。使用configure terminal 命令进入全局配置模式
 Switch#configure terminal 
 Switch(config)#
-Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
 
 4、接口模式
 作用于具体某一子接口，需要配置具体的内容就需要进入相应的子配置模式。
 如需要配置g0/1的端口，则输入在全局配置模式下输入interface g0/1，进入(config-if)#。
-E 10M
-F 100M
-G 1000M
-T 10000M
+E 10M/F 100M/G 1000M/T 10000M
 Switch(config)#interface fastEthernet 0/1                         // 设置0/1接口
 Switch(config-if)#
 
-交换机端口安全-控制连接计算机数量
+5、console模式
+Switch(config)#line console 0
+Switch(config-line)#
+
+
+
+
+
+exit：可以返回上一层的模式
+end：快速回到特权模式
+
+
+Switch# show mac-address-table                                    // 特权模式下查看mac地址表
+Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
+```
+
+> 交换机端口安全-控制连接计算机数量
+```
 Switch(config-if)#switchport mode access                         // access表示是接计算机的
 Switch(config-if)#switchport port-security                       // 添加安全
 Switch(config-if)#switchport port-security violation shutdown    // 如果违反安全策略就关掉接口
@@ -66,10 +78,7 @@ Switch(config-if)#shutdown
 Switch(config-if)#no shutdown
 
 
-exit：可以返回上一层的模式
-end：快速回到特权模式
-
-交换机端口安全-绑定mac地址
+// 交换机端口安全-绑定mac地址
 Switch(config)#interface range fastEthernet 0/1 - 24            // 针对交换机的0-24个口
 Switch(config-if-range)#switchport mode access                  // access表示是接计算机的
 Switch(config-if-range)#switchport port-security                // 添加安全
