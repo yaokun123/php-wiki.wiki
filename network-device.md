@@ -64,6 +64,16 @@ end：快速回到特权模式
 
 
 Switch# show mac-address-table                                    // 特权模式下查看mac地址表
+Switch# reload                                                    // 特权模式下，重启 。配置之后不保存断电或重启配置就没了
+Switch# copy running-config startup-config                        // 特权模式下，保存配置。running-config是内存中的文件，startup-config是磁盘中的文件
+Switch# write                                                     // 特权模式下，保存配置。另一种写法
+Switch# show running-config                                       // 特权模式下，查看配置
+Switch# erase startup-config                                      // 特权模式下，清空配置
+Switch# show ip interface  brief                                  // 特权模式下，查看接口简要信息
+
+// 大部分查看的命令都需要在特权模式下执行。不在特权模式下也可以使用，在命令前加上do即可。
+// 删除配置，命令前加no
+// 设置密码，明文enable passwd。秘文enable secret 。
 Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
 ```
 
@@ -135,6 +145,18 @@ switch(config)#vtp mode server//服务端
 
 ## 六、路由器(Router)
 负责在不同网段之间转发数据。一般有广域网接口，隔绝广播（目标mac地址全1）。接口不多，每个口对应一个网段
+
+```
+路由器开启telnet
+line very 0 4
+transport input telnet
+password 123456
+login
+
+或
+login local
+username xxx password xxx
+```
 
 
 ## 七、网络设备和OSI参考模型之间的关系
