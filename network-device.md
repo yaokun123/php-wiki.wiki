@@ -29,6 +29,7 @@ HUB-----网桥-----HUB\
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
 交换机的接口有缓存数据包的能力
 
+> 交换机的几种模式
 ```
 1、用户模式
 默认情况下，第一次访问交换机用户进入的就是用户模式，在此模式下只能进行很有限的操作，如只能用来查看一些统计信息。
@@ -54,11 +55,10 @@ Switch(config-if)#
 5、console模式
 Switch(config)#line console 0
 Switch(config-line)#
+```
 
-
-
-
-
+> 交换机的几个命令
+```
 exit：可以返回上一层的模式
 end：快速回到特权模式
 
@@ -66,6 +66,7 @@ end：快速回到特权模式
 Switch# show mac-address-table                                    // 特权模式下查看mac地址表
 Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
 ```
+
 
 > 交换机端口安全-控制连接计算机数量
 ```
