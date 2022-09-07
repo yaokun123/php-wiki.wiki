@@ -29,7 +29,7 @@ HUB-----网桥-----HUB\
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
 交换机的接口有缓存数据包的能力
 
-> 1、交换机的几种模式
+> 1、交换机的几种模式（路由器也适用）
 ```
 1、用户模式
 默认情况下，第一次访问交换机用户进入的就是用户模式，在此模式下只能进行很有限的操作，如只能用来查看一些统计信息。
@@ -57,7 +57,7 @@ Switch(config)#line console 0
 Switch(config-line)#
 ```
 
-> 2、交换机的几个命令
+> 2、交换机的几个命令（路由器也适用）
 ```
 exit：可以返回上一层的模式
 end：快速回到特权模式
@@ -69,7 +69,7 @@ Switch# copy running-config startup-config                        // 特权模�
 Switch# write                                                     // 特权模式下，保存配置。另一种写法
 Switch# show running-config                                       // 特权模式下，查看配置
 Switch# erase startup-config                                      // 特权模式下，清空配置
-Switch# show ip interface  brief                                  // 特权模式下，查看接口简要信息
+Switch# show ip interface brief                                   // 特权模式下，查看接口简要信息
 
 // 大部分查看的命令都需要在特权模式下执行。不在特权模式下也可以使用，在命令前加上do即可。
 // 删除配置，命令前加no
@@ -77,19 +77,16 @@ Switch# show ip interface  brief                                  // 特权模�
 Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
 ```
 
-> 3、交换机的隐藏pc
-普通交换机属于2层设备，无法配置ip（3层）信息，但是交换机里有隐藏的虚拟pc可以配置ip。
+> 3、交换机的隐藏pc，为交换机配置管理ip
+// 普通交换机属于2层设备，无法配置ip（3层）信息，但是交换机里有隐藏的虚拟pc可以配置ip。
 ```
-// 为交换机配置管理ip
-Switch(config)#interface vlan 1
-Switch(config-if)#ip address 10.1.1.253 255.255.255.0
-
-// 为交换机配置默认的网关
-Switch(config)#ip default-gateway  10.1.1.254
+Switch(config)#interface vlan 1                                   // 进入虚拟
+Switch(config-if)#ip address 10.1.1.253 255.255.255.0             // 配置ip和掩码
+Switch(config)#ip default-gateway  10.1.1.254                     // 为交换机配置默认的网关
 ```
 
 
-> 交换机端口安全-控制连接计算机数量
+> 4、交换机端口安全-控制连接计算机数量
 ```
 Switch(config-if)#switchport mode access                         // access表示是接计算机的
 Switch(config-if)#switchport port-security                       // 添加安全
@@ -108,7 +105,7 @@ Switch(config-if-range)#switchport port-security violation shutdown    // 如果
 Switch(config-if-range)#switchport port-security mac-address sticky    // 把路由器的mac地址改为静态的，以后不要再学习了
 ```
 
-> 划分VLAN
+> 5、划分VLAN
 
 VLAN是交换机组网才有意义。按照部门或管理的要求来创建局域网，而不是按位置划分网段。更灵活，安全。一个VLAN = 一个广播域 = 一个网段（子网）。
 ```
@@ -141,7 +138,7 @@ Switch#show interface vlan 1
 Switch#show interface vlan 2
 ```
 
-> VLAN间干道协议-VTP协议
+> 6、VLAN间干道协议-VTP协议
 
 ```
 switch>enable
