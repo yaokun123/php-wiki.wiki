@@ -73,7 +73,7 @@ Switch# show ip interface  brief                                  // 特权模�
 
 // 大部分查看的命令都需要在特权模式下执行。不在特权模式下也可以使用，在命令前加上do即可。
 // 删除配置，命令前加no
-// 设置密码，明文enable passwd。秘文enable secret 。
+// 设置密码，明文enable password。秘文enable secret 。
 Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
 ```
 
