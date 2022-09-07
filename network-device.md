@@ -159,7 +159,7 @@ switch(config)#vtp mode server//服务端
 
 ```
 路由器开启telnet
-line very 0 4
+line vty 0 4
 transport input telnet
 password 123456
 login
