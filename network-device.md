@@ -186,6 +186,94 @@ Route1(config-line)#exit
 Route1(config)#username xxx password xxx      // 配置账号密码
 ```
 
+> 2、配置路由器进行域名解析
+```
+Route1(config)#ip host R2 192.168.0.2         // 以后可以直接ping R2
+
+Route1(config)#ip domain-lookup
+Route1(config)#ip name-server 8.8.8.8
+```
+
+> 3、动态路由
+```
+1、RIP协议：用跳数判断，周期性的更新路由表（30秒广播路由表），最大跳数16跳
+//Route1(config)#router rip    //配置路由器使用rip协议
+//Route1(config-router)#network 192.168.80.0    //配置路由器那个接口参与rip协议
+//Route1(config-router)#network 192.168.90.0
+
+//Route1#show ip protocols    //查看动态路由配置情况
+
+2、EIGRP协议：用速度判断
+//Route1(config)#router eigrp 10
+//Route1(config-router)#network 192.168.80.0    //配置路由器那个接口参与rip协议
+//Route1(config-router)#network 192.168.90.0
+
+一个路由器可以运行多个路由协议，但是EIGRP协议的优先级更高。
+```
+
+> 4、ACL （路由器的访问控制列表）
+```
+1、标准的ACL
+// 基于源地址进行控制
+//在路由器上设置ACL访问控制规则
+Router#show access-list    //查看ACL控制表
+Router#config t
+Router(config)#access-list ?
+  <1-99>     IP standard access list    //标准的ACL
+  <100-199>  IP extended access list    //扩展的ACL
+Router(config)>access-list 10 permit 192.168.1.0 0.0.0.255    
+//允许源地址192.168.1.0网段通过，其他的都拒绝
+//0.0.0.255为255.255.255.0的反码
+Router(config)>access-list 10 permit 192.168.2.0 0.0.0.255
+
+
+//将以上配置的规则应用于某一接口
+Router#config t
+Router(config)#interface serial 3/0    //设置广域网接口3/0
+Router(config-if)#ip access-group 10 ?
+    in inbound packets    //in为入
+    out outbound packets    //out为出
+//将ACL绑定到物理接口
+Router(config-if)#ip access-group 10 out    //不在10中的都不能访问
+Router(config)#access-list 10 deny host 192.168.2.2    //单独拒绝主机ip为192.168.2.2
+//应该把单独的放在最先设置
+Router(config)#no access-list 10    //删除编号10的ACL
+
+
+//拒绝一个，同意其他
+Router(config)#access-list 20 deny 192.168.1.0 0.0.0.255
+Router(config)#access-list 20 permit any
+
+
+
+
+2、扩展的ACL
+// 基于源地址 目标地址 协议 端口号 进行控制
+//允许192.168.2.0网段访问互联网任意地址
+Router(config)>access-list 100 permit ip 192.168.2.0 0.0.0.255 any
+
+//允许192.168.2.0网段访问互联网的10.0.0.0的80端口
+Router(config)>access-list 100 permit tcp 192.168.2.0 0.0.0.255 10.0.0.0 0.255.255.255 eq 80
+
+//允许192.168.0.0网段ping互联网
+Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
+
+//然后将规则绑定到路由器的访问互联网的端口上即可
+
+
+
+3、使用ACL控制列表保护路由器安全
+// 只允许一个地址telnet路由器
+//Route1(config)#line vty 0 15
+//Route1(config-line)#password aaa    //配置密码
+//Route1(config-line)#login           //telnet的时候必须输入密码
+//Route1(config-line)#exit
+//Route1(config)#access-list 10 permit host 192.168.1.3 
+或
+//Route1(config)#access-list 10 permit 192.168.1.3 0.0.0.0    //配置只允许192.168.1.3主机
+//Route1(config)#line vty 0 15
+//Route1(config)#access-class 10 in    //将ACL绑定到telnet接口
+```
 
 ## 七、网络设备和OSI参考模型之间的关系
 ```
