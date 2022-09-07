@@ -29,7 +29,7 @@ HUB-----网桥-----HUB\
 安全(给目标mac地址的数据包其他物理机收不到) 带宽独享 全双工 学习mac地址
 交换机的接口有缓存数据包的能力
 
-> 交换机的几种模式
+> 1、交换机的几种模式
 ```
 1、用户模式
 默认情况下，第一次访问交换机用户进入的就是用户模式，在此模式下只能进行很有限的操作，如只能用来查看一些统计信息。
@@ -57,7 +57,7 @@ Switch(config)#line console 0
 Switch(config-line)#
 ```
 
-> 交换机的几个命令
+> 2、交换机的几个命令
 ```
 exit：可以返回上一层的模式
 end：快速回到特权模式
@@ -75,6 +75,17 @@ Switch# show ip interface  brief                                  // 特权模�
 // 删除配置，命令前加no
 // 设置密码，明文enable passwd。秘文enable secret 。
 Switch(config)#hostname demo_11_22                                // 在全局模式下可以修改主机名称
+```
+
+> 3、交换机的隐藏pc
+普通交换机属于2层设备，无法配置ip（3层）信息，但是交换机里有隐藏的虚拟pc可以配置ip。
+```
+// 为交换机配置管理ip
+Switch(config)#interface vlan 1
+Switch(config-if)#ip address 10.1.1.253 255.255.255.0
+
+// 为交换机配置默认的网关
+Switch(config)#ip default-gateway  10.1.1.254
 ```
 
 
