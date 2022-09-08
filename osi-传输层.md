@@ -162,23 +162,3 @@ SYN=0,ACK=1,seq=x+1,ack=y+1
 
 ![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect.png)
 ![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect-close.png)
-
-## 八、常见的应用层协议使用的端口
-```
-http = TCP + 80
-https = TCP + 443
-rdp = TCP + 3389
-ftp = TCP + 21/20
-共享文件夹 = TCP + 445
-SMTP = TCP + 25
-POP3 = TCP + 110
-telnet = TCP + 23
-SQLSERVER = TCP + 1433
-
-DNS = UDP + 53
-
-
-熟知端口0-1023
-登记端口1024-49151
-客户端端口49152-65535
-```
