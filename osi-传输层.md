@@ -148,4 +148,37 @@ FIN：1代表是要发送的最后一个数据包
 
 ## 七、TCP的运输连接管理
 
-[查看](https://github.com/yaokun123/php-wiki/wiki/tcp-udp#tcp%E7%9A%84%E4%BC%A0%E8%BE%93%E8%BF%9E%E6%8E%A5%E7%AE%A1%E7%90%86)
+```
+传输连接有三个阶段，即：连接建立、数据传送、连接关闭
+tcp连接的建立都是采用客户端服务器方式
+主动发起连接建立的应用进程叫做客户端（client）
+被动等待连接建立的应用进程叫做服务器（server）
+
+TCP用三次握手建立连接
+SYN=1,ACK=0(确认标记无用),seq=x(序号)
+SYN=1,ACK=1,seq=y,ack=x+1(确认号)
+SYN=0,ACK=1,seq=x+1,ack=y+1
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect.png)
+![](https://github.com/yaokun123/images/blob/master/github/tcpip/tcp-connect-close.png)
+
+## 八、常见的应用层协议使用的端口
+```
+http = TCP + 80
+https = TCP + 443
+rdp = TCP + 3389
+ftp = TCP + 21/20
+共享文件夹 = TCP + 445
+SMTP = TCP + 25
+POP3 = TCP + 110
+telnet = TCP + 23
+SQLSERVER = TCP + 1433
+
+DNS = UDP + 53
+
+
+熟知端口0-1023
+登记端口1024-49151
+客户端端口49152-65535
+```
