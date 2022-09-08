@@ -7,7 +7,6 @@
 * [OSI七层模型](osi-model)
 * [网络安全](network-safe)
 * [网络设备](network-device)
-* [GNS3的一些配置命令](gns3)
 * [主机字节序和网络字节序](littleEndian-bigEndian)
 * [NAT和PAT](nat-pat)
 
