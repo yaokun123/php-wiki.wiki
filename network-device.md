@@ -295,10 +295,3 @@ Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 //Route1(config)#line vty 0 15
 //Route1(config)#access-class 10 in    //将ACL绑定到telnet接口
 ```
-
-## 七、网络设备和OSI参考模型之间的关系
-```
-集线器、网线 物理层设备
-交换机基于mac转发 数据链路层设备
-路由器基于ip地址转发 三层设备(网络层设备)
-```
