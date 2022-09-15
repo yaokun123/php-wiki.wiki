@@ -297,3 +297,17 @@ Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 //Route1(config)#line vty 0 15
 //Route1(config)#access-class 10 in    //将ACL绑定到telnet接口
 ```
+
+> 6、在三层路由器上部署DHCP服务
+```
+Router#configure terminal
+Router(config)#ip dhcp excluded-address 10.1.1.1 10.1.1.99         // 排除两个ip
+Router(config)#ip dhcp pool v10                                    // 创建一个地址池
+Router(dhcp-config)#network 10.1.1.0 255.255.255.0                 // 配置网段和子掩网码
+Router(dhcp-config)#default-router 10.1.1.254                      // 配置默认网关
+Router(dhcp-config)#dns-server 8.8.8.8                             // 配置dns
+
+// 删除配置
+Router(config)#no ip dhcp excluded-address 10.1.1.1 10.1.1.99         
+Router(config)#no ip dhcp pool v10                                    
+```
