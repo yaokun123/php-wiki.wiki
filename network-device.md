@@ -307,6 +307,11 @@ Router(dhcp-config)#network 10.1.1.0 255.255.255.0                 // 配置网�
 Router(dhcp-config)#default-router 10.1.1.254                      // 配置默认网关
 Router(dhcp-config)#dns-server 8.8.8.8                             // 配置dns
 
+// 将与交换机相连的端口配置上ip
+Router#configure terminal
+Router(config)#interface G 0/0/0
+Route(config-if)#ip address 10.1.1.254 255.255.255.0 
+
 // 删除配置
 Router(config)#no ip dhcp excluded-address 10.1.1.1 10.1.1.99         
 Router(config)#no ip dhcp pool v10                                    
