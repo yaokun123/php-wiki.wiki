@@ -316,3 +316,22 @@ Route(config-if)#ip address 10.1.1.254 255.255.255.0
 Router(config)#no ip dhcp excluded-address 10.1.1.1 10.1.1.99         
 Router(config)#no ip dhcp pool v10                                    
 ```
+
+> 7、HSRP热备份路由协议
+```
+R1:
+Router(config)#interface gigabitEthernet 0/0/0      // 进入端口，内网端口
+Router(config-if)#standby 1 ip 192.168.1.254        // 配置HSRP，组号为1，虚拟ip为192.168.1.254（作为虚拟网关使用）
+Router(config-if)#standby 1 priority 200            // 设置优先级为200，0-255，越大优先级越高,默认100
+Router(config-if)#standby 1 preempt                 // 开启抢占功能
+Router(config-if)#standby 1 track gigabitEthernet 0/0/1        // 开启追踪外网端口
+
+R2:
+Router(config)#interface gigabitEthernet 0/0/0
+Router(config-if)#standby 1 ip 192.168.1.254
+Router(config-if)#standby 1 priority 190
+Router(config-if)#standby 1 priority 190
+
+Router#show standby brief
+Router#show standby
+```
