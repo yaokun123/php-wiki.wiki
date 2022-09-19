@@ -330,7 +330,7 @@ R2:
 Router(config)#interface gigabitEthernet 0/0/0
 Router(config-if)#standby 1 ip 192.168.1.254
 Router(config-if)#standby 1 priority 190
-Router(config-if)#standby 1 priority 190
+Router(config-if)#standby 1 preempt
 
 Router#show standby brief
 Router#show standby
