@@ -268,31 +268,28 @@ Router(config)#access-list 20 permit any
 // 表号：100-199
 // 特点：可以基于源IP 目标IP 协议 端口号 等对包进行过滤
 
-
 //允许192.168.2.0网段访问互联网任意地址
-Router(config)>access-list 100 permit ip 192.168.2.0 0.0.0.255 any
-
+Router(config)#access-list 100 permit ip 192.168.2.0 0.0.0.255 any     
+                        
 //允许192.168.2.0网段访问互联网的10.0.0.0的80端口
 Router(config)>access-list 100 permit tcp 192.168.2.0 0.0.0.255 10.0.0.0 0.255.255.255 eq 80
 
 //允许192.168.0.0网段ping互联网
 Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 
-//然后将规则绑定到路由器的访问互联网的端口上即可
-
 
 
 3、使用ACL控制列表保护路由器安全
 // 只允许一个地址telnet路由器
 //Route1(config)#line vty 0 15
-//Route1(config-line)#password aaa    //配置密码
-//Route1(config-line)#login           //telnet的时候必须输入密码
+//Route1(config-line)#password aaa    // 配置密码
+//Route1(config-line)#login           // telnet的时候必须输入密码
 //Route1(config-line)#exit
 //Route1(config)#access-list 10 permit host 192.168.1.3 
 或
-//Route1(config)#access-list 10 permit 192.168.1.3 0.0.0.0    //配置只允许192.168.1.3主机
+//Route1(config)#access-list 10 permit 192.168.1.3 0.0.0.0    // 配置只允许192.168.1.3主机
 //Route1(config)#line vty 0 15
-//Route1(config)#access-class 10 in    //将ACL绑定到telnet接口
+//Route1(config)#access-class 10 in    // 将ACL绑定到telnet接口
 ```
 
 > 6、在三层路由器上部署DHCP服务
@@ -329,6 +326,6 @@ Router(config-if)#standby 1 ip 192.168.1.254
 Router(config-if)#standby 1 priority 190
 Router(config-if)#standby 1 preempt
 
-Router#show standby brief
+Router#show standby brief                          // 查看热备份详细信息
 Router#show standby
 ```
