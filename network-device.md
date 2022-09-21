@@ -243,6 +243,7 @@ ACL主要分为2大类：1,标准ACL、2,扩展ACL
 1、标准的ACL
 // 表号：1-99
 // 特点：只能基于源ip对包进行过滤
+// 格式：access-list 表号 permit/deny 源IP或源网段 反子掩网码
 
 //在路由器上设置ACL访问控制规则
 Router#show access-list[表ID]                               // 查看ACL控制表
