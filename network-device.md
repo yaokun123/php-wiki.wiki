@@ -245,32 +245,19 @@ ACL主要分为2大类：1,标准ACL、2,扩展ACL
 // 特点：只能基于源ip对包进行过滤
 
 //在路由器上设置ACL访问控制规则
-Router#show access-list    //查看ACL控制表
+Router#show access-list[表ID]                               // 查看ACL控制表
 Router#config t
 Router(config)#access-list ?
-  <1-99>     IP standard access list    //标准的ACL
-  <100-199>  IP extended access list    //扩展的ACL
-Router(config)>access-list 10 permit 192.168.1.0 0.0.0.255    
-//允许源地址192.168.1.0网段通过，其他的都拒绝
-//0.0.0.255为255.255.255.0的反码
-Router(config)>access-list 10 permit 192.168.2.0 0.0.0.255
+  <1-99>     IP standard access list                        // 标准的ACL
+  <100-199>  IP extended access list                        // 扩展的ACL
+Router(config)#access-list 10 deny host 192.168.2.2         // 单独拒绝主机ip为192.168.2.2,应该把单独的放在最先设置
+Router(config)#access-list 10 permit 192.168.1.0 0.0.0.255  // 允许源地址192.168.1.0网段通过，其他的都拒绝
+Router(config)#access-list 10 permit 192.168.2.0 0.0.0.255  // 0.0.0.255为255.255.255.0的反码
+Router(config)#no access-list 10                            // 删除编号10的ACL
+Router(config)#interface fastEthernet 0/1                   // 将ACL应用到接口,将以上配置的规则应用于某一接口
+Router(config-if)#ip access-group 10 in                     // ip access-group 表号 in/out
 
-
-//将以上配置的规则应用于某一接口
-Router#config t
-Router(config)#interface serial 3/0    //设置广域网接口3/0
-Router(config-if)#ip access-group 10 ?
-    in inbound packets    //in为入
-    out outbound packets    //out为出
-//将ACL绑定到物理接口
-Router(config-if)#ip access-group 10 out    //不在10中的都不能访问
-Router(config)#access-list 10 deny host 192.168.2.2    //单独拒绝主机ip为192.168.2.2
-//应该把单独的放在最先设置
-Router(config)#no access-list 10    //删除编号10的ACL
-
-
-//拒绝一个，同意其他
-Router(config)#access-list 20 deny 192.168.1.0 0.0.0.255
+Router(config)#access-list 20 deny 192.168.1.0 0.0.0.255    // 拒绝一个，同意其他
 Router(config)#access-list 20 permit any
 
 
