@@ -345,3 +345,15 @@ Router(config-if)#standby 1 preempt
 Router#show standby brief                          // 查看热备份详细信息
 Router#show standby
 ```
+
+> 8、NAT/PAT
+
+```
+1、定义内网端口
+interface f0/0
+  ip nat inside
+
+2、定义外网端口
+interface f0/1
+  ip nat outside
+```
