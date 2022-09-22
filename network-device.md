@@ -283,7 +283,22 @@ Router(config)>access-list 100 permit icmp 192.168.0.0 0.0.0.255 any
 
 
 
-3、使用ACL控制列表保护路由器安全
+
+3、命名ACL
+作用：可以对标准或扩展ACL进行自定义命名
+
+优点：自定义命名更容易辨认，也便于记忆！可以任意修改某一条，或删除某一条，也可以往中间插入某一条。
+```
+Router(config)#ip access-list standard/extended demo(自定义表名)
+Router(config-ext-nacl)#
+
+Router(config-ext-nacl)#no 条目ID          // 删除某一条
+Router(config-ext-nacl)#条目ID 动作 条件    // 插入某一条
+```
+
+
+
+4、使用ACL控制列表保护路由器安全
 // 只允许一个地址telnet路由器
 //Route1(config)#line vty 0 15
 //Route1(config-line)#password aaa    // 配置密码
