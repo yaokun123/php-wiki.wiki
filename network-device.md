@@ -377,43 +377,18 @@ PC访问server2                       源地址被替换
 
 
 // 3、PAT
-Router>enable
 Router#debug ip packet    //开启IP数据包转发显示
-// 配置路由器的地址转换PAT
-Router#config t
-Router(config)#access-list 10 permit 10.0.0.0 0.0.0.255    //定义内网哪些网段将来用于转换
-Router(config)#ip nat pool todd 131.107.0.1 131.107.0.1 netmask 255.255.255.0    //定义公网地址池，todd是一个随便给的一个名字
-Router(config)#ip nat inside source list 10 poll todd overload//将公网地址与内网地址绑定-overload代表pat，如果没有overload就代表是NAT
-// 设置路由器的端口
+Router(config)#access-list 10 permit 10.0.0.0 0.0.0.255    // 定义内网哪些网段将来用于转换
+Router(config)#ip nat pool todd 131.107.0.1 131.107.0.1 netmask 255.255.255.0    // 定义公网地址池，todd是一个随便给的一个名字
+Router(config)#ip nat inside source list 10 poll todd overload  // 将公网地址与内网地址绑定-overload代表pat，如果没有overload就代表是NAT
+// 设置路由器的端口，告诉路由器哪个是内网，哪个是外网
 Router(config)#interface serial 1/0
-Router(config-if)#ip nat outside
-Router(config-if)#exit
+Router(config-if)#ip nat outside                          // 定义外网端口
 Router(config)#interface fastEthernet 0/0
-Router(config-if)#ip nat inside
-Router#debug ip nat    //
+Router(config-if)#ip nat inside                           // 定义内网端口
 
 
 
 // 4、端口映射，端口映射 允许你使用公网地址访问内网服务器
-Router>enable
-Router#config t
-Router(config)#ip nat inside source static tcp 10.0.0.6 80 131.107.0.1 80    //将公网的80端口映射到内网的80端口
-
-//告诉路由器哪个是内网，哪个是外网
-Router(config)#interface serial 1/0
-Router(config-if)#ip nat outside
-Router(config-if)#exit
-Router(config)#interface fastEthernet 0/0
-Router(config)#ip nat inside
-
-
-
-
-1、定义内网端口
-interface f0/0
-  ip nat inside
-
-2、定义外网端口
-interface f0/1
-  ip nat outside
+Router(config)#ip nat inside source static tcp 10.0.0.6 80 131.107.0.1 80    // 将公网的80端口映射到内网的80端口
 ```
