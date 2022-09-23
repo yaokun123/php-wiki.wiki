@@ -346,9 +346,69 @@ Router#show standby brief                          // 查看热备份详细信�
 Router#show standby
 ```
 
-> 8、NAT/PAT
+> 8、NAT/PAT 地址转化技术
 
 ```
+// NAT路由器上绑定多个公网地址，然后用一个公网地址替换一个内网地址,不节省公网IP
+// PAT 也叫端口地址转换,路由器上只绑定一个公网地址，然后用一个公网地址替换所有内网地址节省公网IP，替换原端口和原地址
+
+
+// 1、静态NAT
+10.0.0.2|131.107.0.2
+10.0.0.3|131.107.0.3
+10.0.0.4|131.107.0.4
+10.0.0.5|131.107.0.5
+10.0.0.6|131.107.0.6
+PC访问server2                       源地址被替换
+数据|10.0.0.2|202.99.160.2|   =>  数据|131.107.0.2|202.99.160.2|
+10.0.0.2|202.99.160.2|数据|   <=  131.107.0.2|202.99.160.2|数据|
+目标地址被替换                        server2返回的数据包
+
+
+
+// 2、动态NAT
+10.0.0.2|131.107.0.2
+10.0.0.3|131.107.0.3
+10.0.0.4|131.107.0.4
+10.0.0.5|
+10.0.0.6|
+多出来的内网IP上不了网
+
+
+
+// 3、PAT
+Router>enable
+Router#debug ip packet    //开启IP数据包转发显示
+// 配置路由器的地址转换PAT
+Router#config t
+Router(config)#access-list 10 permit 10.0.0.0 0.0.0.255    //定义内网哪些网段将来用于转换
+Router(config)#ip nat pool todd 131.107.0.1 131.107.0.1 netmask 255.255.255.0    //定义公网地址池，todd是一个随便给的一个名字
+Router(config)#ip nat inside source list 10 poll todd overload//将公网地址与内网地址绑定-overload代表pat，如果没有overload就代表是NAT
+// 设置路由器的端口
+Router(config)#interface serial 1/0
+Router(config-if)#ip nat outside
+Router(config-if)#exit
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip nat inside
+Router#debug ip nat    //
+
+
+
+// 4、端口映射，端口映射 允许你使用公网地址访问内网服务器
+Router>enable
+Router#config t
+Router(config)#ip nat inside source static tcp 10.0.0.6 80 131.107.0.1 80    //将公网的80端口映射到内网的80端口
+
+//告诉路由器哪个是内网，哪个是外网
+Router(config)#interface serial 1/0
+Router(config-if)#ip nat outside
+Router(config-if)#exit
+Router(config)#interface fastEthernet 0/0
+Router(config)#ip nat inside
+
+
+
+
 1、定义内网端口
 interface f0/0
   ip nat inside
