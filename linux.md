@@ -3,7 +3,6 @@
 * [Linux磁盘分区](linux-fdisk)
 * [Linux获取/修改终端字符编码](linux-charset-terminal)
 * [Linux磁盘预读问题-blockdev](linux-blockdev)
-* [Linux查看磁盘io](linux-iotop)
 * [Linux技巧](linux-sports)
 * [Centos系统参数优化](linux-centos-system-params-operation)
 * [Linux防火墙-阿里](linux-firewalld)
