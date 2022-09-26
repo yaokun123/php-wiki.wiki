@@ -4,5 +4,7 @@
 
 * [strace跟踪系统调用](linux-strace)
 
+* [tcpdump的使用](linux-tcpdump)
+
 
 * [pmap的使用](linux-pmap)
