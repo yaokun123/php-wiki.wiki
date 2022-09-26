@@ -8,3 +8,6 @@
 
 
 * [pmap的使用](linux-pmap)
+
+* [Linux-gdb相关](linux-abort-gdb)
+* [Linux-火焰图](linux-flame_graph)
