@@ -55,5 +55,5 @@ strace 显示这些调用的参数并返回符号形式的值。strace 从内核
 
 ## 四、命令实例
 ```
-strace -ff -o redisout redis-server
+strace -f -t -T -ff -o redisout redis-server
 ```
