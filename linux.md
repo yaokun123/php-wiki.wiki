@@ -13,6 +13,8 @@
 * [Linux-strace跟踪系统调用](linux-strace)
 * [Linux-exec](linux-exec)
 
+* [Linux-性能优化相关](linux-performance)
+
 * [Linux-man](linux-man)
 * [Linux-gdb相关](linux-abort-gdb)
 * [Linux-火焰图](linux-flame_graph)
