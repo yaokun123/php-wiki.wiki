@@ -13,9 +13,5 @@
 
 * [Linux-性能优化相关](linux-performance)
 
-* [Linux-man](linux-man)
-* [Linux-gdb相关](linux-abort-gdb)
-* [Linux-火焰图](linux-flame_graph)
-
 
 * [Linux-基础](linux-base)
