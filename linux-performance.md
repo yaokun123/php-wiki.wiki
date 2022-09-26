@@ -1,5 +1,7 @@
 * [pidstat的使用](linux-pidstat)
 * [vmstat的使用](linux-vmstat)
+* [iostat的使用](linux-iostat)
+
 * [strace跟踪系统调用](linux-strace)
 
 
