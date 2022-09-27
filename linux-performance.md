@@ -10,4 +10,5 @@
 * [pmap的使用](linux-pmap)
 
 * [Linux-gdb相关](linux-abort-gdb)
+* [pref的使用](linux-pref)
 * [Linux-火焰图](linux-flame_graph)
