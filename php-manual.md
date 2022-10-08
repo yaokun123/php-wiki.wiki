@@ -15,4 +15,6 @@
 * [11、php-哪些可以隐式转化为false](php-false)
 * [12、php output_buffering机制](php-output_buffering)
 
+* [13、php timeout](php-timeout)
+
 
