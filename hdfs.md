@@ -14,17 +14,43 @@
 
 ## 二、架构设计
 ```
-
+1、HDFS是一个主从(Master/Slaves)架构
+2、由一个NameNode和一些DataNode组成
+3、面向文件包含：文件数据(data)和文件元数据(metadata)
+4、NameNode负责存储和管理文件元数据，并维护了一个层次型的文件目录树
+5、DataNode负责存储文件数据(block块)，并提供block的读写
+6、DataNode与NameNode维持心跳，并汇报自己持有的block信息
+7、Client和NameNode交互文件元数据和DataNode交互文件block数据
 ```
 
 ## 三、角色功能
 ```
+NameNode
+1、完全基于内存存储文件元数据、目录结构、文件block的映射
+2、需要持久化方案保证数据可靠性
+3、提供副本放置策略
 
+DataNode
+1、基于本地磁盘存储block(文件的形式)
+2、并保存block的校验和数据保证block的可靠性
+3、与NameNode保持心跳，汇报block列表状态
 ```
 
 ## 四、元数据持久化
+```
+1、任何对文件系统元数据产生修改的操作，Namenode都会使用一种称为EditLog的事务日志记录下来
+2、使用FsImage存储内存所有的元数据状态
+3、使用本地磁盘保存EditLog和FsImage
+4、EditLog具有完整性，数据丢失少，但恢复速度慢，并有体积膨胀风险
+5、FsImage具有恢复速度快，体积与内存数据相当，但不能实时保存，数据丢失多
+6、NameNode使用了FsImage+EditLog整合的方案：
+        滚动将增量的EditLog更新到FsImage，以保证更近时点的FsImage和更小的EditLog体积
+```
 
 ## 五、安全模式
+```
+
+```
 
 ## 六、副本放置策略
 
