@@ -49,7 +49,18 @@ DataNode
 
 ## 五、安全模式
 ```
+1、HDFS搭建时会格式化，格式化操作会产生一个空的FsImage
+2、当Namenode启动时，它从硬盘中读取Editlog和FsImage
+3、将所有Editlog中的事务作用在内存中的FsImage上
+4、并将这个新版本的FsImage从内存中保存到本地磁盘上
+5、然后删除旧的Editlog，因为这个旧的Editlog的事务都已经作用在FsImage上了
 
+1、Namenode启动后会进入一个称为安全模式的特殊状态。
+2、处于安全模式的Namenode是不会进行数据块的复制的。
+3、Namenode从所有的 Datanode接收心跳信号和块状态报告。
+4、每当Namenode检测确认某个数据块的副本数目达到这个最小值，那么该数据块就会被认为是副本安全(safely replicated)的。
+5、在一定百分比（这个参数可配置）的数据块被Namenode检测确认是安全之后（加上一个额外的30秒等待时间），Namenode将退出安全模式状态。
+6、接下来它会确定还有哪些数据块的副本没有达到指定数目，并将这些数据块复制到其他Datanode上。
 ```
 
 ## 六、副本放置策略
