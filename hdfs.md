@@ -49,6 +49,12 @@ DataNode
 
 ## 五、安全模式
 ```
+Namenode存元数据：文件属性 / 每个块存在哪个DN上
+属性：path  /a/b/c.txt  32G  root:root  rwxrwxrwx
+	blk01 1 2
+	blk02 4 6
+在持久化的时候：文件属性会持久化，但是文件的每一个块不会持久化。恢复的时候，NN会丢失块的位置信息。DN 会和 NN 建立心跳，汇报块信息~！！！！
+
 1、HDFS搭建时会格式化，格式化操作会产生一个空的FsImage
 2、当Namenode启动时，它从硬盘中读取Editlog和FsImage
 3、将所有Editlog中的事务作用在内存中的FsImage上
