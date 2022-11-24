@@ -34,6 +34,11 @@ DataNode
 1、基于本地磁盘存储block(文件的形式)
 2、并保存block的校验和数据保证block的可靠性
 3、与NameNode保持心跳，汇报block列表状态
+
+SecondaryNameNode（SNN）
+1、在非Ha模式下，SNN一般是独立的节点，周期完成对NN的EditLog向FsImage合并，减少EditLog大小，减少NN启动时间
+2、根据配置文件设置的时间间隔fs.checkpoint.period  默认3600秒
+3、根据配置文件设置edits log大小 fs.checkpoint.size 规定edits文件的最大值默认是64MB
 ```
 
 ## 四、元数据持久化
@@ -70,6 +75,12 @@ Namenode存元数据：文件属性 / 每个块存在哪个DN上
 ```
 
 ## 六、副本放置策略
+```
+1、第一个副本：放置在上传文件的DN；如果是集群外提交，则随机挑选一台磁盘不太满，CPU不太忙的节点。
+2、第二个副本：放置在于第一个副本不同的 机架的节点上
+3、第三个副本：与第二个副本相同机架的节点
+4、更多副本：随机节点
+```
 
 ## 七、读写流程
 
