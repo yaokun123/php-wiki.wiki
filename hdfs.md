@@ -2,7 +2,7 @@
 ```
 1、文件线性按字节切割成块(block)，具有offset，id
 2、文件与文件的block大小可以不一样
-3、一个文件除最后一个block，其他block大小一致
+3、同一个文件除最后一个block，其他block大小一致
 4、block的大小依据硬件的I/O特性调整
 5、block被分散存放在集群的节点中，具有location
 6、Block具有副本(replication)，没有主从概念，副本不能出现在同一个节点
