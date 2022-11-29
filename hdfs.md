@@ -56,7 +56,7 @@ SecondaryNameNode（SNN）
 ```
 Namenode存元数据：文件属性 / 每个块存在哪个DN上
 属性：path  /a/b/c.txt  32G  root:root  rwxrwxrwx
-	blk01 1 2
+块位置：	blk01 1 2
 	blk02 4 6
 在持久化的时候：文件属性会持久化，但是文件的每一个块不会持久化。恢复的时候，NN会丢失块的位置信息。DN 会和 NN 建立心跳，汇报块信息~！！！！
 
