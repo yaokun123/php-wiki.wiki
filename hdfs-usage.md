@@ -46,5 +46,14 @@ node4                             *
 ```
 
 ## 三、初始化运行
+```
+1、格式化  bin/hdfs namenode -format
+2、启动角色进程  sbin/start-dfs.sh
+```
 
 ## 四、命令行使用
+```
+1、基础文件系统操作
+2、datanode的block理论知识验证
+3、namenode元数据持久化验证
+```
