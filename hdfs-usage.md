@@ -57,3 +57,11 @@ node4                             *
 2、datanode的block理论知识验证
 3、namenode元数据持久化验证
 ```
+
+## 五、HDFS的默认权限
+```
+HDFS权限系统：类Unix的权限管理：rwx
+HDFS用户系统：默认宿主机用户系统
+可集成Kerberos、LDAP等
+HDFS超级用户：运行name node进程的用户
+```
