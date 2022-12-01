@@ -111,5 +111,3 @@ Namenode存元数据：文件属性 / 每个块存在哪个DN上
     Hdfs支持client给出文件的offset自定义连接哪些block的DataNode，自定义获取数据
     这个是支持计算层的分治、并行计算的核心
 ```
-
-## 八、安全策略
