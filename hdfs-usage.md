@@ -1,5 +1,5 @@
 ## 官网导读
-http://hadoop.apache.org/docs/r2.6.5/
+http://hadoop.apache.org/docs/r2.6.5/ -> [Single Node Setup]
 ```
 支持最好的平台：GNU/Linux
 依赖的软件:java,ssh
