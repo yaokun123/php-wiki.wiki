@@ -1,13 +1,13 @@
-* [pidstat的使用](linux-pidstat)
-* [vmstat的使用](linux-vmstat)
-* [iostat的使用](linux-iostat)
-* [iotop的使用](linux-iotop)
-* [strace跟踪系统调用](linux-strace)
+* [01、pidstat的使用](linux-pidstat)
+* [02、vmstat的使用](linux-vmstat)
+* [03、iostat的使用](linux-iostat)
+* [04、iotop的使用](linux-iotop)
+* [05、strace跟踪系统调用](linux-strace)
 
-* [tcpdump的使用](linux-tcpdump)
+* [06、tcpdump的使用](linux-tcpdump)
 
 
-* [pmap的使用](linux-pmap)
+* [07、pmap的使用](linux-pmap)
 
-* [Linux-gdb相关](linux-abort-gdb)
-* [Linux-火焰图](linux-flame_graph)
+* [08、Linux-gdb相关](linux-abort-gdb)
+* [09、Linux-火焰图](linux-flame_graph)
