@@ -65,3 +65,38 @@ customer表的page level为2，B+树高度为page level+1=3；
 lineitem表的数据行数为600多万，B+树高度为3，customer表数据行数只有15万，B+树高度也为3。可以看出尽管数据量差异较大，这两个表树的高度都是3，换句话说这两个表通过索引查询效率并没有太大差异，因为都只需要做3次IO。那么如果有一张表行数是一千万，那么他的B+树高度依旧是3，查询效率仍然不会相差太大。
 
 region表只有5行数据，当然他的B+树高度为1。
+
+## 四、Innodb行格式
+
+我们平时是以记录为单位来向表中插入数据的，这些记录在磁盘上的存放方式也被称为**行格式** 或者 **记录格式**。目前有4种不同类型的行格式，Compact、Redundant、Dynamic、Compressed。随着时间的推移，可能会有更多的行格式，但是原理基本都是相同的。
+
+> 指定行格式的语法
+```
+我们可以在创建或修改表的语句中指定行格式
+
+create table 表名 (列信息) row_format=行格式名称
+alter table 表名 row_format=行格式名称
+```
+
+> 示例
+```
+create table record_format_demo(
+    -> c1 varchar(10),
+    -> c2 varchar(10) not null,
+    -> c3 char(10),
+    -> c4 varchar(10)
+    -> ) charset=ascii row_format=compact;
+
+insert into record_format_demo(c1,c2,c3,c4) values('aaaa','bbb','cc','d'),('eeee','fff',NULL,NULL);
+
+MySQL [test]> select * from record_format_demo;
++------+-----+------+------+
+| c1   | c2  | c3   | c4   |
++------+-----+------+------+
+| aaaa | bbb | cc   | d    |
+| eeee | fff | NULL | NULL |
++------+-----+------+------+
+```
+ 
+
+### 4.1
