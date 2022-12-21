@@ -1,7 +1,7 @@
 * [01、Mysql的存储过程](mysql-stored-procedure)
 * [02、Mysql事务](mysql-transaction)
 * [03、Mysql的触发器](mysql-trigger)
-* [04、Mysql-innodb页](mysql-innodb-page-size)
+* [04、Mysql-innodb页-行](mysql-innodb-page-size)
 * [05、Mysql分析explain+trace](mysql-explain)
 * [06、Mysql主从同步原理](mysql-master-slave)
 
