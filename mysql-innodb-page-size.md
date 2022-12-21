@@ -104,6 +104,7 @@ MySQL [test]> select * from record_format_demo;
 ![](https://github.com/yaokun123/images/blob/master/github/mysql/mysql-compact.png)
 
 > 1、变长字段长度列表
+
 我们知道mysql支持一些变长的数据类型，比如varchar(M)、varbinary(M)、各种TEXT类型、各种BLOB类型，我们也可以把拥有这些数据类型的列称为变长字段，变长字段中存储多少字节的数据是不固定的，所以我们在存储真实数据的时候需要顺便把这些数据占用的字节数也存起来。
 
 在Compact行格式中，把所有变长字段的真实数据占用的字节长度存放在记录的开头部位，从而形成一个变长字段长度列表，**各变长字段数据占用的字节数按照列的顺序逆序存放**。
