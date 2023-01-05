@@ -7,3 +7,5 @@
 * [GRPC 使用docker](grpc-docker)
 * [使用Go-micro框架](go-micro)
 * [Go-micro V3使用注意事项](go-micro-v3)
+
+* [consul的使用](consul)
