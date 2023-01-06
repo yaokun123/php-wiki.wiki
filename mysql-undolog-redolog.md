@@ -45,6 +45,14 @@ innodb_flush_log_at_trx_commit 1      // 什么时候将redo log buffer中的数
 0：每隔1s会将log buffer中的数据写入到文件，同时还会通知文件系统进行文件同步的flush。最极端的情况是丢失1s时间的数据变更
 1：默认，commit时候即同步到文件中。不会丢失任何已经提交的数据
 2：commit时候调用了文件系统的文件写入操作。而我们的文件系统都是有缓存机制的，由操作系统控制落盘。
+
+redo log 从log buffer中刷盘时机
+1、log buffer空间不足时。log buffer的大小是有限的，如果不停的往这个有限大小的log buffer里塞入日志，很快它就会被填满。
+所以如果当前写入log buffer的redo日志已经占满了log buffer总容量的大约一半左右，就需要把这些日志刷新到磁盘上。
+2、提交事务时。
+3、后台线程不停的刷。大约每秒都会刷一次。
+4、正常关闭服务器
+5、checkpoint时
 ```
 log buffe是redo log的缓冲区 重写日志也会先写入缓冲区 然后慢慢处理，log buffer也是buffer poll中的一部分，可以配置。
 当innodb在缓冲池变更数据时,首先先把相关的变更写入重做日志缓冲中redo log buffer中。然后再按时或者提交事务时写入磁盘，完成真正的磁盘修改
