@@ -19,6 +19,7 @@
 * [17、es如何指定查询分片](elasticsearch-fixed-shard)
 
 * [18、es索引生命周期ILM](elasticsearch-ilm)
+* [19、es read_only_allow_delete](elasticsearch-read_only_allow_delete)
 
 
 * [solr 和 es的比较](solr-elasticsearch)
