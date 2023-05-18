@@ -29,6 +29,6 @@ setnx + expire 两条命令要保证原子
 加入看门狗（守护线程）定时运行，为过期时间续命
 ```
 
-### redisson 
+### 可以使用redisson框架
 
 ## 3、Zookeeper
