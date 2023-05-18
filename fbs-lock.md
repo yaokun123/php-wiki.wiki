@@ -31,4 +31,14 @@ setnx + expire 两条命令要保证原子
 
 ### 可以使用redisson框架
 
+### Redlock
+```
+为解决单点故障问题，使用最少5台
+
+Redlock的NPC问题
+N：Network Delay，网络延迟
+P：Process Pause，进程暂停（GC）
+C：Clock Drift，时钟飘移
+```
+
 ## 3、Zookeeper
