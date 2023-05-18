@@ -6,9 +6,15 @@ select * from table where id=xxx for update;
 ```
 
 ## 2、redis
-> 1、最简单的实现 setnx del
+> 1、最简单的实现
+```
+setnx del
+```
 
 > 2、如何避免死锁问题
+```
+
+```
 
 > 3、锁被别人释放怎么办？
 
