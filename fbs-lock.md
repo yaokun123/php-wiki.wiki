@@ -42,3 +42,5 @@ C：Clock Drift，时钟飘移
 ```
 
 ## 3、Zookeeper
+
+> 依靠ZK节点类型当中的临时序号节点来实现的
