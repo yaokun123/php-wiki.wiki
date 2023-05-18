@@ -8,16 +8,24 @@ select * from table where id=xxx for update;
 ## 2、redis
 > 1、最简单的实现
 ```
-setnx del
+加锁：setnx
+释放：del
 ```
 
-> 2、如何避免死锁问题
+> 2、如何避免死锁问题？
 ```
-
+setnx + expire 两条命令要保证原子 
+> set lock 1 ex 10 nx
 ```
 
 > 3、锁被别人释放怎么办？
+```
+释放锁：lua脚本（原子性），先get判断锁是不是属于自己，再del删除锁。
+```
 
 > 4、锁过期时间不好评估怎么办？
+```
+
+```
 
 ## 3、Zookeeper
