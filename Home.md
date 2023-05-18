@@ -13,3 +13,4 @@
 * [vue](vue)
 * [Nginx](nginx-nginx)
 * [大数据](bigdata)
+* [分布式](fbs)
