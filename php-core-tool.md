@@ -141,6 +141,8 @@ print_zstr|print_zstr <ptr> [max length]|print the length and contents of a zend
 zbacktrace||同dump_bt
 lookup_root|lookup_root [ptr].|lookup a refcounted in root
 
+详细使用：https://www.163.com/dy/article/GAPL8R8L0518R7MO.html
+
 ## 四、CLion的配置与调试
 
 ### 4.1 配置
