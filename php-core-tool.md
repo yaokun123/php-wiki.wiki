@@ -132,7 +132,7 @@ https://github.com/he1016060110/php-src/blob/master/.gdbinit
 函数| 用法| 功能
 -|-|-
 print_cvs|(gdb) print_cvs|打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。
-单元格|单元格|
+-|print_cvs [zend_execute_data *]| Prints the compiled variables and their values.If a zend_execute_data pointer is set this will print the compiled variables of that scope. If no parameter is used it will use current_execute_data for scope
 单元格|单元格|
 
 ## 四、CLion的配置与调试
