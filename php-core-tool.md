@@ -111,6 +111,9 @@ https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
 
 php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。文件是：
 https://github.com/he1016060110/php-src/blob/master/.gdbinit
+```
+print_cvs: 打印当前执行环境中已编译的PHP变量
+```
 
 ## 四、CLion的配置与调试
 
