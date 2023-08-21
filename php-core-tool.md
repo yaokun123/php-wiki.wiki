@@ -113,7 +113,7 @@ php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb�
 https://github.com/he1016060110/php-src/blob/master/.gdbinit
 ```
 2、zbacktrace：打印PHP的函数调用栈
-2、dump_bt：同zbacktrace
+2、：同zbacktrace
 、printzv 打印指定的PHP变量， 需要指定地址 (gdb) printzv 0x9543f98
 
 、 print_ft：打印函数表
@@ -133,6 +133,11 @@ https://github.com/he1016060110/php-src/blob/master/.gdbinit
 -|-|-
 print_cvs|(gdb) print_cvs|打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。
 -|print_cvs [zend_execute_data *]| Prints the compiled variables and their values.If a zend_execute_data pointer is set this will print the compiled variables of that scope. If no parameter is used it will use current_execute_data for scope
+dump_bt||打印PHP的函数调用栈
+||dumps the current execution stack. usage: dump_bt executor_globals.current_execute_data
+单元格|单元格|
+单元格|单元格|
+单元格|单元格|
 单元格|单元格|
 
 ## 四、CLion的配置与调试
