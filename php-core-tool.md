@@ -117,8 +117,7 @@ https://github.com/he1016060110/php-src/blob/master/.gdbinit
 
 、 print_ft：打印函数表
 、print_zstr 输出zend string
-、print_cvs 打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。、
-、print_ft 和 print_ht 类似，只是HashTable中存的是zend_function的地址
+、print_cvs 打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。
 、print_inh 输出class相关信息
 、print_pi 输出对象中属性相关信息，它需要传入一个zend_property_info类型的地址，在zend_object_handlers.c:492中有使用，php中可以用get_object_vars($e) 触发。
 ```
@@ -141,8 +140,8 @@ print_htptr||和 print_ht 类似，它输出的是zval的地址不是zval的值
 -||dumps elements of HashTable made of pointers
 print_htstr|| print_ht 类似，只是HashTable中存的不是zval 而是c char，但是这种情况在源码中好像很少见了，大部分存字符串的情况会直接用zend string，我找了一圈在php_cli_server_mime_type_ctor有一处使用
 -||dumps elements of HashTable made of strings
-单元格|单元格|
-单元格|单元格|
+print_ft||和 print_ht 类似，只是HashTable中存的是zend_function的地址
+-||dumps a function table (HashTable)
 单元格|单元格|
 单元格|单元格|
 
