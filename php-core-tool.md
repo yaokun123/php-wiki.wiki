@@ -143,9 +143,8 @@ print_ft||和 print_ht 类似，只是HashTable中存的是zend_function的地�
 print_inh||输出class相关信息
 print_pi||输出对象中属性相关信息，它需要传入一个zend_property_info类型的地址，在zend_object_handlers.c:492中有使用，php中可以用get_object_vars($e) 触发。
 -| print_pi <ptr>|Takes a pointer to an object's property and prints the property information
-单元格|单元格|
-单元格|单元格|
-单元格|单元格|
+printzn|printzn &opline->op1|print type and content of znode.
+printzops||dump operands of the current opline
 单元格|单元格|
 单元格|单元格|
 单元格|单元格|
