@@ -118,7 +118,6 @@ https://github.com/he1016060110/php-src/blob/master/.gdbinit
 、 print_ft：打印函数表
 、print_zstr 输出zend string
 、print_cvs 打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。、
-、print_ht 输出HashTable, HashTable是php底层一个重要的数据结构是php array的实现方式，你可以理解为是C层面的php array，在php源码中也大量使用HashTable存储各类k v结构或数组结构。
 、print_htptr 和 print_ht 类似，它输出的是zval的地址不是zval的值
 、print_htstr 和 print_ht 类似，只是HashTable中存的不是zval 而是c char，但是这种情况在源码中好像很少见了，大部分存字符串的情况会直接用zend string，我找了一圈在php_cli_server_mime_type_ctor有一处使用
 、print_ft 和 print_ht 类似，只是HashTable中存的是zend_function的地址
@@ -138,6 +137,14 @@ print_global_vars| | 输出全局变量
 -||Prints the global variables
 print_const_table||输出定义的常量
 -||Dumps elements of Constants HashTable Example: print_const_table executor_globals.zend_constants
+print_ht|| 输出HashTable
+-||dumps elements of HashTable made of zval
+单元格|单元格|
+单元格|单元格|
+单元格|单元格|
+单元格|单元格|
+单元格|单元格|
+单元格|单元格|
 单元格|单元格|
 单元格|单元格|
 
