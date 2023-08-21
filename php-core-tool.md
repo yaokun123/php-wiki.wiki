@@ -112,7 +112,6 @@ https://linuxtools-rst.readthedocs.io/zh_CN/latest/tool/gdb.html
 php为了方便gdb调试，专门给gdb写了一些便捷的方法，执行gdb的时候source一下就行。文件是：
 https://github.com/he1016060110/php-src/blob/master/.gdbinit
 ```
-1、print_cvs: 打印当前执行环境中已编译的PHP变量
 2、zbacktrace：打印PHP的函数调用栈
 2、dump_bt：同zbacktrace
 、printzv 打印指定的PHP变量， 需要指定地址 (gdb) printzv 0x9543f98
@@ -129,6 +128,12 @@ https://github.com/he1016060110/php-src/blob/master/.gdbinit
 、print_inh 输出class相关信息
 、print_pi 输出对象中属性相关信息，它需要传入一个zend_property_info类型的地址，在zend_object_handlers.c:492中有使用，php中可以用get_object_vars($e) 触发。
 ```
+
+函数| 用法| 功能
+-|-|-
+print_cvs|(gdb) print_cvs|打印已编译的变量及其值 它需要传入一个zend_execute_data类型的值。可以先bt看一下调用栈。
+单元格|单元格|
+单元格|单元格|
 
 ## 四、CLion的配置与调试
 
