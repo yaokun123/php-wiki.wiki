@@ -11,14 +11,9 @@ options 参数
 | ---------- | --- |--- |
 | --master MASTER_URL |  spark://host:port,mesos://host:port, yarn,k8s://https://host:port, or local (Default: local[*]). | 启动模式 |
 | --deploy-mode DEPLOY_MODE |  Whether to launch the driver program locally ("client") or on one of the worker machines inside the cluster ("cluster") (Default: client). | 提交运行时部署模式，表示的是Driver Program运行的地方。要么是提交应用的Client，要么是集群中从节点（Standalone：Worker，YARN： NodeManager）：cluster|
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
-| -- |  32 | |
+| --class CLASS_NAME |  Your application's main class (for Java / Scala apps). | application入口类 |
+| --name NAME |  A name of your application. | 给application设置名称 |
+| --jars JARS |  Comma-separated list of jars to include on the driver and executor classpaths | 设置jar包|
 
 要查看完整的参数选项列表，可以执行“pyspark --help”命令，如下：
 ```
