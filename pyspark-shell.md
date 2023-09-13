@@ -10,7 +10,7 @@ options 参数
 |   options    |示例 | 解释 |
 | ---------- | --- |--- |
 | --master MASTER_URL |  spark://host:port,mesos://host:port, yarn,k8s://https://host:port, or local (Default: local[*]). | 启动模式 |
-| --deploy-mode DEPLOY_MODE |  32 | |
+| --deploy-mode DEPLOY_MODE |  Whether to launch the driver program locally ("client") or on one of the worker machines inside the cluster ("cluster") (Default: client). | 提交运行时部署模式，表示的是Driver Program运行的地方。要么是提交应用的Client，要么是集群中从节点（Standalone：Worker，YARN： NodeManager）：cluster|
 | -- |  32 | |
 | -- |  32 | |
 | -- |  32 | |
