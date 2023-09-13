@@ -1,1 +1,1 @@
-* [pyspark](pyspark)
+* [pyspark-shell](pyspark-shell)
