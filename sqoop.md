@@ -13,3 +13,57 @@ Sqoop是apache旗下的一款 ”Hadoop和关系数据库之间传输数据”�
 
 > 在翻译出的MapReduce中主要是针对Inputformat和outputformat进行定制
 
+## 三、Sqoop安装部署
+
+Sqoop安装很简单，解压好进行简单的修改就可以使用
+
+> 1、下载安装包
+```
+https://mirrors.bfsu.edu.cn/apache/sqoop/1.4.7
+```
+
+> 2、解压
+```
+cd /opt/soft/
+tar -xzvf sqoop-1.4.7.bin__hadoop-2.6.0.tar.gz -C /opt/install
+```
+
+> 3、修改配置文件
+```
+cd /opt/install/sqoop-1.4.7.bin__hadoop-2.6.0/conf/
+mv sqoop-env-template.sh sqoop-env.sh
+vim sqoop-env.sh
+
+#Set path to where bin/hadoop is available
+export HADOOP_COMMON_HOME=/kkb/install/hadoop-3.1.4
+
+#Set path to where hadoop-*-core.jar is available
+export HADOOP_MAPRED_HOME=/kkb/install/hadoop-3.1.4
+
+#set the path to where bin/hbase is available
+export HBASE_HOME=/kkb/install/hbase-2.2.2
+
+#Set the path to where bin/hive is available
+export HIVE_HOME=/kkb/install/apache-hive-3.1.2
+
+#Set the path for where zookeper config dir is
+export ZOOCFGDIR=/kkb/install/apache-zookeeper-3.6.2-bin
+```
+
+> 4、添加两个必要的jar包
+qoop需要两个额外依赖的jar包，将两个jar包添加到sqoop的lib目录下
+```
+cd /opt/soft
+cp java-json.jar mysql-connector-java-5.1.38.jar /opt/install/sqoop-1.4.7.bin__hadoop-2.6.0/lib/
+```
+
+> 5、配置Sqoop环境变量
+```
+sudo vim /etc/profile	
+export SQOOP_HOME=/kkb/install/sqoop-1.4.7.bin__hadoop-2.6.0
+export PATH=:$SQOOP_HOME/bin:$PATH
+
+# 让环境变量生效
+source /etc/profile
+```
+
