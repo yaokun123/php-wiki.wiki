@@ -67,3 +67,29 @@ export PATH=:$SQOOP_HOME/bin:$PATH
 source /etc/profile
 ```
 
+## 四、Sqoop的数据导入
+> 1、列举出所有的数据库
+```
+# 命令行查看帮助
+sqoop help
+sqoop list-databases --help
+
+# 列出node03主机所有的数据库
+sqoop list-databases --connect jdbc:mysql://node03:3306/ --username root --password 123456
+
+# 查看某一个数据库下面的所有数据表
+sqoop list-tables --connect jdbc:mysql://node03:3306/database_name --username root --password 123456
+```
+
+> 2、准备表数据
+在mysql中准备数据，略。。。
+
+> 3、导入数据库表数据到HDFS
+```
+使用sqoop命令导入、导出数据前，要先启动hadoop集群
+下面的命令用于从MySQL数据库服务器中的emp表导入HDFS。
+
+sqoop import --connect jdbc:mysql://node03:3306/userdb --password 123456 --username root --table emp -m 1
+```
+
+
