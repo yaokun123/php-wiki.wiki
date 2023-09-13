@@ -99,4 +99,21 @@ hdfs dfs -ls /user/hadoop/emp
 sqoop import --connect jdbc:mysql://node03:3306/userdb --password 123456 --username root --table emp -m 4 --split-by id
 ```
 
+> 4、导入HDFS指定目录
+```
+# 在导入表数据到HDFS使用Sqoop导入工具，我们可以指定目标目录。
+# 使用参数 --target-dir来指定导出目的地，
+# 使用参数--delete-target-dir来判断导出目录是否存在，如果存在就删掉
+
+sqoop import --connect jdbc:mysql://node03:3306/userdb --username root --password 123456 --delete-target-dir --table emp --target-dir /sqoop/emp -m 1
+```
+
+> 5、导入到hdfs指定目录并指定字段之间的分隔符
+```
+# 默认情况下它会用逗号（，）分隔表的数据和字段。
+# 使用参数--fields-terminated-by来指定分隔符
+
+sqoop import --connect jdbc:mysql://node03:3306/userdb --username root --password 123456 --delete-target-dir --table emp --target-dir /sqoop/emp2 -m 1 --fields-terminated-by '\t
+```
+
 
