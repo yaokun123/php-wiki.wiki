@@ -90,6 +90,13 @@ sqoop list-tables --connect jdbc:mysql://node03:3306/database_name --username ro
 下面的命令用于从MySQL数据库服务器中的emp表导入HDFS。
 
 sqoop import --connect jdbc:mysql://node03:3306/userdb --password 123456 --username root --table emp -m 1
+
+# 为了验证在HDFS导入的数据，请使用以下命令查看导入的数据
+hdfs dfs -ls /user/hadoop/emp
+
+# 以上有参数--m 1，表示只启动一个map task进行数据的导入
+# 如果要开启多个map task的话，需要在命令中添加--split-by column-name，如下，其中map个数为4
+sqoop import --connect jdbc:mysql://node03:3306/userdb --password 123456 --username root --table emp -m 4 --split-by id
 ```
 
 
