@@ -25,3 +25,42 @@ $ pyspark --master
 根据所使用的集群的类型而变化。Master URL（即--master参数）的值如下表所示
 ![](https://github.com/yaokun123/images/blob/master/github/spark/spark_mode.png)
 
+## 二、启动和退出pyspark shell
+以下操作均在终端窗口中进行。
+
+> 1、启动pyspark shell方式一：local模式
+```
+$ ./bin/pyspark
+
+# 退出pyspark shell，使用如下命令:
+>>> exit()
+```
+
+pyspark shell在启动时，已经帮我们创建好了SparkSession对象的实例spark（实际上也包括SparkContext对象的实例sc），我们可以在pyspark shell中直接使用sc和spark这两个对象。另外，默认情况下，启动的pyspark shell采用local部署模式。
+
+> 2、启动Spark Shell方式二：standalone模式
+
+首先要确保启动了Spark集群：
+```
+$ cd ~/bigdata/spark-3.1.2
+$ ./sbin/start-all.sh
+
+# 使用jps命令查看启动的进程。如果有master和worker进程，说明Spark集群已经启动。
+```
+
+然后启动pyspark shell，并指定--master spark://xueai8:7077参数，以standalone模式运行：
+```
+$ ./bin/pyspark --master spark://xueai8:7077
+# 在Master URL中指定的xueai8是当前的机器名。
+```
+
+## pyspark shell常用命令
+```
+1、可以在pyspark shell里面输入python代码进行调试：
+2、可以pyspark shell中键入以下命令，查看pyspark shell常用的命令：>>> help()
+3、可以help模式下键入模块的名称，查看该模块的使用说明：help> pyspark.sql
+4、按q键退出help帮助界面，输入exit()命令，返回shell命令行。
+```
+
+
+
