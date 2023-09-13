@@ -6,6 +6,19 @@ pyspark shell命令格式如下所示：
 ```
 $ ./bin/pyspark [options]
 ```
+options 参数
+|   options    |示例 | 解释 |
+| ---------- | --- |--- |
+| --master MASTER_URL |  spark://host:port,mesos://host:port, yarn,k8s://https://host:port, or local (Default: local[*]). | 启动模式 |
+| --deploy-mode DEPLOY_MODE |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
+| -- |  32 | |
 
 要查看完整的参数选项列表，可以执行“pyspark --help”命令，如下：
 ```
