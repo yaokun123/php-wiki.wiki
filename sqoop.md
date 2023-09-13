@@ -116,4 +116,21 @@ sqoop import --connect jdbc:mysql://node03:3306/userdb --username root --passwor
 sqoop import --connect jdbc:mysql://node03:3306/userdb --username root --password 123456 --delete-target-dir --table emp --target-dir /sqoop/emp2 -m 1 --fields-terminated-by '\t
 ```
 
+> 6、导入关系表到Hive
+```
+# 1、将我们mysql表当中的数据直接导入到hive表中的话，我们需要将hive的一个叫做hive-exec-3.1.2.jar的jar包拷贝到sqoop的lib目录下
+cd /kkb/install/apache-hive-3.1.2/lib/
+cp hive-exec-3.1.2.jar /kkb/install/sqoop-1.4.7.bin__hadoop-2.6.0/lib/
+
+# 2、将我们mysql当中的数据导入到hive表当中来
+hive (default)> create database sqooptohive;
+hive (default)> use sqooptohive;
+hive (sqooptohive)> create external table emp_hive(id int,name string,deg string,salary int ,dept string) row format delimited fields terminated by '\001';
+
+# 3、开始导入
+sqoop import --connect jdbc:mysql://node03:3306/userdb --username root --password 123456 --table emp --fields-terminated-by '\001' --hive-import --hive-table sqooptohive.emp_hive --hive-overwrite --delete-target-dir --m 1
+```
+
+
+https://zhuanlan.zhihu.com/p/515539102
 
