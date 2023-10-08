@@ -1,4 +1,5 @@
 # HDFS - Hadoop Distributed File System
+- 运行于通用硬件上的分布式文件系统，高吞吐，高可靠
 
 ## 一、存储模型
 ```
