@@ -1,6 +1,56 @@
 # HDFS - Hadoop Distributed File System
 - 运行于通用硬件上的分布式文件系统，高吞吐，高可靠
 
+## 一、角色分析
+> 1.1、NameNode(NN) - 管理文件系统的命名空间
+```
+1、文件和目录的元数据（运行时，元数据放内存）
+ - 文件的block副本个数
+ - 修改和访问的时间
+ - 访问权限
+ - block大小以及组成文件的block信息列表
+
+2、以两种方式在NameNode本地进行持久化
+ - 命名空间镜像文件（fsimage）和编辑日志（edits log）
+
+3、fsimage文件不记录每个block所在的DataNode信息，这些信息在每次系统启动的时候从DataNode重建。之后DataNode会周期性地通过心跳包向NameNode报告block信息。DataNode向NameNode注册的时候NameNode请求DataNode发送block列表信息。
+
+4、一个运行的NameNode如下的目录结构，该目录结构在第一次格式化的时候创建
+ - 备份数据in_use.lock文件用于NameNode锁定存储目录。这样就防止其他同时运行的NameNode实例使用相同的存储目录。
+ - edits表示edits log日志文件
+ - fsimage表示文件系统元数据镜像文件
+ - NameNode在checkpoint之前首先要切换新的edits log文件，在切换时更新seen_txid的值。上次合并fsimage和editslog之后的第一个操作编号
+ - VERSION文件是一个Java的属性文件
+```
+
+![](https://github.com/yaokun123/images/blob/master/github/hadoop/hd-nn.png)
+
+
+> 1.2、SecondaryNameNode
+```
+1、存在意义
+ - edits log会随着对文件系统的操作而无限制地增长，这对正在运行的NameNode而言没有任何影响，如果NameNode重启，则需要很长的时间执行edits log的记录以更新fsimage（元数据镜像文件）。在此期间，整个系统不可用。
+ - 在系统启动期间，NameNode合并fsimage+edits log
+ - 解决方案就是运行SecondaryNameNode，它的作用就是为NameNode内存中的文件系统元数据生成检查点（checkpoint）
+
+2、工作流程
+ - secondarynamenode请求namenode生成新的edits log文件并向其中写日志。NameNode会在所有的存储目录中更新seen_txid文件
+ - SecondaryNameNode通过HTTP GET的方式从NameNode下载fsimage和edits文件到本地。
+ - SecondaryNameNode将fsimage加载到自己的内存，并根据edits log更新内存中的fsimage信息，然后将更新完毕之后的fsimage写到磁盘上
+ - SecondaryNameNode通过HTTP PUT将新的fsimage文件发送到NameNode，NameNode将该文件保存为.ckpt的临时文件备用
+ - NameNode重命名该临时文件并准备使用。此时NameNode拥有一个新的fsimage文件和一个新的很小的edits log文件
+
+3、检查点创建时机
+ - 默认情况下，SecondaryNameNode每个小时进行一次checkpoint合并由dfs.namenode.checkpoint.period设置，单位秒 默认3600s 1小时合并一次
+ - 在不足一小时的情况下，如果edits log存储的事务达到了1000000个也进行一次
+ - 事务数量检查默认每分钟进行一次，由dfs.namenode.checkpoint.check.period设置，单位秒。
+```
+
+> 1.3、DataNode
+```
+1、
+```
+
 ## 一、存储模型
 ```
 1、文件线性按字节切割成块(block)，具有offset，id
