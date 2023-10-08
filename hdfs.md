@@ -1,3 +1,5 @@
+# HDFS - Hadoop Distributed File System
+
 ## 一、存储模型
 ```
 1、文件线性按字节切割成块(block)，具有offset，id
