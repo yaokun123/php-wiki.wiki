@@ -172,6 +172,29 @@ Namenode存元数据：文件属性 / 每个块存在哪个DN上
 
 ![](https://github.com/yaokun123/images/blob/master/github/hadoop/hd-nn-ha.png)
 
+> editlog
+```
+1、基本原理就是用2N+1台 JournalNode 存储EditLog，每次写数据操作有>=N+1返回成功时即认为该次写成功，数据不会丢失了。
+当然这个算法所能容忍的是最多有N台机器挂掉，如果多于N台挂掉，这个算法就失效了。这个原理是基于Paxos算法
+
+2、在HA架构里面SecondaryNameNode已经不存在了，为了保持standby NN时时的与Active NN的元数据保持一致，
+他们之间交互通过JournalNode进行操作同步。
+
+3、任何修改操作在 Active NN上执行时，JournalNode进程同时也会记录修改log到至少半数以上的JN中，
+这时 Standby NN 监测到JN 里面的同步log发生变化了会读取 JN 里面的修改log，然后同步到自己的目录镜像树里面
+
+4、当发生故障时，Active的 NN 挂掉后，Standby NN 会在它成为Active NN 前，读取所有的JN里面的修改日志，
+这样就能高可靠的保证与挂掉的NN的目录镜像树一致，然后无缝的接替它的职责，维护来自客户端请求，从而达到一个高可用的目的
+
+在HA模式下，datanode需要确保同一时间有且只有一个NN能命令DN。为此：
+1、每个NN改变状态的时候，向DN发送自己的状态和一个序列号。
+
+2、DN在运行过程中维护此序列号，当故障切换时，新的NN在返回DN心跳时会返回自己的active状态和一个更大的序列号。
+DN接收到这个返回则认为该NN为新的active。
+
+3、如果这时原来的active NN恢复，返回给DN的心跳信息包含active状态和原来的序列号，这时DN就会拒绝这个NN的命令。
+```
+
 ```
 1、一个NameNode进程处于Active状态，另1个NameNode进程处于Standby状态。Active的NameNode负责处理客户端的请求
 2、Active的NameNode修改了元数据之后，会在JNs的半数以上的节点上记录这个日志。Standby状态的NameNode会监视任何对JNs上edit log的更改。
@@ -181,3 +204,5 @@ Namenode存元数据：文件属性 / 每个块存在哪个DN上
 5、JNs只允许一台NameNode向JNs写edits log数据，这样就能保证不会发生“脑裂”
 6、ZooKeeper Failover Controller：监控NameNode健康状态，并向Zookeeper注册NameNode。NameNode挂掉后，ZKFC为NameNode竞争锁，获得ZKFC 锁的NameNode变为active
 ```
+
+
