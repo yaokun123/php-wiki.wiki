@@ -54,17 +54,17 @@
 4、
 ```
 
-## 一、存储模型
+## 二、存储模型
 ```
-1、文件线性按字节切割成块(block)，具有offset，id
-2、文件与文件的block大小可以不一样
+1、文件线性按字节切割成块(block)，分散存储在集群节点中。具有offset，id
+2、单一文件Block大小一致，文件与文件可以不一致
 3、同一个文件除最后一个block，其他block大小一致
 4、block的大小依据硬件的I/O特性调整
 5、block被分散存放在集群的节点中，具有location
 6、Block具有副本(replication)，没有主从概念，副本不能出现在同一个节点
 7、副本是满足可靠性和性能的关键
 8、文件上传可以指定block大小和副本数，上传后只能修改副本数
-9、一次写入多次读取，不支持修改（修改可能会导致black大小失衡）
+9、只支持一次写入多次读取。同一时刻只有一个写入者。对同一个文件，一个时刻只有一个写入者
 10、支持追加数据
 ```
 
@@ -143,7 +143,7 @@ Namenode存元数据：文件属性 / 每个块存在哪个DN上
 写流程：
 1、Client和NameNode连接创建文件元数据
 2、NameNode判定元数据是否有效
-3、NameNode处发副本放置策略，返回一个有序的DataNode列表
+3、NameNode触发副本放置策略，返回一个有序的DataNode列表
 4、Client和DataNode建立Pipeline连接
 5、Client将块切分成packet（64KB），并使用chunk（512B）+chucksum（4B）填充
 6、Client将packet放入发送队列dataqueue中，并向第一个DataNode发送
