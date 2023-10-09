@@ -133,4 +133,5 @@ hdfs暴露数据的位置。
 2、从hdfs中下载jar、xml到本机
 
 3、最终启动任务描述中的MapTask/ReduceTask
+ - 最终，代码在某一个节点上被启动，是通过cli上传，TaskTracker下载
 ```
