@@ -7,7 +7,11 @@
 
 ![](https://github.com/yaokun123/images/blob/master/github/hadoop/hd-yarn.png)
 
-## 一、角色
+```
+
+```
+
+## 二、角色
 
 ### 1.1、ResourceManager(RM)
 
