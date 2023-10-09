@@ -1,9 +1,11 @@
 # Mapreduce
 - 用于处理超大数据集计算的MapReduce编程模型的实现。
 
+- map 和 reduce是一种阻塞关系
+
 ![](https://raw.githubusercontent.com/yaokun123/images/master/github/hadoop/hd-mr.webp)
 
-## 一、map
+## 一、map - 单条记录加工和处理
 
 在进行海量数据处理时，外存文件数据I/O访问会成为一个制约系统性能的瓶颈，因此，Hadoop的Map过程实现的一个重要原则就是：计算靠近数据，这里主要指两个方面
 > 代码靠近数据：原则：本地化数据处理（locality），即一个计算节点尽可能处理本地磁盘上所存储的数据；尽量选择数据所在DataNode启动Map任务；这样可以减少数据通信，提高计算效率
@@ -27,4 +29,41 @@ blockSize：文件在hdfs中存储的block大小，不同文件可能不同，�
 ```
 
 
-## 二、reduce
+## 二、reduce - 按组，多条记录加工处理
+
+## 三、实现 - 框架
+
+### 3.1、计算向数据移动
+hdfs暴露数据的位置。
+> 资源管理
+> 任务调度
+
+### 3.2、角色
+> 1、JobTracker
+```
+1、资源管理
+2、任务调度
+```
+
+> 2、TaskTracker
+```
+1、任务管理（与DN在同台机器上）
+2、资源汇报
+```
+
+> 3、CLI
+```
+1、会根据每次的计算数据，咨询NN元数据(block) -》算：split得到一个切片的【清单】
+ - map的数量就有了
+ - split是逻辑的，block是物理的。offset和block有映射关系
+ - block身上有offset、location
+ - 结果：split包含偏移量、以及split对应的map任务应该移动到哪些节点。
+ - 可以支持计算向数据移动。
+
+2、生成计算程序未来运行时的相关配置（xml）
+
+3、未来的移动应该相对可靠
+ - cli会将jar、split清单、配置xml 上传到hdfs的目录中
+
+4、cli会调用JobTracker，通知到启动一个计算程序了，并且告知文件都放在了hdfs的哪些地方。
+```
