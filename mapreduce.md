@@ -99,6 +99,7 @@ hdfs暴露数据的位置。
 > 任务调度
 
 ### 3.2、角色
+JobTracker/TaskTracker 已经被淘汰了
 
 > 1、CLI
 ```
