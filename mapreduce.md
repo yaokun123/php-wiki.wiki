@@ -16,7 +16,14 @@ map task只读取split分片，split与block（hdfs的最小存储单位，默�
 
 这里切分和输入数据的时会涉及到InputFormat的文件切分算法和host选择算法。
 ```
+文件切分算法：
+splitSize=max{minSize, min{gogalSize,blockSize}}
 
+goalSize： 它是根据用户期望的InputSplit数目计算出来的，即totalSize/numSplits。其中，totalSize为文件的总大小；numSplits为用户设定的Map Task个数，默认情况下是1；
+
+minSize：InputSplit的最小值，由配置参数mapred.min.split.size确定，默认是1；
+
+blockSize：文件在hdfs中存储的block大小，不同文件可能不同，默认是128MB。
 ```
 
 
