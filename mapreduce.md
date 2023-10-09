@@ -126,8 +126,11 @@ hdfs暴露数据的位置。
 3、未来，TaskTracker在心跳的时候会取回分配给自己的任务信息
 ```
 
-> 3、TaskTracker
+> 3、TaskTracker - 任务管理/资源汇报
 ```
-1、任务管理（与DN在同台机器上）
-2、资源汇报
+1、在心跳取回任务后
+
+2、从hdfs中下载jar、xml到本机
+
+3、最终启动任务描述中的MapTask/ReduceTask
 ```
