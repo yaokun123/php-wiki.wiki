@@ -123,7 +123,7 @@ hdfs暴露数据的位置。
 2、生成计算程序未来运行时的相关配置（xml）
 
 3、未来的移动应该相对可靠
- - cli会将jar、split清单、配置xml 上传到hdfs的目录中
+ - cli会将jar、split清单、配置xml 上传到hdfs的目录中(副本数10个)
 
 4、cli会调用JobTracker，通知到启动一个计算程序了，并且告知文件都放在了hdfs的哪些地方。
 ```
