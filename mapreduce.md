@@ -28,6 +28,30 @@ minSize：InputSplit的最小值，由配置参数mapred.min.split.size确定，
 blockSize：文件在hdfs中存储的block大小，不同文件可能不同，默认是128MB。
 ```
 
+### 1.2、Partition
+
+作用：将map的结果发送到相应的reduce端，总的partition的数目等于reducer的数量。
+
+### 1.3、spill（溢写）：sort & combiner
+
+把内存缓冲区中的数据写入到本地磁盘，在写入本地磁盘时先按照partition、再按照key进行排序（quick sort）；
+
+内存缓冲区默认大小限制为100MB，它有个溢写比例（spill.percent），默认为0.8，当缓冲区的数据达到阈值时，溢写线程就会启动，先锁定这80MB的内存，执行溢写过程，maptask的输出结果还可以往剩下的20MB内存中写，互不影响。然后再重新利用这块缓冲区，因此Map的内存缓冲区又叫做环形缓冲区。
+
+在将数据写入磁盘之前，先要对要写入磁盘的数据进行一次排序操作，先按<key,value,partition>中的partition分区号排序，然后再按key排序，这个就是sort操作，最后溢出的小文件是分区的，且同一个分区内是保证key有序的。
+
+### 1.4、combine
+
+执行combine操作要求开发者必须在程序中设置了combine（程序中通过job.setCombinerClass(myCombine.class)自定义combine操作）。
+
+程序中有两个阶段可能会执行combine操作：
+```
+1、map输出数据根据分区排序完成后，在写入文件之前会执行一次combine操作（前提是作业中设置了这个操作）；
+
+2、如果map输出比较大，溢出文件个数大于3（此值可以通过属性min.num.spills.for.combine配置）时，在merge的过程（多个spill文件合并为一个大文件）中还会执行combine操作；
+```
+
+注意事项：不是每种作业都可以做combine操作的，只有满足以下条件才可以：像求和就可以做combine、而求平均数就不能做combine
 
 ## 二、reduce - 按组，多条记录加工处理
 
