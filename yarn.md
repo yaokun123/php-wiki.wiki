@@ -3,6 +3,10 @@
 
 - Apache Hadoop YARN 是开源 Hadoop 分布式处理框架中的资源管理和作业调度技术。作为 Apache Hadoop 的核心组件之一，YARN 负责将系统资源分配给在 Hadoop 集群中运行的各种应用程序，并调度要在不同集群节点上执行的任务。
 
+## 一、架构
+
+![](https://github.com/yaokun123/images/blob/master/github/hadoop/hd-yarn.png)
+
 ## 一、角色
 
 ### 1.1、ResourceManager(RM)
