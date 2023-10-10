@@ -192,6 +192,7 @@ yarn-daemon.sh start resourcemanager
 ```
 
 > webapp
+
 随后可以使用mynode1:8088/mynode2:8088在web网页上查看资源管理的状态。
 
 访问standby的会自动重定向到active。
