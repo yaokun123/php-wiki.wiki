@@ -72,3 +72,29 @@ hadoop | 1.x | 2.x | 3.x
 ---- | --- | ---| ---|
 hdfs | no ha | ha(向前兼容，没有过多的改NameNode，而是通过新增了角色zkfc) |  |
 yarn | no yarn | 不是新增角色，而是直接在RM进程中增加了HA模块 |  |
+
+### 3.2、配置
+> 在Hadoop每台节点上$HADOOP_HOME/etc/hadoop下配置mapred-site.xml配置文件，让MapReduce任务运行时使用Yarn资源调度框架进行调度
+```
+// mapred-site.xml
+
+<property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+</property>
+
+<property>
+    <name>yarn.app.mapreduce.am.env</name>
+    <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+
+<property>
+    <name>mapreduce.map.env</name>
+    <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+
+<property>
+    <name>mapreduce.reduce.env</name>
+    <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
+</property>
+```
