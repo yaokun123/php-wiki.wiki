@@ -173,7 +173,7 @@ yarn | no yarn | 不是新增角色，而是直接在RM进程中增加了HA模�
 </property>
 ```
 
-注意：workers可以不用管，搭建hdfs的时候已经改过了。NodeManage和DataNode是一一对应的。
+注意：workers可以不用管，搭建hdfs的时候已经改过了。NodeManager和DataNode是一一对应的。
 
 > 配置start-yarn.sh&stop-yarn.sh脚本
 ```
@@ -186,4 +186,7 @@ YARN_NODEMANAGER_USER=root
 > 首先启动zookeeper，HDFS，然后启动Yarn，命令如下：
 ```
 start-yarn.sh
+
+// 如果在ResourceManager有没启动的，需要手动启动
+yarn-daemon.sh start resourcemanager
 ```
