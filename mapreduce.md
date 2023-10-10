@@ -196,7 +196,7 @@ mapreduce
 
 2、在pom.xml中添加依赖
  - 在https://mvnrepository.com/中搜索hadoop
- - 选择[Apache Hadoop Client Aggregator]
+ - 选择[Apache Hadoop Client Aggregator] 这个将hadoop的相关依赖聚合在了一起，只用引入这一个即可。
  - 选择对应的版本3.1.4，复制依赖配置到pom.xml中
 
 <!-- https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-client -->
