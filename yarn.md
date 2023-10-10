@@ -190,3 +190,10 @@ start-yarn.sh
 // 如果在ResourceManager有没启动的，需要手动启动
 yarn-daemon.sh start resourcemanager
 ```
+
+> webapp
+随后可以使用mynode1:8088/mynode2:8088在web网页上查看资源管理的状态。
+
+访问standby的会自动重定向到active。
+
+Memory Total 和 VCores Total 默认是按照一台机器8核8G来算的，需要修改配置。
