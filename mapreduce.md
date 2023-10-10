@@ -163,3 +163,29 @@ hdfs暴露数据的位置。
 8、计算框架都有Task失败重试机制
 ```
 
+## 四、快速示例
+
+```
+1、准备输入的文件
+> vim data.txt
+hello world
+hello spark
+hello hadoop
+hello yarn
+mapreduce
+
+2、在hdfs中创建输入目录
+> hdfs dfs -mkdir -p /data/wc/input
+
+3、将准备好的文件上传到指定目录
+> hdfs dfs -put data.txt /data/wc/input
+
+4、切换到示例jar包目录
+> cd ${HADOOP_HOME}/share/hadoop/mapreduce
+
+5、运行
+> hadoop jar hadoop-mapreduce-examples-3.1.4.jar wordcount /data/wc/input /data/wc/output
+
+/data/wc/input：
+```
+
