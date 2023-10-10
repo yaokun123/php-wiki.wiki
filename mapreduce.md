@@ -145,3 +145,21 @@ hdfs暴露数据的位置。
 
 在Yarn中只有ResourceManager和NodeManager是长服务。解耦资源管理和任务调度（之前都是JobTracker）。将资源管理抽象出来公共使用。
 
+```
+1、cli（切片清单/配置/jar/上传到hdfs）访问ResourceManager申请ApplicationMaster
+
+2、ResourceManager选择一台不忙的节点通知NodeManager启动一个Container，在里面反射一个ApplicationMaster
+
+3、启动ApplicationMaster，从hdfs下载切片清单，向ResourceManager申请资源
+
+4、由ResourceManager根据自己掌握的资源情况得到一个确定清单，通知NodeManager启动Container
+
+5、Container启动后会反向注册到已启动的ApplicationMaster
+
+6、ApplicationMaster（曾经的JobTracker阉割版不带资源管理）最终将任务Task发送给Container（消息）
+
+7、Container从hdfs下载jar/配置 反射相应的Task类为对象，调用方法执行，其结果就是我们的业务逻辑代码的执行
+
+8、计算框架都有Task失败重试机制
+```
+
