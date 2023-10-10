@@ -173,6 +173,8 @@ yarn | no yarn | 不是新增角色，而是直接在RM进程中增加了HA模�
 </property>
 ```
 
+注意：workers可以不用管，搭建hdfs的时候已经改过了。NodeManage和DataNode是一一对应的。
+
 > 配置start-yarn.sh&stop-yarn.sh脚本
 ```
 在$HADOOP/sbin目录下，在start-yarn.sh和stop-yarn.sh脚本中加入以下两行配置，指定操作Yarn的用户,配置完成之后，我们也同步到其他Hadoop节点上。
