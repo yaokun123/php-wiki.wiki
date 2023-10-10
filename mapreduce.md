@@ -98,8 +98,7 @@ hdfs暴露数据的位置。
 > 资源管理
 > 任务调度
 
-### 3.2、角色
-JobTracker/TaskTracker 已经被淘汰了，2.x使用Yarn
+### 3.2、角色 JobTracker/TaskTracker 已经被淘汰了，2.x使用Yarn
 
 > 1、CLI
 ```
@@ -141,3 +140,8 @@ JobTracker/TaskTracker 已经被淘汰了，2.x使用Yarn
 3、最终启动任务描述中的MapTask/ReduceTask
  - 最终，代码在某一个节点上被启动，是通过cli上传，TaskTracker下载
 ```
+
+### 3.2 MapReduce on Yarn
+
+在Yarn中只有ResourceManager和NodeManager是长服务。解耦资源管理和任务调度（之前都是JobTracker）。将资源管理抽象出来公共使用。
+
