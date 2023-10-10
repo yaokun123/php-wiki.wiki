@@ -205,6 +205,12 @@ mapreduce
     <artifactId>hadoop-client</artifactId>
     <version>3.1.4</version>
 </dependency>
+
+3、添加配置文件
+ - 将core-site.xml/hdfs-site.xml/mapred-site.xml/yarn-site.xml复制到resources下
+
+4、创建java文件MyWordCount.java
+
 ```
 
 
