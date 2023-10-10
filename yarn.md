@@ -172,3 +172,16 @@ yarn | no yarn | 不是新增角色，而是直接在RM进程中增加了HA模�
     <value>mynode2:8088</value>
 </property>
 ```
+
+> 配置start-yarn.sh&stop-yarn.sh脚本
+```
+在$HADOOP/sbin目录下，在start-yarn.sh和stop-yarn.sh脚本中加入以下两行配置，指定操作Yarn的用户,配置完成之后，我们也同步到其他Hadoop节点上。
+
+YARN_RESOURCEMANAGER_USER=root
+YARN_NODEMANAGER_USER=root
+```
+
+> 首先启动zookeeper，HDFS，然后启动Yarn，命令如下：
+```
+start-yarn.sh
+```
