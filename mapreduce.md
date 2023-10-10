@@ -143,7 +143,7 @@ hdfs暴露数据的位置。
 
 ### 3.2 MapReduce on Yarn
 
-在Yarn中只有ResourceManager和NodeManager是长服务。解耦资源管理和任务调度（之前都是JobTracker）。将资源管理抽象出来公共使用。
+在Yarn中只有ResourceManager和NodeManager是长服务。解耦资源管理和任务调度（之前都是JobTracker）。将资源管理抽象出来公共使用，而任务调度由临时进程ApplicationMaster负责。
 
 ```
 1、cli（切片清单/配置/jar/上传到hdfs）访问ResourceManager申请ApplicationMaster
