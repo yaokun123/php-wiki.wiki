@@ -98,3 +98,77 @@ yarn | no yarn | 不是新增角色，而是直接在RM进程中增加了HA模�
     <value>HADOOP_MAPRED_HOME=${HADOOP_HOME}</value>
 </property>
 ```
+
+> 在Hadoop每台节点$HADOOP_HOME/etc/hadoop/yarn-site.xml中配置yarn-site.xml配置文件
+```
+// yarn-site.xml
+
+<!-- 让yarn的容器支持mapreduce的洗牌，开启shuffle服务 -->
+<property>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+</property>
+
+<!-- 启用resourcemanager的HA -->
+<property>
+    <name>yarn.resourcemanager.ha.enabled</name>
+    <value>true</value>
+</property>
+
+<!-- 指定zookeeper集群的各个节点地址和端口号 -->
+<property>
+    <name>yarn.resourcemanager.zk-address</name>
+    <value>mynode3:2181,mynode4:2181,mynode5:2181</value>
+</property>
+
+<!-- 标识集群，以确保 RM 不会接管另一个集群的活动。 -->
+<property>
+    <name>yarn.resourcemanager.cluster-id</name>
+    <value>mycluster</value>
+</property>
+
+<!-- RM HA的两个resourcemanager的名字 -->
+<property>
+    <name>yarn.resourcemanager.ha.rm-ids</name>
+    <value>rm1,rm2</value>
+</property>
+
+<!-- 指定rm1的reourcemanager进程所在的主机名称 -->
+<property>
+    <name>yarn.resourcemanager.hostname.rm1</name>
+    <value>mynode1</value>
+</property>
+
+<!-- 指定rm2的reourcemanager进程所在的主机名称 -->
+<property>
+    <name>yarn.resourcemanager.hostname.rm2</name>
+    <value>mynode2</value>
+</property>
+
+<property>
+    <name>yarn.application.classpath</name>
+    <value>
+                           /software/hadoop-3.1.4/etc/*,
+                           /software/hadoop-3.1.4/etc/hadoop/*,
+                           /software/hadoop-3.1.4/lib/*,
+                           /software/hadoop-3.1.4/share/hadoop/common/*,
+                           /software/hadoop-3.1.4/share/hadoop/common/lib/*,
+                           /software/hadoop-3.1.4/share/hadoop/mapreduce/*,
+                           /software/hadoop-3.1.4/share/hadoop/mapreduce/lib/*,
+                           /software/hadoop-3.1.4/share/hadoop/hdfs/*,
+                           /software/hadoop-3.1.4/share/hadoop/hdfs/lib/*,
+                           /software/hadoop-3.1.4/share/hadoop/yarn/*,
+                           /software/hadoop-3.1.4/share/hadoop/yarn/lib/*
+    </value>
+</property>
+
+<property>
+    <name>yarn.resourcemanager.webapp.address.rm1</name>
+    <value>mynode1:8088</value>
+</property>
+
+<property>
+    <name>yarn.resourcemanager.webapp.address.rm2</name>
+    <value>mynode2:8088</value>
+</property>
+```
