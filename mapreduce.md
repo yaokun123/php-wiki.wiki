@@ -191,5 +191,21 @@ mapreduce
 
 ## 五、wordcount 代码实现
 
+```
+1、创建一个maven项目
+
+2、在pom.xml中添加依赖
+ - 在https://mvnrepository.com/中搜索hadoop
+ - 选择[Apache Hadoop Client Aggregator]
+ - 选择对应的版本3.1.4，复制依赖配置到pom.xml中
+
+<!-- https://mvnrepository.com/artifact/org.apache.hadoop/hadoop-client -->
+<dependency>
+    <groupId>org.apache.hadoop</groupId>
+    <artifactId>hadoop-client</artifactId>
+    <version>3.1.4</version>
+</dependency>
+```
+
 
 
