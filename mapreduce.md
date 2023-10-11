@@ -210,7 +210,100 @@ mapreduce
  - 将core-site.xml/hdfs-site.xml/mapred-site.xml/yarn-site.xml复制到resources下
 
 4、创建java文件MyWordCount.java
+package com.msb.hadoop.mapreduce.wc;
 
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.lib.input.TextInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
+
+import java.io.IOException;
+
+public class MyWordCount {
+    public static void main(String[] args) throws IOException, InterruptedException, ClassNotFoundException {
+        // 识别本地resources目录下的配置
+        Configuration conf = new Configuration(true);
+
+        // 创建一个Job
+        Job job = Job.getInstance(conf);
+        job.setJarByClass(MyWordCount.class);   // 必须要写，反射使用
+        job.setJobName("first_wc");
+
+        // 这种方式淘汰了
+        // job.setInputPath(new Path("in"));
+        //job.setOutputPath(new Path("out"));
+        Path infile = new Path("/data/wc/input");   // 这里写死，实际通过参数传入
+        TextInputFormat.addInputPath(job, infile);
+
+        Path outfile = new Path("/data/wc/output");
+        if (outfile.getFileSystem(conf).exists(outfile)) outfile.getFileSystem(conf).delete(outfile);
+        TextOutputFormat.setOutputPath(job, outfile);
+
+        job.setMapperClass(MyMapper.class);
+        job.setMapOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+        job.setReducerClass(MyReducer.class);
+
+        // Submit the job, then poll for progress until the job is complete
+        job.waitForCompletion(true);
+    }
+}
+
+5、创建MyMapper.java
+package com.msb.hadoop.mapreduce.wc;
+
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Mapper;
+
+import java.io.IOException;
+import java.util.StringTokenizer;
+
+public class MyMapper extends Mapper<Object, Text, Text, IntWritable> {
+    // hadoop框架中，它是一个分布式 数据 序列化、反序列化
+    // hadoop有自己的一套可以序列化与反序列化
+    // 或者自己开发类型，但是必须实现序列化、反序列化接口 和 比较器接口
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    // key是每一行字符串自己第一个字节面向源文件的偏移量
+    public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+        StringTokenizer itr = new StringTokenizer(value.toString());
+        while (itr.hasMoreTokens()) {
+            word.set(itr.nextToken());
+            context.write(word, one);
+        }
+    }
+}
+
+6、创建MyReducer.java
+package com.msb.hadoop.mapreduce.wc;
+
+import org.apache.hadoop.io.IntWritable;
+import org.apache.hadoop.io.Text;
+import org.apache.hadoop.mapreduce.Reducer;
+
+import java.io.IOException;
+
+public class MyReducer extends Reducer<Text,IntWritable, Text, IntWritable> {
+
+    private IntWritable result = new IntWritable();
+
+    // 相同的key为一组，这一组key调用一次reduce
+    public void reduce(Text key, Iterable<IntWritable> values,
+                       Context context) throws IOException, InterruptedException {
+        int sum = 0;
+        for (IntWritable val : values) {
+            sum += val.get();
+        }
+        result.set(sum);
+        context.write(key, result);
+    }
+}
 ```
 
 
