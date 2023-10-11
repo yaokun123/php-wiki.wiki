@@ -4,6 +4,7 @@
 1、top查看cpu和内存
 2、iostat -d -x -m 1 10 查看磁盘IO情况
 3、sar -n DEV 1 10查看网络IO情况
+ - iftop可以查看系统的网络流量情况
 ```
 
 ## 二、CPU低、Load高情况分析
