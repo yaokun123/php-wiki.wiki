@@ -304,6 +304,11 @@ public class MyReducer extends Reducer<Text,IntWritable, Text, IntWritable> {
         context.write(key, result);
     }
 }
+
+> 7、打包 复制 执行
+ - 点击IDE右侧的maven 先clean在package 生成my_mr-1.0-SNAPSHOT.jar jar包
+ - 复制在target中生成的jar包到${HADOOP_HOME}/share/hadoop/mapreduce中
+ - 运行 hadoop jar my_mr-1.0-SNAPSHOT.jar com.msb.hadoop.mapreduce.wc.MyWordCount
 ```
 
 
