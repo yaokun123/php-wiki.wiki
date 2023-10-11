@@ -12,3 +12,5 @@
 
 * [09、Linux-gdb相关](linux-abort-gdb)
 * [10、Linux-火焰图](linux-flame_graph)
+
+* [11、load average较高分析](linux-load-average)
