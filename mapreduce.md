@@ -338,7 +338,7 @@ output:
                 - buffer是使用的环形缓冲区：
                     1，本质还是线性字节数组
                     2，赤道，两端方向放KV,索引
-                    3，索引：是固定宽度：16B：4个int a)P、b)KS、c)VS、d)VL
+                    3，索引：是固定宽度：16B：4个int a)Partition、b)KeyStart、c)ValueStart、d)ValueLength
                     5,如果数据填充到阈值：80%，启动线程：
                         快速排序80%数据，同时map输出的线程向剩余的空间写
                         快速排序的过程：是比较key排序，但是移动的是索引
