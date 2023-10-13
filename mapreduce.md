@@ -311,5 +311,29 @@ public class MyReducer extends Reducer<Text,IntWritable, Text, IntWritable> {
  - 运行 hadoop jar my_mr-1.0-SNAPSHOT.jar com.msb.hadoop.mapreduce.wc.MyWordCount
 ```
 
+## 六、源码
+> MapTask input -> map -> output
+```
+input:(split+format) 通用的知识，未来的spark底层也是
+      来自于我们的输入格式化类，给我们实际返回的记录读取器对象
+      TextInputFormat -> LineRecordRecorder
+                         - split: file、offset、length
+                         - init():
+                            in = fs.open(file).seek(offset)
+                            除了第一个切片对应的map，之后的map都在in
+                            从切片包含的数据中，让出第一行，并把切片
+                            换言之，前一个map会多读取一行，来弥补hdfs
+                         - nextKeyValue()
+                            读取数据中的第一条记录对key,value赋值
+                            返回布尔值
+                         - getCurrentKey()
+                         - getCurrentValue()
+```
+
+
+> ReduceTask
+```
+
+```
 
 
