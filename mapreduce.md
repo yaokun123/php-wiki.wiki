@@ -368,9 +368,28 @@ output:
 ```
 
 
-> ReduceTask
+> ReduceTask input ->  reduce  -> output
 ```
+map:run:	while (context.nextKeyValue()) 一条记录调用一次map
+reduce:run:	while (context.nextKey()) 一组数据调用一次reduce
 
+
+
+doc：
+    1，shuffle：  洗牌（相同的key被拉取到一个分区），拉取数据
+    2，sort：  整个MR框架中只有map端是无序到有序的过程，用的是快速排序
+        - reduce这里的所谓的sort其实你可以想成就是一个对着map排好序的一堆小文件做归并排序
+    3，reduce：
+
+run：
+    Iter = shuffle。。//reduce拉取回属于自己的数据，并包装成迭代器~！真@迭代器
+        - file(磁盘上)-> open -> readline -> hasNext() next()
+        - 时时刻刻想：我们做的是大数据计算，数据可能撑爆内存~！
+
+    comparator = job.getOutputValueGroupingComparator();
+        1，取用户设置的分组比较器
+        2，取getOutputKeyComparator();优先取用户覆盖的自定义排序比较器, 保底，取key这个类型自身的比较器
+        
 ```
 
 
