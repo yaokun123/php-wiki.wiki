@@ -327,6 +327,44 @@ input:(split+format) 通用的知识，未来的spark底层也是
                             返回布尔值
                          - getCurrentKey()
                          - getCurrentValue()
+
+
+output:
+    NewOutputCollector
+        partitioner
+        collector
+            MapOutputBuffer
+                - map输出的KV会序列化成字节数组，算出P，最中是3元组：K,V,P
+                - buffer是使用的环形缓冲区：
+                    1，本质还是线性字节数组
+                    2，赤道，两端方向放KV,索引
+                    3，索引：是固定宽度：16B：4个int a)P、b)KS、c)VS、d)VL
+                    5,如果数据填充到阈值：80%，启动线程：
+                        快速排序80%数据，同时map输出的线程向剩余的空间写
+                        快速排序的过程：是比较key排序，但是移动的是索引
+                    6，最终，溢写时只要按照排序的索引，卸下的文件中的数据就是有序的
+                        注意：排序是二次排序（索引里有P，排序先比较索引的P决定顺序，然后在比较相同P中的Key的顺序）
+                        分区有序  ： 最后reduce拉取是按照分区的
+                        分区内key有序： 因为reduce计算是按分组计算，分组的语义（相同的key排在了一起）
+                    7，调优：combiner
+                        1，其实就是一个map里的reduce 按组统计
+                        2，发生在哪个时间点： 
+                            a)内存溢写数据之前排序之后。溢写的io变少~！
+                            b)最终map输出结束，过程中，buffer溢写出多个小文件（内部有序）
+                                minSpillsForCombine = 3
+                                map最终会把溢写出来的小文件合并成一个大文件：避免小文件的碎片化对未来reduce拉取数据造成的随机读写
+                                也会触发combine
+                            3，combine注意
+                                必须幂等
+                                例子：1，求和计算。2，平均数计算
+
+                - init():
+                    spillper = 0.8
+                    sortmb = 100M
+                    sorter = QuickSort
+                    comparator = job.getOutputKeyComparator();1，优先取用户覆盖的自定义排序比较器、2，保底，取key这个类型自身的比较器
+                    combiner minSpillsForCombine = 3
+                    SpillThread  sortAndSpill() if (combinerRunner == null)
 ```
 
 
