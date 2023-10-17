@@ -199,4 +199,34 @@ source /etc/profile
 通过bin目录下的zkCli.sh 命令连接即可
 ```
 zkCli.sh
+
+// zkCli.sh默认连接的是当前节点的Zookeeper节点，如果我们要连接其他节点执行如下命令即可
+zkCli.sh -timeout 5000 -server bobo02:2181
+```
+
+> 6.3、数据操作
+
+Zookeeper的数据结构
+```
+1、层次化的目录结构，命名符合常规文件系统规范
+2、每个节点在Zookeeper中叫做znode，并且有一个唯一的路径标识
+3、节点znode可以包含数据和子节点（但是EPHEMERAL类型的节点不能有子节点）
+4、客户端应用可以在节点上设置监听器
+```
+
+节点类型
+```
+znode有两种类型：
+短暂性（ephemeral）（断开连接自己删除） 持久性（persistent）（断开连接不删除）
+
+znode有四种形式的目录节点（默认是persistent）如下
+
+
+序号 | 节点类型 | 描述
+-- | -- | --
+1 | PERSISTENT | 持久节点
+2 | PERSISTENT_SEQUENTIAL | 持久有序节点
+3 | EPHEMERAL | 短暂节点
+4 | EPHEMERAL_SEQUENTIAL | 短暂有序节点
+
 ```
