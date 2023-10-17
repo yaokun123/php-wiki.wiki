@@ -60,3 +60,120 @@ object：
       println(i)
     }
 ```
+
+## 三、函数
+```
+// 成员方法，冒号后面是返回值类型
+def ooxx(): Unit ={
+    println("hello object")
+}
+
+// 有return必须给出返回类型
+def fun02():util.LinkedList[String] = {
+      new util.LinkedList[String]()
+}
+
+// 参数：必须给出类型，是val（常量）
+// class 构造，是var，val
+def fun03(a: Int): Unit = {
+      println(a)
+}
+fun03(33)
+
+// 递归函数
+def fun04(num: Int): Int = {
+      if (num == 1) {// 递归先写触底
+        num
+      } else {
+        num * fun04(num - 1)
+      }
+}
+
+val i: Int = fun04(4)
+println(i)
+
+// 默认值函数
+def fun05(a: Int = 8, b: String = "abc"): Unit = {
+      println(s"$a\t$b")
+}
+
+//    fun05(9,"def")
+fun05(22)
+fun05(b = "ooxx")
+
+// 匿名函数
+var xx: Int = 3
+var yy: (Int, Int) => Int = (a: Int, b: Int) => {
+    a + b
+}
+val w: Int = yy(3, 4)
+println(w)
+
+// 嵌套函数
+def fun06(a: String): Unit = {
+    def fun05(): Unit = {
+        println(a)
+    }
+    fun05()
+}
+fun06("hello")
+
+// 偏应用函数
+def fun07(date: Date, tp: String, msg: String): Unit = {
+      println(s"$date\t$tp\t$msg")
+}
+fun07(new Date(), "info", "ok")
+var info = fun07(_: Date, "info", _: String)
+var error = fun07(_: Date, "error", _: String)
+info(new Date, "ok")
+error(new Date, "error...")
+
+// 可变参数
+def fun08(a: Int*): Unit = {
+      for (e <- a) {
+        println(e)
+      }
+      //      def foreach[U](f: A => U): Unit
+      //      a.foreach(   (x:Int)=>{println(x)}   )
+      //      a.foreach(   println(_)   )
+      a.foreach(println)
+}
+fun08(2)
+fun08(1, 2, 3, 4, 5, 6)
+
+// 高阶函数 - 函数作为参数，函数作为返回值
+def computer(a: Int, b: Int, f: (Int, Int) => Int): Unit = {// 函数作为参数
+      val res: Int = f(a, b)
+      println(res)
+}
+    computer(3, 8, (x: Int, y: Int) => {
+      x + y
+    })
+    computer(3, 8, (x: Int, y: Int) => {
+      x * y
+    })
+    computer(3, 8, _ * _)
+def factory(i: String): (Int, Int) => Int = {// 函数作为返回值
+      def plus(x: Int, y: Int): Int = {
+        x + y
+      }
+      if (i.equals("+")) {
+        plus
+      } else {
+        (x: Int, y: Int) => {
+          x * y
+        }
+      }
+}
+
+// 柯里化
+def fun09(a: Int)(b: Int)(c: String): Unit = {
+      println(s"$a\t$b\t$c")
+}
+fun09(3)(8)("sdfsdf")
+def fun10(a: Int*)(b: String*): Unit = {
+      a.foreach(println)
+      b.foreach(println)
+}
+fun10(1, 2, 3)("sdfs", "sss")
+```
