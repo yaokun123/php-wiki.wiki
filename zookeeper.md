@@ -54,3 +54,71 @@ ip | 主机名
 172.16.164.137 | mynode3
 172.16.164.139 | mynode4
 172.16.164.140 | mynode5
+
+> 3.2、节点的映射关系
+
+每个节点设置相应的ip和主机名的映射关系，方便集群环境的部署。修改hosts配置文件中的信息
+```
+172.16.164.137 mynode3
+172.16.164.139 mynode4
+172.16.164.140 mynode5
+```
+
+> 3.3、配置免密登录
+
+```
+生成公钥和私钥：ssh-keygen 输入命令后根据提示，四次回车即可
+
+发送公钥给需要免密登录的节点：
+ssh-copy-id mynode3
+ssh-copy-id mynode4
+ssh-copy-id mynode5
+```
+
+## 四、Zookeeper集群环境搭建
+
+> 4.1、获取安装文件
+
+下载地址:https://mirrors.bfsu.edu.cn/apache/zookeeper/
+
+通过wget命令将安装文件下载到/software/目录下
+
+注意：apache-zookeeper-3.5.9-bin.tar.gz和apache-zookeeper-3.5.9.tar.gz的区别 -bin是编译后的文件 我们用这个
+
+解压缩文件
+
+进入Zookeeper目录
+
+> 4.2、修改配置
+
+修改zoo.cfg文件，系统默认的名称是 zoo_smple.cfg我们需要重命名为zoo.cfg
+
+修改cfg的内容
+```
+#ZooKeeper保存数据的目录
+dataDir=/opt/data/zookeeper
+#日志目录
+dataLogDir=/var/msbjy/zookeeper/datalog
+
+# 集群节点配置，2881是心跳检测使用，3881是数据端口使用
+server.1=mynode3:2881:3881
+server.2=mynode4:2881:3881
+server.3=mynode5:2881:3881
+```
+
+配置myid文件
+```
+我们需要在Zookeeper的数据存储的目录中创建一个myid文件，文件中的内容只有一行信息，
+即表示我们集群几点的标识，范围是1-255，每个节点的myid的数字和我们在zoo.cfg中配置的server.数字是对应的
+```
+
+> 4.3、分发文件
+
+当我们配置好了一个Zookeeper节点后，我们就可以将Zookeeper文件夹分发给其他几个节点了
+```
+scp -r zookeeper mynode4:`pwd`
+scp -r zookeeper mynode5:`pwd`
+```
+
+分发成功后我们需要修改各个节点中的myid的信息为配置文件中对应的数字
+
