@@ -176,4 +176,11 @@ def fun10(a: Int*)(b: String*): Unit = {
       b.foreach(println)
 }
 fun10(1, 2, 3)("sdfs", "sss")
+
+// 方法 
+// 方法不想执行，赋值给一个引用  方法名+空格+下划线
+val funa = ooxx
+println(funa)
+val func = ooxx _
+func()
 ```
