@@ -146,6 +146,33 @@ Topic管理:
                     --delete 
                     --topic topic_test
 
+
+
+
+订阅
+# ./bin/kafka-console-consumer.sh 
+                  --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                  --topic topic_test 
+                  --group g1 
+                  --property print.key=true 
+                  --property print.value=true 
+                  --property key.separator=,
+
+生产
+# ./bin/kafka-console-producer.sh 
+                  --broker-list mynode3:9092,mynode4:9092,mynode5:9092 
+                  --topic topic_test
+
+消费组
+# ./bin/kafka-consumer-groups.sh 
+                  --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                  --list
+                  g1
+# ./bin/kafka-consumer-groups.sh 
+                  --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                  --describe 
+                  --group g1
+
 ```
 
 ## 三、 Kafka 基础API
