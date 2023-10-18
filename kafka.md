@@ -106,6 +106,48 @@ Zero拷贝
 
 > 2.1、常见脚本命令使用
 
+```
+Topic管理:
+创建
+# ./bin/kafka-topics.sh 
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                    --create 
+                    --topic topic_test
+                    --partitions 3 
+                    --replication-factor 3
+
+查看
+# ./bin/kafka-topics.sh 				
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092  
+		    --list
+
+详情
+# ./bin/kafka-topics.sh 
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092
+                    --describe 
+                    --topic topic_test
+
+修改
+# ./bin/kafka-topics.sh 
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                    --create 
+                    --topic topic_test 
+                    --partitions 1 
+                    --replication-factor 1
+./bin/kafka-topics.sh 
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                    --alter 
+                    --topic topic_test 
+                    --partitions 2
+
+删除
+# ./bin/kafka-topics.sh 
+                    --bootstrap-server mynode3:9092,mynode4:9092,mynode5:9092 
+                    --delete 
+                    --topic topic_test
+
+```
+
 ## 三、 Kafka 基础API
 
 > 3.1、topic的基本操作
