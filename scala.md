@@ -1,5 +1,8 @@
 分号可有可无
 scala是包级别区分，类名可以和文件名不一致
+
+https://docs.scala-lang.org/zh-cn/tour/tour-of-scala.html
+
 ## 一、class 和 object关键词
 ```
 class:
