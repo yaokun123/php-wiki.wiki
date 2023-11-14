@@ -82,4 +82,29 @@ df.write.mode().format().option(K, V).save(PATH)
 # save 写出的路径，支持本地文件和HDFS
 ```
 
+```
+# Write text 写出，只能写出一个单列数据
+df.select(F.concat_ws("---", "user_id", "movie_id", "rank", "ts")).\
+    write.\
+    mode("overwrite").\
+    format("text").\
+    save("../data/output/sql/text")
+# Write CSV写出
+df.write.mode("overwrite").\
+    format("csv").\
+    option("sep", ",").\
+    option("header", True).\
+    save("../data/output/sql/csv")
+# Write Json写出
+df.write.mode("overwrite").\
+    format("json").\
+    save("../data/output/sql/json")
+# Write Parquet写出
+df.write.mode("overwrite").\
+    format("parquet").\
+    save("../data/output/sql/parquet")
+# 不给format，默认以parquet写出
+df.write.mode("overwrite").save("../data/output/sql/default")
+```
+
 
