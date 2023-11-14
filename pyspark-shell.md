@@ -71,4 +71,15 @@ $ ./bin/pyspark --master spark://xueai8:7077
 ```
 
 
+## Spark DataFrame数据写出
+> parkSQL 统一[API]写出DataFrame数据
+```
+df.write.mode().format().option(K, V).save(PATH)
+# mode, 传入模式字符串可选：append 追加，overwriter 覆盖，ignore 忽略，error 重复就报异常（默认）
+# format, 传入格式字符串，可选：text，csv，json，parquet，orc，avro，jdbc
+# 注意text源只支持单列df写出
+# option 设置属性，如：.option("sep", ",")
+# save 写出的路径，支持本地文件和HDFS
+```
+
 
