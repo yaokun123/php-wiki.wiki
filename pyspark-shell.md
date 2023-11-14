@@ -84,27 +84,22 @@ df.write.mode().format().option(K, V).save(PATH)
 
 ```
 # Write text 写出，只能写出一个单列数据
-df.select(F.concat_ws("---", "user_id", "movie_id", "rank", "ts")).\
-    write.\
-    mode("overwrite").\
-    format("text").\
-    save("../data/output/sql/text")
+df.select(F.concat_ws("---", "user_id", "movie_id", "rank", "ts")).write.mode("overwrite").format("text").save("../data/output/sql/text")
+
 # Write CSV写出
-df.write.mode("overwrite").\
-    format("csv").\
-    option("sep", ",").\
-    option("header", True).\
-    save("../data/output/sql/csv")
+df.write.mode("overwrite").format("csv").option("sep", ",").option("header", True).save("../data/output/sql/csv")
+
 # Write Json写出
-df.write.mode("overwrite").\
-    format("json").\
-    save("../data/output/sql/json")
+df.write.mode("overwrite").format("json").save("../data/output/sql/json")
+
 # Write Parquet写出
-df.write.mode("overwrite").\
-    format("parquet").\
-    save("../data/output/sql/parquet")
+df.write.mode("overwrite").format("parquet").save("../data/output/sql/parquet")
+
 # 不给format，默认以parquet写出
 df.write.mode("overwrite").save("../data/output/sql/default")
+
+# kafka
+df.write.format("kafka").option("kafka.bootstrap.servers", "10.8.6.231:9092,10.8.6.230:9092,10.8.6.232:9092").option("topic", "shuidi_sifa_digest_history").save()
 ```
 
 
