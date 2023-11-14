@@ -71,9 +71,16 @@ $ ./bin/pyspark --master spark://xueai8:7077
 ```
 
 
-## Spark DataFrame数据写出
-> parkSQL 统一[API]写出DataFrame数据
+## Spark DataFrame数据读写
+
 ```
+// 读
+spark.read.format("…")[.option("…")].load("…")
+# format("…")：指定加载的数据类型，包括"csv"、“jdbc”、“json”、“orc”、“parquet"和"textFile”。
+# load("…")：在"csv"、“jdbc”、“json”、“orc”、"parquet"和"textFile"格式下需要传入加载数据的路径。默认加载的是parquet类型的文件。
+# option("…")：在"jdbc"格式下需要传入JDBC相应参数，url、user、password和dbtable。
+
+// 写
 df.write.mode().format().option(K, V).save(PATH)
 # mode, 传入模式字符串可选：append 追加，overwriter 覆盖，ignore 忽略，error 重复就报异常（默认）
 # format, 传入格式字符串，可选：text，csv，json，parquet，orc，avro，jdbc
