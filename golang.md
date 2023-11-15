@@ -25,3 +25,19 @@ name := initialvalue
 // 注意：简短声明要求 := 操作符左边的所有变量都有初始值
 // 注意：简短声明的语法要求 := 操作符的左边至少有一个变量是尚未声明的
 ```
+
+## 二、类型
+```
+// 1、bool
+    - true|false
+
+// 2、数字类型
+    - int8, int16, int32, int64, int
+    - uint8, uint16, uint32, uint64, uint
+    - float32, float64
+    - complex64, complex128
+    - byte
+    - rune
+
+// 3、string
+```
