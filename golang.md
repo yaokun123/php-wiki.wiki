@@ -310,3 +310,42 @@ Go 中的字符串是不可变的。一旦一个字符串被创建，那么它�
 // 7、Go 不支持指针运算
     - Go 并不支持其他语言（例如 C）中的指针运算。可以使用unsafe包越过这层限制
 ```
+
+## 十四、结构体
+
+```
+// 1、什么是结构体？
+    - 结构体是用户定义的类型，表示若干个字段（Field）的集合。
+
+// 2、结构体的声明
+type Employee struct {
+    firstName string
+    lastName  string
+    age       int
+}
+Employee 称为 命名的结构体。我们创建了名为 Employee 的新类型，而它可以用于创建 Employee 类型的结构体变量。
+    - 声明结构体时也可以不用声明一个新类型，这样的结构体类型称为 匿名结构体
+emp3 := struct {
+        firstName, lastName string
+        age, salary         int
+    }{
+        firstName: "Andreah",
+        lastName:  "Nikola",
+        age:       31,
+        salary:    5000,
+    }
+
+// 3、结构体的零值
+    - 当定义好的结构体并没有被显式地初始化时，该结构体的字段将默认赋为零值。
+
+// 4、访问结构体的字段
+    - 点号操作符 . 用于访问结构体的字段。
+
+// 5、结构体的指针
+    - emp8 := &Employee{"Sam", "Anderson", 55, 6000}
+    - emp8 是一个指向结构体 Employee 的指针。
+    - Go 语言允许我们在访问 firstName 字段时，可以使用 emp8.firstName 来代替显式的解引用 (*emp8).firstName
+
+// 6、匿名字段
+    - 当我们创建结构体时，字段可以只有类型，而没有字段名。这样的字段称为匿名字段
+```
