@@ -27,6 +27,9 @@ name := initialvalue
 ```
 
 ## 二、类型
+在 Printf 方法中，使用 %T 格式说明符（Format Specifier），可以打印出变量的类型。
+
+Go 的 [unsafe]包提供了一个 [Sizeof]函数，该函数接收变量并返回它的字节大小。unsafe 包应该小心使用，因为使用 unsafe 包可能会带来可移植性问题。
 ```
 // 1、bool
     - true|false
