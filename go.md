@@ -1,3 +1,5 @@
+* [go 语法](golang)
+
 * [go mod](go-mod)
 
 * [源码系列](go-src)
