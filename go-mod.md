@@ -24,3 +24,22 @@ GO111MODULE=off，关闭go mod，寻找依赖包通过旧版本的vendor目录�
 GO111MODULE=on，开启go mod，寻找依赖包不会去GOPATH目录下查找
 GO111MODULE=auto，默认值，go将会根据当前目录来决定是否启用module功能
 ```
+
+## 四、通过go mod管理项目
+
+```
+1、首先在服务器上任意位置创建演示项目demo。>mkdir demo
+2、进入项目demo中，初始化项目。>cd demo >go mod init demo
+    - 初始化后，在项目目录下生成了go.mod文件，文件内容包含模块名和go的版本信息
+3、go mod download    // 下载 go.mod 文件中指明的所有依赖，使用此命令来下载指定的模块
+4、go mod tidy        // 整理现有的依赖，使用此命令来下载指定的模块，并删除已经不用的模块
+```
+
+## 五、IDEA开启go mod支持
+```
+设置中选择Go>Go Modules
+
+勾选 Enable Go modules Integration
+
+Environment 设置为export GOPROXY=https://goproxy.io
+```
