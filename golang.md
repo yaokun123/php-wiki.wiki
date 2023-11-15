@@ -117,3 +117,42 @@ if condition {
 } else {
 }
 ```
+
+## 七、循环
+
+for 是 Go 语言唯一的循环语句。Go 语言中并没有其他语言比如 C 语言中的 while 和 do while 循环。
+
+```
+// 1、for 循环语法
+for initialisation; condition; post {  
+}
+
+// 2、break
+break 语句用于在完成正常执行之前突然终止 for 循环，之后程序将会在 for 循环下一行代码开始执行。
+
+// 3、continue
+continue 语句用来跳出 for 循环中当前循环。在 continue 语句后的所有的 for 循环语句都不会在本次循环中执行。循环体会在一下次循环中继续执行。
+
+// 4、无限循环
+for {  
+}
+```
+
+## 八、switch 语句
+
+```
+// 1、在选项列表中，case 不允许出现重复项。
+
+// 2、多表达式判断
+    - 通过用逗号分隔，可以在一个 case 中包含多个表达式。
+
+// 3、无表达式的 switch
+    - 在 switch 语句中，表达式是可选的，可以被省略。如果省略表达式，则表示这个 switch 语句等同于 switch true
+    - 并且每个 case 表达式都被认定为有效，相应的代码块也会被执行。
+
+// 4、Fallthrough 语句
+    - 在 Go 中，每执行完一个 case 后，会从 switch 语句中跳出来，不再做后续 case 的判断和执行。
+    - 使用 fallthrough 语句可以在已经执行完成的 case 之后，把控制权转移到下一个 case 的执行代码中。
+```
+
+## 九、数组和切片
