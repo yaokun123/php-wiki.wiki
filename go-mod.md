@@ -18,4 +18,9 @@ go mod在使用之前需要先开启，默认是没有开启的，GOPATH不需�
 go env -w GOBIN=/usr/local/go/bin              #配置下go bin
 go env -w GO111MODULE=on                       #开启go mod
 go env -w GOPROXY=https://goproxy.cn,direct    #七牛云代理
+
+GO111MODULE有三个值：off, on和auto(默认)，说明如下：
+GO111MODULE=off，关闭go mod，寻找依赖包通过旧版本的vendor目录或者GOPATH目录来查找
+GO111MODULE=on，开启go mod，寻找依赖包不会去GOPATH目录下查找
+GO111MODULE=auto，默认值，go将会根据当前目录来决定是否启用module功能
 ```
