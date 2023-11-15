@@ -1,0 +1,21 @@
+## 一、什么是go mod
+
+go mod是Go语言的模块管理工具,可用来代替传统的GOPATH。
+
+> 注: 要使用go mod，必须将golang升级到1.11版本以上
+
+## 二、go mod和GOPATH的区别有哪些？
+
+go mod的代码开发不局限于某一个目录，GOPATH的代码开发必须在GOPATH的src目录下
+
+go mod的依赖无需手动管理，可执行一条命令后自动管理依赖,GOPATH的包依赖需要一个一个解决
+
+go mod在使用之前需要先开启，默认是没有开启的，GOPATH不需要特别设置，只要进入到src目录下就可以进行开发
+
+## 三、如何配置开启go mod
+
+```
+go env -w GOBIN=/usr/local/go/bin              #配置下go bin
+go env -w GO111MODULE=on                       #开启go mod
+go env -w GOPROXY=https://goproxy.cn,direct    #七牛云代理
+```
