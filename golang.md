@@ -222,4 +222,69 @@ type slice struct {
 因此，当切片作为参数传递给函数时，函数内所做的更改也会在函数外可见
 ```
 
-## 十一、
+## 十一、Map
+```
+// 1、如何创建 map ？
+make(map[type of key]type of value)
+map 的零值是 nil。如果你想添加元素到 nil map 中，会触发运行时 panic。因此 map 必须使用 make 函数初始化。
+
+// 2、给 map 添加元素
+- 你也可以在声明的时候初始化 map
+personSalary := map[string]int {
+        "steve": 12000,
+        "jamie": 15000,
+}
+
+// 3、获取 map 中的元素
+获取 map 元素的语法是 map[key]
+如果我们想知道 map 中到底是不是存在这个 key使用value, ok := map[key]
+如果 ok 是 true，表示 key 存在，key 对应的值就是 value ，反之表示 key 不存在。
+
+// 4、删除 map 中的元素
+删除 map 中 key 的语法是 delete(map, key)。这个函数没有返回值。
+
+// 5、获取 map 的长度
+获取 map 的长度使用 [len](https://golang.org/pkg/builtin/#len) 函数。
+
+// 6、Map 是引用类型
+和slices类似，map 也是引用类型。当 map 被赋值为一个新变量的时候，它们指向同一个内部数据结构。因此，改变其中一个变量，就会影响到另一变量。
+
+// 7、Map 的相等性
+map 之间不能使用 == 操作符判断，== 只能用来检查 map 是否为 nil。
+```
+
+## 十二、字符串
+
+由于和其他语言相比，字符串在 Go 语言中有着自己特殊的实现，因此在这里需要被特别提出来。
+```
+// 1、什么是字符串？
+    - Go 语言中的字符串是一个字节切片。把内容放在双引号""之间，我们可以创建一个字符串。
+    - Go 中的字符串是兼容 Unicode 编码的，并且使用 UTF-8 进行编码
+
+// 2、单独获取字符串的每一个字节
+    - 由于字符串是一个字节切片，所以我们可以获取字符串的每一个字节。
+
+// 3、rune
+    - rune 是 Go 语言的内建类型，它也是 int32 的别称。在 Go 语言中，rune 表示一个代码点。代码点无论占用多少个字节，都可以用一个 rune 来表示。
+
+// 4、字符串的 for range 循环
+s := "hhhhhh"
+for index, rune := range s {}
+
+// 5、用字节切片构造字符串
+byteSlice := []byte{0x43, 0x61, 0x66, 0xC3, 0xA9}
+str := string(byteSlice)
+
+/// 6、用 rune 切片构造字符串
+runeSlice := []rune{0x0053, 0x0065, 0x00f1, 0x006f, 0x0072}
+str := string(runeSlice)
+
+// 7、字符串的长度
+utf8 包中的 func RuneCountInString(s string) (n int) 方法用来获取字符串的长度。这个方法传入一个字符串参数然后返回字符串中的 rune 的数量。
+
+// 8、字符串是不可变的
+Go 中的字符串是不可变的。一旦一个字符串被创建，那么它将无法被修改。
+为了修改字符串，可以把字符串转化为一个 rune 切片。然后这个切片可以进行任何想要的改变，然后再转化为一个字符串。
+```
+
+## 十三、指针
