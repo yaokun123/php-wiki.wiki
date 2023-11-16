@@ -570,4 +570,8 @@ func createQuery(q interface{}) string {
 // 7、Int() 和 String() 方法
     - [Int]和 [String]可以帮助我们分别取出 reflect.Value 作为 int64 和 string。
     - v.Int() v.String()
+
+// 8、我们应该使用反射吗？
+    - 反射是 Go 语言中非常强大和高级的概念，我们应该小心谨慎地使用它。
+    - 使用反射编写清晰和可维护的代码是十分困难的。你应该尽可能避免使用它，只在必须用到它时，才使用反射。
 ```
