@@ -431,6 +431,12 @@ type VowelsFinder interface {
 ```
 
 ## 十八、channel
+操作 | nil的channel | 正常channel | 已关闭的channel
+---- | --- | --- | ---
+读 | 阻塞 | 成功或阻塞 ｜ 读到零值
+写 |  阻塞 | 成功或阻塞 | panic
+关闭 |  panic | 成功 | panic
+
 ```
 // 1、什么是信道？
     - 信道可以想像成 Go 协程之间通信的管道。如同管道中的水会从一端流到另一端，通过使用信道，数据也可以从一端发送，在另一端接收。
@@ -482,7 +488,6 @@ type VowelsFinder interface {
 // 12、select
     - select 语句用于在多个发送/接收信道操作中进行选择。select 语句会一直阻塞，直到发送/接收操作准备就绪。
     - 如果有多个信道操作准备完毕，select 会随机地选取其中之一执行。
-    - 
 ```
 
 ## 十九、Mutex
