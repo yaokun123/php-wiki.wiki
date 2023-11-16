@@ -541,4 +541,33 @@ type error interface {
 ```
 // 1、什么是反射？
     - 反射就是程序能够在运行时检查变量和值，求出它们的类型。
+
+// 2、为何需要检查变量，确定变量的类型？
+    - 在学习反射时，所有人首先面临的疑惑就是：如果程序中每个变量都是我们自己定义的，那么在编译时就可以知道变量类型了，
+    - 为什么我们还需要在运行时检查变量，求出它的类型呢？没错，在大多数时候都是这样，但并非总是如此。
+func createQuery(q interface{}) string {
+}
+
+// 3、reflect 包
+    - 在 Go 语言中，[reflect] 实现了运行时反射。
+    - reflect 包会帮助识别 [interface{}] 变量的底层具体类型和具体值。
+
+// 4、reflect.Type 和 reflect.Value
+    - reflect.Type 表示 interface{} 的具体类型，而 reflect.Value 表示它的具体值。
+    - reflect.TypeOf() 和 reflect.ValueOf() 两个函数可以分别返回 reflect.Type 和 reflect.Value。
+
+// 5、reflect.Kind
+    - 在反射包中，Kind 和 Type 的类型可能看起来很相似，
+    - Type 表示 interface{} 的实际类型（在这里是 main.Order)，而 Kind 表示该类型的特定类别（在这里是 struct）。
+    - t := reflect.TypeOf(q)
+    - k := t.Kind()
+
+// 6、NumField() 和 Field() 方法
+    - [NumField()]方法返回结构体中字段的数量，而 [Field(i int)]方法返回字段 i 的 reflect.Value。
+    - v.NumField()
+    - v.Field(i)
+
+// 7、Int() 和 String() 方法
+    - [Int]和 [String]可以帮助我们分别取出 reflect.Value 作为 int64 和 string。
+    - v.Int() v.String()
 ```
