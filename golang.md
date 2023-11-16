@@ -580,3 +580,33 @@ func createQuery(q interface{}) string {
     - 反射是 Go 语言中非常强大和高级的概念，我们应该小心谨慎地使用它。
     - 使用反射编写清晰和可维护的代码是十分困难的。你应该尽可能避免使用它，只在必须用到它时，才使用反射。
 ```
+
+## 二十四、读取文件
+```
+// 1、将整个文件读取到内存
+    - 将整个文件读取到内存是最基本的文件操作之一。这需要使用 [ioutil] 包中的 [ReadFile] 函数。
+    - io/ioutil
+    - ioutil.ReadFile()
+    - func ReadFile(filename string) ([]byte, error) {}
+
+// 2、分块读取文件
+    - 这可以使用 [bufio] 包来完成
+f, err := os.Open()
+r := bufio.NewReader(f)    // 新建了一个缓冲读取器
+b := make([]byte, 3)      
+for {
+    _, err := r.Read(b)    // 以 3 个字节的块为单位读取
+                           // Read [方法]会读取 len(b) 个字节（达到 3 字节），并返回所读取的字节数。当到达文件最后时，它会返回一个 EOF 错误
+}
+
+// 3、逐行读取文件
+    - 可以使用 [bufio] 来实现
+    - 1、打开文件；2、在文件上新建一个 scanner；3、扫描文件并且逐行读取。
+f, err := os.Open()
+s := bufio.NewScanner(f)    // 用文件创建了一个新的 scanner
+for s.Scan() {
+    fmt.Println(s.Text())   // Scan() 方法读取文件的下一行，如果可以读取，就可以使用 Text() 方法
+}
+```
+
+## 二十五、写文件
