@@ -610,3 +610,25 @@ for s.Scan() {
 ```
 
 ## 二十五、写入文件
+
+```
+// 1、将字符串写入文件
+    - 创建文件 -> 将字符串写入文件
+f, err := os.Create("test.txt")
+l, err := f.WriteString("Hello World")
+
+// 2、将字节写入文件
+    - 将字节写入文件和写入字符串非常的类似。我们将使用 [Write] 方法将字节写入到文件。
+f, err := os.Create("/home/naveen/bytes")
+d2 := []byte{104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100}
+n2, err := f.Write(d2)
+
+// 3、追加到文件
+    - 这个文件将以追加和写的方式打开。这些标志将通过 [Open] 方法实现。
+f, err := os.OpenFile("lines", os.O_APPEND|os.O_WRONLY, 0644)
+newLine := "File handling is easy."
+_, err = fmt.Fprintln(f, newLine)
+
+// 4、并发写文件
+    - 当多个 goroutines 同时（并发）写文件时，我们会遇到[竞争条件]。因此，当发生同步写的时候需要一个 channel 作为一致写入的条件。
+```
