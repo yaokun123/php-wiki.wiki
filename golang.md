@@ -433,7 +433,7 @@ type VowelsFinder interface {
 ## 十八、channel
 操作 | nil的channel | 正常channel | 已关闭的channel
 ---- | --- | --- | ---
-读 | 阻塞 | 成功或阻塞 ｜ 读到零值
+读 | 阻塞 | 成功或阻塞 | 读到零值
 写 |  阻塞 | 成功或阻塞 | panic
 关闭 |  panic | 成功 | panic
 
