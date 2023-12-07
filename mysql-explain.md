@@ -20,8 +20,10 @@
 
 ```
 # 1、开启
-SET optimizer_trace="enabled=on",end_markers_in_json=on;         // 会话级别临时开启，只在当前会话生效
-SET session optimizer_trace="enabled=on",end_markers_in_json=on; // 永久开启，重启失效
+SET optimizer_trace="enabled=on",end_markers_in_json=on;
+
+# 2、设置记录大小
+SET optimizer_trace_max_mem_size=1638400
 
 SELECT create_time FROM person WHERE NAME >'name84059' AND create_time > '2020-05-23 14:39:18';
 SELECT * FROM information_schema.OPTIMIZER_TRACE;
