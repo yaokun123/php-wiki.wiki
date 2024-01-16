@@ -40,3 +40,15 @@ shard:分片号
 primary:是否主分片
 current_node:节点名称
 ```
+
+> 恢复写入，可以上调磁盘警戒水位线 
+```
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.disk.watermark.low": "90%",
+    "cluster.routing.allocation.disk.watermark.high": "95%",
+    "cluster.routing.allocation.disk.watermark.flood_stage": "97%"
+  }
+}
+```
