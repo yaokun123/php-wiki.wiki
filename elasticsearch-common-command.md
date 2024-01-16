@@ -97,3 +97,7 @@ PUT _cluster/settings
 ```
 
 ## 二、CPU篇
+
+![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/es-cpu.png)
+
+### 2.1、诊断 Elasticsearch 高 CPU 使用率
