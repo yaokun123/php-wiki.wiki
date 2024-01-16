@@ -227,3 +227,8 @@ GET _nodes/stats/breaker
 ```
 POST _cache/clear?fielddata=true
 ```
+
+> 如何检查 “429 拒绝请求”错误
+```
+GET /_cat/thread_pool?v=true&h=id,name,active,rejected,completed
+```
