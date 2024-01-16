@@ -16,3 +16,27 @@
 | cluster.routing.allocation.disk.watermark.low       | 85%      |   低警戒水位线    |
 | cluster.routing.allocation.disk.watermark.high       | 90%      |   高警戒水位线    |
 | cluster.routing.allocation.disk.watermark.flood_stage       | 95%      |   洪泛警戒水位线    |
+
+## 1.2、修复指南
+
+> 验证分片分配：要验证分片是否正在移出受影响的节点，请使用 cat shards API。
+```
+GET _cat/shards?v=true
+GET /_cat/shards?v&s=state:asc
+```
+
+> explain 验证分配细节
+```
+GET _cluster/allocation/explain?pretty
+GET _cluster/allocation/explain
+{
+    "index": "my-index",
+    "shard": 0,
+    "primary": false,
+    "current_node": "my-node"
+}
+index:对应索引
+shard:分片号
+primary:是否主分片
+current_node:节点名称
+```
