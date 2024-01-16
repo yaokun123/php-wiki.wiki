@@ -143,3 +143,20 @@ POST _tasks/oTUltX4IQMOUUVeiohTt8A:464/_cancel
 6、使用 search.max_buckets 集群设置降低允许的聚合桶的最大数量
 7、使用 search.allow_expensive_queries 集群设置禁用耗费资源的查询
 ```
+
+## 三、断路器篇
+
+### 3.1、啥是断路器
+
+断路器（circuit breakers）都指定了它可以使用内存的限制。
+
+Elasticsearch 包含多个断路器，用于防止操作导致内存溢出错误（OutOfMemoryError）。
+
+此外，还有一个父级断路器（parent-level breaker），规定了所有断路器可以使用的内存总量。
+
+如果Elasticsearch估计某项操作会导致内存使用率超过断路器设置的上限，它会停止操作并返回错误。
+
+默认情况下，父级断路器在 JVM 内存使用率达到 95% 时触发。为了防止错误，官方建议在使用率持续超过 85% 的情况下，采取措施减少内存压力。
+
+![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/es-break.png)
+
