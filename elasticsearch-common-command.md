@@ -160,3 +160,70 @@ Elasticsearch 包含多个断路器，用于防止操作导致内存溢出错误
 
 ![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/es-break.png)
 
+### 3.2、Elasticsearch 断路器报错示例
+
+> 客户端请求报 429 错误
+
+如果一个请求触发了一个断路器，Elasticsearch会返回一个错误，其 HTTP 状态代码为429。
+
+```
+{
+  'error': {
+    'type': 'circuit_breaking_exception',
+    'reason': '[parent] Data too large, data for [<http_request>] would be [123848638/118.1mb], which is larger than the limit of [123273216/117.5mb], real usage: [120182112/114.6mb], new bytes reserved: [3666526/3.4mb]',
+    'bytes_wanted': 123848638,
+    'bytes_limit': 123273216,
+    'durability': 'TRANSIENT'
+  },
+  'status': 429
+}
+```
+
+熟悉Http 协议的同学都知道：在HTTP协议中，响应状态码 429 Too Many Requests 表示在一定的时间内用户发送了太多的请求，即超出了“频次限制”。
+
+> 日志报错 Data too large
+
+elasticsearch.log 也会记录断路器错误。例如：分片的过程中会触发断路器。可能的报错如下：
+```
+Caused by: org.elasticsearch.common.breaker.CircuitBreakingException: [parent] Data too large, data for [<transport_request>] would be [num/numGB], which is larger than the limit of [num/numGB], usages [request=0/0b, fielddata=num/numKB, in_flight_requests=num/numGB, accounting=num/numGB]
+```
+
+### 3.3、检查JVM的内存使用情况
+
+> 使用命令行查看 JVM 使用率
+```
+GET _cat/nodes?v=true&h=name,node*,heap*
+GET _nodes/stats?filter_path=nodes.*.jvm.mem.pools.old          // 堆内存使用率为：used_in_bytes / max_in_bytes
+```
+
+> 获得每个断路器的 JVM 内存使用量
+```
+GET _nodes/stats/breaker
+```
+
+### 3.4、如何防止断路器出错
+
+> 降低JVM的内存压力
+
+高的 JVM 内存压力经常导致断路器错误。可能导致 JVM 使用率暴增的原因列举如下：
+```
+原因 1：分片大小设置不合理，存在过多小分片。因为每个分片都会有内存的使用。官方建议分片大小 30GB-50GB之间。
+原因 2：复杂的检索或查询操作。举例：wildcard 查询、设置很大分桶数的聚合操作都是非常“吃”内存的，要避免。
+原因 3：存在映射“爆炸”现象。定义太多的字段或将字段嵌套得太深，会导致使用大量内存的映射“爆炸”。
+原因 4：存在大型批量请求。大型的批量索引或多重搜索请求会造成 JVM 的内存压力。
+原因 5：节点硬件资源受限。物理内存本身就很小，这种是“硬伤”，为避免后患，需要整个团队知悉并想办法协调解决。
+```
+
+> 避免在 text 类型字段上使用 fielddata
+```
+本质原因：需要对 text 字段进行聚合操作，默认 text 是做分词操作的，无法实现聚合和排序，只有 fielddata:true 开启后才可以。
+但，开启 fielddate:true 会使用大量的 JVM 内存。为了避免这种情况，建议 Elasticsearch 默认在文本字段上禁用 fielddata。
+官方建议：如果你已经启用了 fielddata 并触发了 fielddata 断路器，请考虑禁用它并使用关键字字段 keyword 代替。
+```
+
+> 清除 fielddata 缓存
+
+如果你已经触发了 fielddata 断路器并且不能禁用 fielddata，需要使用清除缓存 API 来清除 fielddata 缓存。清理缓存的命令如下：
+```
+POST _cache/clear?fielddata=true
+```
