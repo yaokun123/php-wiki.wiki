@@ -75,3 +75,25 @@ POST /_cluster/reroute?retry_failed=true
 ```
 GET _cat/recovery/indexName?v
 ```
+
+> 长期解决方案
+
+作为长期解决方案，我们建议您将节点添加到受影响的数据层或升级现有节点实现节点磁盘扩容以增加磁盘空间。
+
+要释放额外的磁盘空间，你可以使用删除索引 API 删除不需要的索引。DELETE my-index
+
+> 重置磁盘警戒水位线操作
+
+当长期解决方案到位时，可使用如下命令行重置磁盘警戒水位线。
+```
+PUT _cluster/settings
+{
+  "persistent": {
+    "cluster.routing.allocation.disk.watermark.low": null,
+    "cluster.routing.allocation.disk.watermark.high": null,
+    "cluster.routing.allocation.disk.watermark.flood_stage": null
+  }
+}
+```
+
+## 二、
