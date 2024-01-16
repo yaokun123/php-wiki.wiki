@@ -101,3 +101,45 @@ PUT _cluster/settings
 ![](https://github.com/yaokun123/images/blob/master/github/elasticsearch/es-cpu.png)
 
 ### 2.1、诊断 Elasticsearch 高 CPU 使用率
+
+> 核查 CPU 使用率
+```
+GET _cat/nodes?v=true&s=cpu:desc
+```
+
+> 核查热点线程
+```
+GET _nodes/my-node,my-other-node/hot_threads
+```
+
+### 2.2、降低 CPU 使用率的实操方案
+> 1、扩展集群
+
+繁重的数据写入（indexing）和搜索负载会耗尽较小的线程池。为了更好地处理繁重的工作负载，向集群添加更多节点或升级（扩容）现有节点以增加容量。
+> 2、分散批量请求
+
+批量请求虽然比单个请求效率更高，但大型批量写入或多搜索请求需要大量 CPU 资源。
+
+如果可能，提交较小的请求并在它们之间留出更多时间。
+
+> 3、取消长时间运行的搜索
+
+长时间运行的搜索会阻塞搜索线程池中的线程。
+```
+// 要检查这些搜索，请使用任务管理 API。
+GET _tasks?actions=*search&detailed   // 其中：running_time_in_nanos 显示搜索运行了多长时间
+
+// 可以使用 _cancel API 取消任务以释放资源：
+POST _tasks/oTUltX4IQMOUUVeiohTt8A:464/_cancel
+```
+
+> 4、避免耗费资源的搜索
+```
+1、避免脚本 script 检索
+2、少使用：fuzzy、regexp、prefix、wildcard检索
+3、避免将 range 检索应用到 text 和 keyword 类型。
+4、避免多表关联 Join 类型
+5、使用 index.max_result_window 索引设置降低大小限制
+6、使用 search.max_buckets 集群设置降低允许的聚合桶的最大数量
+7、使用 search.allow_expensive_queries 集群设置禁用耗费资源的查询
+```
