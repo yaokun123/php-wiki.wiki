@@ -21,6 +21,8 @@
 * [18、es索引生命周期ILM](elasticsearch-ilm)
 * [19、es read_only_allow_delete](elasticsearch-read_only_allow_delete)
 
+* [20、es 常用命令汇总](elasticsearch-common-command)
+
 
 * [solr 和 es的比较](solr-elasticsearch)
 * [Elasticsearch 7.0 版本新特性](elasticsearch-7.0-new)
