@@ -96,4 +96,4 @@ PUT _cluster/settings
 }
 ```
 
-## 二、
+## 二、CPU篇
