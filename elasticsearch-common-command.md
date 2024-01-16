@@ -232,3 +232,346 @@ POST _cache/clear?fielddata=true
 ```
 GET /_cat/thread_pool?v=true&h=id,name,active,rejected,completed
 ```
+
+## 四、其他
+
+> 1、设置索引最大查询条数
+```
+PUT company_all/_settings
+{
+  "index":{
+    "max_result_window":30000
+  }
+}
+```
+
+> 2、关闭近实时
+```
+PUT /company_all/_settings
+{
+  "index": {
+    "refresh_interval": "60s" 
+  }
+}
+```
+
+> 3、修改副本分片
+```
+PUT /company_all/_settings
+{
+  "index": {
+    "number_of_replicas": 0
+  }
+}
+```
+
+> 4、添加字段
+```
+PUT company_all_new/_mapping/_doc
+{
+  "properties":{
+    "location":{
+      "type": "geo_point"
+    }
+  }
+}
+```
+
+> 5、获取索引mapping和settings
+```
+GET company_all_new/_mapping
+GET company_all_new/_settings
+```
+
+> 6、打开或关闭索引以节约内存和CPU
+```
+POST company_all_new/_close
+POST company_all_new/_open
+```
+
+> 7、别名
+```
+查看：
+GET _cat/aliases?v
+GET company_all_new/_alias
+GET */_alias/company_es
+GET company_all_new/_alias/*
+设置：
+PUT company_all_new/_alias/company_es(别名)
+删除：
+DELETE company_all_new/_alias/company_es
+```
+
+> 8、索引监控和信息
+```
+GET company_all_new/_stats
+GET company_all_new/_segments
+```
+
+> 9、索引状态和管理
+```
+POST company_all_new/_cache/clear
+POST company_all_new/_refresh
+POST company_all_new/_flush
+POST company_all_new/force merge
+POST company_all_new/_upgrade?pretty&human
+```
+
+> 10、测试分词
+```
+GET /company_all_new/_analyze
+{
+  "analyzer": "ik_max_word",//aliws
+  "text":"小哈有限公司"
+}
+```
+
+> 11、手动移动分片
+```
+POST _cluster/reroute
+{
+  "commands": [
+    {
+      "move": {
+        "index": "company_all_new",
+        "shard": 0,
+        "from_node": "node1",
+        "to_node": "node2"
+      }
+    },
+    {
+      "allocate": {
+        "index": "company_all_new",
+        "shard": 1,
+        "node": "node3"
+      }
+    }
+  ]
+}
+```
+
+> 12、聚合优化
+```
+// 启用eager_global_ordinals提升高基数（高区分度）聚合性能（将构建全局序号的成本从搜索阶段移到了数据索引化阶段，会影响写入性能，本质是以空间换时间）
+PUT company_all_new/_mapping/_doc
+{
+  "properties":{
+    "Tags":{
+      "type": "keyword",
+      "eager_global_ordinals": true
+    }
+  }
+}
+
+// 拆分聚合，使聚合并行化
+msearch拆分聚合查询
+
+// 将聚合中的查询条件移动到query子句部分
+
+// 深度优先与广度优先
+"collect_mode" : "breadth_first" //默认为深度优先，修改为广度优先
+```
+
+> 13、范围查询和排序优化
+```
+// Index sorting（索引排序）可用于在插入时对索引进行预排序，而不是在查询时再对索引进行排序，提高范围查询和排序操作的性能（会影响写入性能）
+PUT my-index-000001
+{
+  "settings":{
+    "sort.field":"cur_time",
+    "sort.order":"desc"
+  }
+}
+```
+
+> 14、节点查询缓存（node query cache-LRU）节点查询缓存适用于Term 查询和 filter 查询
+```
+// 默认情况下，节点查询缓存最多可容纳10000个查询，最多占总堆空间的10％。
+PUT my_index_0003
+{
+  "settings":{
+    "indices.queries.cache.size":10%(默认)
+    "index.queries.cache.enabled":false
+  }
+}
+
+// 分片请求缓存（chard request cache）
+当对一个索引或多个索引运行搜索请求时，每个涉及的分片都会在本地执行搜索并将其本地结果返回到协调节点，协调节点将这些分片级结果合并为一个“全局”结果集。
+分片级请求缓存在每个分片上缓存本地结果，这使得频繁使用的搜索请求几乎立即返回结果。
+分片请求缓存非常适合日志用例场景，在这种情况下，数据不会在旧索引上更新，并且可以将常规聚合保留在高速缓存中以供重用。
+请求缓存将仅缓存 size = 0 的搜索请求的结果，因此将不缓存hits，但将缓存hits.total，aggregations（聚合）和suggestions。
+大多数使用 now 的查询无法缓存。可以使用 clear_cache API手动使缓存过期
+PUT my_index_0003
+{
+  "settings":{
+    "indices.requests.cache.size":1%(默认)
+    "index.requests.cache.enable":false
+  }
+}
+
+// 监控：
+GET _stats/request_cache?human
+GET _node/stats/indices/request_cache?human
+
+// Field data缓存
+indices.breaker.fielddata.limit:堆内存40%。
+indices.breaker.fielddata.overhead:默认：1.03
+
+indices.fielddata.cache.size
+监控：
+GET _node/stats
+GET _cat/fielddata
+
+
+// 查询与清理
+全局查看缓存方法：GET _cat/nodes?v&h=id,queryCacheMemory,queryCacheEvictions,requestCacheMemory,requestCacheHitCount,requestCacheMissCount,flushTotal,flushTotalTime
+POST /twitter/_cache/clear?query=true
+POST /twitter/_cache/clear?request=true
+POST /twitter/_cache/clear?fielddata=true
+POST /my_index_0003/_cache/clear
+POST /_cache/clear
+```
+
+> 15、索引生命周期管理(ILM)
+```
+# 索引模版
+PUT _template/user_click_log_template
+{
+  "index_patterns":["user-click-log-date-*"],
+  "settings":{
+    "number_of_shards":5,
+    "number_of_replicas":1
+  }
+}
+DELETE _template/user_click_log_template
+GET _template
+PUT user-click-log-date-2022-02-11
+{
+  "aliases": {
+    "user-click-log-alias": {
+      "is_write_index":true
+    }
+  }
+}
+# 获取生命周期
+GET _ilm/policy/user_click_log_policy
+```
+
+> 16、删除老索引注意事项
+```
+1、删除旧索引前要先删除索引别名再重新建立目前水滴需要维护的索引别名为：company_es
+DELETE /company_new_index/_alias/company_es
+PUT /company_new_index_shuidi/_alias/company_es
+```
+
+> 17、重启集群需要注意事项
+```
+在我们重启机群的时候,会产生分片的迁移,导致大量资源被占用,重启变慢
+禁止es进行自动索引分片分配cluster.routing.allocation.disable_allocation参数设置为true
+1、停止增量脚本(10.8.8.24上supervisorctl控制)
+2、分配分片设置-启用或禁用特定种类的分片的分配
+PUT /_cluster/settings
+{
+ "transient" : {
+ "cluster.routing.allocation.enable" : "none"
+ }
+}
+//all - （默认值）允许为所有类型的分片分配分片。
+//primaries - 仅允许分配主分片的分片。
+//new_primaries -仅允许为新索引的主分片分配分片。 
+//none - 任何索引都不允许任何类型的分配分片。
+3、平衡分片设置-为特定类型的分片启用或禁用重新平衡(如果需要再平衡，这步可以省略)
+PUT /_cluster/settings
+{
+ "transient" : {
+ "cluster.routing.rebalance.enable" : "none"
+ }
+}
+//验证一下：GET _cluster/settings?pretty
+3、最好执行一次_flush
+4、集群重启后再开启
+PUT /_cluster/settings
+{
+ "transient" : {
+ "cluster.routing.allocation.enable" : "all"
+ }
+}
+PUT /_cluster/settings
+{
+ "transient" : {
+ "cluster.routing.rebalance.enable" : "all"
+ }
+}
+```
+
+> 18、设置分片延迟分配策略
+```
+PUT _all/_settings
+{
+  "settings": {
+    "index.unassigned.node_left.delayed_timeout": "5m"
+  }
+}
+```
+
+> 19、
+```
+/_cat/allocation
+/_cat/shards
+/_cat/shards/{index}
+/_cat/master
+/_cat/nodes
+/_cat/indices
+/_cat/indices/{index}
+/_cat/segments
+/_cat/segments/{index}
+/_cat/count
+/_cat/count/{index}
+/_cat/recovery
+/_cat/recovery/{index}
+/_cat/health
+/_cat/pending_tasks
+/_cat/aliases
+/_cat/aliases/{alias}
+/_cat/thread_pool
+/_cat/plugins
+/_cat/fielddata
+/_cat/fielddata/{fields}
+/_cat/nodeattrs
+/_cat/repositories
+/_cat/snapshots/{repository}
+
+> 每个命令都支持使用?v参数，来显示详细的信息(verbose)
+
+> 每个命令都支持使用help参数，来输出可以显示的列(help)
+
+> 通过h参数，可以指定输出的字段(headers)
+
+> 很多的命令都支持返回可读性的大小数字，比如使用mb或者kb来表示
+
+
+
+
+
+
+{
+  "query": {
+    "bool": {
+      "filter": {
+        "regexp": {
+          "content": {
+            "value": ".{1000,}"
+          }
+        }
+      }
+    }
+  }
+}
+
+
+{
+    "script" : {
+        "script" : "doc['Digest'][0].length() == 32"
+    }
+}
+```
