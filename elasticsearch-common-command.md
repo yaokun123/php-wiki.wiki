@@ -19,15 +19,15 @@
 
 ## 1.2、修复指南
 
-> 验证分片分配：要验证分片是否正在移出受影响的节点，请使用 cat shards API。
+> 寻找到无法分配的索引分片
 ```
 GET _cat/shards?v=true
 GET /_cat/shards?v&s=state:asc
 ```
 
-> explain 验证分配细节
+> 查询分片未分配的理由
 ```
-GET _cluster/allocation/explain?pretty
+GET _cluster/allocation/explain?pretty  // 这个命令只会展示出一条无法分配索引的分片的信息，包括无法分配的理由
 GET _cluster/allocation/explain
 {
     "index": "my-index",
@@ -59,4 +59,19 @@ PUT */_settings?expand_wildcards=all
 {
   "index.blocks.read_only_allow_delete": null
 }
+
+PUT _all/_settings
+{
+  "index.blocks.read_only_allow_delete":null
+}
+```
+
+> 重新分配(简单重试)
+```
+POST /_cluster/reroute?retry_failed=true
+```
+
+> 查询恢复情况
+```
+GET _cat/recovery/indexName?v
 ```
