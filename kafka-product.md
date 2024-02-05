@@ -44,7 +44,27 @@ Kafka可以保证同一个分区中的消息是有序的。如果生产者按照
 
 > 1.6、compression.type
 
-这个参数用来指定消息的压缩方式，默认值为“none”,即默认情况下，消息不会被压缩。
+这个参数用来指定消息的压缩方式，默认值为“none”,即默认情况下，消息不会被压缩。该参数还可以配置为“gzip”“snappy”和“Iz4”。对消息进行压缩可以极大地减少网络传输量、降低网络I/O,从而提高整体的性能。消息压缩是一种使用时间换空间的优化方式，如果对时延有一定的要求，则不推荐对消息进行压缩。
+
+> 1.7、connections.max.idle.ms
+
+这个参数用来指定在多久之后关闭限制的连接，默认值是540000(ms),即9分钟。
+
+> 1.8、linger.ms
+
+这个参数用来指定生产者发送ProducerBatch之前等待更多消息(ProducerRecord)加入ProducerBatch的时间，默认值为0。生产者客户端会在ProducerBatch被填满或等待时间超过linger.ms值时发送出去。增大这个参数的值会增加消息的延迟，但是同时能提升一定的吞吐量。这个linger.ms参数与TCP协议中的Nagle算法有异曲同工之妙。
+
+> 1.9、receive.buffer.bytes
+
+这个参数用来设置Socket接收消息缓冲区(SO_RECBUF)的大小，默认值为32768(B),即32KB。如果设置为-1,则使用操作系统的默认值。如果Producer与Kafka处于不同的机房，则可以适地调大这个参数值。
+
+> 1.10、send.buffer.bytes
+
+这个参数用来设置Socket发送消息缓冲区(SO_SNDBUF)的大小，默认值为131072(B),即128KB。与receive.buffer.bytes参数一样，如果设置为-1,则使用操作系统的默认值。
+
+> 1.11、request.timeout.ms
+
+这个参数用来配置Producer等待请求响应的最长时间，默认值为30000(ms)。请求超时之后可以选择进行重试。注意这个参数需要比broker端参数replica.lag.time.max.ms的值要大，这样可以减少因客户端重试而引起的消息重复的概率。
 
 ## 二、拦截器
 Kafka一共有两种拦截器：生产者拦截器和消费者拦截器。
