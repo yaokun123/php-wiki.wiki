@@ -1,6 +1,5 @@
 * [Linux 小技巧](linux-技巧)
 
-* [Linux设置缩进](linux-indent)
 * [Linux磁盘分区](linux-fdisk)
 * [Linux获取/修改终端字符编码](linux-charset-terminal)
 * [Linux磁盘预读问题-blockdev](linux-blockdev)
