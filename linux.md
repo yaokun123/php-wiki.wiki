@@ -1,3 +1,5 @@
+* [Linux 小技巧](linux-技巧)
+
 * [Linux新加用户不能登录](linux-new-user-login)
 * [Linux设置缩进](linux-indent)
 * [Linux磁盘分区](linux-fdisk)
