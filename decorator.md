@@ -62,6 +62,29 @@
 3、循环导入：装饰器和被装饰函数相互引用时拆分代码，避免模块间循环依赖
 ```
 
+## 三、基本使用
+
+> 3.1 无参数装饰器 (基本用法)
+```
+通过闭包定义内层包装函数，在调用原函数前后添加逻辑（如计时），返回包装函数。
+
+import time 
+   
+def timer(func):  
+    def wrapper():  
+        start = time.time()  # 记录开始时间
+        result = func()       # 执行原函数
+        print(f"耗时：{time.time()-start:.2f}秒")  # 计算耗时
+        return result         # 显式返回原函数结果
+    return wrapper  
+
+@timer  
+def slow_func():  
+    time.sleep(1)  
+
+slow_func()  # 输出执行时间  
+```
+
 
 
 ## 类装饰器
