@@ -157,6 +157,8 @@ print(greet("小帅"))  # ['Hello 小帅', 'Hello 小帅', 'Hello 小帅']
 
 > 3.5 多层装饰器
 
+装饰器绑定：my_func = decorator1(decorator2(my_func))
+
 ```
 def decorator1(func):
     def wrapper1(*args, **kwargs):
