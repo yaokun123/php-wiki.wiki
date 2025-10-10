@@ -134,10 +134,10 @@ print(add(2, b=3))  # 输出参数和结果
 ```
 from functools import wraps
 
-def repeat(n):
-    def decorator(func):
+def repeat(n):    # 第一层：装饰器工厂，接收参数
+    def decorator(func):    # 第二层：真正的装饰器
         @wraps(func)
-        def wrapper(*args, **kwargs):
+        def wrapper(*args, **kwargs):    # 第三层：wrapper 函数
             results = []
             # 循环n次调用原函数
             for _ in range(n):
