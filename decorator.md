@@ -227,3 +227,24 @@ class Test(object):
 t = Test()
 print(t())
 ```
+
+```
+class Test(object):
+    def __init__(self, func):
+        print('test init')
+        print('func name is %s ' % func.__name__)
+        self.__func = func
+
+    def __call__(self, *args, **kwargs):
+        print('装饰器中的功能')
+        self.__func()
+
+
+@Test
+def test():
+    print('this is test func')
+
+
+test()
+
+```
