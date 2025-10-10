@@ -214,3 +214,16 @@ my_func()
 在python中，一般callable对象都是函数，但是也有例外。比如只要某个对象重写了call方法，那么这个对象就是callable的。
 
 类装饰器通过 \__call__ 方法让对象可以像函数一样被调用，适合需要保存状态的场景。
+
+```
+当创建一个对象后，直接去执行这个对象，那么是会抛出异常的，因为他不是callable，无法直接执行。
+但进行修改后，就可以直接执行调用了，如下
+
+class Test(object):
+    def __call__(self, *args, **kwargs):
+        print('call called')
+
+
+t = Test()
+print(t())
+```
