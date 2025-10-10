@@ -228,23 +228,27 @@ t = Test()
 print(t())
 ```
 
+实现无参数的类装饰器
 ```
-class Test(object):
+无参数的类装饰器直接接收被装饰函数作为参数，通过 __call__ 方法实现装饰逻辑：
+
+import time
+ 
+class Timer:
     def __init__(self, func):
-        print('test init')
-        print('func name is %s ' % func.__name__)
-        self.__func = func
-
+        self.func = func  # 保存被装饰的函数
+    
     def __call__(self, *args, **kwargs):
-        print('装饰器中的功能')
-        self.__func()
-
-
-@Test
-def test():
-    print('this is test func')
-
-
-test()
-
+        start_time = time.time()
+        result = self.func(*args, **kwargs)  # 调用原函数
+        end_time = time.time()
+        print(f"{self.func.__name__} 执行时间: {end_time - start_time:.4f}秒")
+        return result
+ 
+@Timer
+def slow_function():
+    time.sleep(1)
+    print("函数执行完毕")
+ 
+slow_function()  # 实际调用的是 Timer 实例的 __call__ 方法
 ```
