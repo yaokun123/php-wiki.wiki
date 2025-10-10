@@ -155,6 +155,44 @@ print(greet("小帅"))  # ['Hello 小帅', 'Hello 小帅', 'Hello 小帅']
 
 ```
 
+> 3.5 多层装饰器
+
+```
+def decorator1(func):
+    def wrapper1(*args, **kwargs):
+        print("进入外层装饰器 wrapper1")
+        print("校验权限...")
+        # 这里可加入权限校验逻辑
+        result = func(*args, **kwargs)  # 调用 decorator2 的 wrapper2
+        print("离开外层装饰器 wrapper1")
+        return result
+
+    return wrapper1
+
+
+def decorator2(func):
+    def wrapper2(*args, **kwargs):
+        print("进入内层装饰器 wrapper2")
+        result = func(*args, **kwargs)  # 调用原始函数
+        print("记录操作日志...")
+        # 这里可加入记录操作逻辑
+        print("离开内层装饰器 wrapper2")
+        return result
+
+    return wrapper2
+
+
+@decorator1
+@decorator2
+def my_func():
+    print("执行原始函数")
+
+
+# 调用被装饰后的函数
+my_func()
+
+```
+
 
 
 ## 类装饰器
