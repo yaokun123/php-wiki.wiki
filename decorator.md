@@ -105,6 +105,27 @@ def example():
 print(example.__name__)  # 输出"example"（而非默认的"wrapper"）  
 ```
 
+> 3.3 处理带参数的函数
+
+包装函数使用 *args, **kwargs 接收任意参数，确保装饰器兼容不同参数形式的函数。
+```
+from functools import wraps  
+
+def logger(func):  
+    @wraps(func)  # 保留原函数元信息（如函数名、文档字符串）  
+    def wrapper(*args, **kwargs):  
+        print(f"调用函数：{func.__name__}，参数：{args}, {kwargs}")  
+        return func(*args, **kwargs)  # 传递参数并返回原函数结果  
+    return wrapper  
+
+@logger  
+def add(a, b):  
+    return a + b  
+
+print(add(2, b=3))  # 输出参数和结果  
+
+```
+
 
 
 ## 类装饰器
