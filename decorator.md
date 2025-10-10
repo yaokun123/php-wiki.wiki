@@ -252,3 +252,26 @@ def slow_function():
  
 slow_function()  # 实际调用的是 Timer 实例的 __call__ 方法
 ```
+
+实现带参数的类装饰器
+```
+带参数的类装饰器需要在 __init__ 中接收参数，并在 __call__ 中返回包装函数
+
+class Repeat:
+    def __init__(self, num_times):
+        self.num_times = num_times  # 接收装饰器参数
+    
+    def __call__(self, func):
+        # 这里返回一个包装函数
+        def wrapper(*args, **kwargs):
+            for _ in range(self.num_times):
+                result = func(*args, **kwargs)
+            return result
+        return wrapper
+ 
+@Repeat(num_times=3)
+def greet(name):
+    print(f"Hello, {name}!")
+ 
+greet("Bob")
+```
