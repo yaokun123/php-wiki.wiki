@@ -85,6 +85,26 @@ def slow_func():
 slow_func()  # 输出执行时间  
 ```
 
+> 3.2 保留原函数元信息
+
+使用 functools.wraps 装饰包装函数，避免原函数的名称、文档字符串等元信息被覆盖。
+```
+from functools import wraps  
+
+def decorator(func):  
+    @wraps(func)  # 保留原函数元信息（函数名、注释等）  
+    def wrapper(*args, **kwargs):  
+        return func(*args, **kwargs)  
+    return wrapper  
+
+@decorator  
+def example():  
+    """示例函数"""  
+    pass  
+
+print(example.__name__)  # 输出"example"（而非默认的"wrapper"）  
+```
+
 
 
 ## 类装饰器
