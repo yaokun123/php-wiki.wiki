@@ -275,3 +275,24 @@ def greet(name):
  
 greet("Bob")
 ```
+
+类装饰器装饰类
+```
+类装饰器可以动态修改类的行为，例如添加方法或属性：
+
+def add_method(cls):
+    # 为类添加一个新方法
+    def new_method(self):
+        return f"这是 {self.__class__.__name__} 的新方法"
+    
+    # 给类绑定新方法
+    cls.new_method = new_method
+    return cls
+ 
+@add_method
+class MyClass:
+    pass
+ 
+obj = MyClass()
+print(obj.new_method())  # 输出: 这是 MyClass 的新方法
+```
