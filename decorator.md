@@ -159,6 +159,16 @@ print(greet("小帅"))  # ['Hello 小帅', 'Hello 小帅', 'Hello 小帅']
 
 装饰器绑定：my_func = decorator1(decorator2(my_func))
 
+调用 my_func() 时的实际执行顺序：
+- 进入 decorator1 的 wrapper1
+- wrapper1 中执行权限校验逻辑
+- wrapper1 调用 decorator2 的 wrapper2
+- wrapper2 调用原始函数 my_func
+- wrapper2 中执行日志记录逻辑
+- 以上执行完毕后，以相反顺序返回
+- 离开 decorator2 的 wrapper2
+- 离开 decorator1 的 wrapper1
+
 ```
 def decorator1(func):
     def wrapper1(*args, **kwargs):
