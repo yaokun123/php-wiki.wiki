@@ -126,6 +126,35 @@ print(add(2, b=3))  # 输出参数和结果
 
 ```
 
+> 3.4 带参数的装饰器
+
+通过三层嵌套函数，外层接收装饰器参数，中层绑定目标函数，内层包装函数实现参数化逻辑（如重复执行函数n次）。
+```
+from functools import wraps
+
+def repeat(n):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            results = []
+            # 循环n次调用原函数
+            for _ in range(n):
+                results.append(func(*args, **kwargs))
+            return results  # 返回最终结果而非None
+        return wrapper
+    return decorator
+
+@repeat(3)
+def greet(name):
+    print(f"Hello {name}")  # 打印欢迎语句
+    return f"Hello {name}"  # 返回欢迎语句
+
+
+greet("小帅")  # 输出3次"Hello 小帅"
+print(greet("小帅"))  # ['Hello 小帅', 'Hello 小帅', 'Hello 小帅']
+
+```
+
 
 
 ## 类装饰器
