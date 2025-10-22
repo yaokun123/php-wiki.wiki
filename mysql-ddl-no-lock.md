@@ -23,6 +23,9 @@ SELECT * FROM information_schema.INNODB_LOCKS;-- 命令是用来查看当前出�
 
 SELECT * FROM information_schema.INNODB_LOCK_WAITS;-- 命令是用来查看锁等待的对应关系；
 
+# 这个是查看元数据锁的持有情况
+SELECT * FROM information_schema.METADATA_LOCKS WHERE OBJECT_NAME='sd_company_punish_aggregate_new';
+
 在执行结果中可以看到是否有表锁等待或者死锁，如果有死锁发生，可以通过下面的命令来杀掉当前运行的事务：
 KILL id ;   KILL 后面的数字指的是 trx_mysql_thread_id 值。
 ```
